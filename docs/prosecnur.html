@@ -5,6 +5,13 @@
 <title>Prosecnur — La Datáfora</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Prosecnur — paquete de R para organizar el ciclo de una encuesta: codificación por familias, entregables estandarizados y plan visual para PPT/Word.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Prosecnur — La Datáfora">
+<meta property="og:description" content="Prosecnur — paquete de R para organizar el ciclo de una encuesta: codificación por familias, entregables estandarizados y plan visual para PPT/Word.">
+<meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur.html">
+<meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +105,7 @@
       <h2>Cuatro <em>bloques</em></h2>
     </div>
 
-    <div class="feat-grid" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="feat-grid feat-grid--2">
       <article class="feat-card">
         <div class="n">01</div>
         <h3>Codificar por <em>familias</em></h3>
@@ -131,7 +138,7 @@
 
     <div class="code-wrap">
       <div class="code-side">
-        <h3>Tres guías, en <em>orden</em>.</h3>
+        <h3>Tres <em>etapas</em></h3>
         <p>Primero organizas el instrumento; después, la base. Recién ahí sacas entregables. El plan visual se arma una vez y se exporta a PPT o Word sin duplicar código.</p>
         <ul>
           <li><code>leer_instrumento_xlsform()</code> · <code>leer_datos()</code></li>
@@ -145,7 +152,7 @@
 
       <div class="code-block">
         <div class="ck-head"><span><span class="dot"></span>R · prosecnur.R</span><span>v0.1.0</span></div>
-<pre><span class="com"># Guía 1 · Codificación — adaptar instrumento y base</span>
+<pre><span class="com"># Etapa 1 · Codificación — adaptar instrumento y base</span>
 <span class="kw">library</span>(<span class="fn">prosecnur</span>)
 inst  <span class="op">&lt;-</span> <span class="fn">leer_instrumento_xlsform</span>(<span class="str">"cuestionario.xlsx"</span>)
 datos <span class="op">&lt;-</span> <span class="fn">leer_datos</span>(<span class="str">"respuestas.xlsx"</span>, inst)
@@ -155,7 +162,7 @@ plant <span class="op">&lt;-</span> <span class="fn">construir_plantilla_desde_f
 datos <span class="op">&lt;-</span> <span class="fn">ppra_adaptar_data</span>(datos, plant)
 inst  <span class="op">&lt;-</span> <span class="fn">ppra_adaptar_instrumento</span>(inst,  plant)
 
-<span class="com"># Guía 2 · Entregables — una preparación, cinco salidas</span>
+<span class="com"># Etapa 2 · Entregables — una preparación, cinco salidas</span>
 rp_inst <span class="op">&lt;-</span> <span class="fn">reporte_instrumento</span>(inst)
 rp_data <span class="op">&lt;-</span> <span class="fn">reporte_data</span>(datos, rp_inst)
 
@@ -163,7 +170,7 @@ rp_data <span class="op">&lt;-</span> <span class="fn">reporte_data</span>(datos
 <span class="fn">reporte_spss</span>       (rp_data, rp_inst, <span class="str">"base.sav"</span>)
 <span class="fn">reporte_frecuencias</span>(rp_data, rp_inst, <span class="str">"freq.xlsx"</span>)
 
-<span class="com"># Guía 3 · PPT plan — mismo plan, dos salidas</span>
+<span class="com"># Etapa 3 · PPT plan — mismo plan, dos salidas</span>
 presets <span class="op">&lt;-</span> <span class="fn">p_presets</span>(tema <span class="op">=</span> <span class="str">"editorial"</span>)
 
 <span class="fn">diapo</span>(<span class="fn">p_slide_portada</span>(<span class="str">"Informe · ACNUR · PPRA"</span>)) <span class="op">|&gt;</span>
@@ -180,28 +187,28 @@ presets <span class="op">&lt;-</span> <span class="fn">p_presets</span>(tema <sp
   <section class="reveal">
     <div class="section-head">
       <div class="eyebrow">Guías aplicadas</div>
-      <h2>Las tres <em>guías</em></h2>
-      <p class="lede">La documentación vive en tres <code>.qmd</code> aplicados. Cada guía resuelve un tramo del ciclo.</p>
+      <h2>Guías por <em>etapa</em></h2>
+      <p class="lede">La guía publicada en esta web cubre la consistencia de datos y la codificación. Las guías de entregables y de plan visual todavía no están publicadas aquí.</p>
     </div>
 
     <ul class="rules">
       <li class="rule-row">
         <span class="n">Guía 1</span>
-        <span class="ttl"><em>Codificación</em> aplicada</span>
+        <span class="ttl"><a href="guia-prosecnur.html"><em>Consistencia</em> y codificación</a></span>
         <span class="desc">Familias, plantilla editable y <code>ppra_adaptar_*</code>: separa decisiones de la ejecución mecánica.</span>
-        <span class="st ok">.qmd · pdf</span>
+        <span class="st ok">Publicada</span>
       </li>
       <li class="rule-row">
         <span class="n">Guía 2</span>
         <span class="ttl"><em>Entregables</em> estandarizados</span>
         <span class="desc">Codebook · SPSS · frecuencias · cruces · producción de enumeradores, desde una única preparación.</span>
-        <span class="st ok">.qmd · pdf</span>
+        <span class="st warn">No publicada</span>
       </li>
       <li class="rule-row">
         <span class="n">Guía 3</span>
         <span class="ttl">PPT <em>plan</em> aplicado</span>
         <span class="desc">Presets · piezas <code>p_*</code> · layouts <code>p_slide_*</code> · <code>diapo()</code>. Mismo plan → PPT o Word.</span>
-        <span class="st ok">.qmd · pdf</span>
+        <span class="st warn">No publicada</span>
       </li>
     </ul>
   </section>
@@ -277,7 +284,7 @@ presets <span class="op">&lt;-</span> <span class="fn">p_presets</span>(tema <sp
     <div class="install">
       <div>
         <h2>Instalación.</h2>
-        <p style="margin-top: 16px;">Se distribuye desde GitHub. La guía completa está en este sitio, y el repo incluye una plantilla PPTX de referencia y ejemplos de planes.</p>
+        <p style="margin-top: 16px;">Se distribuye desde GitHub. La guía de consistencia y codificación está en este sitio, y el repositorio incluye una plantilla PPTX de referencia y ejemplos de planes.</p>
         <div class="cta-row">
           <a href="guia-prosecnur.html" class="btn">Leer la guía</a>
           <a href="https://github.com/GonzaloAlmendariz/Prosecnur" target="_blank" rel="noopener" class="btn">Repo GitHub</a>
