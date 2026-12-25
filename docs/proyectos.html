@@ -663,6 +663,15 @@
               ><button
                 type="button"
                 role="tab"
+                id="t-inc-inicio"
+                aria-controls="p-inc-inicio"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Inicio</button
+              ><button
+                type="button"
+                role="tab"
                 id="t-inc-panorama"
                 aria-controls="p-inc-panorama"
                 aria-selected="false"
@@ -722,6 +731,15 @@
                 ><button type="button"></button>
               </div>
             </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-inicio" aria-labelledby="t-inc-inicio" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-inicio.webp"
+                alt="Pantalla de inicio con el mapa del Perú, el buscador y el resumen de Moquegua"
+                loading="lazy"
+              />
+            </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-panorama" aria-labelledby="t-inc-panorama" hidden>
               <img
                 width="1920"
@@ -773,6 +791,10 @@
       <section class="b conm">
         <div class="rejilla">
           <div>
+            <h3>Inicio</h3>
+            <p>Buscador, resumen de una región y recorrido del mapa por las ediciones de 2016 a 2025.</p>
+          </div>
+          <div>
             <h3>Panorama</h3>
             <p>Mapa, puestos y evolución del índice, de cada pilar y de sus 42 indicadores.</p>
           </div>
@@ -795,6 +817,10 @@
           <div>
             <h3>Datos</h3>
             <p>Tabla ordenable con descarga en CSV.</p>
+          </div>
+          <div>
+            <h3>Acerca de</h3>
+            <p>Cálculo del índice, regiones, fuentes y condiciones de uso.</p>
           </div>
         </div>
         <img

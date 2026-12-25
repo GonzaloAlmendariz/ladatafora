@@ -565,7 +565,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="ynxvntlmmh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="byvomkhlft" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
@@ -1239,9 +1239,9 @@
 <p>Todo lo demás se mantiene igual, también en las otras regiones. El resultado describe un escenario y no predice lo que ocurrirá.</p>
 </section>
 </section>
-<section id="explorador-interactivo" class="level2">
-<h2 class="anchored" data-anchor-id="explorador-interactivo">Explorador interactivo</h2>
-<p><code>explorar_incore()</code> abre en el navegador una página para consultar el índice sin escribir código.</p>
+<section id="incorer-web" class="level2">
+<h2 class="anchored" data-anchor-id="incorer-web">IncoreR Web</h2>
+<p><code>explorar_incore()</code> abre en el navegador IncoreR Web, una página para consultar el índice sin escribir código.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>()</span></code></pre></div></div>
 <div class="tabla" tabindex="0"><table class="caption-top table">
 <colgroup>
@@ -1256,46 +1256,56 @@
 </thead>
 <tbody>
 <tr class="odd">
+<td>Inicio</td>
+<td>Buscador, mapa, resumen de una región y accesos a las demás pantallas</td>
+</tr>
+<tr class="even">
 <td>Panorama</td>
 <td>Mapa, puestos, región elegida y evolución de un pilar o indicador</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Región</td>
 <td>Pilares, indicadores, puestos por edición y regiones similares</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Comparación</td>
 <td>Hasta cinco regiones por pilar, por edición y por indicador</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Relación</td>
 <td>Dispersión de dos indicadores, correlación e indicadores más asociados</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Simulador</td>
 <td>Puntaje y puesto de una región si cambian sus indicadores</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Datos</td>
 <td>Tabla ordenable y descarga en CSV</td>
+</tr>
+<tr class="even">
+<td>Acerca del índice</td>
+<td>Cálculo, regiones, fuentes y condiciones de uso</td>
 </tr>
 </tbody>
 </table></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Pantalla Panorama del explorador" loading="lazy" width="1600" height="1205" src="img/manual-incorer/35.webp" class="img-fluid figure-img"></p>
-<figcaption>Pantalla Panorama del explorador</figcaption>
+<p><img alt="Pantalla de inicio de IncoreR Web" loading="lazy" width="1600" height="1366" src="img/manual-incorer/35.webp" class="img-fluid figure-img"></p>
+<figcaption>Pantalla de inicio de IncoreR Web</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Pantalla Simulador del explorador" loading="lazy" width="1600" height="1088" src="img/manual-incorer/36.webp" class="img-fluid figure-img"></p>
-<figcaption>Pantalla Simulador del explorador</figcaption>
+<p><img alt="Pantalla Simulador de IncoreR Web" loading="lazy" width="1600" height="1089" src="img/manual-incorer/36.webp" class="img-fluid figure-img"></p>
+<figcaption>Pantalla Simulador de IncoreR Web</figcaption>
 </figure>
 </div>
-<p>El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. La dirección de la página guarda la región, el indicador, la edición y los valores simulados, de modo que se puede volver a la misma vista.</p>
+<p>En los mapas de Inicio y Panorama, el botón “Recorrer ediciones” muestra una edición tras otra. El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. La dirección de la página guarda la región, el indicador, la edición y los valores simulados, de modo que se puede volver a la misma vista.</p>
 <p>La página es un solo archivo HTML con los datos incluidos. Para guardarla o enviarla se indica una ruta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="st">&quot;explorador-incore.html&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="st">&quot;incorer-web.html&quot;</span>)</span></code></pre></div></div>
+<p>La dirección terminada en <code>#/muestra</code> abre una vista breve, con el mapa y el resumen de una región, para insertarla en otra página:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre tabindex="0" class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;incorer-web.html#/muestra&quot;</span><span class="ot"> title</span><span class="op">=</span><span class="st">&quot;IncoreR Web&quot;</span><span class="ot"> loading</span><span class="op">=</span><span class="st">&quot;lazy&quot;</span><span class="ot"> width</span><span class="op">=</span><span class="st">&quot;100%&quot;</span><span class="ot"> height</span><span class="op">=</span><span class="st">&quot;480&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span></code></pre></div></div>
 <p>El archivo contiene la base del IPE y está sujeto a sus condiciones de uso.</p>
 </section>
 <section id="personalización" class="level2">
@@ -1304,7 +1314,7 @@
 <h3 class="anchored" data-anchor-id="colores">Colores</h3>
 <p>Con la paleta por defecto, el color distingue solo lo que se destaca. Las paletas <code>&quot;ipe&quot;</code>, <code>&quot;okabe_ito&quot;</code> y <code>&quot;viridis&quot;</code> asignan un color a cada región. En los mapas y mapas de calor se puede elegir entre <code>&quot;blues&quot;</code>, <code>&quot;greens&quot;</code>, <code>&quot;viridis&quot;</code>, <code>&quot;cividis&quot;</code>, <code>&quot;magma&quot;</code> y <code>&quot;divergente&quot;</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="at">paleta =</span> <span class="st">&quot;viridis&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="at">paleta =</span> <span class="st">&quot;viridis&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1319,10 +1329,10 @@
 <h3 class="anchored" data-anchor-id="cambios-con-ggplot2">Cambios con ggplot2</h3>
 <p>Los gráficos son objetos de ggplot2 y se modifican con sus funciones. <code>tema_incore()</code> aplica el estilo del paquete a otros gráficos.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_norte&quot;</span>) <span class="sc">+</span></span>
-<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Competitividad en el norte del Perú&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_norte&quot;</span>) <span class="sc">+</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Competitividad en el norte del Perú&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1336,11 +1346,11 @@
 </section>
 <section id="exportación" class="level3">
 <h3 class="anchored" data-anchor-id="exportación">Exportación</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>grafico <span class="ot">&lt;-</span> <span class="fu">general_barras</span>(<span class="dv">2025</span>)</span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;ranking.png&quot;</span>, grafico, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(tabla, <span class="st">&quot;ranking.docx&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>grafico <span class="ot">&lt;-</span> <span class="fu">general_barras</span>(<span class="dv">2025</span>)</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;ranking.png&quot;</span>, grafico, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(tabla, <span class="st">&quot;ranking.docx&quot;</span>)</span></code></pre></div></div>
 </section>
 </section>
 <section id="fuentes-y-condiciones-de-uso" class="level2">
