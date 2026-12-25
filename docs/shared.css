@@ -96,6 +96,7 @@ html, body {
 }
 
 /* Los fondos decorativos no deben ensanchar la página */
+html { overflow-x: hidden; }
 body { overflow-x: clip; }
 
 /* Noise texture sutil (grano blanco sobre dark) */
@@ -1647,9 +1648,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 
 /* Tablas anchas y código dentro de los manuales */
 .doc :not(pre) > code { overflow-wrap: anywhere; }
-@media (max-width: 820px) {
-  .doc table { display: block; overflow-x: auto; }
-}
+.doc table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
 
 /* Índice de los manuales */
 .doc-toc { font-size: .88rem; line-height: 1.4; }
@@ -1670,3 +1669,13 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 
 /* Foco visible con teclado */
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Ajustes para celular */
+@media (max-width: 820px) {
+  .masthead .masthead-row { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 620px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow .node { min-height: 0; }
+  .flow .node .n { padding-right: 36px; }
+}
