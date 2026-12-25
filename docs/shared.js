@@ -77,10 +77,54 @@
       const foot = document.getElementById('footer-slot');
       if (mast) mast.innerHTML = this.renderMasthead(active);
       if (foot) foot.innerHTML = this.renderFooter();
+      this.buildDocToc();
       this.wireReveal();
       this.wireScroll();
       this.wireCountUp();
       this.wireSpotlight();
+    },
+
+    // Índice de los manuales, a partir de los títulos de nivel 1 y 2
+    buildDocToc() {
+      const doc = document.querySelector('article.doc');
+      if (!doc) return;
+      const heads = [...doc.querySelectorAll('section.level1 > h1, section.level2 > h2')];
+      if (heads.length < 3) return;
+      const toc = document.createElement('details');
+      toc.className = 'doc-toc';
+      const title = document.createElement('summary');
+      title.textContent = 'Contenido';
+      const list = document.createElement('ul');
+      const links = new Map();
+      heads.forEach(h => {
+        const li = document.createElement('li');
+        li.className = h.tagName === 'H2' ? 'lvl-2' : 'lvl-1';
+        const a = document.createElement('a');
+        a.href = '#' + encodeURIComponent(h.parentElement.id);
+        a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        list.appendChild(li);
+        links.set(h, a);
+      });
+      toc.append(title, list);
+      const wide = window.matchMedia('(min-width: 1200px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', e => { toc.open = e.matches; });
+      list.addEventListener('click', () => { if (!wide.matches) toc.open = false; });
+
+      const layout = document.createElement('div');
+      layout.className = 'doc-layout';
+      doc.before(layout);
+      layout.append(toc, doc);
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          links.forEach(a => a.classList.remove('active'));
+          links.get(e.target).classList.add('active');
+        });
+      }, { rootMargin: '-80px 0px -70% 0px' });
+      heads.forEach(h => io.observe(h));
     },
 
     wireSpotlight() {

@@ -5,6 +5,13 @@
 <title>La Datáfora · Guía de Prosecnur</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Guía completa del paquete Prosecnur — procesamiento de encuestas XLSForm con R.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="La Datáfora · Guía de Prosecnur">
+<meta property="og:description" content="Guía completa del paquete Prosecnur — procesamiento de encuestas XLSForm con R.">
+<meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/guia-prosecnur.html">
+<meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +27,7 @@
   <section class="doc-hero">
     <div class="eyebrow">Guía · Paquete R · ACNUR · PPRA</div>
     <h1>Guía de uso<br><em>Prose</em>cnur</h1>
-    <p class="subtitle">Codificación, entregables y plan visual para encuestas XLSForm.</p>
+    <p class="subtitle">Consistencia de datos y codificación para encuestas XLSForm.</p>
     <div class="meta">
       <span><strong>Autor</strong> · Gonzalo Almendariz Villanueva</span>
       <span><strong>Lenguaje</strong> · R</span>
@@ -83,7 +90,7 @@
 <p>A lo largo de este flujo intervienen tanto <strong>componentes automáticos</strong>, que interpretan y ejecutan la lógica declarada en el instrumento, como <strong>etapas manuales</strong>, en las que los resultados se revisan, comentan y ajustan según el contexto de campo, siendo el flujo el siguiente:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Limpieza_consistencia_datos_trim.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+<p><img loading="lazy" alt="Diagrama del proceso de limpieza y consistencia de datos" src="Limpieza_consistencia_datos_trim.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 <p>Esta combinación permite mantener un proceso de limpieza <strong>reproducible y transparente</strong>, en el que cada control puede rastrearse hasta la regla que lo originó y la pregunta que lo sustenta. El resultado no solo es una base más depurada, sino también un registro claro de cómo se llegó a cada corrección.</p>
@@ -686,7 +693,7 @@
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Guia_Prosecnur_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img loading="lazy" alt="Gráfico de la sección GraficarSecciones()" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -727,7 +734,7 @@
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Guia_Prosecnur_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img loading="lazy" alt="Gráfico de la sección GraficarSecciones()" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -908,7 +915,7 @@
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Guia_Prosecnur_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img loading="lazy" alt="Gráfico de la sección GraficarPreguntas()" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -923,7 +930,7 @@
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Guia_Prosecnur_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img loading="lazy" alt="Gráfico de la sección GraficarPreguntas()" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -1769,7 +1776,7 @@
 </div>
 </div>
 <p>El plan debería tener una forma parecida a esta:</p>
-<p><img src="clipboard-3397824877.png" class="img-fluid"></p>
+<p><img loading="lazy" alt="Plan de limpieza en Excel, con el nombre de cada regla, su objetivo, las variables y el procesamiento" src="clipboard-3397824877.png" class="img-fluid"></p>
 </section>
 <section id="requisitos-del-plan" class="level3" data-number="2.6.2">
 <h3 data-number="2.6.2" class="anchored" data-anchor-id="requisitos-del-plan"><span class="header-section-number">2.6.2</span> Requisitos del plan</h3>
@@ -2644,7 +2651,7 @@ select_one
 <p>La lógica de trabajo es progresiva. Primero se lee el instrumento para reconocer su estructura. Luego se preparan los datos en su forma limpia y se combinan ambos insumos para generar la plantilla de codificación. Esa plantilla es revisada manualmente, completando o corrigiendo las sugerencias automáticas, y finalmente se lee de nuevo para construir las bases codificadas y los instrumentos adaptados.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="flujo_codif.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img loading="lazy" alt="Diagrama del flujo de codificación de variables" src="flujo_codif.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
 </figure>
 </div>
 <section id="lectura-del-instrumento-para-codificación" class="level2" data-number="3.1">
@@ -3169,7 +3176,7 @@ select_one
 <span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>El Excel resultante pinta cada fila con un color suave según el tipo de pregunta y <strong>destaca con fondo y borde más marcado</strong> las columnas <code>text_col</code> y <code>other_dummy_col</code>:</p>
-<p><img src="clipboard-407907067.png" class="img-fluid"></p>
+<p><img loading="lazy" alt="Plantilla de familias en Excel, con el tipo de pregunta, la variable principal y las columnas de texto asociadas" src="clipboard-407907067.png" class="img-fluid"></p>
 <p>Al abrir <em>familias.xlsx</em> se observa un archivo estructurado en columnas, cada una con un propósito específico dentro del proceso de codificación. La plantilla se organiza en tres grupos principales:</p>
 <ul>
 <li><p><strong>Columnas de contexto:</strong> identifican la pregunta dentro del cuestionario. Incluyen:</p>
@@ -3942,7 +3949,7 @@ select_one
 <p>Esto permite recorrer todo el archivo sin perderse ni tener que buscar manualmente entre las pestañas.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/clipboard-1077886810.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="437"></p>
+<p><img loading="lazy" alt="Hoja NAVEGACION, con el nombre, el tipo y la cantidad de observaciones de cada variable" src="images/clipboard-1077886810.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="437"></p>
 </figure>
 </div>
 <p>Después de <em>NAVEGACION</em>, se encuentran cuatro hojas auxiliares que funcionan como referencia:</p>
@@ -3988,7 +3995,7 @@ select_one
 <p>Estas columnas sirven para saber cómo se construyó la plantilla y por qué algunas preguntas generan más de una hoja (por ejemplo, las que tienen texto abierto asociado).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/clipboard-2695937798.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img loading="lazy" alt="Hoja FAMILIAS, con las columnas de origen y de texto de cada variable" src="images/clipboard-2695937798.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
 </figure>
 </div>
 </section>
@@ -4011,7 +4018,17 @@ select_one
 <p>Las dos primeras filas están <strong>congeladas</strong>, lo que permite mantener los encabezados siempre visibles, y los filtros están activos para facilitar la revisión selectiva de casos.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/clipboard-2263745749.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<table class="table">
+<caption>Hoja de una variable en la plantilla. Datos simulados.</caption>
+<thead><tr><th>_uuid</th><th>_index</th><th>Código</th><th>Seleccionadas</th></tr></thead>
+<tbody>
+<tr><td>UUID</td><td>Índice</td><td>Código</td><td>¿Qué servicios tiene en el hogar?</td></tr>
+<tr><td>uuid-0001</td><td>1</td><td>A001</td><td>Agua; Luz</td></tr>
+<tr><td>uuid-0002</td><td>2</td><td>A002</td><td>Agua; Luz; Internet</td></tr>
+<tr><td>uuid-0003</td><td>3</td><td>A003</td><td>Luz; Otro</td></tr>
+<tr><td>uuid-0004</td><td>4</td><td>A004</td><td>Agua; Luz; Gas</td></tr>
+</tbody>
+</table>
 </figure>
 </div>
 </section>
@@ -4069,7 +4086,17 @@ select_one
 </div>
 <p>En las preguntas <em>select_multiple</em>, cada opción del formulario se representa como una columna “dummy” (con valores 0 o 1). A la derecha de cada dummy aparece su columna de recodificación (_recod), donde se decide si esa opción se mantiene, se quita o se añade.</p>
 <p>En las <em>select_one</em>, en cambio, solo existe una columna de decisión: &lt;parent&gt;_recod. Allí se escribe un nuevo código o token si se desea cambiar la respuesta, o se deja vacío si no se quiere alterar el valor. Cuando la pregunta tiene un texto auxiliar (“otro”), esa parte se trabaja en su propia columna &lt;text_col&gt;_recod.</p>
-<p><img src="images/clipboard-3072122217.png" class="img-fluid"></p>
+<table class="table">
+<caption>Recodificación de una respuesta abierta. Datos simulados.</caption>
+<thead><tr><th>ocupacion_otro</th><th>ocupacion_otro_recod</th></tr></thead>
+<tbody>
+<tr><td>¿Qué otra ocupación tiene?</td><td>Recodificación</td></tr>
+<tr><td>vende comida en el mercado</td><td>comercio</td></tr>
+<tr><td>maneja un taxi</td><td>transporte</td></tr>
+<tr><td>cose ropa por encargo</td><td>manufactura</td></tr>
+<tr><td>atiende una bodega</td><td>comercio</td></tr>
+</tbody>
+</table>
 </section>
 <section id="cómo-llenar-correctamente-la-plantilla" class="level3" data-number="3.7.8">
 <h3 data-number="3.7.8" class="anchored" data-anchor-id="cómo-llenar-correctamente-la-plantilla"><span class="header-section-number">3.7.8</span> Cómo llenar correctamente la plantilla</h3>
@@ -4141,7 +4168,17 @@ select_one
 <li><p>Dejar celdas vacías si no hay cambio: vacío <strong>no significa error</strong>, significa “mantener igual”.</p></li>
 <li><p>La columna <strong>Control</strong> puede usarse para anotar observaciones o justificar decisiones (por ejemplo, “fusionado con categoría 3”).</p></li>
 </ul>
-<p><img src="images/clipboard-281358938.png" class="img-fluid"></p>
+<table class="table">
+<caption>Recodificación de una pregunta de opción múltiple. Datos simulados.</caption>
+<thead><tr><th>actividades_fisicas_otro</th><th>Control</th><th>actividades_fisicas/deporte_equipo_recod</th><th>actividades_fisicas/baile_recod</th></tr></thead>
+<tbody>
+<tr><td>¿Qué otra actividad realiza?</td><td>Control</td><td>Recodificación</td><td>Recodificación</td></tr>
+<tr><td>fútbol con amigos</td><td></td><td>1</td><td></td></tr>
+<tr><td>clases de marinera</td><td></td><td></td><td>1</td></tr>
+<tr><td>vóley los domingos</td><td></td><td>1</td><td></td></tr>
+<tr><td>zumba</td><td></td><td></td><td>1</td></tr>
+</tbody>
+</table>
 </section>
 </section>
 <section id="errores-comunes-que-deben-evitarse" class="level3" data-number="3.7.9">
@@ -4201,7 +4238,7 @@ select_one
 <li><p>Antes de aplicar la adaptación, revisar que no haya celdas con texto fuera de columnas _recod.</p></li>
 <li><p>Conservar una copia de respaldo sin ediciones, para auditoría o comparación posterior.</p></li>
 </ol>
-<p><img src="images/clipboard-2543593419.png" class="img-fluid"></p>
+<p><img loading="lazy" alt="Plantilla de codificación abierta en Excel, con el menú para ir a cada hoja" src="images/clipboard-2543593419.png" class="img-fluid"></p>
 </section>
 </section>
 <section id="adaptación-de-la-plantilla-a-los-datos-y-al-instrumento" class="level2" data-number="3.8">
