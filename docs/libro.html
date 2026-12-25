@@ -2,30 +2,50 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>R para el análisis de datos, La Datáfora</title>
+    <title>R para el análisis de datos, Gonzalo Almendariz</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre." />
+    <meta
+      name="description"
+      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content="R para el análisis de datos, La Datáfora" />
+    <meta property="og:title" content="R para el análisis de datos, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre."
+      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.png" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
     <link rel="icon" href="icono.png" />
-    <link rel="stylesheet" href="shared.css" />
+    <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
   </head>
   <body>
-    <div id="encabezado"></div>
+    <header class="cab">
+      <a class="nom" href="index.html">Gonzalo Almendariz</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a><a href="proyectos.html">Proyectos</a
+        ><a href="libro.html" aria-current="page">Libro</a><a href="cv.html">Perfil</a>
+      </nav>
+    </header>
     <main>
-      <section class="banda lib magenta oscura">
+      <section class="tomo alto">
+        <div class="tapa">
+          <img
+            width="760"
+            height="1081"
+            src="img/portada.webp"
+            alt="Portada del libro, con Flor frente a su computadora"
+            style="view-transition-name: portada"
+          />
+        </div>
         <div class="txt">
           <h1>R para el análisis de datos</h1>
-          <p class="intro">
-            Estadística aplicada a las ciencias sociales, en español. Está escrito para investigadores y estudiantes sin formación
+          <p>
+            Estadística aplicada a las ciencias sociales, en español, para investigadores y estudiantes sin formación
             matemática previa.
           </p>
           <div class="botones">
@@ -34,7 +54,7 @@
               >Abrir la Datáfora Interactiva</a
             >
           </div>
-          <dl class="datos">
+          <dl>
             <div>
               <dt>Contenido</dt>
               <dd>9 capítulos</dd>
@@ -53,30 +73,16 @@
             </div>
           </dl>
         </div>
-        <img
-          src="img/portada.webp"
-          width="760"
-          height="1081"
-          alt="Portada del libro, con Flor frente a su computadora"
-          class="cub"
-        />
       </section>
-      <section class="banda">
-        <div class="titular">
-          <div>
-            <h2>Capítulos</h2>
-            <p class="intro">
-              Flor protagoniza los casos de ciencias sociales. Los capítulos se pueden leer en orden o por separado.
-            </p>
-          </div>
-        </div>
+      <section class="b">
+        <h2 class="sec">Capítulos</h2>
         <div class="caps">
           <a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
             ><div class="dib">
               <img
-                src="img/bienvenida.webp"
                 width="704"
                 height="820"
+                src="img/bienvenida.webp"
                 alt="Flor saluda junto a un escritorio con libros y una computadora"
                 loading="lazy"
               />
@@ -89,9 +95,9 @@
           ><a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
             ><div class="dib">
               <img
-                src="img/poder-de-r.webp"
                 width="748"
                 height="820"
+                src="img/poder-de-r.webp"
                 alt="Flor camina con lentes oscuros y un abrigo largo entre letras griegas"
                 loading="lazy"
               />
@@ -101,18 +107,20 @@
               <h3>Fundamentos de R</h3>
               <p>Instalación, entorno de trabajo, objetos, vectores, funciones y paquetes.</p>
             </div></a
-          ><a class="c-rosa ancha" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
+          ><a
+            class="c-rosa ancha"
+            href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
             ><div class="dib">
               <img
-                src="img/manipula-datos.webp"
                 width="613"
                 height="820"
+                src="img/manipula-datos.webp"
                 alt="Flor suelda dos tablas con una máscara de protección"
                 loading="lazy"
               /><img
-                src="img/pinta-graficos.webp"
                 width="537"
                 height="820"
+                src="img/pinta-graficos.webp"
                 alt="Flor pinta diagramas de caja en un caballete"
                 loading="lazy"
               />
@@ -125,9 +133,9 @@
           ><a class="c-arena ancha" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
             ><div class="dib">
               <img
-                src="img/estadistica-descriptiva.webp"
                 width="1600"
                 height="609"
+                src="img/estadistica-descriptiva.webp"
                 alt="Una máquina convierte líneas desordenadas en curvas y Flor medita encima"
                 loading="lazy"
               />
@@ -140,9 +148,9 @@
           ><a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
             ><div class="dib">
               <img
-                src="img/probabilidad.webp"
                 width="670"
                 height="820"
+                src="img/probabilidad.webp"
                 alt="Flor lanza una moneda entre dos puertas con probabilidad 0.5"
                 loading="lazy"
               />
@@ -155,9 +163,9 @@
           ><a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
             ><div class="dib">
               <img
-                src="img/tipos-de-error.webp"
                 width="1600"
                 height="962"
+                src="img/tipos-de-error.webp"
                 alt="Flor sostiene una bandera en el valor crítico, entre dos distribuciones"
                 loading="lazy"
               />
@@ -170,9 +178,9 @@
           ><a class="c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
             ><div class="dib">
               <img
-                src="img/compara-grupos.webp"
                 width="809"
                 height="820"
+                src="img/compara-grupos.webp"
                 alt="Flor piensa frente a una pizarra con los grupos A, B y C"
                 loading="lazy"
               />
@@ -185,9 +193,9 @@
           ><a class="c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
             ><div class="dib">
               <img
-                src="img/regresion.webp"
                 width="706"
                 height="820"
+                src="img/regresion.webp"
                 alt="Flor intenta encajar piezas de distinta forma en un molde circular"
                 loading="lazy"
               />
@@ -198,48 +206,69 @@
               <p>Regresión lineal simple y múltiple, interacción y modelos lineales generalizados.</p>
             </div></a
           >
-        </div>
-        <p class="anexos">
-          <a class="mas" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html"
-            >Capítulo 9, glosario de funciones</a
-          ><a class="mas" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/solucionario.html"
-            >Solucionario de ejercicios</a
-          >
-        </p>
-      </section>
-      <section class="app">
-        <div class="txt">
-          <h2>La Datáfora Interactiva</h2>
-          <p class="intro">
-            Aplicación con simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la
-            correlación, se actualizan la distribución y el intervalo. No requiere saber R.
-          </p>
-          <ul>
-            <li>Distribuciones</li>
-            <li>Muestreo</li>
-            <li>Intervalos</li>
-            <li>Hipótesis</li>
-            <li>Regresión</li>
-          </ul>
-          <div class="botones">
-            <a class="boton" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/">Abrir la aplicación</a>
+          <div class="otros">
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html"
+              >Capítulo 9, glosario de funciones</a
+            ><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/solucionario.html"
+              >Solucionario de ejercicios</a
+            >
           </div>
         </div>
-        <div class="dib">
-          <img
-            src="img/poder-de-r.webp"
-            width="748"
-            height="820"
-            alt="Flor camina con lentes oscuros y un abrigo largo"
-            loading="lazy"
-          />
+      </section>
+      <section class="b dos inv">
+        <figure class="foto alta">
+          <div>
+            <img
+              src="img/libro-charla.webp"
+              width="1800"
+              height="1800"
+              alt="Gonzalo habla con un micrófono, con el libro sobre la mesa"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Presentación con un ejemplar del libro</figcaption>
+        </figure>
+        <div>
+          <h2>Autor</h2>
+          <p class="grande">
+            Gonzalo Almendariz es bachiller en Ciencia Política por la UNMSM. Trabaja en estudios por encuesta y ha
+            dictado cursos de R en San Marcos, Skill, Métrica 23 y Lab Datos Perú.
+          </p>
+          <a class="boton" href="cv.html">Ver el perfil</a>
         </div>
       </section>
+      <section class="simul">
+        <div class="txt">
+          <h2>La Datáfora Interactiva</h2>
+          <p>
+            Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
+            se actualizan la distribución y el intervalo. No requiere saber R.
+          </p>
+          <a class="boton" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/">Abrir la aplicación</a>
+        </div>
+        <img
+          width="748"
+          height="820"
+          src="img/poder-de-r.webp"
+          alt="Flor camina con lentes oscuros y un abrigo largo"
+          loading="lazy"
+        />
+      </section>
     </main>
-    <div id="pie"></div>
-    <script src="shared.js"></script>
-    <script>
-      LD.montar("libro");
-    </script>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contacto</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Enlaces">
+          <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a
+          ><a href="https://rpubs.com/Gonzalo_Almendariz">RPubs</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web.js"></script>
   </body>
 </html>

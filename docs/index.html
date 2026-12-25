@@ -2,189 +2,265 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Gonzalo Almendariz Villanueva, La Datáfora</title>
+    <title>Gonzalo Almendariz Villanueva</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Analista cuantitativo en investigación social. Libro R para el análisis de datos, paquetes de R y docencia."
+      content="Analista cuantitativo y desarrollador de aplicaciones para la investigación social. Prosecnur, ArtTracker, FlowTracker, IncoreR y el libro R para el análisis de datos."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content="Gonzalo Almendariz Villanueva, La Datáfora" />
+    <meta property="og:title" content="Gonzalo Almendariz Villanueva" />
     <meta
       property="og:description"
-      content="Analista cuantitativo en investigación social. Libro R para el análisis de datos, paquetes de R y docencia."
+      content="Analista cuantitativo y desarrollador de aplicaciones para la investigación social. Prosecnur, ArtTracker, FlowTracker, IncoreR y el libro R para el análisis de datos."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.png" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/" />
     <link rel="icon" href="icono.png" />
-    <link rel="stylesheet" href="shared.css" />
+    <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <script>
+      try {
+        if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
+        sessionStorage.setItem("visto", "1");
+      } catch {}
+    </script>
   </head>
   <body>
-    <div id="encabezado"></div>
+    <header class="cab">
+      <a class="nom" href="index.html">Gonzalo Almendariz</a>
+      <nav aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a><a href="proyectos.html">Proyectos</a
+        ><a href="libro.html">Libro</a><a href="cv.html">Perfil</a>
+      </nav>
+    </header>
     <main>
       <section class="hero">
         <div class="txt">
-          <h1>Gonzalo Almendariz Villanueva</h1>
-          <p class="intro">
-            Analista cuantitativo en investigación social. Diseño muestras, proceso encuestas, desarrollo herramientas en R y
-            enseño estadística aplicada a las ciencias sociales.
+          <h1><span>Gonzalo</span> <span>Almendariz</span> <span>Villanueva</span></h1>
+          <p class="rol">Analista cuantitativo y desarrollador de aplicaciones para la investigación social</p>
+          <p>
+            Diseño muestras, coordino estudios por encuesta y programo las herramientas con las que se planifican, se
+            supervisan y se analizan.
           </p>
           <div class="botones">
-            <a class="boton" href="cv.html">Ver el perfil</a><a class="boton borde" href="libro.html">Conocer el libro</a>
+            <a class="boton" href="proyectos.html">Ver los proyectos</a
+            ><a class="boton borde" href="cv.html">Ver el perfil</a>
           </div>
         </div>
-        <div class="arte">
-          <a href="libro.html"
-            ><img src="img/portada.webp" width="760" height="1081" alt="Portada del libro R para el análisis de datos"
-          /></a>
-        </div>
-      </section>
-      <section class="banda magenta oscura">
-        <div class="titular">
+        <figure class="foto">
           <div>
-            <h2>R para el análisis de datos</h2>
-            <p class="intro">
-              Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre. Flor, su protagonista, acompaña
-              los conceptos con casos y código de R.
-            </p>
+            <img
+              src="img/sesion-histogramas.webp"
+              width="2048"
+              height="1366"
+              alt="Gonzalo señala un histograma en la pantalla frente a los estudiantes de un aula"
+              fetchpriority="high"
+            />
           </div>
-          <div class="botones">
-            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer en línea</a
-            ><a class="boton borde" href="libro.html">Ver los capítulos</a>
-          </div>
+          <figcaption>Sesión de datos y visualización, Universidad del Pacífico, 2025</figcaption>
+        </figure>
+      </section>
+      <section class="b">
+        <h2 class="sec">Proyectos</h2>
+        <div class="vitrina">
+          <article class="p pro">
+            <div class="cab-p">
+              <div>
+                <h3 style="view-transition-name: titulo-prosecnur">Prosecnur</h3>
+                <p>
+                  Aplicación de escritorio para estudios por encuesta. Cubre el cuestionario, la muestra, las rutas de
+                  campo, el monitoreo, el procesamiento y los reportes.
+                </p>
+              </div>
+              <a class="boton" href="proyectos.html#prosecnur">Ver Prosecnur</a>
+            </div>
+            <div class="pelicula" data-pelicula style="view-transition-name: escena-prosecnur">
+              <video
+                src="video/prosecnur.mp4"
+                poster="video/prosecnur.webp"
+                width="1920"
+                height="1200"
+                muted
+                playsinline
+                preload="none"
+                aria-label="Uso de Prosecnur: rutas de campo en el mapa de Lima y avance del trabajo de campo, con datos ficticios"
+              ></video
+              ><button type="button"></button>
+            </div>
+          </article>
+          <article class="p art">
+            <div class="cab-p">
+              <div>
+                <h3 style="view-transition-name: titulo-arttracker">ArtTracker</h3>
+                <p>
+                  Aplicación para coordinar una cartera de estudios: prioridades del día, cronograma, entregables y
+                  carga de cada persona del equipo.
+                </p>
+              </div>
+              <a class="boton" href="proyectos.html#arttracker">Ver ArtTracker</a>
+            </div>
+            <div class="pelicula" data-pelicula style="view-transition-name: escena-arttracker">
+              <video
+                src="video/arttracker.mp4"
+                poster="video/arttracker.webp"
+                width="1920"
+                height="1200"
+                muted
+                playsinline
+                preload="none"
+                aria-label="Uso de ArtTracker: calendario, cronograma y carga del equipo, con datos ficticios"
+              ></video
+              ><button type="button"></button>
+            </div>
+          </article>
+          <article class="p flow">
+            <div class="cab-p">
+              <div>
+                <h3 style="view-transition-name: titulo-flowtracker">FlowTracker</h3>
+                <p>
+                  Aplicación de finanzas personales: cuentas, tarjetas, préstamos, dinero disponible y proyección del
+                  cierre del mes.
+                </p>
+              </div>
+              <a class="boton" href="proyectos.html#flowtracker">Ver FlowTracker</a>
+            </div>
+            <div class="pelicula" data-pelicula style="view-transition-name: escena-flowtracker">
+              <video
+                src="video/flowtracker.mp4"
+                poster="video/flowtracker.webp"
+                width="1920"
+                height="1200"
+                muted
+                playsinline
+                preload="none"
+                aria-label="Uso de FlowTracker: análisis, patrimonio y plan, con datos ficticios"
+              ></video
+              ><button type="button"></button>
+            </div>
+          </article>
+          <article class="p inc">
+            <div class="cab-p">
+              <div>
+                <h3 style="view-transition-name: titulo-incorer">IncoreR Web</h3>
+                <p>
+                  Página interactiva sobre el Índice de Competitividad Regional del IPE: mapa, perfil de cada región,
+                  comparaciones, relación entre indicadores y simulador.
+                </p>
+              </div>
+              <div class="botones">
+                <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a
+                ><a class="boton borde" href="proyectos.html#incorer">Ver IncoreR</a>
+              </div>
+            </div>
+            <div class="pelicula" data-pelicula style="view-transition-name: escena-incorer">
+              <video
+                src="video/incorer.mp4"
+                poster="video/incorer.webp"
+                width="1920"
+                height="1200"
+                muted
+                playsinline
+                preload="none"
+                aria-label="Uso de IncoreR Web: mapa de regiones, perfil de Cusco, comparación, relación entre indicadores y simulador"
+              ></video
+              ><button type="button"></button>
+            </div>
+          </article>
         </div>
-        <div class="flores">
-          <a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
-            ><div class="dib">
-              <img
-                src="img/poder-de-r.webp"
-                width="748"
-                height="820"
-                alt="Flor camina con lentes oscuros y un abrigo largo"
-                loading="lazy"
-              />
-            </div>
-            <span>Fundamentos de R</span></a
-          ><a class="c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
-            ><div class="dib">
-              <img
-                src="img/pinta-graficos.webp"
-                width="537"
-                height="820"
-                alt="Flor pinta diagramas de caja en un caballete"
-                loading="lazy"
-              />
-            </div>
-            <span>Gráficos con ggplot2</span></a
-          ><a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
-            ><div class="dib">
-              <img
-                src="img/probabilidad.webp"
-                width="670"
-                height="820"
-                alt="Flor lanza una moneda entre dos puertas"
-                loading="lazy"
-              />
-            </div>
-            <span>Probabilidad</span></a
-          ><a class="c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
-            ><div class="dib">
-              <img
-                src="img/regresion.webp"
-                width="706"
-                height="820"
-                alt="Flor intenta encajar piezas en un molde circular"
-                loading="lazy"
-              />
-            </div>
-            <span>Regresión</span></a
-          >
+        <p class="nota">Los videos de Prosecnur, ArtTracker y FlowTracker usan datos ficticios.</p>
+      </section>
+      <section class="tomo">
+        <div class="tapa">
+          <img
+            width="760"
+            height="1081"
+            src="img/portada.webp"
+            alt="Portada del libro R para el análisis de datos"
+            loading="lazy"
+            style="view-transition-name: portada"
+          />
+        </div>
+        <div class="txt">
+          <h2>R para el análisis de datos</h2>
+          <p>
+            Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre. Flor, su protagonista,
+            investiga casos de política peruana con código de R.
+          </p>
+          <div class="botones">
+            <a class="boton" href="libro.html">Conocer el libro</a
+            ><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer en línea</a>
+          </div>
         </div>
       </section>
-      <section class="banda">
-        <div class="titular">
-          <h2>Experiencia</h2>
+      <section class="b dos">
+        <div>
+          <h2 class="sec">Experiencia</h2>
+          <ul class="filas">
+            <li>
+              <span class="f">2025 a la fecha</span>
+              <div>
+                <h3>Estudios por encuesta</h3>
+                <p class="org">Pulso PUCP</p>
+                <p>
+                  Diseño muestral, seguimiento de campo y procesamiento de más de ocho estudios para organismos como
+                  ACNUR y GIZ, universidades y entidades públicas.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="f">2026</span>
+              <div>
+                <h3>Sala Situacional por la Integridad de la Información Electoral</h3>
+                <p class="org">PNUD</p>
+                <p>Análisis de la conversación política digital en las Elecciones Generales.</p>
+              </div>
+            </li>
+            <li>
+              <span class="f">2024</span>
+              <div>
+                <h3>Consulta regional Voces para el Futuro</h3>
+                <p class="org">PNUD y CAF</p>
+                <p>
+                  Análisis de más de 1,000 respuestas. Los hallazgos se presentaron en la 79.ª Asamblea General de la
+                  ONU.
+                </p>
+              </div>
+            </li>
+          </ul>
           <a class="mas" href="cv.html">Ver la trayectoria completa</a>
         </div>
-        <div class="areas">
-          <article style="--c: var(--magenta)">
-            <h3>Encuestas</h3>
-            <p class="quien">Pulso PUCP, desde 2025</p>
-            <p>
-              Diseño muestral, seguimiento del trabajo de campo y procesamiento de más de ocho estudios para organismos como ACNUR
-              y GIZ, universidades y entidades públicas.
-            </p>
-          </article>
-          <article style="--c: var(--azul)">
-            <h3>Opinión y conversación pública</h3>
-            <p class="quien">PNUD, 2024 y 2026</p>
-            <p>
-              Análisis de la consulta regional Voces para el Futuro, presentada en la 79.ª Asamblea General de la ONU, y de la
-              conversación política digital en las elecciones de 2026.
-            </p>
-          </article>
-          <article style="--c: #d99a2b">
-            <h3>Docencia en R</h3>
-            <p class="quien">Desde 2023</p>
-            <p>
-              Cursos de estadística y análisis de datos en Lab Datos Perú, Skill, el Centro Cultural San Marcos, Métrica 23 y la
-              UNMSM.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section class="banda arena" id="herramientas">
-        <div class="herr">
+        <figure class="foto alta">
           <div>
-            <h2 style="margin-bottom: 20px">Herramientas</h2>
-            <ul class="lista">
-              <li>
-                <a href="prosecnur.html"
-                  ><strong>Prosecnur</strong><em>Paquete de R</em
-                  ><span
-                    >Procesamiento de encuestas XLSForm, desde la codificación hasta el informe en PowerPoint o Word.</span
-                  ></a
-                >
-              </li>
-              <li>
-                <a href="incorer.html"
-                  ><strong>IncoreR</strong><em>Paquete de R</em
-                  ><span>Tablas, mapas y gráficos con las bases del Índice de Competitividad Regional del IPE.</span></a
-                >
-              </li>
-              <li>
-                <a href="https://np6xsv-gonzalo-almendariz.shinyapps.io/IcorerRWeb/"
-                  ><strong>IncoreR Web</strong><em>Aplicación</em
-                  ><span>Consulta del INCORE por región, pilar e indicador, sin escribir código.</span></a
-                >
-              </li>
-              <li>
-                <a href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/"
-                  ><strong>La Datáfora Interactiva</strong><em>Aplicación</em
-                  ><span>Simulaciones de los conceptos estadísticos del libro.</span></a
-                >
-              </li>
-            </ul>
-          </div>
-          <figure>
             <img
-              src="img/incorer.webp"
-              width="1400"
-              height="656"
-              alt="Pantalla de IncoreR Web con dos indicadores comparados entre 2018 y 2025"
+              src="img/clase-r.webp"
+              width="1200"
+              height="1200"
+              alt="Gonzalo explica código de R frente a una pizarra"
               loading="lazy"
             />
-            <figcaption>IncoreR Web, comparación de dos indicadores</figcaption>
-          </figure>
-        </div>
+          </div>
+          <figcaption>Clase de análisis de datos con R</figcaption>
+        </figure>
       </section>
     </main>
-    <div id="pie"></div>
-    <script src="shared.js"></script>
-    <script>
-      LD.montar("inicio");
-    </script>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contacto</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Enlaces">
+          <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a
+          ><a href="https://rpubs.com/Gonzalo_Almendariz">RPubs</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web.js"></script>
   </body>
 </html>
