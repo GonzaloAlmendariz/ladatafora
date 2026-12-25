@@ -1,162 +1,134 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<title>IncoreR — La Datáfora</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="IncoreR — paquete de R para analizar y visualizar el Índice de Competitividad Regional (INCORE) del IPE, con un complemento Shiny interactivo.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_PE">
-<meta property="og:title" content="IncoreR — La Datáfora">
-<meta property="og:description" content="IncoreR — paquete de R para analizar y visualizar el Índice de Competitividad Regional (INCORE) del IPE, con un complemento Shiny interactivo.">
-<meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer.html">
-<meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-</head>
-<body>
-
-<div id="masthead-slot"></div>
-
-<main class="wrap">
-
-  <!-- HERO -->
-  <section class="pkg-hero reveal">
-    <div>
-      <div class="eyebrow">
-        <span class="chip chip-primary">Paquete R</span>
-        <span>INCORE · IPE · Perú</span>
-      </div>
-      <h1 class="pkg-title">Incore<em>R</em></h1>
-      <p class="pkg-sub">El INCORE del IPE, desde R.</p>
-      <p class="pkg-lede">
-        <em>IncoreR</em> carga las bases oficiales del Índice de Competitividad Regional y genera
-        tablas, mapas y radares listos para usar. Para quienes no usan R, el complemento
-        <em>IncoreR Web</em> hace lo mismo con sliders y menús.
-      </p>
-
-      <div class="pkg-actions">
-        <a href="manual-incorer.html" class="btn">Leer el manual <span class="arrow">→</span></a>
-        <a href="https://np6xsv-gonzalo-almendariz.shinyapps.io/IcorerRWeb/" target="_blank" rel="noopener" class="btn btn-ghost">Abrir IncoreR Web</a>
-      </div>
-    </div>
-
-    <aside class="spec-card" aria-label="Ficha técnica">
-      <div class="ver"><span class="k">Versión</span><span class="v">2025</span></div>
-      <div class="row"><span class="k">Lenguaje</span><span class="v"><em>R</em> ≥ 4.1</span></div>
-      <div class="row"><span class="k">Licencia</span><span class="v">MIT</span></div>
-      <div class="row"><span class="k">Fuente</span><span class="v">INCORE · <em>IPE</em></span></div>
-      <div class="row"><span class="k">Depende</span><span class="v">dplyr · ggplot2 · sf · shiny · plotly</span></div>
-      <div class="row"><span class="k">Entrada</span><span class="v">Bases oficiales</span></div>
-      <div class="row"><span class="k">Salida</span><span class="v">Tablas · mapas · app Shiny</span></div>
-    </aside>
-  </section>
-
-  <!-- SCREENSHOT -->
-  <section class="reveal">
-    <div class="shot">
-      <figure>
-        <img src="capturaincorer.png" alt="Captura de la aplicación IncoreR Web">
-        <figcaption>IncoreR Web — filtros, personalización y descarga de visualizaciones</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- QUÉ HACE -->
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">Qué hace</div>
-      <h2>Seis tipos de <em>gráfico</em></h2>
-    </div>
-
-    <div class="feat-grid">
-      <article class="feat-card">
-        <div class="n">01</div>
-        <h3>Distribución</h3>
-        <p>Histogramas, densidades y boxplots de puntajes por pilar e indicador.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">02</div>
-        <h3>Comparación entre <em>regiones</em></h3>
-        <p>Barras y líneas con intervalos, con opción de contrastar contra un promedio nacional.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">03</div>
-        <h3>Mapas</h3>
-        <p>Coropletas por región con escalas de color pensadas para informes impresos.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">04</div>
-        <h3>Radar</h3>
-        <p>Perfiles comparativos de los seis pilares del INCORE para varias regiones.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">05</div>
-        <h3>Series temporales</h3>
-        <p>Evolución del índice o de un indicador específico a lo largo de las ediciones.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">06</div>
-        <h3>Rankings</h3>
-        <p>Tablas ordenadas y formateadas, exportables a Word o PDF con Quarto.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- INCORER WEB -->
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">IncoreR Web</div>
-      <h2>La <em>versión</em> sin código</h2>
-      <p class="lede">El mismo paquete detrás, con una interfaz Shiny para quienes no programan.</p>
-    </div>
-
-    <div class="two-col">
-      <p style="color: var(--ink-soft); line-height: 1.7; max-width: 58ch;">
-        Consultas puntajes e indicadores de cualquier edición del INCORE, filtras por región,
-        pilar o indicador, y obtienes el gráfico en segundos.
-      </p>
-      <p style="color: var(--ink-soft); line-height: 1.7; max-width: 58ch;">
-        Los gráficos se descargan en alta resolución (PNG, PDF, SVG) y se pueden usar
-        directamente en informes, tesis o presentaciones.
-      </p>
-    </div>
-
-    <div style="text-align:center; margin: 40px 0 20px 0;">
-      <a href="https://np6xsv-gonzalo-almendariz.shinyapps.io/IcorerRWeb/" target="_blank" rel="noopener" class="btn">Abrir IncoreR Web <span class="arrow">→</span></a>
-    </div>
-  </section>
-
-  <!-- CÓDIGO -->
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">En código</div>
-      <h2>Cómo se <em>usa</em></h2>
-    </div>
-
-    <div class="code-wrap">
-      <div class="code-side">
-        <h3>Funciones <em>principales</em></h3>
-        <p>
-          Cada función carga la edición del INCORE que le indiques y devuelve el gráfico o la tabla.
-          Las funciones <code>general_*</code> usan el puntaje general y por pilar. Las
-          <code>indc_*</code> usan el puntaje de un indicador y las <code>valor_*</code>, su valor original.
-        </p>
-        <ul>
-          <li><code>leer_incore()</code> · <code>leer_total()</code></li>
-          <li><code>general_barras()</code> · <code>general_mapa()</code></li>
-          <li><code>general_radar()</code> · <code>general_largo()</code></li>
-          <li><code>indc_mapa()</code> · <code>valor_mapa()</code></li>
-        </ul>
-      </div>
-
-      <div class="code-block">
-        <div class="ck-head"><span><span class="dot"></span>R · incorer.R</span><span>2025</span></div>
-<pre><span class="kw">library</span>(<span class="fn">incorer</span>)
+  <head>
+    <meta charset="utf-8" />
+    <title>IncoreR, La Datáfora</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Paquete de R para analizar y visualizar el Índice de Competitividad Regional (INCORE) del IPE, con una aplicación web."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="IncoreR, La Datáfora" />
+    <meta
+      property="og:description"
+      content="Paquete de R para analizar y visualizar el Índice de Competitividad Regional (INCORE) del IPE, con una aplicación web."
+    />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icono.png" />
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <div id="encabezado"></div>
+    <main>
+      <section class="banda paq">
+        <div class="txt">
+          <h1>IncoreR</h1>
+          <p class="intro">
+            Paquete de R que carga las bases oficiales del Índice de Competitividad Regional (INCORE) del Instituto Peruano de
+            Economía y genera tablas, mapas y gráficos. IncoreR Web ofrece las mismas consultas sin escribir código.
+          </p>
+          <div class="botones">
+            <a class="boton" href="manual-incorer.html">Leer el manual</a
+            ><a class="boton borde" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/IcorerRWeb/">Abrir IncoreR Web</a>
+          </div>
+        </div>
+        <dl class="fichap">
+          <div>
+            <dt>Edición</dt>
+            <dd>2025</dd>
+          </div>
+          <div>
+            <dt>Lenguaje</dt>
+            <dd>R 4.1 o superior</dd>
+          </div>
+          <div>
+            <dt>Licencia</dt>
+            <dd>MIT</dd>
+          </div>
+          <div>
+            <dt>Fuente</dt>
+            <dd>INCORE, IPE</dd>
+          </div>
+          <div>
+            <dt>Paquetes</dt>
+            <dd>dplyr, ggplot2, sf, shiny y plotly</dd>
+          </div>
+          <div>
+            <dt>Resultados</dt>
+            <dd>Tablas, mapas y aplicación Shiny</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="banda">
+        <div class="titular"><h2>Tipos de gráfico</h2></div>
+        <div class="rejilla">
+          <article>
+            <h3>Distribución</h3>
+            <p>Histogramas, densidades y diagramas de caja de los puntajes por pilar e indicador.</p>
+          </article>
+          <article>
+            <h3>Comparación de regiones</h3>
+            <p>Barras y líneas con intervalos, con el promedio nacional como referencia opcional.</p>
+          </article>
+          <article>
+            <h3>Mapas</h3>
+            <p>Mapas por región con escalas de color para informes impresos.</p>
+          </article>
+          <article>
+            <h3>Radar</h3>
+            <p>Perfiles de varias regiones en los seis pilares del INCORE.</p>
+          </article>
+          <article>
+            <h3>Series temporales</h3>
+            <p>Evolución del índice o de un indicador entre ediciones.</p>
+          </article>
+          <article>
+            <h3>Clasificaciones</h3>
+            <p>Tablas ordenadas, exportables a Word o PDF con Quarto.</p>
+          </article>
+        </div>
+      </section>
+      <section class="banda azulclaro">
+        <div class="titular">
+          <div>
+            <h2>IncoreR Web</h2>
+            <p class="intro">
+              Consulta de puntajes e indicadores por edición, región y pilar. Los gráficos se descargan en PNG, PDF y SVG.
+            </p>
+          </div>
+          <a class="boton" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/IcorerRWeb/">Abrir IncoreR Web</a>
+        </div>
+        <figure class="cap-app">
+          <img
+            src="img/incorer.webp"
+            width="1400"
+            height="656"
+            alt="Pantalla de IncoreR Web con dos indicadores comparados entre 2018 y 2025"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+      <section class="banda">
+        <div class="cod">
+          <div>
+            <h2>Funciones principales</h2>
+            <p>
+              Cada función carga la edición indicada y devuelve un gráfico o una tabla. Las funciones <code>general_*</code> usan
+              el puntaje general y por pilar, las <code>indc_*</code> usan el puntaje de un indicador y las
+              <code>valor_*</code> usan su valor original.
+            </p>
+            <ul>
+              <li><code>leer_incore()</code> y <code>leer_total()</code></li>
+              <li><code>general_barras()</code> y <code>general_mapa()</code></li>
+              <li><code>general_radar()</code> y <code>general_largo()</code></li>
+              <li><code>indc_mapa()</code> y <code>valor_mapa()</code></li>
+            </ul>
+          </div>
+          <pre><span class="kw">library</span>(<span class="fn">incorer</span>)
 
 <span class="com"># Puntaje de las regiones en el pilar Salud</span>
 <span class="fn">general_barras</span>(
@@ -178,65 +150,58 @@
   regiones <span class="op">=</span> <span class="fn">c</span>(<span class="str">"Arequipa"</span>, <span class="str">"Cusco"</span>, <span class="str">"La Libertad"</span>),
   paleta   <span class="op">=</span> <span class="str">"okabe_ito"</span>
 )</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSTALAR -->
-  <section class="reveal">
-    <div class="install">
-      <div>
-        <h2>Instalación.</h2>
-        <p style="margin-top: 16px;">Se distribuye desde GitHub. El manual completo está en este sitio, y la app Shiny en shinyapps.io.</p>
-        <div class="cta-row">
-          <a href="manual-incorer.html" class="btn">Leer el manual</a>
-          <a href="https://github.com/GonzaloAlmendariz/incorer" target="_blank" rel="noopener" class="btn">Repo GitHub</a>
         </div>
-      </div>
-      <div class="code-block">
-        <div class="ck-head"><span><span class="dot"></span>R · install</span><span>github</span></div>
-<pre><span class="com"># Instalar desde GitHub</span>
+      </section>
+      <section class="banda magenta oscura" id="instalar">
+        <div class="cod">
+          <div>
+            <h2>Instalación</h2>
+            <p>El paquete se distribuye desde GitHub.</p>
+            <div class="botones" style="margin-top: 24px">
+              <a class="boton" href="manual-incorer.html">Leer el manual</a
+              ><a class="boton borde" href="https://github.com/GonzaloAlmendariz/incorer">Ver el repositorio</a>
+            </div>
+          </div>
+          <pre><span class="com"># Instalar desde GitHub</span>
 <span class="kw">install.packages</span>(<span class="str">"devtools"</span>)
 <span class="fn">devtools</span>::<span class="fn">install_github</span>(<span class="str">"GonzaloAlmendariz/incorer"</span>)
 
 <span class="kw">library</span>(<span class="fn">incorer</span>)
 <span class="fn">?incorer</span>   <span class="com"># abre la documentación</span></pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">Preguntas</div>
-      <h2>Dudas <em>frecuentes</em></h2>
-    </div>
-
-    <div class="faq">
-      <details>
-        <summary>¿Qué es el <em>INCORE</em>?</summary>
-        <p>El Índice de Competitividad Regional (INCORE) es elaborado anualmente por el Instituto Peruano de Economía (IPE). Evalúa la competitividad de las 24 regiones del Perú a través de seis pilares: Entorno Económico, Infraestructura, Salud, Educación, Laboral e Instituciones. IncoreR consume directamente estas bases públicas.</p>
-      </details>
-      <details>
-        <summary>¿Necesito programar en R para usar los <em>gráficos</em>?</summary>
-        <p>No necesariamente. IncoreR Web (la app Shiny) habilita todas las visualizaciones sin escribir código. Si ya usas R, el paquete te da control total sobre el tema, escalas, anotaciones y exportación.</p>
-      </details>
-      <details>
-        <summary>¿Puedo descargar los <em>gráficos</em> en alta calidad?</summary>
-        <p>Sí. Tanto desde el paquete como desde la app web puedes exportar los gráficos en PNG, PDF o SVG con resolución adecuada para informes, tesis o presentaciones institucionales.</p>
-      </details>
-      <details>
-        <summary>¿El paquete se <em>actualiza</em> con cada nueva edición del INCORE?</summary>
-        <p>Sí. Cada edición nueva del INCORE se incorpora al paquete y a la app web, manteniendo compatibilidad con ediciones anteriores para series históricas y comparaciones temporales.</p>
-      </details>
-    </div>
-  </section>
-
-</main>
-
-<div id="footer-slot"></div>
-
-<script src="shared.js"></script>
-<script>LD.mountChrome('incorer');</script>
-</body>
+        </div>
+      </section>
+      <section class="banda arena">
+        <div class="titular"><h2>Preguntas frecuentes</h2></div>
+        <div class="preg">
+          <details>
+            <summary>¿Qué es el INCORE?</summary>
+            <p>
+              El Índice de Competitividad Regional es elaborado cada año por el Instituto Peruano de Economía (IPE). Evalúa las
+              regiones del Perú en seis pilares: Entorno Económico, Infraestructura, Salud, Educación, Laboral e Instituciones.
+            </p>
+          </details>
+          <details>
+            <summary>¿Se necesita programar en R?</summary>
+            <p>
+              No para IncoreR Web, que ofrece las visualizaciones con menús. El paquete permite además ajustar el tema, las
+              escalas, las anotaciones y la exportación.
+            </p>
+          </details>
+          <details>
+            <summary>¿En qué formatos se descargan los gráficos?</summary>
+            <p>PNG, PDF y SVG, desde el paquete y desde la aplicación web.</p>
+          </details>
+          <details>
+            <summary>¿Se incorporan las nuevas ediciones del INCORE?</summary>
+            <p>Sí. Cada edición se agrega al paquete y a la aplicación, junto con las anteriores, para comparar en el tiempo.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <div id="pie"></div>
+    <script src="shared.js"></script>
+    <script>
+      LD.montar("herramientas");
+    </script>
+  </body>
 </html>

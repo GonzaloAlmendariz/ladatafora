@@ -2,41 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>La Datáfora · Manual de IncoreR</title>
+<title>Manual de IncoreR, La Datáfora</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Manual de aplicación del paquete INCOREr — Índice de Competitividad Regional (IPE).">
+<meta name="description" content="Manual del paquete IncoreR para el Índice de Competitividad Regional (INCORE) del IPE.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
-<meta property="og:title" content="La Datáfora · Manual de IncoreR">
-<meta property="og:description" content="Manual de aplicación del paquete INCOREr — Índice de Competitividad Regional (IPE).">
+<meta property="og:title" content="Manual de IncoreR, La Datáfora">
+<meta property="og:description" content="Manual del paquete IncoreR para el Índice de Competitividad Regional (INCORE) del IPE.">
 <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html">
 <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="icono.png">
 <link rel="stylesheet" href="shared.css">
 </head>
 <body>
-
-<div id="masthead-slot"></div>
-
-<main class="wrap">
-
-  <section class="doc-hero">
-    <div class="eyebrow">Manual · Paquete R · INCORE</div>
-    <h1>Manual de aplicación<br><em>INCOREr</em></h1>
-    <p class="subtitle">Índice de Competitividad Regional — guía completa del paquete.</p>
-    <div class="meta">
-      <span><strong>Autor</strong> · Gonzalo Almendariz Villanueva</span>
-      <span><strong>Lenguaje</strong> · R</span>
-      <span><strong>Complemento</strong> · <a href="incorer.html">página del paquete</a></span>
-      <span><a href="https://rpubs.com/Gonzalo_Almendariz/incorer" target="_blank" rel="noopener"><strong>RPubs</strong> ↗</a></span>
-    </div>
-  </section>
-
-  <article class="doc">
+<div id="encabezado"></div>
+<main>
+<section class="man"><h1>Manual de IncoreR</h1><p class="intro">Aplicación del paquete al Índice de Competitividad Regional del IPE</p><div class="botones"><a class="mas" href="incorer.html">Página del paquete</a><a class="mas" href="https://rpubs.com/Gonzalo_Almendariz/incorer">Versión en RPubs</a></div></section>
+<article class="doc">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -3793,40 +3776,14 @@ Está diseñada para explorar <strong>correlaciones, dispersiones y series de ti
 <li><p>Si la conformación regional es muy desigual, considere restringir a <strong>subconjuntos comparables</strong> (p.&nbsp;ej., macrozonas).</p></li>
 <li><p>El resultado es un objeto <strong>GGally::ggpairs</strong>, ideal para <strong>inserción directa</strong> en reportes y para añadir capas (temas/estilos) si se desea.</p></li>
 </ul>
-<!-- FOOTER limpio: logo arriba, autor y GitHub debajo -->
-<div style="
-  margin-top: 40px;
-  padding: 22px 0 18px 0;
-  border-top: 1px solid #ddd;
-  text-align: center;
-  color: #555;
-  font-size: 0.95rem;
-">
-  <!-- Logo -->
-  <img loading="lazy" src="logo.png" alt="La Datáfora" style="height:48px; display:block; margin:0 auto 8px auto; opacity:0.9;">
-  
-  <!-- Texto -->
-  <div style="font-weight:500; margin-bottom:6px;">
-    Elaborado por Gonzalo Almendariz Villanueva
-  </div>
-  
-  <!-- GitHub pequeño -->
-  <a href="https://github.com/gonzaloalmendariz" target="_blank" aria-label="GitHub" style="display:inline-block;">
-    <img loading="lazy" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" style="height:18px; filter:invert(35%); opacity:0.8;">
-  </a>
-</div>
-
-
 </section>
 </section>
 </section>
 
   </article>
 </main>
-
-<div id="footer-slot"></div>
-
+<div id="pie"></div>
 <script src="shared.js"></script>
-<script>LD.mountChrome('incorer');</script>
+<script>LD.montar("herramientas");</script>
 </body>
 </html>

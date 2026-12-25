@@ -1,205 +1,245 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<title>R para el análisis de datos — La Datáfora</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="R para el análisis de datos — libro libre de estadística aplicada a las ciencias sociales, con su complemento La Datáfora Interactiva.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_PE">
-<meta property="og:title" content="R para el análisis de datos — La Datáfora">
-<meta property="og:description" content="R para el análisis de datos — libro libre de estadística aplicada a las ciencias sociales, con su complemento La Datáfora Interactiva.">
-<meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/libro.html">
-<meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-</head>
-<body>
-
-<div id="masthead-slot"></div>
-
-<main class="wrap">
-
-  <!-- HERO -->
-  <section class="libro-hero reveal">
-    <div>
-      <div class="eyebrow">Libro · acceso libre</div>
-      <h1 style="font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 16px 0;">
-        R para el <em style="font-style: italic; color: var(--accent);">análisis</em><br>de datos
-      </h1>
-      <p style="max-width: 54ch; font-size: var(--step-1); color: var(--ink-soft); line-height: 1.55; margin: 0;">
-        Un libro de <em style="color:var(--accent); font-family:var(--serif);">estadística</em> aplicada a las ciencias sociales, en español.
-        Pensado para investigadores y estudiantes sin formación matemática previa.
-        Nueve capítulos con teoría breve, ejemplos y código en R.
-      </p>
-
-      <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/" target="_blank" rel="noopener" class="btn">Leer el libro <span class="arrow">→</span></a>
-        <a href="#capitulos" class="btn btn-ghost">Ver capítulos</a>
-      </div>
-    </div>
-
-    <a class="libro-cover" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/" target="_blank" rel="noopener" aria-label="Portada del libro">
-      <img src="portada-web.jpg" width="900" height="1274" alt="Portada del libro R para el análisis de datos">
-    </a>
-  </section>
-
-  <!-- OBJETIVOS -->
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">Para qué sirve</div>
-      <h2>Qué vas a <em>encontrar</em></h2>
-      <p class="lede">Los conceptos se aplican en casos de ciencias sociales protagonizados por Flor, el personaje de la portada.</p>
-    </div>
-
-    <div class="feat-grid feat-grid--4">
-      <article class="feat-card">
-        <div class="n">01</div>
-        <h3>Explicaciones <em>sin atajos</em></h3>
-        <p>Fundamentos de estadística desde cero, con las matemáticas necesarias y no más. Priorizando la intuición.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">02</div>
-        <h3>Progresión clara</h3>
-        <p>Empieza en la medición y termina en regresión. Cada capítulo construye sobre el anterior, pero se puede leer por separado.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">03</div>
-        <h3>Código <em>reproducible</em></h3>
-        <p>El código usa R y paquetes de acceso libre, sobre todo del tidyverse.</p>
-      </article>
-      <article class="feat-card">
-        <div class="n">04</div>
-        <h3>Libre y accesible</h3>
-        <p>Se lee online sin registro, sin pago. Pensado para quienes no tienen acceso a libros caros de estadística.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- CAPÍTULOS -->
-  <section id="capitulos" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">Capítulos</div>
-      <h2>Nueve <em>secciones</em></h2>
-      <p class="lede">Cada capítulo mantiene cierta autonomía. Puedes leerlos en orden o saltar al que necesites.</p>
-    </div>
-
-    <div class="chapters-grid">
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 01</div>
-        <h3>Fundamentos de la <em>estadística</em></h3>
-        <p>Definición de datos, naturaleza de las variables, variabilidad y técnicas de muestreo. Diferencia entre estadística descriptiva e inferencial.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 02</div>
-        <h3>Fundamentos de <em>R</em></h3>
-        <p>R desde cero: instalación, entorno de trabajo reproducible, objetos, vectores, funciones y paquetes. Sin experiencia previa necesaria.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 03</div>
-        <h3><em>Integración</em> — tidyverse</h3>
-        <p>Importar, limpiar, transformar y resumir datos con <code>readr</code>, <code>janitor</code>, <code>dplyr</code> y <code>tidyr</code>. Gramática de <code>ggplot2</code>.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 04</div>
-        <h3>Estadística <em>descriptiva</em></h3>
-        <p>Medidas de tendencia central, dispersión, posición y forma; tablas de frecuencia; análisis exploratorio univariado y bivariado.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 05</div>
-        <h3><em>Probabilidad</em></h3>
-        <p>Probabilidad frecuentista, distribuciones discretas y continuas, valores z y áreas bajo la curva, teorema del límite central.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 06</div>
-        <h3>Estadística <em>inferencial</em></h3>
-        <p>Estimación por intervalos, contraste de hipótesis, significancia, valores <em>p</em>, errores tipo I y II, distribución <em>t</em>.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 07</div>
-        <h3>Comparando <em>grupos</em></h3>
-        <p>Pruebas <em>t</em>, ANOVA, chi-cuadrado; métodos no paramétricos; inferencia por simulación con <code>infer</code>.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 08</div>
-        <h3><em>Regresión</em></h3>
-        <p>Regresión lineal simple y múltiple; multicolinealidad, interacción; breve acercamiento a modelos lineales generalizados.</p>
-      </a>
-      <a class="chapter-card" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html" target="_blank" rel="noopener">
-        <div class="n">Capítulo 09</div>
-        <h3>Glosario de <em>funciones</em></h3>
-        <p>Apéndice técnico para consulta rápida: vectores, data frames, limpieza, <code>dplyr</code>, <code>ggplot2</code>, <code>dlookr</code>.</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- DATÁFORA INTERACTIVA -->
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">Complemento</div>
-      <h2>La Datáfora <em>Interactiva</em></h2>
-      <p class="lede">Una app Shiny con simulaciones para ver cómo se comportan distribuciones, pruebas y regresiones.</p>
-    </div>
-
-    <div class="dint">
-      <div>
-        <h2>Mueve los parámetros<br>y <em>mira</em>.</h2>
-        <p style="margin-top: 20px;">Cada sección de la app corresponde a un concepto del libro. Cambias un parámetro — tamaño de muestra, varianza, correlación — y ves cómo responde la distribución o el intervalo.</p>
-        <p>Se puede usar junto al libro o por separado. No requiere saber R.</p>
-        <div style="margin-top: 28px;">
-          <a class="btn" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/" target="_blank" rel="noopener">Abrir la app <span class="arrow">→</span></a>
+  <head>
+    <meta charset="utf-8" />
+    <title>R para el análisis de datos, La Datáfora</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="R para el análisis de datos, La Datáfora" />
+    <meta
+      property="og:description"
+      content="Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre."
+    />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icono.png" />
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <div id="encabezado"></div>
+    <main>
+      <section class="banda lib magenta oscura">
+        <div class="txt">
+          <h1>R para el análisis de datos</h1>
+          <p class="intro">
+            Estadística aplicada a las ciencias sociales, en español. Está escrito para investigadores y estudiantes sin formación
+            matemática previa.
+          </p>
+          <div class="botones">
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer en línea</a
+            ><a class="boton borde" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/"
+              >Abrir la Datáfora Interactiva</a
+            >
+          </div>
+          <dl class="datos">
+            <div>
+              <dt>Contenido</dt>
+              <dd>9 capítulos</dd>
+            </div>
+            <div>
+              <dt>Publicación</dt>
+              <dd>2025, acceso libre</dd>
+            </div>
+            <div>
+              <dt>ISBN</dt>
+              <dd>978-612-03-0846-2</dd>
+            </div>
+            <div>
+              <dt>Ilustraciones</dt>
+              <dd>Rafaela Prado</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-
-      <ul class="dint-list" aria-label="Secciones de la app">
-        <li><em>Distribuciones</em> — normal, binomial, t, F</li>
-        <li><em>Muestreo</em> — teorema del límite central</li>
-        <li><em>Intervalos</em> — cobertura y confianza</li>
-        <li><em>Hipótesis</em> — errores I y II</li>
-        <li><em>Regresión</em> — pendiente, residuos, R²</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CTA FINAL -->
-  <section class="reveal">
-    <div class="install">
-      <div>
-        <h2>Se lee <em>online</em>.</h2>
-        <p style="margin-top: 16px;">No necesitas registrarte. El código de cada capítulo se puede copiar y ejecutar en R.</p>
-        <div class="cta-row">
-          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/" target="_blank" rel="noopener" class="btn">Leer el libro</a>
-          <a href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/" target="_blank" rel="noopener" class="btn">Abrir Datáfora Interactiva</a>
+        <img
+          src="img/portada.webp"
+          width="760"
+          height="1081"
+          alt="Portada del libro, con Flor frente a su computadora"
+          class="cub"
+        />
+      </section>
+      <section class="banda">
+        <div class="titular">
+          <div>
+            <h2>Capítulos</h2>
+            <p class="intro">
+              Flor protagoniza los casos de ciencias sociales. Los capítulos se pueden leer en orden o por separado.
+            </p>
+          </div>
         </div>
-      </div>
-      <div class="code-block">
-        <div class="ck-head"><span><span class="dot"></span>R · capítulo 3</span><span>ejemplo</span></div>
-<pre><span class="com"># Resumir la edad según el medio de comunicación</span>
-<span class="kw">library</span>(<span class="fn">tidyverse</span>)
-
-encuesta <span class="op">&lt;-</span> <span class="fn">read_csv</span>(<span class="str">"encuesta.csv"</span>)
-
-encuesta <span class="op">|&gt;</span>
-  <span class="fn">group_by</span>(medio_comunicación) <span class="op">|&gt;</span>
-  <span class="fn">summarise</span>(
-    media   <span class="op">=</span> <span class="fn">mean</span>(edad, na.rm <span class="op">=</span> <span class="fn">TRUE</span>),
-    mediana <span class="op">=</span> <span class="fn">median</span>(edad, na.rm <span class="op">=</span> <span class="fn">TRUE</span>),
-    n       <span class="op">=</span> <span class="fn">n</span>()
-  ) <span class="op">|&gt;</span>
-  <span class="fn">arrange</span>(<span class="fn">desc</span>(media))</pre>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<div id="footer-slot"></div>
-
-<script src="shared.js"></script>
-<script>LD.mountChrome('libro');</script>
-</body>
+        <div class="caps">
+          <a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
+            ><div class="dib">
+              <img
+                src="img/bienvenida.webp"
+                width="704"
+                height="820"
+                alt="Flor saluda junto a un escritorio con libros y una computadora"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 1</small>
+              <h3>Fundamentos de la estadística</h3>
+              <p>Definición de datos, tipos de variables, variabilidad y técnicas de muestreo.</p>
+            </div></a
+          ><a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
+            ><div class="dib">
+              <img
+                src="img/poder-de-r.webp"
+                width="748"
+                height="820"
+                alt="Flor camina con lentes oscuros y un abrigo largo entre letras griegas"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 2</small>
+              <h3>Fundamentos de R</h3>
+              <p>Instalación, entorno de trabajo, objetos, vectores, funciones y paquetes.</p>
+            </div></a
+          ><a class="c-rosa ancha" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
+            ><div class="dib">
+              <img
+                src="img/manipula-datos.webp"
+                width="613"
+                height="820"
+                alt="Flor suelda dos tablas con una máscara de protección"
+                loading="lazy"
+              /><img
+                src="img/pinta-graficos.webp"
+                width="537"
+                height="820"
+                alt="Flor pinta diagramas de caja en un caballete"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 3</small>
+              <h3>Integración con tidyverse</h3>
+              <p>Importación, limpieza y transformación de datos, y gráficos con ggplot2.</p>
+            </div></a
+          ><a class="c-arena ancha" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
+            ><div class="dib">
+              <img
+                src="img/estadistica-descriptiva.webp"
+                width="1600"
+                height="609"
+                alt="Una máquina convierte líneas desordenadas en curvas y Flor medita encima"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 4</small>
+              <h3>Estadística descriptiva</h3>
+              <p>Tendencia central, dispersión, posición, forma y análisis exploratorio.</p>
+            </div></a
+          ><a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
+            ><div class="dib">
+              <img
+                src="img/probabilidad.webp"
+                width="670"
+                height="820"
+                alt="Flor lanza una moneda entre dos puertas con probabilidad 0.5"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 5</small>
+              <h3>Probabilidad</h3>
+              <p>Distribuciones discretas y continuas, valores z y teorema del límite central.</p>
+            </div></a
+          ><a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
+            ><div class="dib">
+              <img
+                src="img/tipos-de-error.webp"
+                width="1600"
+                height="962"
+                alt="Flor sostiene una bandera en el valor crítico, entre dos distribuciones"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 6</small>
+              <h3>Estadística inferencial</h3>
+              <p>Intervalos de confianza, contraste de hipótesis, valor p y errores tipo I y II.</p>
+            </div></a
+          ><a class="c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
+            ><div class="dib">
+              <img
+                src="img/compara-grupos.webp"
+                width="809"
+                height="820"
+                alt="Flor piensa frente a una pizarra con los grupos A, B y C"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 7</small>
+              <h3>Comparación de grupos</h3>
+              <p>Pruebas t, ANOVA, chi-cuadrado y métodos no paramétricos.</p>
+            </div></a
+          ><a class="c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
+            ><div class="dib">
+              <img
+                src="img/regresion.webp"
+                width="706"
+                height="820"
+                alt="Flor intenta encajar piezas de distinta forma en un molde circular"
+                loading="lazy"
+              />
+            </div>
+            <div class="t">
+              <small>Capítulo 8</small>
+              <h3>Regresión</h3>
+              <p>Regresión lineal simple y múltiple, interacción y modelos lineales generalizados.</p>
+            </div></a
+          >
+        </div>
+        <p class="anexos">
+          <a class="mas" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html"
+            >Capítulo 9, glosario de funciones</a
+          ><a class="mas" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/solucionario.html"
+            >Solucionario de ejercicios</a
+          >
+        </p>
+      </section>
+      <section class="app">
+        <div class="txt">
+          <h2>La Datáfora Interactiva</h2>
+          <p class="intro">
+            Aplicación con simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la
+            correlación, se actualizan la distribución y el intervalo. No requiere saber R.
+          </p>
+          <ul>
+            <li>Distribuciones</li>
+            <li>Muestreo</li>
+            <li>Intervalos</li>
+            <li>Hipótesis</li>
+            <li>Regresión</li>
+          </ul>
+          <div class="botones">
+            <a class="boton" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/">Abrir la aplicación</a>
+          </div>
+        </div>
+        <div class="dib">
+          <img
+            src="img/poder-de-r.webp"
+            width="748"
+            height="820"
+            alt="Flor camina con lentes oscuros y un abrigo largo"
+            loading="lazy"
+          />
+        </div>
+      </section>
+    </main>
+    <div id="pie"></div>
+    <script src="shared.js"></script>
+    <script>
+      LD.montar("libro");
+    </script>
+  </body>
 </html>
