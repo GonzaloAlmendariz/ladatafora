@@ -202,7 +202,13 @@
     height: auto;
   }
   .pf-metodos dl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pf-metodos dl > div {
+    grid-column: span 2;
+  }
+  .pf-metodos dl > div:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 @media (max-width: 760px) {
@@ -255,6 +261,9 @@
   }
   .pf-metodos dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-metodos dl > div:nth-child(n) {
+    grid-column: auto;
   }
   .pf-dos li {
     grid-template-columns: 3.75rem minmax(0, 1fr);

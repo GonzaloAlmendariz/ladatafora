@@ -309,10 +309,20 @@
     grid-column: auto;
   }
   .casos a {
-    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
-  .casos span {
-    grid-column: 2;
+  /* La ilustración ocupa todo el alto de su columna */
+  .flor {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: 2rem;
+    align-items: stretch;
+    padding-left: 0;
+  }
+  .flor > img {
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 50% 0;
   }
   .cine {
     grid-template-columns: 1fr;
@@ -383,21 +393,22 @@
   .flor {
     grid-template-columns: 1fr;
     gap: 0;
+    padding-left: var(--m);
   }
   .flor .txt {
     padding-block: 3rem 1.5rem;
   }
   .flor > img {
     order: 1;
+    height: auto;
     max-height: 26rem;
     padding-top: 0;
+    object-fit: contain;
+    object-position: 50% 100%;
   }
   .casos a {
     grid-template-columns: 1fr;
     padding: 0.875rem 1rem;
-  }
-  .casos span {
-    grid-column: 1;
   }
   .cab-d {
     grid-template-columns: 1fr;
