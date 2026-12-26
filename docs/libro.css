@@ -199,6 +199,9 @@ main {
   border-radius: var(--r);
   background: #fff;
 }
+.hojas-capa picture {
+  display: contents;
+}
 .hojas-capa img {
   width: 100%;
   height: auto;
