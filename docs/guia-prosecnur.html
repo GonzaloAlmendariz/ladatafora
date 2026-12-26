@@ -631,39 +631,39 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>inst_rpt<span class="sc">$</span>meta<span class="sc">$</span>repeat_links</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre tabindex="0"><code># A tibble: 33 × 10
-   group_name    group_label     is_repeat parent_group parent_label profundidad
-   &lt;chr&gt;         &lt;chr&gt;           &lt;lgl&gt;     &lt;chr&gt;        &lt;chr&gt;              &lt;int&gt;
- 1 intro         Información de… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 2 group_consent Consentimiento  FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 3 intro2        Visitas del en… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 4 Part1         Parte 1. Indic… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 5 rpt_hhmnames  Lista de los m… TRUE      Part1        Parte 1. In…           1
- 6 S1            S1              TRUE      Part1        Parte 1. In…           1
- 7 quality_check quality_check   FALSE     Part1        Parte 1. In…           1
- 8 S2_respondent S2: Preguntas … FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 9 P1_S2         S2: Movilidad   FALSE     S2_responde… S2: Pregunt…           1
-10 P1_S3         S3: Desplazado… FALSE     S2_responde… S2: Pregunt…           1
-# ℹ 23 more rows
+<pre tabindex="0"><code># A tibble: 15 × 10
+   group_name      group_label     is_repeat parent_group parent_label profundidad
+   &lt;chr&gt;           &lt;chr&gt;           &lt;lgl&gt;     &lt;chr&gt;        &lt;chr&gt;              &lt;int&gt;
+ 1 intro           Presentación d… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
+ 2 consentimiento  Consentimiento  FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
+ 3 hogar           Parte 1. Hogar  FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
+ 4 rpt_personas    Personas del h… TRUE      hogar        Parte 1. Ho…           1
+ 5 rpt_bicicletas  Bicicletas del… TRUE      hogar        Parte 1. Ho…           1
+ 6 viajes          Parte 2. Viaje… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
+ 7 ruta            Ruta habitual … FALSE     viajes       Parte 2. Vi…           1
+ 8 ciclovias       Uso de cicloví… FALSE     viajes       Parte 2. Vi…           1
+ 9 no_uso          Motivos para n… FALSE     viajes       Parte 2. Vi…           1
+10 estacionamiento Estacionamiento FALSE     viajes       Parte 2. Vi…           1
+# ℹ 5 more rows
 # ℹ 4 more variables: tabla_hija &lt;chr&gt;, tabla_padre &lt;chr&gt;, key_child &lt;chr&gt;,
 #   key_parent &lt;chr&gt;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>inst_rpt<span class="sc">$</span>meta<span class="sc">$</span>tabla_hojas</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre tabindex="0"><code># A tibble: 34 × 4
+<pre tabindex="0"><code># A tibble: 16 × 4
    nivel tabla           descripcion                           vinculo_con_padre
    &lt;int&gt; &lt;chr&gt;           &lt;chr&gt;                                 &lt;chr&gt;            
  1     0 (principal)     Encuesta principal                    &lt;NA&gt;             
- 2     1 complete_survey A rellenar por el o la encuestador/a  &lt;NA&gt;             
- 3     1 group_consent   Consentimiento                        &lt;NA&gt;             
- 4     1 group_Part4     Parte 4. Otros miembros del hogar     &lt;NA&gt;             
- 5     1 intro           Información de la encuesta : Provisi… &lt;NA&gt;             
- 6     1 intro2          Visitas del encuestador               &lt;NA&gt;             
- 7     1 Part1           Parte 1. Indicadores Sociodemográfic… &lt;NA&gt;             
- 8     1 Part2           Parte 2. Información sobre el cuesti… &lt;NA&gt;             
- 9     1 Part3           Parte 3. Cuestionario de Nivel Indiv… &lt;NA&gt;             
-10     1 S2_respondent   S2: Preguntas a nivel individual      &lt;NA&gt;             
-# ℹ 24 more rows</code></pre>
+ 2     1 ciclovias       Uso de ciclovías                      &lt;NA&gt;             
+ 3     1 cierre          Cierre de la encuesta                 &lt;NA&gt;             
+ 4     1 consentimiento  Consentimiento                        &lt;NA&gt;             
+ 5     1 equipo          Casco y luces                         &lt;NA&gt;             
+ 6     1 estacionamiento Estacionamiento                       &lt;NA&gt;             
+ 7     1 hogar           Parte 1. Hogar                        &lt;NA&gt;             
+ 8     1 intro           Presentación de la encuesta           &lt;NA&gt;             
+ 9     1 no_uso          Motivos para no usar bicicleta        &lt;NA&gt;             
+10     1 opinion         Parte 4. Opinión sobre las ciclovías  &lt;NA&gt;             
+# ℹ 6 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -719,7 +719,7 @@
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img loading="lazy" alt="Mapa de un cuestionario con secciones normales, condicionales y repetibles, y la hoja que genera cada sección repetible" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-24-1.webp" class="img-fluid figure-img" width="960" height="1201"></p>
+<p><img loading="lazy" alt="Mapa de un cuestionario con secciones normales, condicionales y repetibles, y la hoja que genera cada sección repetible" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-24-1.webp" class="img-fluid figure-img" width="960" height="765"></p>
 </figure>
 </div>
 </div>
@@ -1228,7 +1228,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>xl<span class="sc">$</span>meta<span class="sc">$</span>main</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre tabindex="0"><code>[1] "rpt_hhmnames"</code></pre>
+<pre tabindex="0"><code>[1] "encuesta_hogares"</code></pre>
 </div>
 </div>
 <p>Con esto se confirma qué tabla fue identificada como el “padre” del exporte, normalmente la que contiene una fila por entrevista o por registro principal.</p>
@@ -1242,30 +1242,30 @@
 <span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 6 × 3
-  `_index`  n_S1 n_CHILDEDUPE
-     &lt;dbl&gt; &lt;int&gt;        &lt;int&gt;
-1        1     5            2
-2        2     5            2
-3        3     5            2
-4        4     5            2
-5        5     5            2
-6        6     4            1</code></pre>
+  `_index` n_rpt_personas n_rpt_bicicletas
+     &lt;dbl&gt;          &lt;int&gt;            &lt;int&gt;
+1        1              5                2
+2        2              5                2
+3        3              5                2
+4        4              5                2
+5        5              5                2
+6        6              4                1</code></pre>
 </div>
 </div>
-<p>Cada fila representa un registro del formulario principal (identificado por _index), mientras que las columnas n_ indican cuántas filas hijas tiene cada registro en las secciones repetidas. En este ejemplo, n_S1 y n_CHILDEDUPE son los nombres de los grupos repeat. Los primeros hogares tienen cinco repeticiones en S1 y dos en CHILDEDUPE, mientras que el sexto hogar muestra cuatro y una, respectivamente.</p>
+<p>Cada fila representa un registro del formulario principal (identificado por _index), mientras que las columnas n_ indican cuántas filas hijas tiene cada registro en las secciones repetidas. En este ejemplo, rpt_personas y rpt_bicicletas son los nombres de los grupos repeat. Los primeros hogares tienen cinco repeticiones en rpt_personas y dos en rpt_bicicletas, mientras que el sexto hogar muestra cuatro y una, respectivamente.</p>
 <p>El objeto xl$meta$keys resume qué clave usa cada hoja y, cuando aplica, cuál es la clave de enlace hacia el padre.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>xl<span class="sc">$</span>meta<span class="sc">$</span>keys</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 3 × 3
-  table        key    parent_key   
-  &lt;chr&gt;        &lt;chr&gt;  &lt;chr&gt;        
-1 rpt_hhmnames _index &lt;NA&gt;         
-2 S1           _index _parent_index
-3 CHILDEDUPE   _index _parent_index</code></pre>
+  table            key    parent_key   
+  &lt;chr&gt;            &lt;chr&gt;  &lt;chr&gt;        
+1 encuesta_hogares _index &lt;NA&gt;         
+2 rpt_personas     _index _parent_index
+3 rpt_bicicletas   _index _parent_index</code></pre>
 </div>
 </div>
-<p>La hoja principal (rpt_hhmnames) utiliza _index como identificador propio y no tiene parent_key, porque no depende de otra tabla. Las hojas repetidas (S1, CHILDEDUPE) también tienen su _index interno, pero además registran _parent_index, que es la columna con la que se enlazan al padre. Con esto se comprueba que el ruteo padre→hijo quedó bien definido: cada fila hija conserva la referencia a la fila del formulario principal que la contiene.</p>
+<p>La hoja principal (encuesta_hogares) utiliza _index como identificador propio y no tiene parent_key, porque no depende de otra tabla. Las hojas repetidas (rpt_personas, rpt_bicicletas) también tienen su _index interno, pero además registran _parent_index, que es la columna con la que se enlazan al padre. Con esto se comprueba que el ruteo padre→hijo quedó bien definido: cada fila hija conserva la referencia a la fila del formulario principal que la contiene.</p>
 <p>El objeto xl$counts concentra los conteos observados por cada sección repetida, ya agregados por clave del padre.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>xl<span class="sc">$</span>counts <span class="sc">%&gt;%</span></span>
@@ -1273,18 +1273,18 @@
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 6 × 4
-  parent_key     n repeats_name parent_table
-  &lt;chr&gt;      &lt;int&gt; &lt;chr&gt;        &lt;chr&gt;       
-1 100000001      5 S1           rpt_hhmnames
-2 100000002      4 S1           rpt_hhmnames
-3 100000003      5 S1           rpt_hhmnames
-4 100000004      6 S1           rpt_hhmnames
-5 100000005      5 S1           rpt_hhmnames
-6 100000006      3 S1           rpt_hhmnames</code></pre>
+  parent_key     n repeats_name parent_table    
+  &lt;chr&gt;      &lt;int&gt; &lt;chr&gt;        &lt;chr&gt;           
+1 100000001      5 rpt_personas encuesta_hogares
+2 100000002      4 rpt_personas encuesta_hogares
+3 100000003      5 rpt_personas encuesta_hogares
+4 100000004      6 rpt_personas encuesta_hogares
+5 100000005      5 rpt_personas encuesta_hogares
+6 100000006      3 rpt_personas encuesta_hogares</code></pre>
 </div>
 </div>
-<p>Cada fila representa un registro del padre (parent_table = rpt_hhmnames) y el número de filas hijas asociadas en una sección repetida (repeats_name, aquí S1). La columna parent_key identifica la fila del padre, n indica cuántas repeticiones se observaron para esa fila.</p>
-<p>Así, el caso con <code>parent_key = 100000004</code>, por ejemplo, tiene seis registros en S1, mientras que <code>100000006</code> tiene tres. Este resumen permite validar rápidamente que los conteos por hogar, persona o evento coinciden con lo esperado.</p>
+<p>Cada fila representa un registro del padre (parent_table = encuesta_hogares) y el número de filas hijas asociadas en una sección repetida (repeats_name, aquí rpt_personas). La columna parent_key identifica la fila del padre, n indica cuántas repeticiones se observaron para esa fila.</p>
+<p>Así, el caso con <code>parent_key = 100000004</code>, por ejemplo, tiene seis registros en rpt_personas, mientras que <code>100000006</code> tiene tres. Este resumen permite validar rápidamente que los conteos por hogar, persona o evento coinciden con lo esperado.</p>
 <p>Cada fila representa la relación entre el formulario principal y una sección repetida.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -2980,7 +2980,7 @@ select_one
 </section>
 <section id="datos-con-repeats-lector-multitabla" class="level3" data-number="3.2.3">
 <h4 data-number="3.2.3" class="anchored" data-anchor-id="datos-con-repeats-lector-multitabla"><span class="header-section-number">3.2.3</span> Datos con repeats: lector multitabla</h4>
-<p>Cuando el formulario tiene <strong>grupos repetidos</strong>, el exporte suele venir en <strong>varias hojas</strong> (padre + hijas). Para estos casos se incluye un lector orientado a codificación: <code>lector_codif_repeat()</code>. Esta función lee, desde un <strong>mismo Excel</strong>, la hoja principal y las hijas declaradas. Devuelve una <strong>lista</strong> donde cada elemento representa una hoja (p.&nbsp;ej., main, rpt_hhmnames, s1), y dentro de <strong>cada</strong> elemento se encuentran los tres componentes estándar de leer_datos().</p>
+<p>Cuando el formulario tiene <strong>grupos repetidos</strong>, el exporte suele venir en <strong>varias hojas</strong> (padre + hijas). Para estos casos se incluye un lector orientado a codificación: <code>lector_codif_repeat()</code>. Esta función lee, desde un <strong>mismo Excel</strong>, la hoja principal y las hijas declaradas. Devuelve una <strong>lista</strong> donde cada elemento representa una hoja (p.&nbsp;ej., main, rpt_personas, rpt_bicicletas), y dentro de <strong>cada</strong> elemento se encuentran los tres componentes estándar de leer_datos().</p>
 <p>La salida es idónea para construir <strong>plantillas de codificación por nivel</strong> (padre o hija), sin perder el vínculo con los nombres originales.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -3273,7 +3273,7 @@ select_one
 <span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>tabs <span class="ot">=</span> <span class="fu">lector_codif_repeat</span>(</span>
 <span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">path          =</span> <span class="st">"export_kobo_multitab.xlsx"</span>,</span>
 <span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">main_sheet    =</span> <span class="st">"Encuesta de hogares"</span>,</span>
-<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">repeat_sheets =</span> <span class="fu">c</span>(<span class="st">"rpt_hhmnames"</span>, <span class="st">"S1"</span>, <span class="st">"CHILDEDUPE"</span>)</span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">repeat_sheets =</span> <span class="fu">c</span>(<span class="st">"rpt_personas"</span>, <span class="st">"rpt_bicicletas"</span>)</span>
 <span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a><span class="fu">escribir_plantilla_familias_repeat</span>(</span>
@@ -3526,7 +3526,7 @@ select_one
 </tr>
 <tr class="odd">
 <td style="text-align: left;">tabs</td>
-<td style="text-align: left;">Lista de datos por hoja (salida de <code>lector_codif_repeat()</code>; p. ej. <code>main</code>, <code>s1</code>, <code>rpt_hhmnames</code>).</td>
+<td style="text-align: left;">Lista de datos por hoja (salida de <code>lector_codif_repeat()</code>; p. ej. <code>main</code>, <code>rpt_personas</code>, <code>rpt_bicicletas</code>).</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="even">
