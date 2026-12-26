@@ -729,6 +729,22 @@ main > .doc {
   }
 }
 
+/* Listas de casos observados */
+.doc .tabla:has(.casos-lista) {
+  margin-top: 1.25rem;
+}
+.doc .casos-lista td:first-child {
+  white-space: nowrap;
+}
+.doc hr + hr {
+  display: none;
+}
+@media screen {
+  .doc .casos-5 tbody tr:nth-child(n + 6) {
+    display: none;
+  }
+}
+
 /* Índice de funciones de Prosecnur, una tabla por etapa */
 .doc .indice-f {
   display: grid;
@@ -737,7 +753,7 @@ main > .doc {
 }
 @media (min-width: 90em) {
   .doc .indice-f {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
     align-items: start;
   }
 }

@@ -88,6 +88,30 @@ import { copiar } from "./copiar.js";
   });
 })();
 
+// Listas de casos observados: se ven los primeros cinco y un botón muestra los demás
+(() => {
+  document.querySelectorAll(".doc table").forEach((tabla) => {
+    const filas = [...tabla.tBodies[0].rows];
+    if (tabla.tHead?.textContent.trim().startsWith("_uuid") !== true || filas.length < 10) return;
+    tabla.classList.add("casos-lista");
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "mas";
+    const poner = (abierto) => {
+      tabla.classList.toggle("casos-5", !abierto);
+      boton.setAttribute("aria-expanded", abierto);
+      boton.textContent = abierto ? "Mostrar 5 casos" : `Mostrar ${filas.length} casos`;
+    };
+    boton.addEventListener("click", () => {
+      const abierto = tabla.classList.contains("casos-5");
+      poner(abierto);
+      if (!abierto) tabla.scrollIntoView({ block: "center" });
+    });
+    poner(false);
+    (tabla.closest(".tabla") ?? tabla).after(boton);
+  });
+})();
+
 // Un resultado más ancho que media página va debajo de su código
 (() => {
   const celdas = [...document.querySelectorAll(".doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display))")];
