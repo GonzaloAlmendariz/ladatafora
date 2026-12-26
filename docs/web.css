@@ -2533,3 +2533,42 @@ pre .ot {
     aspect-ratio: 0.8;
   }
 }
+
+/* Datáfora en Proyectos */
+.simul {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(2rem, 4vw, 5rem);
+}
+.simul h2 {
+  text-wrap: balance;
+}
+.simul .pelicula {
+  align-self: center;
+  aspect-ratio: 1920 / 1074;
+  margin-block: clamp(2.5rem, 5vw, 5rem);
+}
+.v-datafora {
+  background-image: url("video/df-limite-central.webp");
+}
+.simul video {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+@media (max-width: 1000px) {
+  .simul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .simul .pelicula {
+    margin-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .simul .pelicula {
+    justify-self: center;
+    aspect-ratio: 1 / 2;
+  }
+  .v-datafora {
+    background-image: url("video/df-limite-central-movil.webp");
+  }
+}
