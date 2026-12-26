@@ -79,27 +79,8 @@
 }
 
 /* Reconocimiento: la foto ocupa todo el alto de la franja */
-.pf-premio {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  background: var(--arena);
-}
-.pf-premio .txt {
-  display: grid;
-  align-content: center;
-  gap: 1.375rem;
-  padding: clamp(2.75rem, 5vw, 5rem) clamp(2rem, 4vw, 5rem) clamp(2.75rem, 5vw, 5rem) var(--m);
-}
-.pf-premio > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .credito {
   font-size: 0.875rem;
-}
-.pf-premio + .b {
-  padding-top: var(--hueco);
 }
 
 /* Docencia */
@@ -193,13 +174,6 @@
   }
   .anio {
     grid-template-columns: 8rem minmax(0, 1fr);
-  }
-  .pf-premio {
-    grid-template-columns: 1fr;
-  }
-  .pf-premio > img {
-    order: -1;
-    height: auto;
   }
   .pf-metodos dl {
     grid-template-columns: repeat(6, minmax(0, 1fr));

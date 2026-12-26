@@ -7,7 +7,7 @@
 }
 .psn-cab {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  grid-template-columns: max-content minmax(0, 5fr) minmax(0, 4fr);
   gap: 1rem clamp(1.5rem, 3vw, 4rem);
   align-items: end;
 }
