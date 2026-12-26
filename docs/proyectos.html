@@ -37,16 +37,26 @@
         <div class="presenta">
           <h1>Proyectos</h1>
           <p class="grande">
-            Aplicaciones que programé para planificar encuestas, organizar proyectos en equipo, llevar las finanzas
-            personales, consultar datos regionales y aprender estadística.
+            Programo aplicaciones para planificar encuestas, organizar proyectos y llevar las finanzas personales.
+            También escribí un libro de estadística, con simulaciones, y un paquete de R para consultar datos regionales.
           </p>
         </div>
-        <nav class="indice" aria-label="Proyectos">
-          <a class="pro" href="#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" /></a
-          ><a class="art" href="#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" /></a
-          ><a class="flow" href="#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" /></a
-          ><a class="inc" href="#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" /></a
-          ><a class="dat" href="#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Simulaciones de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" /></a>
+        <nav class="indice grupos" aria-label="Proyectos por categoría">
+          <div class="g g3">
+            <h2>Aplicaciones</h2>
+            <a class="pro" href="#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" /></a>
+            <a class="art" href="#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" /></a>
+            <a class="flow" href="#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" /></a>
+          </div>
+          <div class="g g2">
+            <h2>Libro y simulaciones</h2>
+            <a class="lib" href="libro.html"><b>R para el análisis de datos</b><span>Libro de estadística</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" /></a>
+            <a class="dat" href="#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Simulaciones de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" /></a>
+          </div>
+          <div class="g g1">
+            <h2>Paquete de R</h2>
+            <a class="inc" href="#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" /></a>
+          </div>
         </nav>
       </section>
       <section class="psn pro" id="prosecnur">
@@ -71,7 +81,7 @@
             </div>
             <div class="psn-m" role="presentation" style="--t: #6c6dbf">
               <button type="button" role="tab" id="psn-t-formularios" aria-controls="psn-p-formularios" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516M8 18h1"/></svg>Formularios
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516M8 18h1"/></svg>Editor de formularios
               </button>
               <div class="psn-d"><p>Diseño de cuestionarios en XLSForm, revisión de sus condiciones y prueba previa al trabajo de campo.</p></div>
               <i aria-hidden="true"></i>
@@ -98,17 +108,38 @@
               <i aria-hidden="true"></i>
             </div>
             <div class="psn-m" role="presentation" style="--t: #0f766e">
-              <button type="button" role="tab" id="psn-t-procesamiento" aria-controls="psn-p-procesamiento" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>Procesamiento
+              <button type="button" role="tab" id="psn-t-codificacion" aria-controls="psn-p-codificacion" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5" fill="currentColor"/></svg>Codificación
               </button>
-              <div class="psn-d"><p>Validación y codificación de respuestas, cruces de variables y elaboración de láminas.</p></div>
+              <div class="psn-d"><p>Clasificación de las respuestas abiertas en códigos, con el número de casos de cada uno.</p></div>
+              <i aria-hidden="true"></i>
+            </div>
+            <div class="psn-m" role="presentation" style="--t: #0f766e">
+              <button type="button" role="tab" id="psn-t-procesamiento" aria-controls="psn-p-procesamiento" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>Analítica
+              </button>
+              <div class="psn-d"><p>Cruces de variables, con las diferencias de cada grupo respecto del total.</p></div>
+              <i aria-hidden="true"></i>
+            </div>
+            <div class="psn-m" role="presentation" style="--t: #0f766e">
+              <button type="button" role="tab" id="psn-t-graficos" aria-controls="psn-p-graficos" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Editor de gráficos
+              </button>
+              <div class="psn-d"><p>Elección del tipo de gráfico, las respuestas y los colores de cada lámina, que se exporta a PowerPoint.</p></div>
               <i aria-hidden="true"></i>
             </div>
             <div class="psn-m" role="presentation" style="--t: #4a6eb6">
               <button type="button" role="tab" id="psn-t-presentaciones" aria-controls="psn-p-presentaciones" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Presentaciones
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Tableros
               </button>
               <div class="psn-d"><p>Diseño de tableros de resultados con filtros, que se exportan como página web.</p></div>
+              <i aria-hidden="true"></i>
+            </div>
+            <div class="psn-m" role="presentation" style="--t: #4a6eb6">
+              <button type="button" role="tab" id="psn-t-recorridos" aria-controls="psn-p-recorridos" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Recorridos
+              </button>
+              <div class="psn-d"><p>Presentación de los resultados por escenas, con gráficos que se animan al avanzar.</p></div>
               <i aria-hidden="true"></i>
             </div>
           </div>
@@ -117,7 +148,7 @@
               <video muted playsinline preload="none" data-nombre="muestra" aria-label="Cálculo de muestra: cambio del margen de error y nueva meta de encuestas, con datos ficticios"></video>
             </div>
             <div role="tabpanel" id="psn-p-formularios" aria-labelledby="psn-t-formularios" inert>
-              <video muted playsinline preload="none" data-nombre="formularios" aria-label="Formularios: edición de una pregunta, mapa de condiciones y prueba del cuestionario, con datos ficticios"></video>
+              <video muted playsinline preload="none" data-nombre="formularios" aria-label="Editor de formularios: edición de una pregunta, mapa de condiciones y prueba del cuestionario, con datos ficticios"></video>
             </div>
             <div role="tabpanel" id="psn-p-rutas" aria-labelledby="psn-t-rutas" inert>
               <video muted playsinline preload="none" data-nombre="rutas" aria-label="Hojas de ruta: reparto por distrito en el mapa de Lima y acercamiento a una manzana seleccionada, con datos ficticios"></video>
@@ -128,11 +159,20 @@
             <div role="tabpanel" id="psn-p-monitoreo" aria-labelledby="psn-t-monitoreo" inert>
               <video muted playsinline preload="none" data-nombre="monitoreo" aria-label="Monitoreo: avance de las entrevistas y recorrido de una jornada según su GPS, con datos ficticios"></video>
             </div>
+            <div role="tabpanel" id="psn-p-codificacion" aria-labelledby="psn-t-codificacion" inert>
+              <video muted playsinline preload="none" data-nombre="codificacion" aria-label="Codificación: respuestas abiertas que se arrastran a su código, con datos ficticios"></video>
+            </div>
             <div role="tabpanel" id="psn-p-procesamiento" aria-labelledby="psn-t-procesamiento" inert>
-              <video muted playsinline preload="none" data-nombre="procesamiento" aria-label="Procesamiento: cruce de la seguridad de la ruta por región y lámina con el resultado, con datos ficticios"></video>
+              <video muted playsinline preload="none" data-nombre="procesamiento" aria-label="Analítica: cruce de la seguridad de la ruta por región y lámina con el resultado, con datos ficticios"></video>
+            </div>
+            <div role="tabpanel" id="psn-p-graficos" aria-labelledby="psn-t-graficos" inert>
+              <video muted playsinline preload="none" data-nombre="graficos" aria-label="Editor de gráficos: galería de tipos y cambio de barras a dona, con datos ficticios"></video>
             </div>
             <div role="tabpanel" id="psn-p-presentaciones" aria-labelledby="psn-t-presentaciones" inert>
-              <video muted playsinline preload="none" data-nombre="presentaciones" aria-label="Presentaciones: tablero de resultados filtrado por región, con datos ficticios"></video>
+              <video muted playsinline preload="none" data-nombre="presentaciones" aria-label="Tableros: tablero de resultados filtrado por región, con datos ficticios"></video>
+            </div>
+            <div role="tabpanel" id="psn-p-recorridos" aria-labelledby="psn-t-recorridos" inert>
+              <video muted playsinline preload="none" data-nombre="recorridos" aria-label="Recorridos: edición de las escenas y presentación a pantalla completa, con datos ficticios"></video>
             </div>
           </div>
           <p class="psn-texto"></p>
@@ -523,6 +563,28 @@
           ></video>
         </div>
       </section>
+      <section class="simul" id="datafora">
+        <div class="txt">
+          <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
+          <p>
+            Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
+            se actualizan la distribución y el intervalo. No requiere saber R.
+          </p>
+          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
+        </div>
+        <div class="pelicula v-datafora" data-pelicula>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Uso de la simulación del teorema del límite central"
+          >
+            <source src="video/df-limite-central-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+            <source src="video/df-limite-central.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
       <section class="proy inc" id="incorer">
         <div class="b">
           <div class="cab-p">
@@ -758,28 +820,6 @@
             preload="none"
             aria-label="IncoreR Web en el celular: panorama, región, simulador y mapa por ediciones"
           ></video>
-        </div>
-      </section>
-      <section class="simul" id="datafora">
-        <div class="txt">
-          <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
-          <p>
-            Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
-            se actualizan la distribución y el intervalo. No requiere saber R.
-          </p>
-          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
-        </div>
-        <div class="pelicula v-datafora" data-pelicula>
-          <video
-            muted
-            loop
-            playsinline
-            preload="none"
-            aria-label="Uso de la simulación del teorema del límite central"
-          >
-            <source src="video/df-limite-central-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-            <source src="video/df-limite-central.mp4" type="video/mp4" />
-          </video>
         </div>
       </section>
     </main>

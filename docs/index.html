@@ -61,35 +61,29 @@
           <figcaption>Sesión de datos y visualización, Universidad del Pacífico, 2025</figcaption>
         </figure>
       </section>
-      <nav class="franja" aria-label="Contenido de la página">
+      <nav class="franja" aria-label="Proyectos por categoría">
+        <div class="g g3">
+          <h2>Aplicaciones</h2>
           <a class="pro" href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Aplicación para encuestas</span></a>
-          <a class="lib" href="#libro"><img class="logo tapa" width="760" height="1081" src="img/portada.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de estadística de acceso libre</span></a>
-          <a class="dat" href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Simulaciones de estadística</span></a>
           <a class="art" href="#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" /><b>ArtTracker</b><span>Aplicación para gestionar proyectos</span></a>
           <a class="flow" href="#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" /><b>FlowTracker</b><span>Aplicación de finanzas personales</span></a>
+        </div>
+        <div class="g g2">
+          <h2>Libro y simulaciones</h2>
+          <a class="lib" href="#libro"><img class="logo tapa" width="760" height="1081" src="img/portada.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de estadística de acceso libre</span></a>
+          <a class="dat" href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Simulaciones de estadística</span></a>
+        </div>
+        <div class="g g1">
+          <h2>Paquete de R</h2>
           <a class="inc" href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Índice de Competitividad Regional</span></a>
+        </div>
       </nav>
-      <section class="banda pro ancha" id="prosecnur">
+      <section class="banda arena" id="experiencia">
         <div class="txt">
           <h2>Trabajo con encuestas</h2>
-          <p>
-            En Pulso PUCP participo en cada etapa de un estudio, desde el cálculo de la muestra hasta la presentación de
-            los resultados. Ahí desarrollé Prosecnur, una aplicación de escritorio que reúne esas etapas.
-          </p>
-          <a class="boton" href="proyectos.html#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Conocer Prosecnur</a>
+          <p>En Pulso PUCP participo en cada etapa de un estudio.</p>
+          <a class="boton borde" href="cv.html">Ver mi trayectoria</a>
         </div>
-        <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Uso de Prosecnur: estudio sobre el uso de la bicicleta en Lima, con datos ficticios"
-              >
-                <source src="video/prosecnur-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-                <source src="video/prosecnur.mp4" type="video/mp4" />
-              </video>
-            </div>
         <dl class="etapas">
           <div>
             <dt>Muestra</dt>
@@ -108,12 +102,7 @@
             <dd>Gráficos reproducibles, reportes y presentación de los hallazgos.</dd>
           </div>
         </dl>
-      </section>
-      <section class="banda arena" id="experiencia">
-        <div class="txt">
-          <h2>Otros estudios en los que participé</h2>
-          <a class="boton borde" href="cv.html">Ver mi trayectoria</a>
-        </div>
+        <h3 class="tambien">Otros estudios en los que participé</h3>
         <ul class="estudios">
           <li>
             <span>2026</span>
@@ -132,7 +121,77 @@
           </li>
         </ul>
       </section>
+      <section class="banda pro ancha" id="prosecnur">
+        <h2 class="grupo">Aplicaciones</h2>
+        <div class="txt">
+          <h3 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
+          <p>
+            Aplicación de escritorio para planificar, supervisar y analizar estudios por encuesta, desde el cálculo de la
+            muestra hasta el reporte de resultados. La desarrollé en Pulso PUCP.
+          </p>
+          <a class="boton" href="proyectos.html#prosecnur">Conocer Prosecnur</a>
+        </div>
+        <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Uso de Prosecnur: estudio sobre el uso de la bicicleta en Lima, con datos ficticios"
+              >
+                <source src="video/prosecnur-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/prosecnur.mp4" type="video/mp4" />
+              </video>
+            </div>
+      </section>
+      <div class="mitades">
+        <section class="banda art" id="arttracker">
+          <div class="txt">
+            <h3 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
+            <p>
+              Aplicación para la gestión de proyectos en equipo. Registra actividades, responsables y entregables, y
+              actualiza el cronograma a partir de las notas de seguimiento.
+            </p>
+            <a class="boton" href="proyectos.html#arttracker">Conocer ArtTracker</a>
+          </div>
+          <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Uso de ArtTracker: una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad, con datos ficticios"
+              >
+                <source src="video/arttracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/arttracker.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </section>
+        <section class="banda flow" id="flowtracker">
+          <div class="txt">
+            <h3 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h3>
+            <p>
+              Aplicación para la administración de finanzas personales. Registra cuentas, tarjetas y préstamos, calcula el
+              dinero disponible y simula el efecto de un gasto.
+            </p>
+            <a class="boton" href="proyectos.html#flowtracker">Conocer FlowTracker</a>
+          </div>
+          <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
+              >
+                <source src="video/flowtracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/flowtracker.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </section>
+      </div>
       <section class="tomo" id="libro">
+        <h2 class="grupo">Libro y simulaciones</h2>
         <div class="volumen">
           <div class="libro">
             <img
@@ -148,10 +207,10 @@
           </div>
         </div>
         <div class="txt">
-          <h2>Enseño estadística con R</h2>
+          <h3>R para el análisis de datos</h3>
           <p>
-            He dictado cursos en la UNMSM, Skill, Métrica 23 y Lab Datos Perú. También escribí "R para el análisis de
-            datos", un libro en español para quienes empiezan sin formación matemática previa. Se lee completo en línea.
+            Libro de estadística en español para quienes empiezan sin formación matemática previa. Se lee completo en
+            línea. También he dictado cursos de R y estadística en la UNMSM, Skill, Métrica 23 y Lab Datos Perú.
           </p>
           <div class="botones">
             <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a
@@ -199,7 +258,7 @@
           </video>
         </div>
         <div class="txt">
-          <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
+          <h3 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h3>
           <p>
             Simulaciones que acompañan al libro. Al cambiar el tamaño de la muestra, la varianza o la correlación, se
             actualizan la distribución y el intervalo. No requiere saber R.
@@ -207,55 +266,10 @@
           <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
         </div>
       </section>
-      <div class="mitades">
-        <section class="banda art" id="arttracker">
-          <div class="txt">
-            <h2 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h2>
-            <p>
-              Aplicación para la gestión de proyectos en equipo. Registra actividades, responsables y entregables, y
-              actualiza el cronograma a partir de las notas de seguimiento.
-            </p>
-            <a class="boton" href="proyectos.html#arttracker">Conocer ArtTracker</a>
-          </div>
-          <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Uso de ArtTracker: una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad, con datos ficticios"
-              >
-                <source src="video/arttracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-                <source src="video/arttracker.mp4" type="video/mp4" />
-              </video>
-            </div>
-        </section>
-        <section class="banda flow" id="flowtracker">
-          <div class="txt">
-            <h2 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h2>
-            <p>
-              Aplicación para la administración de finanzas personales. Registra cuentas, tarjetas y préstamos, calcula el
-              dinero disponible y simula el efecto de un gasto.
-            </p>
-            <a class="boton" href="proyectos.html#flowtracker">Conocer FlowTracker</a>
-          </div>
-          <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
-              >
-                <source src="video/flowtracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-                <source src="video/flowtracker.mp4" type="video/mp4" />
-              </video>
-            </div>
-        </section>
-      </div>
       <section class="banda inc" id="incorer">
+        <h2 class="grupo">Paquete de R</h2>
         <div class="txt">
-          <h2 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h2>
+          <h3 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h3>
           <p>
             Paquete de R y página de consulta del Índice de Competitividad Regional. Presenta los resultados por región,
             pilar e indicador, y permite comparar regiones y simular cambios en su puntaje.
