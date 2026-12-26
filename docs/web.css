@@ -2759,6 +2759,9 @@ pre .ot {
     -webkit-hyphens: manual;
     hyphens: manual;
   }
+  .correo {
+    font-size: min(1.25rem, 5.2vw);
+  }
   h1 {
     font-size: min(2.25rem, 11vw);
   }
