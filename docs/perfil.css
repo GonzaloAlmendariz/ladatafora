@@ -102,6 +102,23 @@
 .credito {
   font-size: 0.875rem;
 }
+@media (max-width: 1200px) {
+  .pf-premio {
+    grid-template-columns: 1fr;
+  }
+  .pf-premio > img {
+    order: -1;
+    height: auto;
+  }
+}
+.pf-premio blockquote {
+  margin: 0;
+  padding-top: 1.375rem;
+  border-top: 1px solid #2b142050;
+}
+.pf-premio blockquote p {
+  margin: 0;
+}
 .pf-premio + .b {
   padding-top: var(--hueco);
 }
@@ -356,6 +373,7 @@
   .botones,
   .pf-premio > img,
   .pf-premio .boton,
+  .pf-premio blockquote,
   .credito,
   .pf-fotos,
   .obras .indice a > img,
