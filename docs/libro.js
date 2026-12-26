@@ -20,7 +20,7 @@ const cine = document.querySelector("[data-cine]"),
   video = cine.querySelector("video"),
   panel = cine.querySelector("[role=tabpanel]"),
   botones = [...cine.querySelectorAll("[role=tab]")],
-  telefono = matchMedia("(max-width: 760px)");
+  telefono = matchMedia("(max-width: 47.5em)");
 let actual = 0,
   visible = false;
 

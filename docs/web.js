@@ -5,7 +5,7 @@ const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 // Videos: arrancan solos al verse y se repiten
 const videos = $$("[data-pelicula] video");
 // Al girar el teléfono o cambiar el ancho, cada video toma la versión que corresponde
-matchMedia("(max-width: 760px)").addEventListener("change", () =>
+matchMedia("(max-width: 47.5em)").addEventListener("change", () =>
   videos.forEach((v) => {
     if (!v.querySelector("source")) return;
     v.load();

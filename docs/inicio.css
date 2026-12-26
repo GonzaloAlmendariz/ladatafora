@@ -221,12 +221,12 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .conceptos ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   /* En el teléfono se recorren de lado */
   .conceptos ul {
     grid-template-columns: repeat(4, 82%);
@@ -425,7 +425,7 @@ main:has(> .aviso) + footer {
   border-top: 1px solid #ffffff2e;
 }
 
-@media (max-width: 1450px) {
+@media (max-width: 90.625em) {
   .franja a {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -439,7 +439,7 @@ main:has(> .aviso) + footer {
   }
 }
 /* La muestra interactiva necesita unos 750 px de ancho. Con menos se ve el video */
-@media (max-width: 1270px) {
+@media (max-width: 79.375em) {
   .banda .muestra {
     display: none;
   }
@@ -447,7 +447,7 @@ main:has(> .aviso) + footer {
     display: block;
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .franja {
     grid-template-columns: 2fr 1fr;
     row-gap: 0;
@@ -471,7 +471,7 @@ main:has(> .aviso) + footer {
     padding-inline: var(--m);
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   /* En una columna la figura va entre el título y la lista de etapas */
   .arena .txt {
     display: contents;
@@ -506,7 +506,7 @@ main:has(> .aviso) + footer {
     margin: 0;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .encuesta {
     min-height: 30rem;
   }
@@ -611,7 +611,7 @@ main:has(> .aviso) + footer {
     grid-template-columns: 4.25rem minmax(0, 1fr);
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   /* El video empieza debajo del encabezado de la simulación, que salía cortado */
   .dat .pelicula {
     aspect-ratio: 1080 / 1976;
@@ -623,7 +623,7 @@ main:has(> .aviso) + footer {
   }
 }
 /* Teléfono apaisado: el nombre y la foto van lado a lado */
-@media (min-width: 600px) and (max-width: 1000px) and (max-height: 500px) {
+@media (min-width: 37.5em) and (max-width: 62.5em) and (max-height: 31.25em) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     min-height: calc(100svh - 4rem);
@@ -653,7 +653,7 @@ main:has(> .aviso) + footer {
     padding: 0.375rem 0.75rem;
   }
 }
-@media (min-width: 761px) {
+@media (min-width: 47.5625em) {
   /* El video termina donde termina la simulación, sin la franja blanca de abajo */
   .dat .pelicula {
     aspect-ratio: 1920 / 1116;
@@ -665,7 +665,7 @@ main:has(> .aviso) + footer {
   }
 }
 /* Portátiles de poca altura: los seis proyectos se ven completos al abrir la página */
-@media (min-width: 1001px) and (max-height: 920px) {
+@media (min-width: 62.5625em) and (max-height: 57.5em) {
   .hero .txt {
     padding-block: 1rem;
   }

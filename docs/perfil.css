@@ -102,7 +102,7 @@
 .credito {
   font-size: 0.875rem;
 }
-@media (max-width: 1200px) {
+@media (max-width: 75em) {
   .pf-premio {
     grid-template-columns: 1fr;
   }
@@ -189,12 +189,12 @@
   align-self: end;
   margin-top: 1rem;
 }
-@media (max-width: 1150px) {
+@media (max-width: 71.875em) {
   .obras .indice:not(.grupos) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .obras .indice:not(.grupos) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -264,7 +264,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .anio li {
     grid-template-columns: 1fr;
   }
@@ -304,7 +304,7 @@
     padding-block: 0.625rem;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .pf-hero,
   .pf-fotos,
   .cursos,
@@ -380,7 +380,7 @@
 }
 
 /* Impresión: el perfil como hoja de vida, sin fotos de clases ni capturas */
-@media (min-width: 761px) and (max-width: 1000px) {
+@media (min-width: 47.5625em) and (max-width: 62.5em) {
   .pf-metodos .enlace-ej {
     margin-left: 11.25rem;
   }
