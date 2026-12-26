@@ -185,18 +185,17 @@ remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmenda
             </p>
             <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a>
           </div>
-          <div class="pelicula" data-pelicula style="view-transition-name: escena-incorer">
+          <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
             <video
-              src="video/incorer.mp4"
-              poster="video/incorer.webp"
-              width="1920"
-              height="1200"
               muted
               loop
               playsinline
               preload="none"
               aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
-            ></video>
+            >
+              <source src="video/incorer-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+              <source src="video/incorer.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </section>

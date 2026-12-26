@@ -5,6 +5,15 @@ const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 
 // Videos: arrancan solos al verse y se repiten
 const videos = $$("[data-pelicula] video");
+// Al girar el teléfono o cambiar el ancho, cada video toma la versión que corresponde
+matchMedia("(max-width: 760px)").addEventListener("change", () =>
+  videos.forEach((v) => {
+    if (!v.querySelector("source")) return;
+    v.load();
+    alVerse.unobserve(v);
+    alVerse.observe(v);
+  }),
+);
 const alVerse = new IntersectionObserver(
   (vistos) =>
     vistos.forEach(({ target: v, isIntersecting }) => {
@@ -84,7 +93,7 @@ $$("[data-recorrido-m]").forEach((r) => {
     const b = botones[i];
     marcar(botones, i);
     botones.forEach((x) => x.classList.toggle("corre", x === b && seguir));
-    b.parentElement.scrollTo({ left: b.offsetLeft - 20, behavior: "smooth" });
+    b.parentElement.scrollTo({ left: b.offsetLeft - b.parentElement.offsetLeft - 20, behavior: "smooth" });
     panel.setAttribute("aria-labelledby", b.id);
     desc.textContent = b.dataset.d;
     mesa.innerHTML = `<div class="escena-carga" aria-hidden="true" style="color:${b.style.getPropertyValue("--t")}"><svg viewBox="0 0 320 200">${ESCENAS_CARGA[b.dataset.c][b.dataset.e].svg()}</svg></div>`;
