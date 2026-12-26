@@ -134,11 +134,11 @@
                   width="1920"
                   height="1200"
                   muted
+                  loop
                   playsinline
                   preload="none"
-                  aria-label="Uso de Prosecnur con datos ficticios"
-                ></video
-                ><button type="button"></button>
+                  aria-label="Uso de Prosecnur: rutas de campo en el mapa de Lima y recorrido de los formularios de una manzana y de una jornada según su GPS, con datos ficticios"
+                ></video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-pro-rutas" aria-labelledby="t-pro-rutas" hidden>
@@ -382,11 +382,11 @@
                   width="1920"
                   height="1200"
                   muted
+                  loop
                   playsinline
                   preload="none"
-                  aria-label="Uso de ArtTracker con datos ficticios"
-                ></video
-                ><button type="button"></button>
+                  aria-label="Uso de ArtTracker: una nota que cambia fechas, asigna personas y termina actividades del plan mientras se escribe, con datos ficticios"
+                ></video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-art-proyectos" aria-labelledby="t-art-proyectos" hidden>
@@ -538,11 +538,11 @@
                   width="1920"
                   height="1200"
                   muted
+                  loop
                   playsinline
                   preload="none"
-                  aria-label="Uso de FlowTracker con datos ficticios"
-                ></video
-                ><button type="button"></button>
+                  aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
+                ></video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-flow-inicio" aria-labelledby="t-flow-inicio" hidden>
@@ -699,6 +699,15 @@
               ><button
                 type="button"
                 role="tab"
+                id="t-inc-matriz"
+                aria-controls="p-inc-matriz"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Matriz</button
+              ><button
+                type="button"
+                role="tab"
                 id="t-inc-relacion"
                 aria-controls="p-inc-relacion"
                 aria-selected="false"
@@ -724,11 +733,11 @@
                   width="1920"
                   height="1200"
                   muted
+                  loop
                   playsinline
                   preload="none"
-                  aria-label="Uso de IncoreR Web: mapa de regiones, perfil de Cusco, comparación, relación entre indicadores y simulador"
-                ></video
-                ><button type="button"></button>
+                  aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
+                ></video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-inicio" aria-labelledby="t-inc-inicio" hidden>
@@ -745,7 +754,7 @@
                 width="1920"
                 height="1200"
                 src="img/inc-panorama.webp"
-                alt="Mapa de anemia infantil por región, con los puestos y el detalle de Puno"
+                alt="Mapa del puntaje general por región, con los puestos y el detalle de Moquegua"
                 loading="lazy"
               />
             </figure>
@@ -763,7 +772,16 @@
                 width="1920"
                 height="1200"
                 src="img/inc-comparacion.webp"
-                alt="Puntajes por pilar y evolución de Cusco, Puno y Arequipa"
+                alt="Puntajes por pilar y evolución de Moquegua, Lima y Arequipa"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-matriz" aria-labelledby="t-inc-matriz" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-matriz.webp"
+                alt="Puntaje de las 25 regiones en los 42 indicadores"
                 loading="lazy"
               />
             </figure>
@@ -781,7 +799,7 @@
                 width="1920"
                 height="1200"
                 src="img/inc-simulador.webp"
-                alt="Puntaje de Puno con otros valores de anemia y vacunación"
+                alt="Puntaje de Moquegua con otros valores en sus indicadores"
                 loading="lazy"
               />
             </figure>
@@ -807,6 +825,10 @@
             <p>Hasta cinco regiones por pilar, por edición y por indicador.</p>
           </div>
           <div>
+            <h3>Matriz</h3>
+            <p>Las 25 regiones y los 42 indicadores en una sola vista, con orden por columna.</p>
+          </div>
+          <div>
             <h3>Relación</h3>
             <p>Dispersión de dos indicadores y su correlación entre regiones.</p>
           </div>
@@ -817,10 +839,6 @@
           <div>
             <h3>Datos</h3>
             <p>Tabla ordenable con descarga en CSV.</p>
-          </div>
-          <div>
-            <h3>Acerca de</h3>
-            <p>Cálculo del índice, regiones, fuentes y condiciones de uso.</p>
           </div>
         </div>
         <img
@@ -839,7 +857,7 @@
             Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
             se actualizan la distribución y el intervalo. No requiere saber R.
           </p>
-          <a class="boton" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/">Abrir la aplicación</a>
+          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir la Datáfora</a>
         </div>
         <img
           width="748"
