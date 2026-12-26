@@ -334,6 +334,7 @@
                   <source src="video/arttracker.mp4" type="video/mp4" />
                 </video>
               </div>
+              <figcaption>Una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-art-proyectos" aria-labelledby="t-art-proyectos" hidden>
               <img
@@ -343,6 +344,7 @@
                 alt="Lista de proyectos con etapa, avance, cronograma y próximas entregas"
                 loading="lazy"
               />
+              <figcaption>Etapa, avance y próximas entregas de cada proyecto, con el motivo por el que alguno necesita atención.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-art-hoy" aria-labelledby="t-art-hoy" hidden>
               <img
@@ -352,6 +354,7 @@
                 alt="Actividades atrasadas, de hoy y de los próximos días"
                 loading="lazy"
               />
+              <figcaption>Actividades atrasadas, del día y en espera de otra persona.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-art-calendario" aria-labelledby="t-art-calendario" hidden>
               <img
@@ -361,6 +364,7 @@
                 alt="Calendario de diciembre con eventos, actividades y responsables"
                 loading="lazy"
               />
+              <figcaption>Eventos, actividades y responsables de cada día del mes.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-art-carga" aria-labelledby="t-art-carga" hidden>
               <img
@@ -370,6 +374,7 @@
                 alt="Actividades de la semana por cada persona del equipo"
                 loading="lazy"
               />
+              <figcaption>Actividades de la semana por persona, con aviso de sobrecarga.</figcaption>
             </figure>
             <p class="pie">Caso ficticio de un equipo de estudios ambientales</p>
           </div>
@@ -377,12 +382,12 @@
       </section>
       <section class="b detalle d-art" aria-label="Funciones de ArtTracker">
         <ul tabindex="0">
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/art-cartera.webp" width="960" height="600" alt="Dos proyectos que necesitan atención, con su avance en el tiempo" loading="lazy" />
             <h3>Proyectos por atención</h3>
             <p>Etapa y avance de cada proyecto, con el motivo por el que necesita atención.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/art-prioridades.webp" width="960" height="600" alt="Lista de actividades atrasadas y de hoy" loading="lazy" />
             <h3>Prioridades del día</h3>
             <p>Actividades atrasadas, del día y en espera de otra persona.</p>
@@ -397,7 +402,7 @@
             <h3>Cronograma</h3>
             <p>Actividades, responsables y fechas de término, con los cambios respecto del plan.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/art-carga.webp" width="960" height="600" alt="Actividades de una persona de lunes a viernes" loading="lazy" />
             <h3>Carga del equipo</h3>
             <p>Actividades de la semana por persona, con aviso de sobrecarga.</p>
@@ -506,6 +511,7 @@
                   <source src="video/flowtracker.mp4" type="video/mp4" />
                 </video>
               </div>
+              <figcaption>Simulación de una compra con tarjeta, con otra fecha y otro número de cuotas, y análisis del mes.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-flow-inicio" aria-labelledby="t-flow-inicio" hidden>
               <img
@@ -515,6 +521,7 @@
                 alt="Dinero disponible, capacidad de pago y pendientes del mes"
                 loading="lazy"
               />
+              <figcaption>Saldo de las cuentas menos los pagos pendientes del periodo, con las próximas obligaciones.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-flow-analisis" aria-labelledby="t-flow-analisis" hidden>
               <img
@@ -524,6 +531,7 @@
                 alt="Proyección de gasto al cierre y paso de los ingresos al ahorro"
                 loading="lazy"
               />
+              <figcaption>Gasto estimado al final del mes, comparado con el promedio de tres meses.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-flow-plan" aria-labelledby="t-flow-plan" hidden>
               <img
@@ -533,6 +541,7 @@
                 alt="Presupuesto por categoría y gastos fijos del mes"
                 loading="lazy"
               />
+              <figcaption>Límites de gasto por categoría, con los gastos fijos por separado.</figcaption>
             </figure>
             <p class="pie">Caso ficticio de una fisioterapeuta</p>
           </div>
@@ -540,7 +549,7 @@
       </section>
       <section class="b detalle d-flow" aria-label="Funciones de FlowTracker">
         <ul tabindex="0">
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/flow-disponible.webp" width="960" height="600" alt="Dinero disponible hoy, 10,889.70 soles" loading="lazy" />
             <h3>Disponible</h3>
             <p>Saldo de las cuentas menos los pagos pendientes del periodo.</p>
@@ -560,12 +569,12 @@
             <h3>Tarjetas y préstamos</h3>
             <p>Deuda total, cuotas y fechas de cierre y de pago.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/flow-presupuesto.webp" width="960" height="600" alt="Gasto y saldo de cuatro categorías" loading="lazy" />
             <h3>Presupuesto</h3>
             <p>Límites por categoría, con los gastos fijos por separado.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/flow-proyeccion.webp" width="960" height="600" alt="Línea del gasto del mes con su proyección y el promedio" loading="lazy" />
             <h3>Proyección de cierre</h3>
             <p>Gasto estimado al final del mes, comparado con el promedio de tres meses.</p>
@@ -757,6 +766,7 @@
                   <source src="video/incorer.mp4" type="video/mp4" />
                 </video>
               </div>
+              <figcaption>Consulta de una región, comparación con otras y simulación de su puntaje.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-inicio" aria-labelledby="t-inc-inicio" hidden>
               <img
@@ -766,6 +776,7 @@
                 alt="Pantalla de inicio con el mapa del Perú, el buscador y el resumen de Moquegua"
                 loading="lazy"
               />
+              <figcaption>Mapa del índice, buscador de regiones e indicadores y resumen de una región.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-panorama" aria-labelledby="t-inc-panorama" hidden>
               <img
@@ -775,6 +786,7 @@
                 alt="Mapa del puntaje general por región, con los puestos y el detalle de Moquegua"
                 loading="lazy"
               />
+              <figcaption>Mapa y puestos del índice, de cada pilar y de sus 42 indicadores.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-region" aria-labelledby="t-inc-region" hidden>
               <img
@@ -784,6 +796,7 @@
                 alt="Perfil de Cusco con sus seis pilares, sus indicadores y su evolución"
                 loading="lazy"
               />
+              <figcaption>Pilares, indicadores, puestos por edición y un resumen escrito que se copia.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-comparacion" aria-labelledby="t-inc-comparacion" hidden>
               <img
@@ -793,6 +806,7 @@
                 alt="Puntajes por pilar y evolución de Moquegua, Lima y Arequipa"
                 loading="lazy"
               />
+              <figcaption>Hasta cinco regiones por pilar, por edición y por indicador.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-matriz" aria-labelledby="t-inc-matriz" hidden>
               <img
@@ -802,6 +816,7 @@
                 alt="Puntaje de las 25 regiones en los 42 indicadores"
                 loading="lazy"
               />
+              <figcaption>Las 25 regiones y los 42 indicadores en una sola vista.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-relacion" aria-labelledby="t-inc-relacion" hidden>
               <img
@@ -811,6 +826,7 @@
                 alt="Dispersión de las regiones según uso de internet y formalidad laboral"
                 loading="lazy"
               />
+              <figcaption>Dispersión de dos indicadores y su correlación entre regiones.</figcaption>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-simulador" aria-labelledby="t-inc-simulador" hidden>
               <img
@@ -820,41 +836,57 @@
                 alt="Puntaje de Cusco con un indicador modificado"
                 loading="lazy"
               />
+              <figcaption>Puntaje y puesto de una región con otros valores en sus indicadores.</figcaption>
             </figure>
           </div>
         </div>
       </section>
       <section class="b detalle d-inc" aria-label="Funciones de IncoreR Web">
         <ul tabindex="0">
-          <li>
+          <li class="en-pestana">
             <div data-pelicula><video width="1600" height="1000" src="video/inc-panorama.mp4" poster="img/detalle/inc-panorama.webp" muted loop playsinline preload="none" aria-label="Mapa del Perú y puestos de las regiones"></video></div>
             <h3>Panorama</h3>
             <p>Mapa y puestos del índice, de cada pilar y de sus 42 indicadores.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/inc-region.webp" width="960" height="600" alt="Pilares de Cusco con su puntaje y su puesto" loading="lazy" />
             <h3>Región</h3>
             <p>Pilares, indicadores, puestos por edición y un resumen escrito que se copia.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <div data-pelicula><video width="1600" height="1000" src="video/inc-comparacion.mp4" poster="img/detalle/inc-comparacion.webp" muted loop playsinline preload="none" aria-label="Evolución de Moquegua, Lima y Arequipa"></video></div>
             <h3>Comparación</h3>
             <p>Hasta cinco regiones por pilar, por edición y por indicador.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/inc-matriz.webp" width="960" height="600" alt="Matriz de puntajes por región e indicador" loading="lazy" />
             <h3>Matriz</h3>
             <p>Las 25 regiones y los 42 indicadores en una sola vista.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <img src="img/detalle/inc-relacion.webp" width="960" height="600" alt="Dispersión de las regiones según uso de internet y formalidad laboral" loading="lazy" />
             <h3>Relación</h3>
             <p>Dispersión de dos indicadores y su correlación entre regiones.</p>
           </li>
-          <li>
+          <li class="en-pestana">
             <div data-pelicula><video width="1600" height="1000" src="video/inc-simulador.mp4" poster="img/detalle/inc-simulador.webp" muted loop playsinline preload="none" aria-label="Resultado de Moquegua con un indicador modificado"></video></div>
             <h3>Simulador</h3>
             <p>Puntaje y puesto de una región con otros valores en sus indicadores.</p>
+          </li>
+          <li>
+            <img src="img/detalle/inc-cambio.webp" width="960" height="600" alt="Aporte de cada pilar al cambio del puntaje de Moquegua desde 2016" loading="lazy" />
+            <h3>Cambio entre ediciones</h3>
+            <p>Puntos que aportó cada pilar al cambio del puntaje general de una región.</p>
+          </li>
+          <li>
+            <img src="img/detalle/inc-similares.webp" width="960" height="600" alt="Regiones con puntajes similares a los de Moquegua" loading="lazy" />
+            <h3>Regiones similares</h3>
+            <p>Regiones con los puntajes más cercanos en los seis pilares.</p>
+          </li>
+          <li>
+            <img src="img/detalle/inc-codigo.webp" width="960" height="600" alt="Código de R para obtener la ficha y el informe de Moquegua" loading="lazy" />
+            <h3>Código de R</h3>
+            <p>Instrucciones para obtener el mismo resultado con el paquete.</p>
           </li>
         </ul>
         <div class="movil v-incorer" data-pelicula>
