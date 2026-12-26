@@ -236,6 +236,56 @@ main {
   overflow: visible;
   font-family: var(--sans);
 }
+/* Cada gráfico se dibuja una vez, al llegar a la pantalla. libro.js numera sus marcas */
+@media screen {
+  .casos.anima svg [style] {
+    transform-box: fill-box;
+    animation: 0.7s var(--sale) calc(var(--i) * 70ms + 150ms) backwards;
+    animation-play-state: paused;
+  }
+  .casos.anima .visto svg [style] {
+    animation-play-state: running;
+  }
+  .casos.anima svg .sube {
+    transform-origin: 50% 100%;
+    animation-name: marca-sube;
+  }
+  .casos.anima svg .crece {
+    transform-origin: 0 50%;
+    animation-name: marca-crece;
+  }
+  .casos.anima svg .abre {
+    transform-origin: 50% 50%;
+    animation-name: marca-crece;
+  }
+  .casos.anima svg .cae {
+    animation-name: marca-cae;
+  }
+  .casos.anima svg .surge {
+    animation-name: marca-surge;
+  }
+}
+@keyframes marca-sube {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes marca-crece {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes marca-cae {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes marca-surge {
+  from {
+    opacity: 0;
+  }
+}
 .estudio .fuente {
   margin-top: 1.25rem;
   font-size: 0.875rem;

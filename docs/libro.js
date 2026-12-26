@@ -68,3 +68,35 @@ new IntersectionObserver(
 // Si el navegador bloquea el arranque, se reintenta con el primer gesto
 addEventListener("pointerdown", reproducir, { once: true });
 elegir(0);
+
+// Gráficos del estudio de Flor: qué marcas se mueven en cada capítulo y de qué manera
+const casos = document.querySelector(".casos"),
+  marcas = [
+    [],
+    [["rect", "surge"], ["rect + text", "surge"]],
+    [["rect", "sube"], ["rect + text", "surge"]],
+    [["rect", "crece"], ["rect + text", "surge"]],
+    [["circle", "cae"]],
+    [["line:first-child", "abre"], ["circle", "surge"]],
+    [["rect:nth-of-type(even)", "crece"], ["rect:nth-of-type(even) + text", "surge"]],
+    [["line[stroke-width='4']", "abre"], ["circle", "surge"]],
+  ],
+  alLlegar = new IntersectionObserver(
+    (vistos) =>
+      vistos.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add("visto");
+        alLlegar.unobserve(target);
+      }),
+    { threshold: 0.4 },
+  );
+[...casos.children].forEach((li, k) => {
+  marcas[k].forEach(([cual, como]) =>
+    li.querySelectorAll(`svg ${cual}`).forEach((e, i) => {
+      e.classList.add(como);
+      e.style.setProperty("--i", i);
+    }),
+  );
+  alLlegar.observe(li);
+});
+casos.classList.add("anima");
