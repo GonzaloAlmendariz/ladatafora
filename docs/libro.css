@@ -108,6 +108,42 @@
   background: none;
 }
 
+/* Páginas del libro: una franja que avanza sola */
+.paginas {
+  --hoja: clamp(13rem, 19vw, 26rem);
+  --paso: 1.25rem;
+  padding: 0 0 clamp(3rem, 6vw, 6rem);
+  overflow: clip;
+}
+.paginas .sec {
+  padding-inline: var(--m);
+}
+.banda {
+  display: flex;
+  width: max-content;
+  padding-block: 0.5rem 2rem;
+  animation: avanza 80s linear infinite;
+}
+.banda > div {
+  display: flex;
+  gap: var(--paso);
+  padding-right: var(--paso);
+}
+.banda img {
+  width: var(--hoja);
+  height: auto;
+  border-radius: 0.25rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #2b142014,
+    0 0.75rem 1.75rem #2b142024;
+}
+@keyframes avanza {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Flor y sus casos */
 .flor {
   display: grid;
