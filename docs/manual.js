@@ -265,6 +265,20 @@ import { ampliar } from "./ampliar.js";
   });
 })();
 
+// Las tablas de más de 40 filas van en dos columnas cuando el ancho lo permite
+document.querySelectorAll(".doc .tabla > table").forEach((tabla) => {
+  const filas = [...tabla.tBodies[0].rows];
+  if (filas.length < 40 || !matchMedia("(min-width: 1440px)").matches) return;
+  const caja = tabla.parentElement;
+  const segunda = caja.cloneNode(true);
+  segunda.querySelector("caption").textContent += ", continuación";
+  segunda.querySelector("tbody").replaceChildren(...filas.slice(Math.ceil(filas.length / 2)));
+  const doble = document.createElement("div");
+  doble.className = "tabla-doble";
+  caja.before(doble);
+  doble.append(caja, segunda);
+});
+
 // Ampliación de los gráficos y capturas
 ampliar(".doc figure img, .doc .captura img", ".galeria");
 

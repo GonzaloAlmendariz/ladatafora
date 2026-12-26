@@ -562,6 +562,16 @@
   }
 }
 
+/* Tablas largas en dos columnas */
+@media (min-width: 1440px) {
+  .doc .tabla-doble {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
 /* Impresión: solo el contenido, con el código sobre fondo claro */
 @page {
   margin: 1.8cm 1.6cm;
@@ -646,10 +656,10 @@
     align-items: start;
   }
 }
-.doc .indice-f a {
+.doc td:first-child > a:has(> code) {
   text-decoration: none;
 }
-.doc .indice-f a:hover code {
+.doc td:first-child > a:hover code {
   background: var(--tinta);
   color: #fff;
 }
