@@ -44,6 +44,7 @@
       a.classList.toggle("abierto", a === abierta && a !== activo);
       if (li.classList.contains("sub-2")) li.hidden = s !== abierta;
     });
+    if (lista.hidden) return;
     // El índice se desplaza por su cuenta para que la sección actual quede a la vista
     const r = activo.getBoundingClientRect();
     const c = indice.getBoundingClientRect();
@@ -259,6 +260,88 @@
     a.href = `#${celda.id}`;
     nombre.before(a);
     a.append(nombre);
+  });
+})();
+
+// Buscador: secciones que contienen el texto, sin distinguir tildes ni mayúsculas
+(() => {
+  const indice = document.querySelector(".doc-toc");
+  const lista = indice.querySelector("ul");
+  const simple = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const bloques = [];
+  let titulo = null;
+  document.querySelectorAll(".doc :is(h2, h3, h4, h5, p, li, td, pre, figcaption, caption)").forEach((e) => {
+    if (e.closest(".galeria, .diagrama-nota")) return;
+    if (/^H[2-4]$/.test(e.tagName)) titulo = e;
+    if (!titulo || (e.tagName === "LI" && e.querySelector("p"))) return;
+    const texto = e.textContent.replace(/\s+/g, " ").trim();
+    // Con la misma longitud, la posición hallada en el texto simple vale para el original
+    const llano = [...texto].map((l) => simple(l)[0] ?? " ").join("");
+    if (texto) bloques.push({ e, titulo, texto, llano });
+  });
+
+  const caja = document.createElement("div");
+  caja.className = "buscador";
+  caja.innerHTML = '<label for="buscar">Buscar en el manual</label><input id="buscar" type="search" autocomplete="off" spellcheck="false" /><p role="status"></p><ol></ol>';
+  lista.before(caja);
+  const [campo, estado, salida] = ["input", "p", "ol"].map((x) => caja.querySelector(x));
+
+  const buscar = () => {
+    const termino = simple(campo.value.trim());
+    const activo = termino.length > 1;
+    lista.hidden = activo;
+    salida.replaceChildren();
+    estado.textContent = "";
+    if (!activo) return;
+    const secciones = new Map();
+    bloques.forEach((b) => {
+      const en = b.llano.indexOf(termino);
+      if (en < 0) return;
+      const previo = secciones.get(b.titulo);
+      if (previo) previo.veces++;
+      else secciones.set(b.titulo, { ...b, en, veces: 1 });
+    });
+    // Primero las secciones que llevan el término en el título
+    const orden = [...secciones.values()].sort((a, b) => (b.e === b.titulo) - (a.e === a.titulo));
+    estado.textContent = orden.length ? `${orden.length} ${orden.length === 1 ? "sección" : "secciones"}` : "Sin resultados";
+    orden.forEach(({ e, titulo: t, texto, en }) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + encodeURIComponent(t.parentElement.id);
+      const nombre = document.createElement("b");
+      nombre.textContent = t.textContent.trim();
+      a.append(nombre);
+      if (e !== t) {
+        // El fragmento empieza y termina en palabras completas
+        const inicio = en < 32 ? 0 : Math.min(en, texto.indexOf(" ", en - 32) + 1);
+        const fin = en + termino.length;
+        const corte = fin + 48 >= texto.length ? texto.length : Math.max(fin, texto.lastIndexOf(" ", fin + 48));
+        const marca = document.createElement("mark");
+        marca.textContent = texto.slice(en, fin);
+        const frase = document.createElement("span");
+        frase.append(inicio ? "… " : "", texto.slice(inicio, en), marca, texto.slice(fin, corte), corte < texto.length ? " …" : "");
+        a.append(frase);
+      }
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        history.pushState(null, "", a.href);
+        if (!matchMedia("(min-width: 1200px)").matches) indice.open = false;
+        const destino = e.closest("tr, pre") ?? e;
+        destino.scrollIntoView({ block: e === t ? "start" : "center" });
+        destino.classList.remove("hallado");
+        requestAnimationFrame(() => destino.classList.add("hallado"));
+      });
+      li.append(a);
+      salida.append(li);
+    });
+  };
+  campo.addEventListener("input", buscar);
+  campo.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") salida.querySelector("a")?.click();
+    if (ev.key === "Escape") {
+      campo.value = "";
+      buscar();
+    }
   });
 })();
 
