@@ -402,16 +402,87 @@ h3.sec {
   --f: #fff;
   --c: var(--magenta);
 }
-.tomo .tapa {
+/* Libro como volumen, en Inicio y en la página Libro */
+.volumen {
+  --ancho: min(27vw, 54svh, 34rem);
+  --grosor: calc(var(--ancho) * 0.1);
   justify-self: center;
+  width: var(--ancho);
+  perspective: calc(var(--ancho) * 4);
 }
-.tomo .tapa img {
-  width: clamp(13.75rem, 26vw, 22.5rem);
-  border-radius: 4px;
-  box-shadow: 0 1.875rem 3.125rem -20px #2b1420b0;
+.libro {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(-24deg + var(--gx, 0) * 9deg)) rotateX(calc(3deg + var(--gy, 0) * -5deg));
+  transition: transform 0.5s var(--sale);
+  animation: gira 1.5s var(--sale) backwards;
 }
-.tomo.alto .tapa img {
-  width: clamp(15rem, 30vw, 26.25rem);
+@keyframes gira {
+  from {
+    transform: rotateY(-78deg) rotateX(3deg);
+  }
+}
+.libro img {
+  width: 100%;
+  border-radius: 2px 3px 3px 2px;
+}
+.libro i {
+  position: absolute;
+}
+.hojas {
+  inset: 0.4% auto 0.4% 100%;
+  width: var(--grosor);
+  background: repeating-linear-gradient(90deg, #f7efe6 0 2px, #dccbbf 2px 3px);
+  transform-origin: 0 50%;
+  transform: translateX(-2px) rotateY(90deg);
+}
+.dorso {
+  inset: 0;
+  border-radius: 3px;
+  background: #4d0b29;
+  box-shadow: 0 2.5rem 4rem 0.5rem #2b1420a0;
+  transform: translateZ(calc(var(--grosor) * -1));
+}
+.tomo .volumen {
+  --ancho: min(27vw, 62svh, 40rem);
+}
+.tomo .txt {
+  position: relative;
+  z-index: 1;
+}
+.muestrario {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.125rem 1rem;
+  margin-top: 1rem;
+}
+.muestrario a {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+  text-decoration: none;
+}
+.muestrario span {
+  background: var(--fondo);
+  overflow: hidden;
+  border-radius: 0.625rem;
+}
+.muestrario img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--sale);
+}
+.muestrario a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.muestrario a:hover img {
+  transform: scale(1.05);
 }
 .tomo .txt {
   display: grid;
@@ -2352,5 +2423,25 @@ pre .ot {
   25%,
   70% {
     opacity: 1;
+  }
+}
+
+/* Libro en Inicio */
+@media (max-width: 760px) {
+  .tomo .volumen {
+    --ancho: min(60vw, 46svh);
+  }
+  .muestrario {
+    display: flex;
+    margin: 0.5rem calc(var(--m) * -1) 0;
+    padding: 0 var(--m) 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: var(--m);
+    scrollbar-width: none;
+  }
+  .muestrario a {
+    flex: 0 0 9.5rem;
+    scroll-snap-align: start;
   }
 }
