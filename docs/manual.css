@@ -581,6 +581,73 @@ main > .doc {
   }
 }
 
+/* Etapas del paquete: cada una lleva a su sección */
+.doc .etapas-g {
+  display: grid;
+  gap: 0.75rem;
+  max-width: none;
+  margin: 1.75rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etapa;
+}
+.doc .etapas-g li {
+  display: grid;
+  margin: 0;
+  counter-increment: etapa;
+}
+.doc .etapas-g a:any-link {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid #b9c4da;
+  border-radius: 0.625rem;
+  background: #eef1f6;
+  color: var(--tinta);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.doc .etapas-g a:hover {
+  border-color: #002457;
+}
+.doc .etapas-g b {
+  font: 600 1.125rem/1.25 var(--serif);
+}
+.doc .etapas-g b::before {
+  content: counter(etapa);
+  display: block;
+  margin-bottom: 0.375rem;
+  color: #002457;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.doc .etapas-g i {
+  display: block;
+  color: #4d5a75;
+  font-size: 0.8125rem;
+  font-style: normal;
+}
+@media (max-width: 620px) {
+  .doc .etapas-g b::before {
+    display: inline;
+    margin-right: 0.625rem;
+    font-size: inherit;
+  }
+}
+@media (min-width: 621px) {
+  .doc .etapas-g {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1201px) {
+  .doc .etapas-g {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* Tablas largas en dos columnas */
 @media (min-width: 1440px) {
   .doc .tabla-doble {
