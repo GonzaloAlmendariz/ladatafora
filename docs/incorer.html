@@ -23,6 +23,7 @@
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="ampliar.css" />
+    <link rel="stylesheet" href="copiar.css" />
     <link rel="stylesheet" href="paquete.css" />
   </head>
   <body>
@@ -216,15 +217,15 @@
       <section class="b uso">
         <div>
           <h2 class="sec">Instalación y uso</h2>
-          <pre tabindex="0"><span class="co"># install.packages("remotes")</span>
-remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmendariz/incorer"</span>)
+          <div><pre tabindex="0"><span class="co"># install.packages("remotes")</span>
+remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAlmendariz/incorer"</span>)
 
 <span class="fu">library</span>(incorer)
 <span class="l l-mapa"><span class="co"># Mapa de anemia infantil</span>
 <span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>, etiquetas = <span class="st">"region"</span>)</span><span class="l l-ficha"><span class="co"># Ficha de una región</span>
 <span class="fu">ficha_region</span>(<span class="st">"Cusco"</span>, 2025)</span><span class="l l-informe"><span class="co"># Informe de una región en Word</span>
 <span class="fu">informe_region</span>(<span class="st">"Cusco"</span>, 2025, <span class="st">"cusco.docx"</span>)</span><span class="l l-sim"><span class="co"># Puno con 35 % de anemia y 70 % de saneamiento</span>
-<span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</span></pre>
+<span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</span></pre></div>
           <p class="nota">
             La base se descarga del sitio del IPE la primera vez que se usa y queda guardada en la computadora.
           </p>

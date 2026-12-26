@@ -266,3 +266,14 @@
     aspect-ratio: 1.15;
   }
 }
+/* En el teléfono, las instrucciones pasan a otra línea y se leen completas */
+@media (max-width: 760px) {
+  .uso pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .uso pre .l {
+    width: auto;
+    min-width: 0;
+  }
+}
