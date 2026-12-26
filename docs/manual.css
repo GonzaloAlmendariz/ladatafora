@@ -253,8 +253,8 @@
     top: 6rem;
     min-width: 0;
   }
-  .doc .cell > :is(.code-copy-outer-scaffold, .cell-output, .cell-output-display) :is(pre, figure, .tabla),
-  .doc .cell > :is(.code-copy-outer-scaffold, .cell-output, .cell-output-display) {
+  .doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display)) > *,
+  .doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display)) > * :is(pre, figure, .tabla) {
     margin-block: 0;
   }
   .doc .cell > .code-copy-outer-scaffold pre,
@@ -265,4 +265,10 @@
   .doc table {
     width: 100%;
   }
+}
+/* Las tablas se muestran completas, sin una segunda barra de desplazamiento */
+.doc .cell-output-display > div[style*="overflow-y"] {
+  height: auto !important;
+  overflow: visible !important;
+  border: 0 !important;
 }
