@@ -520,9 +520,23 @@ main {
   .pantalla video {
     object-position: 50% 100%;
   }
-  /* La lista completa está en la Datáfora, a un toque */
-  .datafora > h3,
+  /* Las simulaciones de cada capítulo se recorren de lado */
   .simulaciones {
-    display: none;
+    columns: auto;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 19rem);
+    gap: 1.5rem;
+    margin-inline: calc(var(--m) * -1);
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .simulaciones > div {
+    padding: 1rem 0 0;
+    border-top: 2px solid var(--tinta);
+    scroll-snap-align: start;
   }
 }
