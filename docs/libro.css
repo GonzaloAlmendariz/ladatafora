@@ -357,7 +357,7 @@ main {
   text-align: left;
   cursor: pointer;
 }
-[data-ejercicio] ol button:hover {
+[data-ejercicio] ol button:not(.bien, .mal):hover {
   border-color: var(--tinta);
   background: #f7f3f5;
 }
@@ -415,6 +415,34 @@ main {
 @media (max-width: 1100px) {
   .ejercicios ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  /* En el teléfono se recorren de lado */
+  .ejercicios ul {
+    grid-template-columns: repeat(3, 88%);
+    margin-inline: calc(-1 * var(--m));
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .ejercicios ul {
+    align-items: start;
+  }
+  [data-ejercicio] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.25rem;
+    scroll-snap-align: start;
+  }
+  [data-ejercicio] h3 {
+    font-size: 1.125rem;
+  }
+  [data-ejercicio] > a {
+    align-self: start;
   }
 }
 
