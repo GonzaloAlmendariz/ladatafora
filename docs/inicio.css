@@ -13,6 +13,26 @@
   min-height: min(38rem, calc(100svh - 14rem));
 }
 
+/* Página de error: 404.html usa esta hoja y la misma lista de proyectos */
+.perdida {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.375rem;
+  min-height: 46svh;
+  padding: clamp(3rem, 7vw, 7rem) var(--m);
+  background: var(--arena);
+  --f: var(--tinta);
+  --c: var(--arena);
+}
+.perdida h1 {
+  font-size: clamp(2.75rem, 6vw, 8rem);
+  line-height: 1;
+}
+.perdida p {
+  font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+}
+
 /* Proyectos por categoría, bajo la portada */
 .franja {
   display: grid;
