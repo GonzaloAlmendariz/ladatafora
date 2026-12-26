@@ -494,3 +494,10 @@ html {
     display: none;
   }
 }
+
+/* En el teléfono angosto, los nombres del índice conservan un tamaño que cabe en su tarjeta */
+@media (max-width: 22.4em) {
+  .indice.grupos b.con-logo {
+    font-size: min(1.25rem, 5.6vw) !important;
+  }
+}
