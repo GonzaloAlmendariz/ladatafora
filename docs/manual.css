@@ -731,12 +731,12 @@ main > .doc {
 
 /* Listas de casos observados */
 .doc .tabla:has(.casos-lista) {
-  margin-top: 1.25rem;
+  margin-top: 1.25rem !important;
 }
 .doc .casos-lista td:first-child {
   white-space: nowrap;
 }
-.doc hr + hr {
+.doc div:empty[style*="border-top"] + div:empty[style*="border-top"] {
   display: none;
 }
 @media screen {
