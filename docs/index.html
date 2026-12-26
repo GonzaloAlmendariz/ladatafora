@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Analista cuantitativo y desarrollador de aplicaciones para la investigación social. Prosecnur, ArtTracker, FlowTracker, IncoreR y el libro R para el análisis de datos."
+      content="Trabajo de Gonzalo Almendariz con encuestas y análisis de datos en R: estudios, aplicaciones, cursos y el libro R para el análisis de datos."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="Gonzalo Almendariz Villanueva" />
     <meta
       property="og:description"
-      content="Analista cuantitativo y desarrollador de aplicaciones para la investigación social. Prosecnur, ArtTracker, FlowTracker, IncoreR y el libro R para el análisis de datos."
+      content="Trabajo de Gonzalo Almendariz con encuestas y análisis de datos en R: estudios, aplicaciones, cursos y el libro R para el análisis de datos."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
@@ -22,6 +22,7 @@
     <link rel="icon" href="icono.png" />
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="inicio.css" />
     <script>
       try {
         if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
@@ -40,16 +41,12 @@
     <main>
       <section class="hero">
         <div class="txt">
-          <h1><span>Gonzalo</span> <span>Almendariz</span> <span>Villanueva</span></h1>
-          <p class="rol">Analista cuantitativo y desarrollador de aplicaciones para la investigación social</p>
+          <h1><span>Hola,</span> <span>soy Gonzalo</span></h1>
           <p>
-            Diseño muestras, coordino estudios por encuesta y programo las herramientas con las que se planifican, se
-            supervisan y se analizan.
+            Estudié Ciencia Política y trabajo con encuestas: calculo la muestra, acompaño el campo y analizo los datos
+            en R. También enseño estadística y programo aplicaciones.
           </p>
-          <div class="botones">
-            <a class="boton" href="proyectos.html">Ver los proyectos</a
-            ><a class="boton borde" href="cv.html">Ver el perfil</a>
-          </div>
+          <p>En la Datáfora comparto ese trabajo.</p>
         </div>
         <figure class="foto">
           <div>
@@ -64,32 +61,24 @@
           <figcaption>Sesión de datos y visualización, Universidad del Pacífico, 2025</figcaption>
         </figure>
       </section>
-      <section class="resumen" aria-label="Resumen del perfil">
-        <a href="cv.html#experiencia"
-          ><small>Cargo actual</small><b>Analista de proyectos</b><span>Pulso PUCP, desde abril de 2026</span></a
-        ><a href="cv.html#reconocimiento"
-          ><small>Reconocimiento</small><b>Mejor aporte anual, 2025</b><span>Pulso PUCP, por el desarrollo de Prosecnur</span></a
-        ><a href="libro.html"
-          ><small>Publicación</small><b>R para el análisis de datos</b><span>Libro de acceso libre, 2025</span></a
-        ><a href="cv.html#docencia"
-          ><small>Docencia</small><b>Cursos de R y estadística</b><span>UNMSM, Skill, Métrica 23 y Lab Datos Perú</span></a
-        >
-      </section>
-      <section class="b">
-        <h2 class="sec">Proyectos</h2>
-        <div class="vitrina">
-          <article class="p pro">
-            <div class="cab-p">
-              <div>
-                <h3 style="view-transition-name: titulo-prosecnur">Prosecnur</h3>
-                <p>
-                  Aplicación de escritorio para planificar, supervisar y analizar estudios por encuesta, desde el cálculo
-                  de la muestra hasta el reporte de resultados.
-                </p>
-              </div>
-              <a class="boton" href="proyectos.html#prosecnur">Ver Prosecnur</a>
-            </div>
-            <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
+      <nav class="franja" aria-label="Contenido de la página">
+          <a class="pro" href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Aplicación para encuestas</span></a>
+          <a class="lib" href="#libro"><img class="logo tapa" width="760" height="1081" src="img/portada.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de estadística de acceso libre</span></a>
+          <a class="dat" href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Simulaciones de estadística</span></a>
+          <a class="art" href="#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" /><b>ArtTracker</b><span>Aplicación para gestionar proyectos</span></a>
+          <a class="flow" href="#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" /><b>FlowTracker</b><span>Aplicación de finanzas personales</span></a>
+          <a class="inc" href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Índice de Competitividad Regional</span></a>
+      </nav>
+      <section class="banda pro ancha" id="prosecnur">
+        <div class="txt">
+          <h2>Trabajo con encuestas</h2>
+          <p>
+            En Pulso PUCP participo en cada etapa de un estudio, desde el cálculo de la muestra hasta la presentación de
+            los resultados. Ahí desarrollé Prosecnur, una aplicación de escritorio que reúne esas etapas.
+          </p>
+          <a class="boton" href="proyectos.html#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Conocer Prosecnur</a>
+        </div>
+        <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
               <video
                 muted
                 loop
@@ -101,97 +90,49 @@
                 <source src="video/prosecnur.mp4" type="video/mp4" />
               </video>
             </div>
-          </article>
-          <article class="p art">
-            <div class="cab-p">
-              <div>
-                <h3 style="view-transition-name: titulo-arttracker">ArtTracker</h3>
-                <p>
-                  Aplicación para la gestión de proyectos en equipo. Registra actividades, responsables y entregables, y
-                  actualiza el cronograma a partir de las notas de seguimiento.
-                </p>
-              </div>
-              <a class="boton" href="proyectos.html#arttracker">Ver ArtTracker</a>
-            </div>
-            <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Uso de ArtTracker: una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad, con datos ficticios"
-              >
-                <source src="video/arttracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-                <source src="video/arttracker.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </article>
-          <article class="p flow">
-            <div class="cab-p">
-              <div>
-                <h3 style="view-transition-name: titulo-flowtracker">FlowTracker</h3>
-                <p>
-                  Aplicación para la administración de finanzas personales. Registra cuentas, tarjetas y préstamos, calcula
-                  el dinero disponible y estima el gasto al cierre del mes.
-                </p>
-              </div>
-              <a class="boton" href="proyectos.html#flowtracker">Ver FlowTracker</a>
-            </div>
-            <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
-              >
-                <source src="video/flowtracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-                <source src="video/flowtracker.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </article>
-          <article class="p inc">
-            <div class="cab-p">
-              <div>
-                <h3 style="view-transition-name: titulo-incorer">IncoreR Web</h3>
-                <p>
-                  Página de consulta del Índice de Competitividad Regional del IPE. Presenta los resultados por región, pilar
-                  e indicador, y permite comparar regiones y simular cambios en su puntaje.
-                </p>
-              </div>
-              <div class="botones">
-                <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a
-                ><a class="boton borde" href="proyectos.html#incorer">Ver IncoreR</a>
-              </div>
-            </div>
-            <div class="muestra">
-              <iframe
-                src="incorer-web.html#/muestra"
-                title="IncoreR Web, mapa interactivo de regiones"
-                loading="lazy"
-              ></iframe>
-            </div>
-            <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
-              >
-                <source src="video/incorer-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
-                <source src="video/incorer.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </article>
-        </div>
-        <p class="nota">
-          Los videos muestran casos ficticios: un estudio sobre el uso de la bicicleta en Prosecnur, un equipo de
-          estudios ambientales en ArtTracker y las cuentas de una fisioterapeuta en FlowTracker. IncoreR Web usa la base
-          abierta del INCORE, del IPE.
-        </p>
+        <dl class="etapas">
+          <div>
+            <dt>Muestra</dt>
+            <dd>Diseño estratificado, sistemático y con probabilidad proporcional al tamaño.</dd>
+          </div>
+          <div>
+            <dt>Campo</dt>
+            <dd>Capacitación y supervisión del equipo encuestador, con control de calidad.</dd>
+          </div>
+          <div>
+            <dt>Procesamiento</dt>
+            <dd>Limpieza, consistencia y análisis de las bases en R.</dd>
+          </div>
+          <div>
+            <dt>Resultados</dt>
+            <dd>Gráficos reproducibles, reportes y presentación de los hallazgos.</dd>
+          </div>
+        </dl>
       </section>
-      <section class="tomo">
+      <section class="banda arena" id="experiencia">
+        <div class="txt">
+          <h2>Otros estudios en los que participé</h2>
+          <a class="boton borde" href="cv.html">Ver mi trayectoria</a>
+        </div>
+        <ul class="estudios">
+          <li>
+            <span>2026</span>
+            <h3>Conversación política digital en las Elecciones Generales</h3>
+            <p>
+              Análisis de discursos de odio y desinformación, y diseño del tablero de la Sala Situacional por la
+              Integridad de la Información Electoral, del PNUD.
+            </p>
+          </li>
+          <li>
+            <span>2024</span>
+            <h3>Voces para el Futuro, consulta regional</h3>
+            <p>
+              Análisis de texto y de sentimiento de más de 1,000 respuestas, para el PNUD y CAF.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="tomo" id="libro">
         <div class="volumen">
           <div class="libro">
             <img
@@ -207,14 +148,14 @@
           </div>
         </div>
         <div class="txt">
-          <h2>R para el análisis de datos</h2>
+          <h2>Enseño estadística con R</h2>
           <p>
-            Libro de estadística aplicada a las ciencias sociales, en español y de acceso libre. Flor, su protagonista,
-            investiga casos de política peruana con código de R.
+            He dictado cursos en la UNMSM, Skill, Métrica 23 y Lab Datos Perú. También escribí "R para el análisis de
+            datos", un libro en español para quienes empiezan sin formación matemática previa. Se lee completo en línea.
           </p>
           <div class="botones">
-            <a class="boton" href="libro.html">Conocer el libro</a
-            ><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer en línea</a>
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a
+            ><a class="boton borde" href="libro.html">Conocer el libro</a>
           </div>
           <nav class="muestrario" aria-label="Capítulos del libro">
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
@@ -244,56 +185,111 @@
           </nav>
         </div>
       </section>
-      <section class="b dos">
-        <div>
-          <h2 class="sec">Experiencia</h2>
-          <ul class="filas">
-            <li>
-              <span class="f">2025 a la fecha</span>
-              <div>
-                <h3>Estudios por encuesta</h3>
-                <p class="org">Pulso PUCP</p>
-                <p>
-                  Diseño muestral, seguimiento de campo y procesamiento de más de ocho estudios para organismos como
-                  ACNUR y GIZ, universidades y entidades públicas.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="f">2026</span>
-              <div>
-                <h3>Sala Situacional por la Integridad de la Información Electoral</h3>
-                <p class="org">PNUD</p>
-                <p>Análisis de la conversación política digital en las Elecciones Generales.</p>
-              </div>
-            </li>
-            <li>
-              <span class="f">2024</span>
-              <div>
-                <h3>Consulta regional Voces para el Futuro</h3>
-                <p class="org">PNUD y CAF</p>
-                <p>
-                  Análisis de más de 1,000 respuestas. Los hallazgos se presentaron en la 79.ª Asamblea General de la
-                  ONU.
-                </p>
-              </div>
-            </li>
-          </ul>
-          <a class="mas" href="cv.html">Ver la trayectoria completa</a>
+      <section class="banda dat" id="datafora">
+        <div class="pelicula v-datafora" data-pelicula>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Uso de la simulación del teorema del límite central"
+          >
+            <source src="video/df-limite-central-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+            <source src="video/df-limite-central.mp4" type="video/mp4" />
+          </video>
         </div>
-        <figure class="foto alta">
-          <div>
-            <img
-              src="img/clase-r.webp"
-              width="1200"
-              height="1200"
-              alt="Gonzalo explica código de R frente a una pizarra"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>Clase de análisis de datos con R</figcaption>
-        </figure>
+        <div class="txt">
+          <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
+          <p>
+            Simulaciones que acompañan al libro. Al cambiar el tamaño de la muestra, la varianza o la correlación, se
+            actualizan la distribución y el intervalo. No requiere saber R.
+          </p>
+          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
+        </div>
       </section>
+      <div class="mitades">
+        <section class="banda art" id="arttracker">
+          <div class="txt">
+            <h2 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h2>
+            <p>
+              Aplicación para la gestión de proyectos en equipo. Registra actividades, responsables y entregables, y
+              actualiza el cronograma a partir de las notas de seguimiento.
+            </p>
+            <a class="boton" href="proyectos.html#arttracker">Conocer ArtTracker</a>
+          </div>
+          <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Uso de ArtTracker: una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad, con datos ficticios"
+              >
+                <source src="video/arttracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/arttracker.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </section>
+        <section class="banda flow" id="flowtracker">
+          <div class="txt">
+            <h2 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h2>
+            <p>
+              Aplicación para la administración de finanzas personales. Registra cuentas, tarjetas y préstamos, calcula el
+              dinero disponible y simula el efecto de un gasto.
+            </p>
+            <a class="boton" href="proyectos.html#flowtracker">Conocer FlowTracker</a>
+          </div>
+          <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
+              >
+                <source src="video/flowtracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/flowtracker.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </section>
+      </div>
+      <section class="banda inc" id="incorer">
+        <div class="txt">
+          <h2 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h2>
+          <p>
+            Paquete de R y página de consulta del Índice de Competitividad Regional. Presenta los resultados por región,
+            pilar e indicador, y permite comparar regiones y simular cambios en su puntaje.
+          </p>
+          <div class="botones">
+            <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a
+            ><a class="boton borde" href="proyectos.html#incorer">Conocer IncoreR</a>
+          </div>
+          <p class="fuente">Fuente: INCORE 2025, Instituto Peruano de Economía (IPE).</p>
+        </div>
+            <div class="muestra">
+              <iframe
+                src="incorer-web.html#/muestra"
+                title="IncoreR Web, mapa interactivo de regiones"
+                loading="lazy"
+              ></iframe>
+            </div>
+        <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
+              >
+                <source src="video/incorer-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/incorer.mp4" type="video/mp4" />
+              </video>
+            </div>
+      </section>
+      <p class="aviso">
+        Los videos muestran casos ficticios: un estudio sobre el uso de la bicicleta en Prosecnur, un equipo de estudios
+        ambientales en ArtTracker y las cuentas de una fisioterapeuta en FlowTracker.
+      </p>
     </main>
     <footer>
       <div class="b">
