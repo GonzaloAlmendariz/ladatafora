@@ -271,6 +271,128 @@ main {
   }
 }
 
+/* Ejercicios: preguntas de opción múltiple tomadas del libro */
+.ejercicios {
+  padding: clamp(3rem, 5vw, 6rem) var(--m);
+  background: #fae1ea;
+}
+.ejercicios h2 {
+  margin: 0;
+}
+.ejercicios .intro {
+  margin: 0.75rem 0 1.75rem;
+}
+.ejercicios :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ejercicios ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+[data-ejercicio] {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 0;
+  align-items: start;
+  padding: 1.5rem;
+  border-radius: var(--r);
+  background: #fff;
+}
+.cap-n {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+[data-ejercicio] h3 {
+  margin: 0 0 1.25rem;
+  font: 600 1.25rem/1.4 var(--serif);
+  text-wrap: pretty;
+}
+[data-ejercicio] ol {
+  display: grid;
+  gap: 0.5rem;
+}
+[data-ejercicio] ol button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #8f8089;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+[data-ejercicio] ol button:hover {
+  border-color: var(--tinta);
+  background: #f7f3f5;
+}
+[data-ejercicio] ol button i {
+  font-style: normal;
+  font-weight: 600;
+}
+[data-ejercicio] .bien {
+  border-color: #166534;
+  background: #e4f4ea;
+}
+[data-ejercicio] .bien i {
+  color: #166534;
+}
+[data-ejercicio] .mal {
+  border-color: #b42318;
+  background: #fdecea;
+}
+[data-ejercicio] .mal i {
+  color: #b42318;
+}
+[data-ejercicio] details {
+  margin-top: 1rem;
+}
+[data-ejercicio] summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-ejercicio] summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+[data-ejercicio] [open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+[data-ejercicio] details p {
+  margin: 0 0 0.5rem;
+}
+[data-ejercicio] > a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1100px) {
+  .ejercicios ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Flor y sus casos */
 .flor {
   display: grid;

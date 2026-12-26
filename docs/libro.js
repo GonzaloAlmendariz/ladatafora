@@ -146,3 +146,22 @@ lineas.forEach((b) =>
 );
 ponerCapa(1);
 new IntersectionObserver(([v]) => (v.isIntersecting ? seguirCapas() : clearTimeout(turno)), { threshold: 0.3 }).observe(capas);
+
+// Ejercicios: al elegir una opción se marca el resultado y se abre la explicación
+document.querySelectorAll("[data-ejercicio]").forEach((ejercicio) => {
+  const opciones = [...ejercicio.querySelectorAll("ol button")],
+    resultado = ejercicio.querySelector("[data-resultado]");
+  opciones.forEach((elegida) =>
+    elegida.addEventListener("click", () => {
+      const bien = "correcta" in elegida.dataset;
+      opciones.forEach((o) => {
+        o.classList.remove("bien", "mal");
+        o.lastElementChild.textContent = "";
+      });
+      elegida.classList.add(bien ? "bien" : "mal");
+      elegida.lastElementChild.textContent = bien ? "✓" : "✕";
+      ejercicio.querySelector("details").open = true;
+      resultado.textContent = bien ? "Correcto." : "Incorrecto.";
+    }),
+  );
+});
