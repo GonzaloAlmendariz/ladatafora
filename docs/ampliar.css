@@ -84,7 +84,7 @@
   cursor: pointer;
 }
 /* En el teléfono la imagen se ve al doble de ancho y se desplaza */
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .ampliada img {
     width: 210vw;
     max-width: none;
@@ -92,7 +92,7 @@
   }
 }
 /* En el teléfono acostado la imagen ocupa todo el ancho y se desplaza */
-@media (max-height: 500px) and (min-width: 761px) {
+@media (max-height: 31.25em) and (min-width: 47.5625em) {
   .ampliada {
     padding: 0.5rem 1rem;
   }

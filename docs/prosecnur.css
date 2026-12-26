@@ -194,7 +194,7 @@
 }
 
 /* En pantallas bajas, la aplicación cabe completa junto a sus módulos */
-@media (min-width: 1001px) {
+@media (min-width: 62.5625em) {
   .psn-mesa {
     grid-template-columns: minmax(17rem, 1fr) minmax(0, min(76%, calc((100svh - 7rem) * 1.6)));
   }
@@ -211,7 +211,7 @@
     padding-left: 2.625rem;
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .psn-cab {
     grid-template-columns: 1fr;
   }
@@ -272,7 +272,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .psn-cine {
     aspect-ratio: 4 / 5;
   }
@@ -292,8 +292,20 @@
     scroll-snap-align: start;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .psn-cine {
     background-image: url("video/pro-muestra-movil.webp");
+  }
+}
+
+/* Letra del navegador muy ampliada en el teléfono: una sola columna */
+@media (max-width: 17em) {
+  .pro dl,
+  .psn dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .pro dd,
+  .psn dd {
+    overflow-wrap: anywhere;
   }
 }

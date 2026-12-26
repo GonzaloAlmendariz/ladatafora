@@ -17,7 +17,7 @@
   padding-block: clamp(40px, 5vw, 72px);
 }
 .man h1 {
-  font-size: clamp(38px, 4.6vw, 60px);
+  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
 }
 .man nav {
   display: flex;
@@ -41,7 +41,7 @@
   margin: 0.125rem 0 0;
   font-weight: 600;
 }
-@media (max-width: 620px) {
+@media (max-width: 38.75em) {
   .datos-man > div {
     display: grid;
     grid-template-columns: 5.25rem minmax(0, 1fr);
@@ -53,12 +53,12 @@
     font-size: 0.9375rem;
   }
 }
-@media (min-width: 621px) {
+@media (min-width: 38.8125em) {
   .datos-man {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1101px) {
+@media (min-width: 68.8125em) {
   .man .b {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(2rem, 5vw, 6rem);
@@ -78,7 +78,7 @@
   padding: 0 var(--m);
 }
 .doc {
-  max-width: 800px;
+  max-width: 50rem;
   margin: 0 auto;
   padding: clamp(32px, 4vw, 56px) 0 96px;
   line-height: 1.7;
@@ -93,16 +93,16 @@ main > .doc {
   margin: 2em 0 0.6em;
 }
 .doc h2 {
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
 }
 .doc h3 {
-  font-size: clamp(22px, 2.2vw, 27px);
+  font-size: clamp(1.375rem, 2.2vw, 1.6875rem);
 }
 .doc h4 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .doc h5 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .doc > section {
   margin-top: 56px;
@@ -184,7 +184,7 @@ main > .doc {
 }
 .doc :is(figcaption, caption) {
   margin-top: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-align: left;
   color: var(--tinta-2);
 }
@@ -199,7 +199,7 @@ main > .doc {
 }
 .doc table {
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 .doc :is(th, td) {
@@ -221,7 +221,7 @@ main > .doc {
   font-variant-numeric: tabular-nums;
 }
 .doc-toc {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.4;
 }
 .doc-toc summary {
@@ -247,7 +247,7 @@ main > .doc {
 }
 .doc-toc .sub-2 a {
   padding-left: 40px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .doc-toc a.abierto {
   color: var(--tinta);
@@ -266,7 +266,7 @@ main > .doc {
     min-height: 44px;
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .doc-layout {
     display: grid;
     grid-template-columns: 280px minmax(0, 1fr);
@@ -285,9 +285,9 @@ main > .doc {
     margin: 0;
   }
 }
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .doc-toc {
-    max-width: 800px;
+    max-width: 50rem;
     margin: 24px auto 0;
     padding: 4px 18px;
     border: 1px solid var(--linea);
@@ -295,7 +295,7 @@ main > .doc {
   }
 }
 /* En pantallas anchas el código va junto a su resultado */
-@media (min-width: 1400px) {
+@media (min-width: 87.5em) {
   .doc-layout {
     gap: clamp(3rem, 5vw, 7rem);
   }
@@ -411,7 +411,7 @@ main > .doc {
 .doc [id^="ver-"] {
   scroll-margin-top: 6rem;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .doc .galeria ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -473,7 +473,7 @@ main > .doc {
 .doc figure img[width="437"] {
   width: 27rem;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .doc .captura img {
     width: 56rem;
     max-width: none;
@@ -630,26 +630,26 @@ main > .doc {
   font-size: 0.8125rem;
   font-style: normal;
 }
-@media (max-width: 620px) {
+@media (max-width: 38.75em) {
   .doc .etapas-g b::before {
     display: inline;
     margin-right: 0.625rem;
     font-size: inherit;
   }
 }
-@media (min-width: 621px) {
+@media (min-width: 38.8125em) {
   .doc .etapas-g {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1201px) {
+@media (min-width: 75.0625em) {
   .doc .etapas-g {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* Tablas largas en dos columnas */
-@media (min-width: 1440px) {
+@media (min-width: 90em) {
   .doc .tabla-doble {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -735,7 +735,7 @@ main > .doc {
   gap: 1.5rem;
   max-width: none;
 }
-@media (min-width: 1440px) {
+@media (min-width: 90em) {
   .doc .indice-f {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -748,7 +748,7 @@ main > .doc {
   background: var(--tinta);
   color: #fff;
 }
-@media (min-width: 761px) {
+@media (min-width: 47.5625em) {
   .doc .indice-f td:first-child {
     width: 1%;
     white-space: nowrap;
@@ -760,4 +760,22 @@ main > .doc {
 }
 .doc .indice-f td::before {
   display: none;
+}
+
+/* Letra del navegador muy ampliada en el teléfono: una sola columna */
+@media (max-width: 17em) {
+  .datos-man > div {
+    display: block;
+  }
+  .datos-man dd,
+  .doc code,
+  .doc-toc a {
+    overflow-wrap: anywhere;
+  }
+  .doc .galeria ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doc .ampliable {
+    max-width: 100%;
+  }
 }

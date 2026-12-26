@@ -187,7 +187,7 @@ html {
   line-height: 1.5;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .barra-p {
     justify-content: start;
   }
@@ -197,7 +197,7 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .indice.grupos span {
     min-height: 0;
   }
@@ -225,7 +225,7 @@ html {
 .psn-cab {
   align-items: start;
 }
-@media (min-width: 1001px) {
+@media (min-width: 62.5625em) {
   .psn {
     padding-top: clamp(2rem, 2.6vw, 3.5rem);
   }
@@ -233,7 +233,7 @@ html {
     padding-top: 0.25rem;
   }
 }
-@media (min-width: 1300px) {
+@media (min-width: 81.25em) {
   .proy > .b:has(> .grupo) {
     row-gap: 1.5rem;
     padding-top: clamp(2rem, 2.6vw, 3.5rem);
@@ -265,7 +265,7 @@ html {
 }
 
 /* Índice en pantallas medianas: el logo va sobre el nombre para que no se corte. El límite en vw atiende a quien usa letra grande */
-@media (min-width: 1001px) and (max-width: 1400px) {
+@media (min-width: 62.5625em) and (max-width: 87.5em) {
   .indice.grupos {
     gap: 1.25rem;
   }
@@ -286,7 +286,7 @@ html {
 }
 
 /* Con pestañas a la vista, no se repiten las tarjetas que muestran lo mismo */
-@media (min-width: 761px) {
+@media (min-width: 47.5625em) {
   .detalle .en-pestana {
     display: none;
   }
@@ -298,19 +298,19 @@ html {
   margin-top: 0.25rem;
   opacity: 0.85;
 }
-@media (min-width: 1001px) {
+@media (min-width: 62.5625em) {
   .detalle .movil {
     align-self: center;
   }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 47.5625em) and (max-width: 68.75em) {
   .detalle ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* En pantallas medianas la barra va sin logos, para que quepan todos los proyectos */
-@media (min-width: 1001px) and (max-width: 1280px) {
+@media (min-width: 62.5625em) and (max-width: 80em) {
   .barra-p .logo {
     display: none;
   }
@@ -351,7 +351,7 @@ html {
 .sims li a:focus-visible {
   outline-offset: -3px;
 }
-@media (min-width: 1101px) {
+@media (min-width: 68.8125em) {
   .sims li small {
     padding-inline: 1.0625rem;
   }
@@ -424,12 +424,12 @@ html {
 .caps-p .c-verde {
   background: #cfe0d2;
 }
-@media (min-width: 761px) and (max-width: 1300px) {
+@media (min-width: 47.5625em) and (max-width: 81.25em) {
   .caps-p ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .caps-p ul {
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -499,5 +499,33 @@ html {
 @media (max-width: 22.4em) {
   .indice.grupos b.con-logo {
     font-size: min(1.25rem, 5.6vw) !important;
+  }
+}
+
+/* Letra del navegador muy ampliada en el teléfono: una sola columna */
+@media (max-width: 17em) {
+  .indice.grupos .g,
+  .caps-p ul,
+  .sims ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row;
+  }
+  .indice.grupos .g > * {
+    grid-column: 1 / -1 !important;
+  }
+  .indice.grupos b.con-logo {
+    font-size: 1.125rem !important;
+  }
+  .proy dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .proy dl div {
+    display: block;
+  }
+  .proy :is(p, li, dt, dd) {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
 }

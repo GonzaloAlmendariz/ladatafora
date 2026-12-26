@@ -7,7 +7,7 @@ if (mesa) {
     videos = paneles.map((p) => p.querySelector("video")),
     lista = mesa.querySelector(".psn-mods"),
     texto = mesa.querySelector(".psn-texto"),
-    movil = matchMedia("(max-width: 760px)");
+    movil = matchMedia("(max-width: 47.5em)");
   let actual = 0,
     visible = false;
 

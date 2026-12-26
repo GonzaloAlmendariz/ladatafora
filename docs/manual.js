@@ -24,7 +24,7 @@ import { copiar } from "./copiar.js";
     enlaces.set(t, { a, li, seccion });
   });
 
-  const ancha = matchMedia("(min-width: 1200px)");
+  const ancha = matchMedia("(min-width: 75em)");
   indice.open = ancha.matches;
   ancha.addEventListener("change", () => (indice.open = ancha.matches));
   lista.addEventListener("click", () => {
@@ -96,7 +96,7 @@ import { copiar } from "./copiar.js";
     const anchas = celdas.filter((c) => [...c.querySelectorAll(".cell-output pre, .cell-output-display :is(.tabla, .table-responsive, div[style*=overflow])")].some((p) => p.scrollWidth > p.clientWidth + 1));
     anchas.forEach((c) => c.classList.add("ancha"));
   };
-  matchMedia("(min-width: 1400px)").addEventListener("change", ajustar);
+  matchMedia("(min-width: 87.5em)").addEventListener("change", ajustar);
   document.fonts.ready.then(ajustar);
   ajustar();
 })();
@@ -269,7 +269,7 @@ import { copiar } from "./copiar.js";
 // Las tablas de más de 40 filas van en dos columnas cuando el ancho lo permite
 document.querySelectorAll(".doc .tabla > table").forEach((tabla) => {
   const filas = [...tabla.tBodies[0].rows];
-  if (filas.length < 40 || !matchMedia("(min-width: 1440px)").matches) return;
+  if (filas.length < 40 || !matchMedia("(min-width: 90em)").matches) return;
   const caja = tabla.parentElement;
   const segunda = caja.cloneNode(true);
   segunda.querySelector("caption").textContent += ", continuación";
@@ -345,7 +345,7 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
       a.addEventListener("click", (ev) => {
         ev.preventDefault();
         history.pushState(null, "", a.href);
-        if (!matchMedia("(min-width: 1200px)").matches) indice.open = false;
+        if (!matchMedia("(min-width: 75em)").matches) indice.open = false;
         const destino = e.closest("tr, pre") ?? e;
         destino.scrollIntoView({ block: e === t ? "start" : "center" });
         destino.classList.remove("hallado");
