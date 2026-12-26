@@ -2,7 +2,7 @@
 .con-copia {
   position: relative;
 }
-.copiar {
+.copiar-codigo {
   position: absolute;
   top: 0.375rem;
   right: 0.375rem;
@@ -15,22 +15,22 @@
   font: 500 0.8125rem/1 var(--sans);
   cursor: pointer;
 }
-.copiar:hover {
+.copiar-codigo:hover {
   background: #fff;
   color: var(--tinta);
 }
 @media (hover: hover) {
-  .copiar {
+  .copiar-codigo {
     opacity: 0;
     transition: opacity 0.15s;
   }
-  .con-copia:hover .copiar,
-  .copiar:focus-visible {
+  .con-copia:hover .copiar-codigo,
+  .copiar-codigo:focus-visible {
     opacity: 1;
   }
 }
 @media (pointer: coarse) {
-  .copiar {
+  .copiar-codigo {
     min-height: 2.75rem;
   }
   .con-copia pre.sourceCode,
@@ -39,7 +39,7 @@
   }
 }
 @media print {
-  .copiar {
+  .copiar-codigo {
     display: none;
   }
 }

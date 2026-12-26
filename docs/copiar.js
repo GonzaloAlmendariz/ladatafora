@@ -4,7 +4,7 @@ export function copiar(bloques) {
     const caja = pre.parentElement;
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.className = "copiar";
+    boton.className = "copiar-codigo";
     boton.textContent = "Copiar";
     boton.addEventListener("click", async () => {
       try {

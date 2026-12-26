@@ -466,3 +466,12 @@
     padding-inline: 0.75rem;
   }
 }
+
+/* Fuentes: texto breve, con menos espacio que las demás secciones */
+main > .banda-inc:has(+ .fuentes) {
+  margin-bottom: 0;
+}
+main > section.b.fuentes {
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
+  margin-block: 0;
+}
