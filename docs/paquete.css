@@ -120,6 +120,7 @@
 }
 .general-p .ejes {
   display: flex;
+  max-width: none;
   justify-content: space-between;
   font-size: 0.8125rem;
 }
@@ -474,4 +475,54 @@ main > .banda-inc:has(+ .fuentes) {
 main > section.b.fuentes {
   padding-block: clamp(2.5rem, 4vw, 3.5rem);
   margin-block: 0;
+}
+
+/* Versión para imprimir */
+@media print {
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+  }
+  .tabs,
+  .botones,
+  .pelicula,
+  .muestras-cab .boton,
+  .muestras > .boton,
+  .banda-inc .boton,
+  body > header nav,
+  footer {
+    display: none !important;
+  }
+  .tarjetas-r {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.625rem !important;
+  }
+  .tarjetas-r code {
+    font-size: 0.625rem;
+  }
+  .resultados {
+    max-width: 26rem;
+  }
+  .banda-inc .b,
+  main > section.b.fuentes {
+    padding-block: 1.5rem;
+  }
+  .pantallas-w {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .indice-inc,
+  .uso,
+  .banda-inc,
+  .fuentes,
+  .tarjetas-r > *,
+  .otras-r > *,
+  .pantallas-w > *,
+  .resultados,
+  dl {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }
