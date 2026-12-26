@@ -219,32 +219,38 @@
 remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmendariz/incorer"</span>)
 
 <span class="fu">library</span>(incorer)
-
-<span class="co"># Mapa de anemia infantil</span>
-<span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>, etiquetas = <span class="st">"region"</span>)
-
-<span class="co"># Ficha e informe de una región</span>
-<span class="fu">ficha_region</span>(<span class="st">"Cusco"</span>, 2025)
-<span class="fu">informe_region</span>(<span class="st">"Cusco"</span>, 2025, <span class="st">"cusco.docx"</span>)
-
-<span class="co"># Puno con 35 % de anemia y 70 % de saneamiento</span>
-<span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</pre>
+<span class="l l-mapa"><span class="co"># Mapa de anemia infantil</span>
+<span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>, etiquetas = <span class="st">"region"</span>)</span><span class="l l-ficha"><span class="co"># Ficha de una región</span>
+<span class="fu">ficha_region</span>(<span class="st">"Cusco"</span>, 2025)</span><span class="l l-informe"><span class="co"># Informe de una región en Word</span>
+<span class="fu">informe_region</span>(<span class="st">"Cusco"</span>, 2025, <span class="st">"cusco.docx"</span>)</span><span class="l l-sim"><span class="co"># Puno con 35 % de anemia y 70 % de saneamiento</span>
+<span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</span></pre>
           <p class="nota">
             La base se descarga del sitio del IPE la primera vez que se usa y queda guardada en la computadora.
           </p>
         </div>
-        <figure>
-          <div class="hoja">
-            <img
-              width="1100"
-              height="3280"
-              src="img/r-informe_region.webp"
-              alt="Informe de Cusco con sus cifras principales, sus pilares y el detalle de sus indicadores"
-              loading="lazy"
-            />
+        <div class="visor resultados" data-visor>
+          <div class="tabs" role="tablist" aria-label="Resultado de cada función"><button type="button" role="tab" id="t-r-mapa" aria-controls="p-r-mapa" aria-selected="true" tabindex="0">Mapa</button><button type="button" role="tab" id="t-r-ficha" aria-controls="p-r-ficha" aria-selected="false" tabindex="-1">Ficha</button><button type="button" role="tab" id="t-r-informe" aria-controls="p-r-informe" aria-selected="false" tabindex="-1">Informe</button><button type="button" role="tab" id="t-r-sim" aria-controls="p-r-sim" aria-selected="false" tabindex="-1">Simulación</button></div>
+          <div class="hojas-r">
+            <div role="tabpanel" tabindex="0" id="p-r-mapa" aria-labelledby="t-r-mapa">
+              <img width="1600" height="1333" src="img/r-valor_mapa.webp" alt="Mapa del Perú con el porcentaje de anemia infantil de cada región" loading="lazy" />
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-r-ficha" aria-labelledby="t-r-ficha" hidden>
+              <img width="1600" height="1376" src="img/r-ficha_region.webp" alt="Ficha de Cusco con sus puntajes por pilar, su evolución y sus indicadores extremos" loading="lazy" />
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-r-informe" aria-labelledby="t-r-informe" hidden>
+              <div class="hoja">
+                <img width="1100" height="3280" src="img/r-informe_region.webp" alt="Informe de Cusco con sus cifras principales, sus pilares y el detalle de sus indicadores" loading="lazy" />
+              </div>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-r-sim" aria-labelledby="t-r-sim" hidden>
+              <table>
+                <caption>Puno, INCORE 2025. Fuente: INCORE 2025, Instituto Peruano de Economía (IPE), con cálculos propios.</caption>
+                <thead><tr><td></td><th scope="colgroup" colspan="2">Puntaje</th><th scope="colgroup" colspan="2">Puesto</th></tr><tr><td></td><th scope="col">Actual</th><th scope="col">Simulado</th><th scope="col">Actual</th><th scope="col">Simulado</th></tr></thead>
+                <tbody><tr><th scope="row">Anemia infantil</th><td>0.28</td><td>5.28</td><td>25</td><td>10</td></tr><tr><th scope="row">Hogares con acceso a saneamiento</th><td>3.43</td><td>5.60</td><td>24</td><td>18</td></tr><tr><th scope="row">Infraestructura</th><td>3.99</td><td>4.30</td><td>25</td><td>24</td></tr><tr><th scope="row">Salud</th><td>5.02</td><td>5.74</td><td>21</td><td>20</td></tr><tr><th scope="row">Índice de Competitividad Regional</th><td>4.21</td><td>4.38</td><td>23</td><td>20</td></tr></tbody>
+              </table>
+            </div>
           </div>
-          <figcaption>Informe de una región, con <code>informe_region()</code></figcaption>
-        </figure>
+        </div>
       </section>
       <section class="banda-inc">
         <div class="b">
