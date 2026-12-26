@@ -134,6 +134,8 @@ import { copiar } from "./copiar.js";
     const letras = filas.reduce((n, f) => n + f.textContent.length, 0) / filas.length;
     if (letras < 40) return; // las tablas de cifras se quedan como tablas
     tabla.classList.add("fichas");
+    if (columnas.length === 2) tabla.classList.add("de-dos");
+    if (columnas[0] === "Código") tabla.classList.add("con-codigo");
     filas.forEach((f) => [...f.cells].forEach((c, i) => i && (c.dataset.columna = columnas[i])));
   });
 })();

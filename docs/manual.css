@@ -503,6 +503,7 @@ main > .doc {
     padding: 0.125rem 0;
     border: 0;
     font-size: 1rem;
+    text-align: left !important;
   }
   .doc .fichas td:first-child {
     font-weight: 600;
@@ -514,6 +515,20 @@ main > .doc {
     content: attr(data-columna);
     display: block;
     margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--tinta-2);
+  }
+  /* Una sola descripción por función, o un indicador con su código: sin rótulo en cada fila */
+  .doc :is(.de-dos, .con-codigo) td[data-columna]::before {
+    display: none;
+  }
+  .doc .con-codigo tr {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    padding: 0.625rem 0;
+  }
+  .doc .con-codigo td:nth-child(n + 3) {
+    grid-column: 2;
     font-size: 0.875rem;
     color: var(--tinta-2);
   }
