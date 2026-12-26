@@ -537,3 +537,10 @@ html {
     overflow-wrap: anywhere;
   }
 }
+
+/* Modo de contraste alto del sistema: el proyecto actual lleva su línea */
+@media (forced-colors: active) {
+  .barra-p a::after {
+    background: Highlight;
+  }
+}

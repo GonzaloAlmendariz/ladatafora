@@ -602,3 +602,18 @@ main > section.b.fuentes {
     overflow-wrap: anywhere;
   }
 }
+
+/* Modo de contraste alto del sistema: se conservan las marcas de los gráficos */
+@media (forced-colors: active) {
+  .barras-p b,
+  .puntos-p,
+  .puntos-p i {
+    forced-color-adjust: none;
+  }
+  .barras-p b {
+    outline: 1px solid CanvasText;
+  }
+  .cuadros i {
+    border: 1px solid GrayText;
+  }
+}

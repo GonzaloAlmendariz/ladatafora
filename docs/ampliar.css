@@ -109,3 +109,18 @@
     display: none;
   }
 }
+
+/* Modo de contraste alto del sistema: la pestaña abierta se distingue. Este archivo lo usan Proyectos, IncoreR y los manuales */
+@media (forced-colors: active) {
+  [role="tab"][aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  [role="tab"][aria-selected="true"] * {
+    color: inherit !important;
+  }
+  .doc-toc [aria-current] {
+    outline: 1px solid Highlight;
+  }
+}
