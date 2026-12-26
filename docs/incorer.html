@@ -16,7 +16,7 @@
       content="Paquete de R para analizar el Índice de Competitividad Regional del IPE: tablas, mapas, fichas por región y simulaciones."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-incorer.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
     <link rel="icon" href="icono.png" />
@@ -32,7 +32,7 @@
       </nav>
     </header>
     <main>
-      <section class="proy inc">
+      <section class="proy inc paquete">
         <div class="b">
           <div class="cab-p">
             <div>
@@ -68,6 +68,44 @@
                 <dd>MIT</dd>
               </div>
             </dl>
+          </div>
+          <div class="muro" aria-hidden="true">
+            <div>
+              <img width="640" height="534" src="img/muro/06.webp" alt="" />
+              <img width="640" height="442" src="img/muro/17.webp" alt="" />
+              <img width="640" height="488" src="img/muro/22.webp" alt="" />
+              <img width="640" height="502" src="img/muro/12.webp" alt="" />
+              <img width="640" height="442" src="img/muro/31.webp" alt="" />
+              <img width="640" height="534" src="img/muro/06.webp" alt="" />
+              <img width="640" height="442" src="img/muro/17.webp" alt="" />
+              <img width="640" height="488" src="img/muro/22.webp" alt="" />
+              <img width="640" height="502" src="img/muro/12.webp" alt="" />
+              <img width="640" height="442" src="img/muro/31.webp" alt="" />
+            </div>
+            <div>
+              <img width="640" height="488" src="img/muro/34.webp" alt="" />
+              <img width="640" height="488" src="img/muro/28.webp" alt="" />
+              <img width="640" height="488" src="img/muro/07.webp" alt="" />
+              <img width="640" height="502" src="img/muro/20.webp" alt="" />
+              <img width="640" height="442" src="img/muro/08.webp" alt="" />
+              <img width="640" height="488" src="img/muro/34.webp" alt="" />
+              <img width="640" height="488" src="img/muro/28.webp" alt="" />
+              <img width="640" height="488" src="img/muro/07.webp" alt="" />
+              <img width="640" height="502" src="img/muro/20.webp" alt="" />
+              <img width="640" height="442" src="img/muro/08.webp" alt="" />
+            </div>
+            <div>
+              <img width="640" height="488" src="img/muro/11.webp" alt="" />
+              <img width="640" height="442" src="img/muro/24.webp" alt="" />
+              <img width="640" height="534" src="img/muro/18.webp" alt="" />
+              <img width="640" height="502" src="img/muro/21.webp" alt="" />
+              <img width="640" height="442" src="img/muro/35.webp" alt="" />
+              <img width="640" height="488" src="img/muro/11.webp" alt="" />
+              <img width="640" height="442" src="img/muro/24.webp" alt="" />
+              <img width="640" height="534" src="img/muro/18.webp" alt="" />
+              <img width="640" height="502" src="img/muro/21.webp" alt="" />
+              <img width="640" height="442" src="img/muro/35.webp" alt="" />
+            </div>
           </div>
         </div>
       </section>
@@ -116,10 +154,9 @@
           </figure>
         </div>
       </section>
-      <section class="b dos texto">
-        <div>
+      <section class="b">
           <h2 class="sec">Funciones</h2>
-          <dl class="met">
+          <dl class="met tres">
             <div>
               <dt><code>general_*</code></dt>
               <dd>Puntaje general y puntaje de los pilares</dd>
@@ -165,7 +202,8 @@
               <dd>Fuente de origen de cada indicador</dd>
             </div>
           </dl>
-        </div>
+      </section>
+      <section class="b uso">
         <div>
           <h2 class="sec">Instalación y uso</h2>
           <pre tabindex="0"><span class="co"># install.packages("remotes")</span>
@@ -186,6 +224,18 @@ remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmenda
             La base se descarga del sitio del IPE la primera vez que se usa y queda guardada en la computadora.
           </p>
         </div>
+        <figure>
+          <div class="hoja">
+            <img
+              width="1100"
+              height="3280"
+              src="img/r-informe_region.webp"
+              alt="Informe de Cusco con sus cifras principales, sus pilares y el detalle de sus indicadores"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Informe de una región, con <code>informe_region()</code></figcaption>
+        </figure>
       </section>
       <section class="banda-inc">
         <div class="b">

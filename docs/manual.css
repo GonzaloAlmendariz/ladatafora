@@ -2,6 +2,15 @@
 .man {
   background: var(--arena);
 }
+.man.inc {
+  background: #cfd6fc;
+}
+.man.pro {
+  background: #002457;
+  color: #fff;
+  --f: #fff;
+  --c: #002457;
+}
 .man .b {
   display: grid;
   gap: 16px;
@@ -13,10 +22,8 @@
 .man nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 28px;
-}
-.man .mas {
-  color: var(--tinta);
+  gap: 0.625rem;
+  margin-top: 0.5rem;
 }
 .doc-layout {
   padding: 0 var(--m);
@@ -219,4 +226,49 @@
     border: 1px solid var(--linea);
     border-radius: 10px;
   }
+}
+/* En pantallas anchas el código va junto a su resultado */
+@media (min-width: 1400px) {
+  .doc-layout {
+    gap: clamp(3rem, 5vw, 7rem);
+  }
+  .doc {
+    max-width: none;
+  }
+  .doc :is(p, ul, ol, blockquote, .quarto-figure) {
+    max-width: 50rem;
+  }
+  .man.inc ~ .doc-layout .quarto-figure {
+    max-width: none;
+  }
+  .doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+    margin: 2rem 0 3rem;
+  }
+  .doc .cell > .code-copy-outer-scaffold {
+    position: sticky;
+    top: 6rem;
+    min-width: 0;
+  }
+  .doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display)) > *,
+  .doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display)) > * :is(pre, figure, .tabla) {
+    margin-block: 0;
+  }
+  .doc .cell > .code-copy-outer-scaffold pre,
+  .doc .cell > .code-copy-outer-scaffold code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .doc table {
+    width: 100%;
+  }
+}
+/* Las tablas se muestran completas, sin una segunda barra de desplazamiento */
+.doc .cell-output-display > div[style*="overflow-y"] {
+  height: auto !important;
+  overflow: visible !important;
+  border: 0 !important;
 }
