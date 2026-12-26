@@ -158,7 +158,6 @@ function escribir(texto, x, y, { peso = 500, tam = letra, color = TINTA, alinear
   c.fillText(texto, x, y);
   c.globalAlpha = 1;
 }
-const miles = (n) => n.toLocaleString("en-US");
 
 function dibujar(t) {
   c.clearRect(0, 0, ancho, alto);
@@ -172,7 +171,7 @@ function dibujar(t) {
   if (e === 0) {
     const barrido = tramo(u, 1.3, 3.5) * 1.06,
       n = muestra.filter((p) => p.i / ZONAS[p.k].N < barrido).length;
-    escribir(n ? `${n} personas seleccionadas de ${miles(1200)}` : `${miles(1200)} personas en cuatro zonas`, 0, yt, { ...titulo, ver: n ? 1 : tramo(u, 0, 0.5) });
+    escribir(n ? `${n} personas seleccionadas de 1200` : "1200 personas en cuatro zonas", 0, yt, { ...titulo, ver: n ? 1 : tramo(u, 0, 0.5) });
     ZONAS.forEach((z) => escribir(z.n, z.x, z.y, { peso: 600, ver: tramo(u, 0, 0.5) }));
     for (const p of poblacion) {
       const pasa = p.i / ZONAS[p.k].N < barrido,

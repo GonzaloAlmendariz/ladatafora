@@ -433,12 +433,18 @@ main:has(> .aviso) + footer {
     grid-row: 1 / 3;
     margin: 0;
   }
+  .estudios {
+    gap: 0;
+  }
   .estudios li {
-    display: block;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    padding: 1rem 0 0.5rem;
+    border-top: 1px solid #2b142033;
   }
   .estudios span {
-    display: block;
-    margin-bottom: 0.625rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .clases {
     grid-template-columns: minmax(0, 1fr);
