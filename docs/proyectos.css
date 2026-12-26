@@ -482,3 +482,10 @@ html {
     break-inside: avoid;
   }
 }
+
+/* En pantallas táctiles las tarjetas ya se leen completas: basta tocar la imagen */
+@media (pointer: coarse) {
+  :is(.detalle, .psn-det) .ampliar {
+    display: none;
+  }
+}

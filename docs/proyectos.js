@@ -1,3 +1,5 @@
+import { ampliar } from "./ampliar.js";
+
 // Barra de proyectos: marca el que está en pantalla y lo mantiene a la vista
 const barra = document.querySelector(".barra-p");
 const enlaces = [...barra.querySelectorAll("a")];
@@ -33,3 +35,6 @@ const filas = [...document.querySelectorAll('ul[tabindex="0"]')];
 const medir = () => filas.forEach((f) => (f.tabIndex = f.scrollWidth > f.clientWidth + 1 ? 0 : -1));
 addEventListener("resize", medir);
 medir();
+
+// Pantallas y funciones de cada aplicación
+ampliar(".visor figure img, .detalle li > img, .psn-det li > img");
