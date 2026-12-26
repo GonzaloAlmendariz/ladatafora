@@ -40,17 +40,20 @@ function elegir(i) {
   video.setAttribute("aria-label", `Uso de la simulación ${b.querySelector("b").textContent}`);
   reproducir();
 }
-botones.forEach((b, i) => {
-  b.addEventListener("click", () => elegir(i));
-  b.addEventListener("keydown", (e) => {
-    const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!paso) return;
-    e.preventDefault();
-    const n = (i + paso + botones.length) % botones.length;
-    elegir(n);
-    botones[n].focus();
+// Pestañas: clic y flechas del teclado
+const pestanas = (lista, abrir) =>
+  lista.forEach((b, i) => {
+    b.addEventListener("click", () => abrir(i));
+    b.addEventListener("keydown", (e) => {
+      const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!paso) return;
+      e.preventDefault();
+      const n = (i + paso + lista.length) % lista.length;
+      abrir(n);
+      lista[n].focus();
+    });
   });
-});
+pestanas(botones, elegir);
 video.addEventListener("ended", () => elegir((actual + 1) % botones.length));
 telefono.addEventListener("change", () => elegir(actual));
 (function avance() {
@@ -148,7 +151,33 @@ ponerCapa(1);
 new IntersectionObserver(([v]) => (v.isIntersecting ? seguirCapas() : clearTimeout(turno)), { threshold: 0.3 }).observe(capas);
 
 // Ejercicios: al elegir una opción se marca el resultado y se abre la explicación
-document.querySelectorAll("[data-ejercicio]").forEach((ejercicio) => {
+const ejercicios = [...document.querySelectorAll("[data-ejercicio]")],
+  temas = document.createElement("div");
+temas.className = "temas";
+temas.setAttribute("role", "tablist");
+temas.setAttribute("aria-label", "Capítulo del ejercicio");
+const botonesTema = ejercicios.map((e, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("role", "tab");
+  b.textContent = e.querySelector(".cap-n").textContent;
+  e.id = `ejercicio-${i + 1}`;
+  b.setAttribute("aria-controls", e.id);
+  temas.append(b);
+  return b;
+});
+const elegirTema = (n) => {
+  botonesTema.forEach((b, i) => {
+    b.setAttribute("aria-selected", i === n);
+    b.tabIndex = i === n ? 0 : -1;
+  });
+  ejercicios.forEach((e, i) => e.classList.toggle("elegido", i === n));
+};
+pestanas(botonesTema, elegirTema);
+elegirTema(0);
+ejercicios[0].parentElement.before(temas);
+
+ejercicios.forEach((ejercicio) => {
   const opciones = [...ejercicio.querySelectorAll("ol button")],
     resultado = ejercicio.querySelector("[data-resultado]");
   opciones.forEach((elegida) =>

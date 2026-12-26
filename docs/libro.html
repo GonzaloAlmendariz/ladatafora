@@ -440,7 +440,7 @@
       </section>
       <section class="ejercicios" id="ejercicios" aria-labelledby="t-ejercicios">
         <h2 id="t-ejercicios">Ejercicios</h2>
-        <p class="intro">Tres preguntas del libro. Al elegir una opción se muestra la respuesta explicada.</p>
+        <p class="intro">Una pregunta de cada capítulo del libro. Al elegir una opción se muestra la respuesta explicada.</p>
         <ul>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 1</p>
@@ -458,6 +458,36 @@
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#ejercicios">Ejercicios del capítulo 1</a>
           </li>
           <li data-ejercicio>
+            <p class="cap-n">Capítulo 2</p>
+            <h3 id="ej-2">¿Qué tipo de elemento es, en ese orden, cada uno de estos valores: <code>TRUE</code>, <code>12.5</code> y <code>"Rojo"</code>?</h3>
+            <ol aria-labelledby="ej-2">
+              <li><button type="button" data-correcta><b>a)</b><span>Lógico, numérico, carácter</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Ordinal, continuo, nominal</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Carácter, numérico, lógico</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Entero, lógico, nominal</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> Las opciones b y d mezclan los tipos de elementos de R con los tipos de variables del capítulo 1. Ordinal, continuo y nominal describen variables, mientras que <code>class()</code> devuelve <code>logical</code>, <code>numeric</code> y <code>character</code>.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#ejercicios">Ejercicios del capítulo 2</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 3</p>
+            <h3 id="ej-3">Los nombres de las columnas de una base contienen espacios y mayúsculas. ¿Qué paquete y qué función los convierten a un formato uniforme?</h3>
+            <ol aria-labelledby="ej-3">
+              <li><button type="button"><b>a)</b><span><code>tidyr</code> y <code>drop_na()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span><code>janitor</code> y <code>clean_names()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span><code>dplyr</code> y <code>mutate()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span><code>tibble</code> y <code>glimpse()</code></span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> <code>clean_names()</code> convierte los nombres a minúsculas y reemplaza los espacios por guiones bajos. Así, <code>Ingreso Mensual</code> pasa a ser <code>ingreso_mensual</code>.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#ejercicios">Ejercicios del capítulo 3</a>
+          </li>
+          <li data-ejercicio>
             <p class="cap-n">Capítulo 4</p>
             <h3 id="ej-4">La correlación entre la edad y las horas de uso de redes sociales es de −0.72. ¿Qué afirmación es correcta?</h3>
             <ol aria-labelledby="ej-4">
@@ -473,6 +503,21 @@
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#ejercicios">Ejercicios del capítulo 4</a>
           </li>
           <li data-ejercicio>
+            <p class="cap-n">Capítulo 5</p>
+            <h3 id="ej-5">Ana obtiene 650 puntos en un examen con media 500 y desviación estándar 100. Juan obtiene 85 puntos en otro examen, con media 75 y desviación estándar 10. ¿Quién tuvo un mejor desempeño en relación con su grupo?</h3>
+            <ol aria-labelledby="ej-5">
+              <li><button type="button" data-correcta><b>a)</b><span>Ana</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Juan</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Ambos tuvieron el mismo desempeño relativo</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>No se puede determinar con esta información</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> El puntaje de Ana equivale a z = (650 − 500) / 100 = 1.5 y el de Juan, a z = (85 − 75) / 10 = 1. Ana está más desviaciones estándar por encima de la media de su grupo.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#ejercicios">Ejercicios del capítulo 5</a>
+          </li>
+          <li data-ejercicio>
             <p class="cap-n">Capítulo 6</p>
             <h3 id="ej-6">Con una misma muestra se calculan dos intervalos de confianza para la media, uno al 95&nbsp;% y otro al 99&nbsp;%. ¿Cómo es el segundo en comparación con el primero?</h3>
             <ol aria-labelledby="ej-6">
@@ -486,6 +531,36 @@
               <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> Un nivel de confianza mayor utiliza un valor crítico mayor, lo que aumenta el margen de error. Para ganar confianza sin perder precisión se necesita una muestra más grande.</p>
             </details>
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#ejercicios">Ejercicios del capítulo 6</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 7</p>
+            <h3 id="ej-7">El intervalo de confianza del 95&nbsp;% para la diferencia entre la aprobación de una política en dos regiones va de −0.02 a 0.10. ¿Cuál es la interpretación correcta?</h3>
+            <ol aria-labelledby="ej-7">
+              <li><button type="button" data-correcta><b>a)</b><span>No hay evidencia suficiente de que la aprobación difiera entre las regiones.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>La aprobación es igual en ambas regiones.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Se rechaza la hipótesis nula, porque casi todo el intervalo es positivo.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>La diferencia es de 10 puntos porcentuales.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> El intervalo incluye el cero, así que los datos son compatibles con que no haya diferencia. También son compatibles con una diferencia de hasta 10 puntos, por lo que no se puede afirmar que las proporciones sean iguales (opción b).</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#ejercicios">Ejercicios del capítulo 7</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 8</p>
+            <h3 id="ej-8">Un modelo tiene un coeficiente de determinación R² de 0.67. ¿Qué significa?</h3>
+            <ol aria-labelledby="ej-8">
+              <li><button type="button"><b>a)</b><span>El modelo es significativo en el 67&nbsp;% de los casos.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>El modelo explica el 67&nbsp;% de la variabilidad de y en los datos.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>El modelo acierta el 67&nbsp;% de sus predicciones.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>La correlación entre x e y es de 0.67.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> El R² es la proporción de la variabilidad de y que explica el modelo. No indica el porcentaje de aciertos ni es la correlación. En una regresión simple, la correlación es la raíz cuadrada de R², con el signo de la pendiente: aquí, 0.82 o −0.82.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#ejercicios">Ejercicios del capítulo 8</a>
           </li>
         </ul>
       </section>
