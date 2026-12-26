@@ -356,7 +356,7 @@
 }
 .doc .mas {
   min-height: 2.75rem;
-  margin-top: 0.75rem;
+  margin: 0.75rem 0 1.5rem;
   padding: 0 1.125rem;
   border: 1px solid var(--tinta-2);
   border-radius: 0.5rem;
@@ -391,4 +391,45 @@
 }
 .doc .sourceCode[id^="cb"] {
   scroll-margin-top: 7rem;
+}
+@media (max-width: 760px) {
+  .diagrama-ventana {
+    margin-inline: calc(var(--m) * -1);
+    padding-inline: var(--m);
+    overflow-x: auto;
+  }
+  .diagrama {
+    width: 50rem;
+  }
+  .doc .fichas :is(tbody, tr, td, caption) {
+    display: block;
+  }
+  .doc .fichas {
+    display: block;
+  }
+  .doc .fichas thead {
+    display: none;
+  }
+  .doc .fichas tr {
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--linea);
+  }
+  .doc .fichas td {
+    padding: 0.125rem 0;
+    border: 0;
+    font-size: 1rem;
+  }
+  .doc .fichas td:first-child {
+    font-weight: 600;
+  }
+  .doc .fichas td:not(:first-child):empty {
+    display: none;
+  }
+  .doc .fichas td[data-columna]::before {
+    content: attr(data-columna);
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--tinta-2);
+  }
 }

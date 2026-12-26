@@ -97,6 +97,19 @@
   ajustar();
 })();
 
+// Tablas de texto: en el teléfono cada fila se lee como una ficha, con el nombre de la columna sobre cada dato
+(() => {
+  document.querySelectorAll(".doc .tabla table:not(.gt_table)").forEach((tabla) => {
+    const columnas = [...tabla.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    const filas = [...tabla.querySelectorAll("tbody tr")];
+    if (columnas.length < 2 || columnas.length > 5 || filas.some((f) => f.cells.length !== columnas.length)) return;
+    const letras = filas.reduce((n, f) => n + f.textContent.length, 0) / filas.length;
+    if (letras < 40) return; // las tablas de cifras se quedan como tablas
+    tabla.classList.add("fichas");
+    filas.forEach((f) => [...f.cells].forEach((c, i) => i && (c.dataset.columna = columnas[i])));
+  });
+})();
+
 // Diagramas de la guía de Prosecnur: cada función lleva a su explicación.
 // Posición de cada recuadro en la imagen: izquierda, arriba, ancho y alto, en porcentaje
 (() => {
@@ -136,7 +149,14 @@
     if (!img) return;
     const marco = document.createElement("div");
     marco.className = "diagrama";
-    img.before(marco);
+    // En el teléfono el diagrama conserva un tamaño legible y se desplaza hacia los lados
+    const ventana = document.createElement("div");
+    ventana.className = "diagrama-ventana";
+    ventana.tabIndex = 0;
+    ventana.setAttribute("role", "group");
+    ventana.setAttribute("aria-label", img.alt);
+    img.before(ventana);
+    ventana.append(marco);
     marco.append(img);
     zonas.forEach(([funcion, x, y, ancho, alto, destino]) => {
       if (!document.getElementById(destino)) return;
@@ -150,7 +170,7 @@
     const nota = document.createElement("p");
     nota.className = "diagrama-nota";
     nota.textContent = "Cada función del diagrama es un enlace a su explicación.";
-    marco.before(nota);
+    ventana.before(nota);
   });
 })();
 
