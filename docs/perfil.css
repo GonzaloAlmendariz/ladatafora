@@ -336,3 +336,165 @@
     grid-template-columns: 3.75rem minmax(0, 1fr);
   }
 }
+
+/* Impresión: el perfil como hoja de vida, sin fotos de clases ni capturas */
+@media print {
+  @page {
+    margin: 10mm 15mm;
+  }
+  html {
+    font-size: 11px;
+  }
+  body {
+    --m: 0;
+    background: #fff;
+  }
+  .perfil * {
+    animation: none !important;
+  }
+  .cab,
+  .botones,
+  .pf-premio > img,
+  .pf-premio .boton,
+  .credito,
+  .pf-fotos,
+  .obras .indice a > img,
+  .copiar,
+  footer h2 {
+    display: none !important;
+  }
+  .perfil {
+    --hueco: 1.5rem;
+  }
+  .perfil .b,
+  .pf-metodos {
+    padding: 1.25rem 0 0 !important;
+  }
+  .perfil .sec,
+  .pf-premio h2 {
+    margin-bottom: 0.625rem;
+    font-size: 1.75rem;
+    break-after: avoid;
+  }
+  .pf-hero,
+  .pf-premio,
+  .pf-metodos,
+  footer {
+    background: none;
+    color: var(--tinta);
+  }
+  .pf-hero {
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    align-items: center;
+  }
+  .pf-hero .txt,
+  .pf-premio .txt {
+    gap: 0.5rem;
+    padding: 0 2rem 0 0;
+  }
+  .pf-hero h1 {
+    font-size: 2.75rem;
+  }
+  .pf-hero > img {
+    order: 0;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    border-radius: 0.375rem;
+  }
+  .pf-premio {
+    display: block;
+    padding-top: 1.25rem;
+    break-inside: avoid;
+  }
+  .anio {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .perfil .anio h3,
+  .perfil .cursos h3 {
+    position: static;
+    margin: 0.875rem 0 0;
+    font-size: 1.75rem;
+  }
+  .anio li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.25rem 1.5rem;
+    padding: 0.875rem 0;
+    break-inside: avoid;
+  }
+  .cursos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
+  }
+  .perfil .cursos h3 {
+    margin: 0 0 0.375rem;
+  }
+  .cursos > div {
+    break-inside: avoid;
+  }
+  .cursos li,
+  .pf-dos li {
+    padding: 0.625rem 0;
+    break-inside: avoid;
+  }
+  .obras {
+    break-inside: avoid;
+  }
+  .obras .indice:not(.grupos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+  .obras .indice:not(.grupos) a:nth-child(n) {
+    overflow: visible;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--tinta);
+  }
+  .obras .indice b {
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+  }
+  .obras .logo {
+    display: none;
+  }
+  .pf-metodos dl > div {
+    padding: 0.5rem 0;
+    break-inside: avoid;
+  }
+  .pf-dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  footer {
+    break-inside: avoid;
+  }
+  footer .b {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.25rem 0 0;
+  }
+  .correo {
+    overflow-wrap: normal;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 1.25rem;
+  }
+  footer nav {
+    display: block;
+  }
+  footer nav a {
+    display: block;
+    min-height: 0;
+    text-decoration: none;
+  }
+  footer nav a::after {
+    content: ": " attr(href);
+  }
+  footer p {
+    display: none;
+  }
+}
