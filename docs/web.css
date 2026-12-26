@@ -661,16 +661,6 @@ dd {
 .rejilla.dosc {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.conm {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 17.5rem;
-  gap: clamp(2.25rem, 6vw, 6rem);
-  align-items: center;
-  padding-top: clamp(3rem, 6vw, 5rem) !important;
-}
-.conm .rejilla {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 .movil {
   overflow: hidden;
   aspect-ratio: 1 / 2;
@@ -1194,7 +1184,6 @@ footer p {
   .vitrina,
   .p:first-child .cab-p,
   .tomo,
-  .conm,
   .herr,
   .par,
   .per,
@@ -1207,7 +1196,6 @@ footer p {
   .p .cab-p {
     align-items: start;
   }
-  .conm .rejilla,
   .rejilla {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -1515,11 +1503,7 @@ pre .ot {
   .visor .pie {
     text-align: center;
   }
-  .conm .movil {
-    display: none;
-  }
-  .rejilla,
-  .conm .rejilla {
+  .rejilla {
     gap: 1rem;
   }
   .rejilla > div {
@@ -1575,6 +1559,132 @@ pre .ot {
     aspect-ratio: 1;
     object-fit: cover;
     object-position: 50% 12%;
+  }
+}
+
+/* Resumen del perfil, bajo la portada */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  padding: 0 var(--m);
+  border-bottom: 1px solid var(--linea);
+}
+.resumen a {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1.75rem 0 1.875rem;
+  text-decoration: none;
+}
+.resumen small {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--magenta);
+}
+.resumen b {
+  font: 600 1.25rem/1.3 var(--serif);
+  letter-spacing: -0.01em;
+}
+.resumen a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.resumen span {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
+/* Funciones de cada aplicación, con un acercamiento de su pantalla */
+.detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 4.5vw, 4.5rem) !important;
+}
+.d-art {
+  background: #e6efed;
+}
+.d-flow {
+  background: #f4f1eb;
+}
+.d-inc {
+  background: #eceffe;
+}
+.detalle ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.detalle li {
+  overflow: hidden;
+  padding-bottom: 1.375rem;
+  border-radius: var(--r);
+  background: #fff;
+}
+.detalle li img {
+  width: 100%;
+  margin-bottom: 1.125rem;
+  border-bottom: 1px solid var(--linea);
+}
+.detalle h3,
+.detalle p {
+  padding-inline: 1.25rem;
+}
+.detalle p {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (max-width: 1300px) {
+  .detalle ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+  .resumen a:nth-child(n + 3) {
+    padding-top: 0;
+  }
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+  .detalle .movil {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .resumen {
+    grid-template-columns: 1fr;
+    padding-block: 0.5rem;
+  }
+  .resumen a,
+  .resumen a:nth-child(n + 3) {
+    padding: 0.875rem 0;
+  }
+  .resumen a + a {
+    border-top: 1px solid var(--linea);
+  }
+  .detalle ul {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 0.75rem;
+    margin-inline: calc(var(--m) * -1);
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .detalle li {
+    scroll-snap-align: start;
   }
 }
 
