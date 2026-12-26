@@ -38,6 +38,12 @@
     padding-top: 3.5rem;
   }
 }
+@media (max-width: 30em) {
+  .con-copia pre.sourceCode,
+  .con-copia > pre {
+    padding-top: 3.25rem;
+  }
+}
 @media print {
   .copiar-codigo {
     display: none;

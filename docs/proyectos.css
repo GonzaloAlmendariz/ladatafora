@@ -285,6 +285,14 @@ html {
   }
 }
 
+/* Laptops: el nombre cabe junto a su logo */
+@media (min-width: 68.8125em) and (max-width: 103em) {
+  .indice.grupos b,
+  .indice.grupos b.con-logo {
+    font-size: min(1.375rem, 1.3vw);
+  }
+}
+
 /* Con pestañas a la vista, no se repiten las tarjetas que muestran lo mismo */
 @media (min-width: 47.5625em) {
   .detalle .en-pestana {
