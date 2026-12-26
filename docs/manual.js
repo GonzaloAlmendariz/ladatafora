@@ -220,5 +220,21 @@
   if (vistas.size) seccion.querySelector("h2").after(galeria);
 })();
 
+// Índice de funciones de IncoreR: cada nombre lleva a su primer ejemplo
+(() => {
+  const ejemplos = [...document.querySelectorAll(".doc pre.sourceCode")].map((p) => [p.closest(".cell, .code-copy-outer-scaffold, div.sourceCode") ?? p, p.textContent]);
+  document.querySelectorAll('.doc [id="índice-de-funciones"] td:first-child > code').forEach((nombre) => {
+    const funcion = nombre.textContent.replace(/\(.*/, "").trim();
+    const uso = new RegExp(`(^|[^\\w.])${funcion}\\(`);
+    const celda = ejemplos.find(([, codigo]) => uso.test(codigo))?.[0];
+    if (!celda) return;
+    celda.id ||= `ver-${funcion}`;
+    const a = document.createElement("a");
+    a.href = `#${celda.id}`;
+    nombre.before(a);
+    a.append(nombre);
+  });
+})();
+
 // Lo anterior cambia la altura de la página: volver al destino del enlace
 if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();

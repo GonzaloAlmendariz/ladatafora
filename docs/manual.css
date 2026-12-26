@@ -339,7 +339,7 @@
   line-height: 1.4;
   overflow-wrap: normal;
 }
-.doc .cell[id^="ver-"] {
+.doc [id^="ver-"] {
   scroll-margin-top: 6rem;
 }
 @media (max-width: 760px) {
