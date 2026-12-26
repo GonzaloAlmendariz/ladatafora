@@ -1,5 +1,9 @@
 /* Página Libro. Las variables, el encabezado, los botones y el pie vienen de web.css */
 
+main {
+  --hueco: clamp(3rem, 5vw, 5.5rem);
+}
+
 /* Portada: el libro como volumen */
 .portada {
   display: grid;
@@ -112,7 +116,9 @@
 .paginas {
   --hoja: clamp(13rem, 19vw, 26rem);
   --paso: 1.25rem;
-  padding: 0 0 clamp(3rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 4.5vw, 5rem) 0;
+  background: var(--tinta);
+  color: #fff;
   overflow: clip;
 }
 .paginas .sec {
@@ -121,7 +127,7 @@
 .banda {
   display: flex;
   width: max-content;
-  padding-block: 0.5rem 2rem;
+  padding-block: 0;
   animation: avanza 80s linear infinite;
 }
 .banda > div {
@@ -134,9 +140,6 @@
   height: auto;
   border-radius: 0.25rem;
   background: #fff;
-  box-shadow:
-    0 0 0 1px #2b142014,
-    0 0.75rem 1.75rem #2b142024;
 }
 @keyframes avanza {
   to {
@@ -463,9 +466,13 @@
   .pantalla {
     justify-self: center;
     width: min(100%, 17.5rem);
-    aspect-ratio: 1 / 2;
+    aspect-ratio: 1080 / 1976;
     border: 0.4375rem solid #17151a;
     border-radius: 2.125rem;
+  }
+  /* El video empieza debajo del encabezado de la simulación, que salía cortado */
+  .pantalla video {
+    object-position: 50% 100%;
   }
   /* La lista completa está en la Datáfora, a un toque */
   .datafora > h3,

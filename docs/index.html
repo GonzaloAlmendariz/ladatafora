@@ -82,26 +82,40 @@
         <div class="txt">
           <h2>Trabajo con encuestas</h2>
           <p>En Pulso PUCP participo en cada etapa de un estudio.</p>
+          <ol class="etapas">
+            <li>
+              <button type="button" data-etapa>
+                <b>Muestra</b>
+                <span>Diseño estratificado, sistemático y con probabilidad proporcional al tamaño.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Campo</b>
+                <span>Capacitación y supervisión del equipo encuestador, con control de calidad.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Procesamiento</b>
+                <span>Limpieza, consistencia y análisis de las bases en R.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Resultados</b>
+                <span>Gráficos reproducibles, reportes y presentación de los hallazgos.</span>
+              </button>
+            </li>
+          </ol>
           <a class="boton borde" href="cv.html">Ver mi trayectoria</a>
         </div>
-        <dl class="etapas">
-          <div>
-            <dt>Muestra</dt>
-            <dd>Diseño estratificado, sistemático y con probabilidad proporcional al tamaño.</dd>
-          </div>
-          <div>
-            <dt>Campo</dt>
-            <dd>Capacitación y supervisión del equipo encuestador, con control de calidad.</dd>
-          </div>
-          <div>
-            <dt>Procesamiento</dt>
-            <dd>Limpieza, consistencia y análisis de las bases en R.</dd>
-          </div>
-          <div>
-            <dt>Resultados</dt>
-            <dd>Gráficos reproducibles, reportes y presentación de los hallazgos.</dd>
-          </div>
-        </dl>
+        <div class="encuesta" data-encuesta>
+          <canvas
+            role="img"
+            aria-label="Ejemplo con datos simulados: de 1,200 personas en cuatro zonas se seleccionan 120, se completan sus encuestas, se revisa la base y sus respuestas forman un gráfico de barras"
+          ></canvas>
+        </div>
         <h3 class="tambien">Otros estudios en los que participé</h3>
         <ul class="estudios">
           <li>
@@ -210,7 +224,7 @@
           <h3>R para el análisis de datos</h3>
           <p>
             Libro de estadística en español para quienes empiezan sin formación matemática previa. Se lee completo en
-            línea. También he dictado cursos de R y estadística en la UNMSM, Skill, Métrica 23 y Lab Datos Perú.
+            línea.
           </p>
           <div class="botones">
             <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a
@@ -300,6 +314,49 @@
               </video>
             </div>
       </section>
+      <section class="clases" id="docencia">
+        <img
+          src="img/clase-r.webp"
+          width="1200"
+          height="1200"
+          alt="Gonzalo explica código de R proyectado sobre una pizarra con anotaciones"
+          loading="lazy"
+        />
+        <div class="txt">
+          <h2>Clases de R y estadística</h2>
+          <ul>
+            <li>
+              <span>2026</span>
+              <div>
+                <h3>Estadística descriptiva e inferencia en R</h3>
+                <p>Lab Datos Perú</p>
+              </div>
+            </li>
+            <li>
+              <span>2025</span>
+              <div>
+                <h3>Análisis de datos cuantitativos con R aplicado a las ciencias sociales</h3>
+                <p>Centro Cultural San Marcos, UNMSM</p>
+              </div>
+            </li>
+            <li>
+              <span>2025</span>
+              <div>
+                <h3>R en niveles básico, intermedio y avanzado</h3>
+                <p>Skill</p>
+              </div>
+            </li>
+            <li>
+              <span>2024</span>
+              <div>
+                <h3>Dominio R y Análisis estadístico con R</h3>
+                <p>Métrica 23</p>
+              </div>
+            </li>
+          </ul>
+          <a class="boton" href="cv.html#docencia">Ver todos los cursos</a>
+        </div>
+      </section>
       <p class="aviso">
         Los videos muestran casos ficticios: un estudio sobre el uso de la bicicleta en Prosecnur, un equipo de estudios
         ambientales en ArtTracker y las cuentas de una fisioterapeuta en FlowTracker.
@@ -320,5 +377,6 @@
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="encuesta.js"></script>
   </body>
 </html>

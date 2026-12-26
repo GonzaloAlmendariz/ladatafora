@@ -15,6 +15,10 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+.perfil {
+  --hueco: clamp(3rem, 5vw, 5.5rem);
+}
+
 /* Presentación: el retrato llega al borde. El original mide 461 px de ancho */
 .pf-hero {
   display: grid;
@@ -136,6 +140,40 @@
 }
 .cursos h4 {
   font-size: 1.1875rem;
+}
+
+/* Proyectos: seis tarjetas iguales, en seis, tres o dos columnas */
+.obras .indice {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 0;
+}
+.obras .indice:not(.grupos) a:nth-child(n) {
+  grid-column: auto;
+  grid-template: auto auto 1fr / minmax(0, 1fr);
+}
+.obras .indice b {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  gap: 0.625rem;
+  min-height: 5.25rem;
+  font-size: 1.1875rem;
+}
+.obras .indice:not(.grupos) a:nth-child(n) > img {
+  grid-area: auto;
+  align-self: end;
+  margin-top: 1rem;
+}
+@media (max-width: 1150px) {
+  .obras .indice:not(.grupos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .obras .indice:not(.grupos) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Métodos y programas */

@@ -1,5 +1,4 @@
 // Movimiento e interacción de la web
-import { ESCENAS_CARGA } from "./escenas.js";
 
 const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 
@@ -79,37 +78,6 @@ $$("[data-visor]").forEach((v) => {
   });
 });
 addEventListener("resize", () => $$(".tabs").forEach(ubicarMarca));
-
-// Recorrido por los módulos de Prosecnur, con las escenas de la propia app. Avanza solo y vuelve a empezar
-$$("[data-recorrido-m]").forEach((r) => {
-  const botones = $$("[role=tab]", r),
-    mesa = r.querySelector(".mesa"),
-    panel = r.querySelector("[role=tabpanel]"),
-    desc = r.querySelector(".desc");
-  let turno,
-    visto = false;
-  const elegir = (i, seguir = false) => {
-    clearTimeout(turno);
-    const b = botones[i];
-    marcar(botones, i);
-    botones.forEach((x) => x.classList.toggle("corre", x === b && seguir));
-    b.parentElement.scrollTo({ left: b.offsetLeft - b.parentElement.offsetLeft - 20, behavior: "smooth" });
-    panel.setAttribute("aria-labelledby", b.id);
-    desc.textContent = b.dataset.d;
-    mesa.innerHTML = `<div class="escena-carga" aria-hidden="true" style="color:${b.style.getPropertyValue("--t")}"><svg viewBox="0 0 320 200">${ESCENAS_CARGA[b.dataset.c][b.dataset.e].svg()}</svg></div>`;
-    if (seguir) turno = setTimeout(() => elegir((i + 1) % botones.length, true), 4400);
-  };
-  pestanas(botones, (i) => elegir(i));
-  elegir(0);
-  new IntersectionObserver(
-    ([e]) => {
-      if (!e.isIntersecting || visto) return;
-      visto = true;
-      elegir(0, true);
-    },
-    { threshold: 0.5 },
-  ).observe(mesa);
-});
 
 $$(".tabs").forEach(ubicarMarca);
 document.fonts.ready.then(() => $$(".tabs").forEach(ubicarMarca));
