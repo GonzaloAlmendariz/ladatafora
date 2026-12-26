@@ -610,10 +610,10 @@ dd {
 }
 .indice a {
   display: grid;
-  align-content: end;
+  grid-template-rows: auto 1fr auto;
   gap: 0.25rem;
-  min-height: 8.5rem;
-  padding: 1.125rem 1.25rem;
+  overflow: hidden;
+  padding: 1.25rem 1.25rem 0;
   border-radius: var(--r);
   text-decoration: none;
   transition: transform 0.3s var(--sale);
@@ -628,6 +628,20 @@ dd {
 .indice span {
   font-size: 0.875rem;
   line-height: 1.4;
+}
+.indice img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-top: 0.875rem;
+  border-radius: 0.625rem 0.625rem 0 0;
+  transform-origin: 50% 100%;
+  transition: transform 0.5s var(--sale);
+}
+.indice a:hover img {
+  transform: scale(1.04);
 }
 .indice .dat {
   background: var(--azul);
@@ -1212,10 +1226,12 @@ footer p {
   }
   .indice a {
     grid-column: span 2;
-    min-height: 7rem;
   }
   .indice a:nth-child(n + 4) {
     grid-column: span 3;
+  }
+  .indice a:nth-child(n + 4) img {
+    aspect-ratio: 2;
   }
   .mods {
     grid-auto-flow: column;
@@ -1539,15 +1555,21 @@ pre .ot {
   .indice a,
   .indice a:nth-child(n + 4) {
     grid-column: auto;
-    min-height: 6.25rem;
-    padding: 0.875rem 1rem;
+    padding: 0.875rem 0.875rem 0;
   }
   .indice b {
     font-size: 1.25rem;
   }
+  .indice a img,
+  .indice a:nth-child(4) img {
+    aspect-ratio: 4 / 3;
+    margin-top: 0.625rem;
+  }
   .indice .dat:last-child {
     grid-column: 1 / -1;
-    min-height: 0;
+  }
+  .indice .dat:last-child img {
+    aspect-ratio: 2;
   }
   .proy > .b {
     display: flex;
@@ -2443,5 +2465,71 @@ pre .ot {
   .muestrario a {
     flex: 0 0 9.5rem;
     scroll-snap-align: start;
+  }
+}
+
+/* IncoreR: funciones e informe que se recorre solo */
+.met.tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+}
+.met.tres > div:last-child {
+  border-bottom: 0;
+}
+.met.tres > div {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+.uso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 5rem);
+  align-items: start;
+}
+.uso figure {
+  margin: 0;
+}
+.uso figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+.hoja {
+  overflow: hidden;
+  aspect-ratio: 1.15;
+  border: 1px solid var(--linea);
+  border-radius: 0.875rem;
+  container-type: size;
+}
+.hoja img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: recorre 26s ease-in-out infinite alternate;
+}
+@keyframes recorre {
+  0%,
+  10% {
+    transform: none;
+  }
+  90%,
+  100% {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+@media (max-width: 1000px) {
+  .met.tres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uso {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .met.tres {
+    grid-template-columns: 1fr;
+  }
+  .hoja {
+    aspect-ratio: 0.8;
   }
 }
