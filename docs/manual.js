@@ -345,5 +345,27 @@
   });
 })();
 
+// Copia del código de cada ejemplo
+(() => {
+  document.querySelectorAll(".doc pre.sourceCode").forEach((pre) => {
+    const caja = pre.parentElement;
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "copiar";
+    boton.textContent = "Copiar";
+    boton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.trimEnd());
+        boton.textContent = "Copiado";
+      } catch {
+        boton.textContent = "No se pudo copiar";
+      }
+      setTimeout(() => (boton.textContent = "Copiar"), 2000);
+    });
+    caja.classList.add("con-copia");
+    caja.append(boton);
+  });
+})();
+
 // Lo anterior cambia la altura de la página: volver al destino del enlace
 if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
