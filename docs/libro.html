@@ -202,49 +202,76 @@
             confían en el Congreso del Perú y qué factores se asocian con esa confianza. Usa las 1200 entrevistas peruanas del
             Latinobarómetro 2023.
           </p>
-          <ul class="casos">
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#flor-y-el-diseño-de-su-estudio"
-                ><small>Capítulo 1</small><b>Diseño del estudio</b><span>Población, muestra y variables</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#flor-y-sus-primeros-cálculos-en-r"
-                ><small>Capítulo 2</small><b>Primeros cálculos</b><span>Objetos, vectores y funciones de R</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#flor-y-la-base-del-latinobarómetro"
-                ><small>Capítulo 3</small><b>Base del Latinobarómetro</b><span>Selección y transformación de datos</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#flor-y-la-confianza-en-las-instituciones"
-                ><small>Capítulo 4</small><b>Confianza en las instituciones</b><span>Tablas, promedios y gráficos</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#flor-y-la-variación-entre-encuestas"
-                ><small>Capítulo 5</small><b>Variación entre encuestas</b><span>Simulación con la distribución binomial</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#flor-y-la-confianza-en-el-congreso"
-                ><small>Capítulo 6</small><b>Confianza en el Congreso</b><span>Intervalo de confianza y contraste</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#flor-y-la-confianza-de-hombres-y-mujeres"
-                ><small>Capítulo 7</small><b>Hombres y mujeres</b><span>Comparación de dos proporciones</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#flor-y-los-factores-asociados-con-la-confianza"
-                ><small>Capítulo 8</small><b>Factores asociados</b><span>Regresión lineal simple y múltiple</span></a
-              >
-            </li>
-          </ul>
+          <figure class="personas">
+            <svg viewBox="0 0 600 200" role="img" aria-label="1200 puntos, uno por persona entrevistada. 60 confían, 1134 no confían y 6 no respondieron">
+              <defs>
+                <pattern id="p-si" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.1" fill="#a0134f" /></pattern>
+                <pattern id="p-no" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#c39b58" /></pattern>
+                <pattern id="p-nr" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.9" fill="none" stroke="#8a6a30" /></pattern>
+              </defs>
+              <rect width="600" height="10" fill="url(#p-si)" />
+              <rect y="10" width="600" height="180" fill="url(#p-no)" />
+              <rect y="190" width="540" height="10" fill="url(#p-no)" />
+              <rect x="540" y="190" width="60" height="10" fill="url(#p-nr)" />
+            </svg>
+            <figcaption>
+              <b>60 de 1194 personas confían algo o mucho en el Congreso (5.0 %).</b> Otras seis no respondieron.
+            </figcaption>
+          </figure>
         </div>
+      </section>
+      <section class="estudio" aria-label="El estudio de Flor por capítulo">
+        <ul class="casos">
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#flor-y-el-diseño-de-su-estudio"
+            ><small>Capítulo 1</small><b>Diseño del estudio</b><span>Cinco variables de la encuesta y su tipo</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="26" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">Confianza en el Congreso</text><text x="300" y="26" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="38" x2="300" y2="38" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="61" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Satisfacción con la democracia</text><text x="300" y="61" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="73" x2="300" y2="73" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="96" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Situación económica</text><text x="300" y="96" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="108" x2="300" y2="108" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="131" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Sexo</text><text x="300" y="131" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Binaria</text><line x1="0" y1="143" x2="300" y2="143" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="166" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Edad</text><text x="300" y="166" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Numérica</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#flor-y-sus-primeros-cálculos-en-r"
+            ><small>Capítulo 2</small><b>Primeros cálculos</b><span>Respondieron 1194 de las 1200 personas</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="0" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="36" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">13</text><text x="36" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Mucha</text><rect x="76" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="112" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">47</text><text x="112" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Algo</text><rect x="152" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="188" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">292</text><text x="188" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Poca</text><rect x="228" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="264" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">842</text><text x="264" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Ninguna</text><text x="0" y="160" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Suma: 1194</text><text x="300" y="160" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Sin respuesta: 6</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#flor-y-la-base-del-latinobarómetro"
+            ><small>Capítulo 3</small><b>Base del Latinobarómetro</b><span>El 70.5 % no confía nada en el Congreso</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="0" y1="150" x2="300" y2="150" stroke="#2b1420" stroke-width="1"/><rect x="8" y="148.075" width="58" height="1.925" rx="0" fill="#a0134f"/><text x="37" y="140.075" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">1.1 %</text><text x="37" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Mucha</text><rect x="83" y="143.175" width="58" height="6.825" rx="0" fill="#a0134f"/><text x="112" y="135.175" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">3.9 %</text><text x="112" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Algo</text><rect x="158" y="107.125" width="58" height="42.88" rx="0" fill="#a0134f"/><text x="187" y="99.125" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">24.5 %</text><text x="187" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Poca</text><rect x="233" y="26.625" width="58" height="123.4" rx="0" fill="#a0134f"/><text x="262" y="18.625" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">70.5 %</text><text x="262" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Ninguna</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#flor-y-la-confianza-en-las-instituciones"
+            ><small>Capítulo 4</small><b>Confianza en las instituciones</b><span>Personas que confían algo o mucho en cada institución</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="14" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Iglesia</text><rect x="140" y="3" width="107.8" height="14" rx="1" fill="#958b90"/><text x="253.82" y="14" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">59.9 %</text><text x="0" y="34" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Ejército</text><rect x="140" y="23" width="81" height="14" rx="1" fill="#958b90"/><text x="227" y="34" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">45.0 %</text><text x="0" y="54" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Policía</text><rect x="140" y="43" width="58.14" height="14" rx="1" fill="#958b90"/><text x="204.14" y="54" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">32.3 %</text><text x="0" y="74" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Institución electoral</text><rect x="140" y="63" width="54.9" height="14" rx="1" fill="#958b90"/><text x="200.9" y="74" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">30.5 %</text><text x="0" y="94" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Poder Judicial</text><rect x="140" y="83" width="32.04" height="14" rx="1" fill="#958b90"/><text x="178.04" y="94" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">17.8 %</text><text x="0" y="114" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Presidencia</text><rect x="140" y="103" width="21.96" height="14" rx="1" fill="#958b90"/><text x="167.96" y="114" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">12.2 %</text><text x="0" y="134" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Gobierno</text><rect x="140" y="123" width="16.74" height="14" rx="1" fill="#958b90"/><text x="162.74" y="134" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">9.3 %</text><text x="0" y="154" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Partidos políticos</text><rect x="140" y="143" width="14.04" height="14" rx="1" fill="#958b90"/><text x="160.04" y="154" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">7.8 %</text><text x="0" y="174" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">Congreso</text><rect x="140" y="163" width="9" height="14" rx="1" fill="#a0134f"/><text x="155" y="174" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">5.0 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#flor-y-la-variación-entre-encuestas"
+            ><small>Capítulo 5</small><b>Variación entre encuestas</b><span>Diez encuestas simuladas si en la población confiara el 5 %</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="150" y1="2" x2="150" y2="142" stroke="#2b1420" stroke-width="1.5"/><circle cx="186" cy="12" r="5" fill="#4fa070"/><circle cx="144" cy="25" r="5" fill="#4fa070"/><circle cx="144" cy="38" r="5" fill="#4fa070"/><circle cx="168" cy="51" r="5" fill="#4fa070"/><circle cx="150" cy="64" r="5" fill="#4fa070"/><circle cx="48" cy="77" r="5" fill="#4fa070"/><circle cx="108" cy="90" r="5" fill="#4fa070"/><circle cx="204" cy="103" r="5" fill="#4fa070"/><circle cx="138" cy="116" r="5" fill="#4fa070"/><circle cx="144" cy="129" r="5" fill="#4fa070"/><line x1="0" y1="146" x2="300" y2="146" stroke="#2b1420" stroke-width="1"/><text x="30" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3 %</text><text x="90" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">4 %</text><text x="150" y="166" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">5 %</text><text x="210" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6 %</text><text x="270" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#flor-y-la-confianza-en-el-congreso"
+            ><small>Capítulo 6</small><b>Confianza en el Congreso</b><span>Intervalo de confianza del 95 % para la población</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="78" y1="78" x2="228" y2="78" stroke="#a0134f" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="78" r="10" fill="#a0134f" stroke="#fff" stroke-width="3"/><text x="150" y="52" text-anchor="middle" font-weight="600" fill="#a0134f" font-size="19">5.0 %</text><text x="78" y="108" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3.8 %</text><text x="228" y="108" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6.3 %</text><line x1="270" y1="30" x2="270" y2="146" stroke="#958b90" stroke-width="1.5" stroke-dasharray="4 4"/><text x="274" y="20" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Informe de 2021</text><line x1="0" y1="146" x2="300" y2="146" stroke="#2b1420" stroke-width="1"/><text x="30" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3 %</text><text x="90" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">4 %</text><text x="150" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">5 %</text><text x="210" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6 %</text><text x="270" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#flor-y-la-confianza-de-hombres-y-mujeres"
+            ><small>Capítulo 7</small><b>Hombres y mujeres</b><span>Personas que confían en el Congreso, según su sexo</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="22" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Hombres</text><text x="300" y="22" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Base: 598</text><rect x="0" y="34" width="300" height="34" rx="3" fill="#e9e1e5"/><rect x="0" y="34" width="19.2" height="34" rx="2" fill="#a0134f"/><text x="27.2" y="56" text-anchor="start" font-weight="600" fill="#a0134f" font-size="16">6.4 %</text><text x="0" y="104" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Mujeres</text><text x="300" y="104" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Base: 596</text><rect x="0" y="116" width="300" height="34" rx="3" fill="#e9e1e5"/><rect x="0" y="116" width="11.1" height="34" rx="2" fill="#a0134f"/><text x="19.1" y="138" text-anchor="start" font-weight="600" fill="#a0134f" font-size="16">3.7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#flor-y-los-factores-asociados-con-la-confianza"
+            ><small>Capítulo 8</small><b>Factores asociados</b><span>Relación de cada factor con la confianza en nueve instituciones</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="172" y1="4" x2="172" y2="146" stroke="#2b1420" stroke-width="1"/><text x="164" y="166" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Menos confianza</text><text x="300" y="166" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Más confianza</text><text x="0" y="20" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Satisfacción con</text><text x="0" y="36" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">la democracia</text><line x1="247.7" y1="22" x2="282.9" y2="22" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="265.3" cy="22" r="6" fill="#a0134f"/><text x="0" y="63" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Economía</text><line x1="219.7" y1="58" x2="249" y2="58" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="234.3" cy="58" r="6" fill="#a0134f"/><text x="0" y="99" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Mujer</text><line x1="132" y1="94" x2="181.5" y2="94" stroke="#958b90" stroke-width="4" stroke-linecap="round"/><circle cx="156.5" cy="94" r="6" fill="#958b90"/><text x="0" y="135" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Edad, 10 años</text><line x1="148.8" y1="130" x2="164.3" y2="130" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="156.5" cy="130" r="6" fill="#a0134f"/></svg></a
+          >
+        </li>
+        </ul>
+        <p class="fuente">Datos: Latinobarómetro 2023, Perú.</p>
       </section>
       <section class="datafora" id="datafora">
         <div class="cab-d">
