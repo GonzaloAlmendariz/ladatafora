@@ -1,0 +1,486 @@
+/* Página Libro. Las variables, el encabezado, los botones y el pie vienen de web.css */
+
+/* Portada: el libro como volumen */
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(2rem, 6vw, 7rem);
+  align-items: center;
+  padding: clamp(2.5rem, 4vw, 4.5rem) var(--m) 0;
+  background: var(--magenta);
+  color: #fff;
+  --f: #fff;
+  --c: var(--magenta);
+}
+.volumen {
+  --ancho: min(27vw, 54svh, 34rem);
+  --grosor: calc(var(--ancho) * 0.1);
+  justify-self: center;
+  width: var(--ancho);
+  perspective: calc(var(--ancho) * 4);
+}
+.libro {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(-24deg + var(--gx, 0) * 9deg)) rotateX(calc(3deg + var(--gy, 0) * -5deg));
+  transition: transform 0.5s var(--sale);
+  animation: gira 1.5s var(--sale) backwards;
+}
+@keyframes gira {
+  from {
+    transform: rotateY(-78deg) rotateX(3deg);
+  }
+}
+.libro img {
+  width: 100%;
+  border-radius: 2px 3px 3px 2px;
+}
+.libro i {
+  position: absolute;
+}
+.hojas {
+  inset: 0.4% auto 0.4% 100%;
+  width: var(--grosor);
+  background: repeating-linear-gradient(90deg, #f7efe6 0 2px, #dccbbf 2px 3px);
+  transform-origin: 0 50%;
+  transform: translateX(-2px) rotateY(90deg);
+}
+.dorso {
+  inset: 0;
+  border-radius: 3px;
+  background: #4d0b29;
+  box-shadow: 0 2.5rem 4rem 0.5rem #2b1420a0;
+  transform: translateZ(calc(var(--grosor) * -1));
+}
+/* El texto queda por encima de la sombra del libro */
+.portada :is(.txt, dl) {
+  position: relative;
+  z-index: 1;
+}
+.portada .txt {
+  display: grid;
+  gap: clamp(1.25rem, 2vw, 2rem);
+}
+.portada h1 {
+  font-size: clamp(2.75rem, 6.6vw, 7rem);
+}
+.portada p {
+  max-width: 36em;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  line-height: 1.5;
+}
+.portada dl {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(2.5rem, 4vw, 4.5rem);
+  padding-block: 1.375rem;
+  border-top: 1px solid #ffffff50;
+}
+
+/* Capítulos: cada fila se reparte según la forma de sus ilustraciones */
+.capitulos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.cap {
+  grid-column: span 6;
+  display: grid;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--fondo);
+  text-decoration: none;
+}
+.cap img {
+  transition: transform 0.6s var(--sale);
+}
+.cap:hover img {
+  transform: scale(1.04);
+}
+.cap > div {
+  display: grid;
+  align-content: end;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 2vw, 2.25rem);
+}
+.cap small {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.cap h3 {
+  font-size: clamp(1.5rem, 2.3vw, 2.5rem);
+  line-height: 1.1;
+}
+.cap:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.cap p {
+  max-width: 40em;
+  line-height: 1.5;
+}
+.cap.lado {
+  grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+  align-items: end;
+}
+.cap.lado img {
+  width: 100%;
+  height: clamp(17rem, 27vw, 34rem);
+  object-fit: contain;
+  object-position: 50% 100%;
+  padding: 1.5rem 0 0 1.5rem;
+  transform-origin: 50% 100%;
+}
+.cap.lado > div {
+  padding-left: clamp(0.75rem, 1.2vw, 1.5rem);
+}
+.cap.corta,
+.cap.larga {
+  grid-template-rows: auto 1fr;
+}
+.cap.corta {
+  grid-column: span 5;
+}
+.cap.larga {
+  grid-column: span 7;
+}
+.cap:is(.corta, .larga) img {
+  width: 100%;
+  height: clamp(16rem, 24vw, 30rem);
+  object-fit: contain;
+  object-position: 50% 100%;
+  padding: 1.5rem 1.5rem 0;
+}
+.cap:is(.corta, .larga) > div {
+  align-content: start;
+}
+.cap.anexo {
+  background: var(--tinta);
+  color: #fff;
+}
+.cap.anexo.sol {
+  background: var(--magenta);
+}
+
+/* Flor y sus casos */
+.flor {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  padding: 0 var(--m);
+  background: var(--arena);
+  overflow: clip;
+}
+.flor > img {
+  width: 100%;
+  max-height: min(52vw, 60rem);
+  object-fit: contain;
+  object-position: 50% 100%;
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
+.flor .txt {
+  display: grid;
+  gap: 1.25rem;
+  align-self: center;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.flor h2 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.95;
+}
+.casos {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.casos a {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.125rem 1.25rem;
+  align-items: baseline;
+  padding: 0.9375rem 1.25rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  text-decoration: none;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+.casos a:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+.casos small {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.casos b {
+  font: 600 1.1875rem/1.25 var(--serif);
+}
+.casos span {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Datáfora Interactiva */
+.datafora {
+  padding: clamp(3rem, 6vw, 6rem) var(--m);
+  background: var(--azul);
+  --linea-d: #2b142055;
+}
+.cab-d {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 1.5rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+.cab-d h2 {
+  font-size: clamp(2.25rem, 5vw, 5rem);
+}
+.cab-d > div {
+  display: grid;
+  gap: 1.25rem;
+  font-size: 1.125rem;
+}
+.cine {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(1.5rem, 3vw, 4rem);
+  align-items: center;
+}
+.cine [role="tablist"] {
+  display: grid;
+}
+.cine button {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.125rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 1rem/1.45 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cine b {
+  font: 600 1.375rem/1.2 var(--serif);
+}
+.cine button:hover b {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.cine i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--linea-d);
+}
+.cine i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tinta);
+  transform: scaleX(var(--va, 0));
+  transform-origin: 0 50%;
+}
+.pantalla {
+  overflow: hidden;
+  aspect-ratio: 1920 / 1200;
+  border-radius: 0.875rem;
+  background: #fff;
+}
+.pantalla video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.datafora > h3 {
+  margin: clamp(2.5rem, 5vw, 5rem) 0 1.5rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+.simulaciones {
+  columns: 3;
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+}
+.simulaciones > div {
+  break-inside: avoid;
+  padding-bottom: 1.75rem;
+}
+.simulaciones h4 {
+  margin: 0 0 0.75rem;
+  font: 600 1.0625rem/1.3 var(--sans);
+}
+.simulaciones ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.simulaciones a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.9375rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+.simulaciones a:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+.datafora + .dos {
+  padding-top: var(--hueco);
+}
+
+@supports (animation-timeline: view()) {
+  .cap img,
+  .flor > img {
+    animation: asoma linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  @keyframes asoma {
+    from {
+      translate: 0 3.5rem;
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .cap,
+  .cap.corta,
+  .cap.larga {
+    grid-column: 1 / -1;
+  }
+  .cap.anexo {
+    grid-column: span 6;
+  }
+  .cap.corta {
+    grid-template: none / minmax(0, 11fr) minmax(0, 10fr);
+    align-items: end;
+  }
+  .casos a {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .casos span {
+    grid-column: 2;
+  }
+  .cine {
+    grid-template-columns: 1fr;
+  }
+  .cine [role="tablist"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .simulaciones {
+    columns: 2;
+  }
+}
+@media (max-width: 760px) {
+  .portada {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-top: 2rem;
+  }
+  .volumen {
+    --ancho: min(60vw, 46svh);
+  }
+  .portada dl {
+    grid-template-columns: auto auto;
+    margin-top: 0;
+  }
+  .capitulos {
+    gap: 0.75rem;
+  }
+  .cap {
+    border-radius: var(--r);
+  }
+  .cap:is(.lado, .corta) {
+    grid-template: none / minmax(0, 10fr) minmax(0, 11fr);
+    align-items: center;
+  }
+  .cap:is(.lado, .corta) img {
+    height: 12.5rem;
+    padding: 0.875rem 0 0 0.75rem;
+    align-self: end;
+  }
+  .cap.larga img {
+    height: auto;
+    padding: 1rem 1rem 0;
+  }
+  .cap > div {
+    gap: 0.375rem;
+    padding: 1rem;
+  }
+  .cap.lado > div {
+    padding-left: 1rem;
+  }
+  .cap h3 {
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+  .cap p {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .cap.anexo {
+    min-height: 7rem;
+  }
+  .flor {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .flor .txt {
+    padding-block: 3rem 1.5rem;
+  }
+  .flor > img {
+    order: 1;
+    max-height: 26rem;
+    padding-top: 0;
+  }
+  .casos a {
+    grid-template-columns: 1fr;
+    padding: 0.875rem 1rem;
+  }
+  .casos span {
+    grid-column: 1;
+  }
+  .cab-d {
+    grid-template-columns: 1fr;
+  }
+  .cine button {
+    align-content: start;
+    padding: 0.75rem 0;
+  }
+  .cine button span {
+    display: none;
+  }
+  .cine b {
+    font-size: 1.125rem;
+  }
+  .pantalla {
+    justify-self: center;
+    width: min(100%, 17.5rem);
+    aspect-ratio: 1 / 2;
+    border: 0.4375rem solid #17151a;
+    border-radius: 2.125rem;
+  }
+  /* La lista completa está en la Datáfora, a un toque */
+  .datafora > h3,
+  .simulaciones {
+    display: none;
+  }
+}
