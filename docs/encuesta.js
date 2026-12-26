@@ -170,7 +170,7 @@ function dibujar(t) {
     sale = e === 3 ? 1 - tramo(u, DURA[3] - 0.5, DURA[3]) : 1;
 
   if (e === 0) {
-    const barrido = tramo(u, 1.3, 3.5),
+    const barrido = tramo(u, 1.3, 3.5) * 1.06,
       n = muestra.filter((p) => p.i / ZONAS[p.k].N < barrido).length;
     escribir(n ? `${n} personas seleccionadas de ${miles(1200)}` : `${miles(1200)} personas en cuatro zonas`, 0, yt, { ...titulo, ver: n ? 1 : tramo(u, 0, 0.5) });
     ZONAS.forEach((z) => escribir(z.n, z.x, z.y, { peso: 600, ver: tramo(u, 0, 0.5) }));
@@ -188,7 +188,7 @@ function dibujar(t) {
   }
 
   if (e === 1) {
-    const avance = tramo(u, 1.4, 4),
+    const avance = tramo(u, 1.4, 4) * 1.06,
       hechas = muestra.filter((p) => p.llega < avance).length;
     escribir(`${hechas} de 120 encuestas completas`, 0, yt, { ...titulo, ver: entra });
     ZONAS.forEach((z) => {
