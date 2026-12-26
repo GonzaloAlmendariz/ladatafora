@@ -27,3 +27,9 @@ addEventListener(
 );
 addEventListener("resize", ubicar);
 ubicar();
+
+// Una fila de tarjetas recibe el foco del teclado solo cuando se desplaza hacia los lados
+const filas = [...document.querySelectorAll('ul[tabindex="0"]')];
+const medir = () => filas.forEach((f) => (f.tabIndex = f.scrollWidth > f.clientWidth + 1 ? 0 : -1));
+addEventListener("resize", medir);
+medir();

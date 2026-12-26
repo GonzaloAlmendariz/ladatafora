@@ -310,3 +310,11 @@ html {
     display: none;
   }
 }
+
+/* Al llegar por un enlace, la sección empieza justo debajo de la barra */
+html {
+  scroll-padding-top: 3.25rem;
+}
+#prosecnur {
+  scroll-margin-top: 0;
+}
