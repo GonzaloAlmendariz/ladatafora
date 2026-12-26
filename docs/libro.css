@@ -265,6 +265,19 @@ main {
     animation-name: marca-surge;
   }
 }
+@media screen {
+  .personas.anima .confian {
+    animation: marca-personas 2.4s steps(60) 0.3s backwards paused;
+  }
+  .personas.visto .confian {
+    animation-play-state: running;
+  }
+}
+@keyframes marca-personas {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
 @keyframes marca-sube {
   from {
     transform: scaleY(0);

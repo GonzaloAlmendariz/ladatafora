@@ -100,3 +100,8 @@ const casos = document.querySelector(".casos"),
   alLlegar.observe(li);
 });
 casos.classList.add("anima");
+
+// Las 60 personas que confían se marcan una por una
+const personas = document.querySelector(".personas");
+personas.classList.add("anima");
+alLlegar.observe(personas);

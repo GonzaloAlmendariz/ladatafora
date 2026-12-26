@@ -521,3 +521,14 @@ main:has(> .aviso) + footer {
     padding: 0.375rem 0.75rem;
   }
 }
+@media (min-width: 761px) {
+  /* El video termina donde termina la simulación, sin la franja blanca de abajo */
+  .dat .pelicula {
+    aspect-ratio: 1920 / 1116;
+    background-position: 50% 0;
+  }
+  .dat .pelicula video {
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
