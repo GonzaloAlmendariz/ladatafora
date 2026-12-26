@@ -1130,7 +1130,7 @@ footer .b {
 .copiar {
   min-height: 2.75rem;
   padding: 0 0.875rem;
-  border: 1px solid #ffffff70;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
   border-radius: 0.5rem;
   background: none;
   color: inherit;
@@ -1138,7 +1138,7 @@ footer .b {
   cursor: pointer;
 }
 .copiar:hover {
-  background: #ffffff1f;
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 footer nav {
   display: flex;

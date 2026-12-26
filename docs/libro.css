@@ -121,8 +121,31 @@ main {
   color: #fff;
   overflow: clip;
 }
-.paginas .sec {
+.cab-pag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
   padding-inline: var(--m);
+  --f: #fff;
+  --c: var(--tinta);
+}
+.cab-pag h2 {
+  margin: 0;
+}
+.cita {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #2b142030;
+}
+.cita h3 {
+  font: 600 1.25rem/1.3 var(--serif);
+}
+.cita p {
+  margin: 0.5rem 0 1rem;
+  overflow-wrap: anywhere;
 }
 .banda {
   display: flex;

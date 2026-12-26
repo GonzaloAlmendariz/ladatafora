@@ -82,24 +82,28 @@ addEventListener("resize", () => $$(".tabs").forEach(ubicarMarca));
 $$(".tabs").forEach(ubicarMarca);
 document.fonts.ready.then(() => $$(".tabs").forEach(ubicarMarca));
 
-// Copia de la dirección de correo
-const correo = document.querySelector("footer .correo");
-if (correo && navigator.clipboard) {
+// Botones para copiar la dirección de correo y la cita del libro
+function agregarCopia(el, rotulo, hecho) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "copiar";
-  b.textContent = "Copiar correo";
+  b.textContent = rotulo;
   b.setAttribute("aria-live", "polite");
   let espera;
   b.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(correo.textContent.trim());
-      b.textContent = "Correo copiado";
+      await navigator.clipboard.writeText(el.textContent.trim().replace(/\s+/g, " "));
+      b.textContent = hecho;
     } catch {
       b.textContent = "No se pudo copiar";
     }
     clearTimeout(espera);
-    espera = setTimeout(() => (b.textContent = "Copiar correo"), 2500);
+    espera = setTimeout(() => (b.textContent = rotulo), 2500);
   });
-  correo.after(b);
+  el.after(b);
+}
+if (navigator.clipboard) {
+  const correo = document.querySelector("footer .correo");
+  if (correo) agregarCopia(correo, "Copiar correo", "Correo copiado");
+  $$("[data-copia]").forEach((el) => agregarCopia(el, el.dataset.copia, el.dataset.copiado));
 }

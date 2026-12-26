@@ -292,7 +292,7 @@ function pintar() {
   pasos[e].style.setProperty("--avance", (t - INICIO[e]) / DURA[e]);
 }
 function correr(ahora) {
-  t = (t + Math.min(0.05, (ahora - antes) / 1000)) % TOTAL;
+  t = (t + Math.max(0, Math.min(0.05, (ahora - antes) / 1000))) % TOTAL;
   antes = ahora;
   pintar();
   cuadro = requestAnimationFrame(correr);
