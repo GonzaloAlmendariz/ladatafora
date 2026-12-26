@@ -197,22 +197,17 @@
 .estudios {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 .estudios li {
   display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: clamp(1.25rem, 2.5vw, 3rem);
-  align-items: start;
-}
-.estudios li > :not(span) {
-  grid-column: 2;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
 }
 .estudios span {
-  grid-row: 1 / 3;
-  font: 600 clamp(3rem, 5vw, 7rem)/0.95 var(--serif);
+  margin-bottom: 1rem;
+  font: 600 clamp(2.75rem, 4vw, 5.5rem)/0.95 var(--serif);
   letter-spacing: -0.04em;
   color: var(--magenta);
 }
@@ -230,6 +225,14 @@
   font-size: clamp(1.5rem, 2vw, 2.25rem);
   line-height: 1.2;
   letter-spacing: -0.015em;
+}
+.estudios a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.375rem;
+  font-weight: 600;
+  text-underline-offset: 5px;
 }
 .estudios h3 {
   margin: 0 0 0.5rem;
@@ -324,6 +327,15 @@ main:has(> .aviso) + footer {
     width: 2.275rem;
   }
 }
+/* La muestra interactiva necesita unos 750 px de ancho. Con menos se ve el video */
+@media (max-width: 1270px) {
+  .banda .muestra {
+    display: none;
+  }
+  .banda.inc .pelicula {
+    display: block;
+  }
+}
 @media (max-width: 1000px) {
   .franja {
     grid-template-columns: 2fr 1fr;
@@ -346,12 +358,6 @@ main:has(> .aviso) + footer {
   .mitades .banda:first-child,
   .mitades .banda:last-child {
     padding-inline: var(--m);
-  }
-  .banda .muestra {
-    display: none;
-  }
-  .banda.inc .pelicula {
-    display: block;
   }
 }
 @media (max-width: 1000px) {
@@ -376,6 +382,17 @@ main:has(> .aviso) + footer {
   .tambien,
   .estudios {
     order: 4;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estudios li {
+    grid-template: auto auto auto / 7.5rem minmax(0, 1fr);
+  }
+  .estudios li > :not(span) {
+    grid-column: 2;
+  }
+  .estudios span {
+    grid-row: 1 / 4;
+    margin: 0;
   }
 }
 @media (max-width: 760px) {
@@ -408,8 +425,12 @@ main:has(> .aviso) + footer {
     grid-row: 1 / 3;
     margin: 0;
   }
-  .estudios {
-    grid-template-columns: minmax(0, 1fr);
+  .estudios li {
+    display: block;
+  }
+  .estudios span {
+    display: block;
+    margin-bottom: 0.625rem;
   }
   .clases {
     grid-template-columns: minmax(0, 1fr);

@@ -154,11 +154,15 @@
 .obras .indice b {
   display: flex;
   flex-direction: column;
-  justify-content: end;
+  justify-content: start;
   align-items: start;
   gap: 0.625rem;
-  min-height: 5.25rem;
   font-size: 1.1875rem;
+}
+.obras .logo.tapa {
+  width: 1.75rem;
+  height: 2.5rem;
+  border-radius: 0.125rem;
 }
 .obras .indice:not(.grupos) a:nth-child(n) > img {
   grid-area: auto;
@@ -239,14 +243,23 @@
     order: -1;
     height: auto;
   }
+  /* Una fila por grupo */
   .pf-metodos dl {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   .pf-metodos dl > div {
-    grid-column: span 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid #2b142040;
   }
-  .pf-metodos dl > div:nth-child(n + 4) {
-    grid-column: span 3;
+  .pf-metodos dt {
+    flex: 0 0 9.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 }
 @media (max-width: 760px) {
@@ -313,14 +326,11 @@
   .cursos li:first-child {
     border-top: 0;
   }
-  .pf-metodos dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pf-metodos dl > div {
+    column-gap: 1.25rem;
   }
-  .pf-metodos dl > div:nth-child(n) {
-    grid-column: auto;
-  }
-  .pf-metodos dl > div:last-child {
-    grid-column: 1 / -1;
+  .pf-metodos dt {
+    flex-basis: 100%;
   }
   .pf-dos li {
     grid-template-columns: 3.75rem minmax(0, 1fr);

@@ -375,6 +375,19 @@ main {
   }
 }
 
+@media (max-width: 1340px) {
+  /* Con menos ancho, la lista queda más alta que el video y pasa arriba */
+  .cine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cine [role="tablist"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .cine button {
+    align-content: start;
+  }
+}
 @media (max-width: 1000px) {
   .capitulos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -398,12 +411,8 @@ main {
     object-fit: cover;
     object-position: 50% 0;
   }
-  .cine {
-    grid-template-columns: 1fr;
-  }
   .cine [role="tablist"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.5rem;
   }
   .simulaciones {
     columns: 2;

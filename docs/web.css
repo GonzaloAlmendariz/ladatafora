@@ -1119,13 +1119,26 @@ footer .b {
 }
 .correo {
   display: inline-block;
-  margin-top: 0.75rem;
+  margin: 0.75rem 1rem 0 0;
   padding: 0.5rem 0;
   font: 500 clamp(1.25rem, 2.6vw, 2rem)/1.5 var(--serif);
   color: var(--arena);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.5rem;
   overflow-wrap: anywhere;
+}
+.copiar {
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid #ffffff70;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: 500 0.9375rem/1 var(--sans);
+  cursor: pointer;
+}
+.copiar:hover {
+  background: #ffffff1f;
 }
 footer nav {
   display: flex;

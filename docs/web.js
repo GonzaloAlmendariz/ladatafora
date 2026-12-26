@@ -81,3 +81,25 @@ addEventListener("resize", () => $$(".tabs").forEach(ubicarMarca));
 
 $$(".tabs").forEach(ubicarMarca);
 document.fonts.ready.then(() => $$(".tabs").forEach(ubicarMarca));
+
+// Copia de la dirección de correo
+const correo = document.querySelector("footer .correo");
+if (correo && navigator.clipboard) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "copiar";
+  b.textContent = "Copiar correo";
+  b.setAttribute("aria-live", "polite");
+  let espera;
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(correo.textContent.trim());
+      b.textContent = "Correo copiado";
+    } catch {
+      b.textContent = "No se pudo copiar";
+    }
+    clearTimeout(espera);
+    espera = setTimeout(() => (b.textContent = "Copiar correo"), 2500);
+  });
+  correo.after(b);
+}
