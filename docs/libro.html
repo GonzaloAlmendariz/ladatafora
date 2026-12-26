@@ -22,6 +22,7 @@
     <link rel="icon" href="icono.png" />
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="libro.css" />
   </head>
   <body>
     <header class="cab">
@@ -32,15 +33,19 @@
       </nav>
     </header>
     <main>
-      <section class="tomo alto">
-        <div class="tapa">
-          <img
-            width="760"
-            height="1081"
-            src="img/portada.webp"
-            alt="Portada del libro, con Flor frente a su computadora"
-            style="view-transition-name: portada"
-          />
+      <section class="portada">
+        <div class="volumen">
+          <div class="libro">
+            <img
+              width="760"
+              height="1081"
+              src="img/portada.webp"
+              srcset="img/portada.webp 760w, img/portada-grande.webp 1200w"
+              sizes="(max-width: 760px) 62vw, 34vw"
+              alt="Portada del libro, con Flor frente a su computadora"
+              style="view-transition-name: portada"
+            /><i class="hojas"></i><i class="dorso"></i>
+          </div>
         </div>
         <div class="txt">
           <h1>R para el análisis de datos</h1>
@@ -50,11 +55,10 @@
           </p>
           <div class="botones">
             <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer en línea</a
-            ><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html"
-              >Abrir la Datáfora Interactiva</a
-            >
+            ><a class="boton borde" href="#datafora">Ver la Datáfora Interactiva</a>
           </div>
-          <dl>
+        </div>
+        <dl>
             <div>
               <dt>Contenido</dt>
               <dd>9 capítulos</dd>
@@ -72,147 +76,218 @@
               <dd>Rafaela Prado</dd>
             </div>
           </dl>
-        </div>
       </section>
-      <section class="b">
+      <section class="b" id="capitulos">
         <h2 class="sec">Capítulos</h2>
-        <div class="caps">
-          <a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
-            ><div class="dib">
-              <img
-                width="704"
-                height="820"
-                src="img/bienvenida.webp"
-                alt="Flor saluda junto a un escritorio con libros y una computadora"
-                loading="lazy"
-              />
-            </div>
-            <div class="t">
+        <div class="capitulos">
+          <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">
+            <img width="900" height="900" src="img/cap-1.webp" alt="Flor saluda junto a un escritorio con libros y una computadora" loading="lazy" />
+            <div>
               <small>Capítulo 1</small>
               <h3>Fundamentos de la estadística</h3>
               <p>Definición de datos, tipos de variables, variabilidad y técnicas de muestreo.</p>
-            </div></a
-          ><a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
-            ><div class="dib">
-              <img
-                width="748"
-                height="820"
-                src="img/poder-de-r.webp"
-                alt="Flor camina con lentes oscuros y un abrigo largo entre letras griegas"
-                loading="lazy"
-              />
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html">
+            <img width="900" height="900" src="img/cap-2.webp" alt="Flor camina con lentes oscuros y un abrigo largo entre letras griegas" loading="lazy" />
+            <div>
               <small>Capítulo 2</small>
               <h3>Fundamentos de R</h3>
               <p>Instalación, entorno de trabajo, objetos, vectores, funciones y paquetes.</p>
-            </div></a
-          ><a
-            class="c-rosa ancha"
-            href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
-            ><div class="dib">
-              <img
-                width="613"
-                height="820"
-                src="img/manipula-datos.webp"
-                alt="Flor suelda dos tablas con una máscara de protección"
-                loading="lazy"
-              /><img
-                width="537"
-                height="820"
-                src="img/pinta-graficos.webp"
-                alt="Flor pinta diagramas de caja en un caballete"
-                loading="lazy"
-              />
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html">
+            <img width="900" height="900" src="img/cap-3.webp" alt="Flor suelda dos tablas con una máscara de protección" loading="lazy" />
+            <div>
               <small>Capítulo 3</small>
               <h3>Integración con tidyverse</h3>
               <p>Importación, limpieza y transformación de datos, y gráficos con ggplot2.</p>
-            </div></a
-          ><a class="c-arena ancha" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
-            ><div class="dib">
-              <img
-                width="1600"
-                height="609"
-                src="img/estadistica-descriptiva.webp"
-                alt="Una máquina convierte líneas desordenadas en curvas y Flor medita encima"
-                loading="lazy"
-              />
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">
+            <img width="900" height="900" src="img/cap-4.webp" alt="Una máquina convierte líneas desordenadas en curvas y Flor medita encima" loading="lazy" />
+            <div>
               <small>Capítulo 4</small>
               <h3>Estadística descriptiva</h3>
               <p>Tendencia central, dispersión, posición, forma y análisis exploratorio.</p>
-            </div></a
-          ><a class="c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
-            ><div class="dib">
-              <img
-                width="670"
-                height="820"
-                src="img/probabilidad.webp"
-                alt="Flor lanza una moneda entre dos puertas con probabilidad 0.5"
-                loading="lazy"
-              />
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html">
+            <img width="900" height="900" src="img/cap-5.webp" alt="Flor lanza una moneda entre dos puertas con probabilidad 0.5" loading="lazy" />
+            <div>
               <small>Capítulo 5</small>
               <h3>Probabilidad</h3>
               <p>Distribuciones discretas y continuas, valores z y teorema del límite central.</p>
-            </div></a
-          ><a class="c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
-            ><div class="dib">
-              <img
-                width="1600"
-                height="962"
-                src="img/tipos-de-error.webp"
-                alt="Flor sostiene una bandera en el valor crítico, entre dos distribuciones"
-                loading="lazy"
-              />
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html">
+            <img width="900" height="900" src="img/cap-6.webp" alt="Flor sostiene una bandera en el valor crítico, entre dos distribuciones" loading="lazy" />
+            <div>
               <small>Capítulo 6</small>
               <h3>Estadística inferencial</h3>
-              <p>Intervalos de confianza, contraste de hipótesis, valor p y errores tipo I y II.</p>
-            </div></a
-          ><a class="c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
-            ><div class="dib">
-              <img
-                width="809"
-                height="820"
-                src="img/compara-grupos.webp"
-                alt="Flor piensa frente a una pizarra con los grupos A, B y C"
-                loading="lazy"
-              />
+              <p>Intervalos de confianza, contraste de hipótesis, valor p y errores tipo I y II.</p>
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html">
+            <img width="900" height="900" src="img/cap-7.webp" alt="Flor piensa frente a una pizarra con los grupos A, B y C" loading="lazy" />
+            <div>
               <small>Capítulo 7</small>
               <h3>Comparación de grupos</h3>
               <p>Pruebas t, ANOVA, chi-cuadrado y métodos no paramétricos.</p>
-            </div></a
-          ><a class="c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
-            ><div class="dib">
-              <img
-                width="706"
-                height="820"
-                src="img/regresion.webp"
-                alt="Flor intenta encajar piezas de distinta forma en un molde circular"
-                loading="lazy"
-              />
             </div>
-            <div class="t">
+          </a>
+          <a class="cap c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html">
+            <img width="900" height="900" src="img/cap-8.webp" alt="Flor intenta encajar piezas de distinta forma en un molde circular" loading="lazy" />
+            <div>
               <small>Capítulo 8</small>
               <h3>Regresión</h3>
               <p>Regresión lineal simple y múltiple, interacción y modelos lineales generalizados.</p>
-            </div></a
-          >
-          <div class="otros">
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html"
-              ><small>Capítulo 9</small>Glosario de funciones</a
-            ><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/solucionario.html"
-              ><small>Ejercicios</small>Solucionario</a
-            >
+            </div>
+          </a>
+          <a class="cap anexo" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html">
+            <div>
+              <small>Capítulo 9</small>
+              <h3>Glosario de funciones</h3>
+            </div>
+          </a>
+          <a class="cap anexo sol" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/solucionario.html">
+            <div>
+              <small>Ejercicios</small>
+              <h3>Solucionario</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="flor" id="flor">
+        <img
+          width="853"
+          height="1300"
+          src="img/flor-pinta.webp"
+          alt="Flor pinta diagramas de caja en un caballete"
+          loading="lazy"
+        />
+        <div class="txt">
+          <h2>Flor</h2>
+          <p class="grande">
+            Flor es el personaje que acompaña al lector. En los cinco primeros capítulos desarrolla un caso de ciencias
+            sociales con las herramientas de cada uno.
+          </p>
+          <ul class="casos">
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#flor-y-el-transporte-público-en-lima-metropolitana"
+                ><small>Capítulo 1</small><b>Transporte público en Lima</b><span>Diseño del estudio, variables y muestra</span></a
+              >
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#flor-y-el-análisis-de-datos-electorales"
+                ><small>Capítulo 2</small><b>Participación electoral</b><span>Objetos, vectores y funciones de R</span></a
+              >
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#flor-y-el-análisis-del-bienestar-social"
+                ><small>Capítulo 3</small><b>Bienestar social por región</b><span>Transformación de datos y gráficos</span></a
+              >
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#flor-analiza-la-confianza-en-instituciones"
+                ><small>Capítulo 4</small><b>Confianza en las instituciones</b><span>Latinobarómetro 2023, casos del Perú</span></a
+              >
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#flor-y-el-uso-de-las-redes-sociales"
+                ><small>Capítulo 5</small><b>Uso de redes sociales</b><span>Encuesta a 2000 personas y probabilidades</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="datafora" id="datafora">
+        <div class="cab-d">
+          <h2>La Datáfora Interactiva</h2>
+          <div>
+            <p>
+              Veinte simulaciones de los conceptos del libro. Cada una incluye retos y el código para repetirla en R. No
+              requiere saber R.
+            </p>
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir la Datáfora</a>
           </div>
+        </div>
+        <div class="cine" data-cine>
+          <div role="tablist" aria-label="Simulaciones filmadas" aria-orientation="vertical">
+              <button type="button" role="tab" id="t-limite-central" aria-controls="cine" aria-selected="true" data-sim="limite-central">
+                <b>Teorema del límite central</b><span>Las medias se acercan a la curva normal al aumentar el tamaño de la muestra.</span><i></i>
+              </button>
+              <button type="button" role="tab" id="t-correlacion" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="correlacion">
+                <b>Correlación</b><span>Los puntos se acercan a la recta o se dispersan según el valor de r.</span><i></i>
+              </button>
+              <button type="button" role="tab" id="t-intervalos-confianza" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="intervalos-confianza">
+                <b>Intervalos de confianza</b><span>Cien muestras y cuántas contienen el valor de la población.</span><i></i>
+              </button>
+              <button type="button" role="tab" id="t-plano-regresion" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="plano-regresion">
+                <b>Plano de regresión</b><span>Dos variables explicativas en un gráfico que gira.</span><i></i>
+              </button>
+          </div>
+          <div class="pantalla" role="tabpanel" id="cine" aria-labelledby="t-limite-central">
+            <video muted playsinline preload="none"></video>
+          </div>
+        </div>
+        <h3>Simulaciones por capítulo</h3>
+        <div class="simulaciones">
+            <div>
+              <h4>Fundamentos de la estadística</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Métodos de muestreo</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Integración con tidyverse</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#verbos-dplyr">Funciones de dplyr</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Estadística descriptiva</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#centro-dispersion">Media, mediana y desviación estándar</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#histograma">Histograma y diagrama de caja</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Correlación</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Probabilidad</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Ley de los grandes números</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribuciones">Distribuciones de probabilidad</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normal">Distribución normal</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Estadística inferencial</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#limite-central">Teorema del límite central</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Intervalos de confianza</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-p">Valor p</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-error">Tipos de error</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Comparación de grupos</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Comparación de dos medias</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">ANOVA</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Chi-cuadrado</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#bootstrap">Bootstrap</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#permutacion">Prueba de permutación</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Regresión</h4>
+              <ul>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Recta de regresión</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion-pendiente">Correlación y pendiente</a></li>
+                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Plano de regresión</a></li>
+              </ul>
+            </div>
         </div>
       </section>
       <section class="b dos inv">
@@ -237,23 +312,6 @@
           <a class="boton" href="cv.html">Ver el perfil</a>
         </div>
       </section>
-      <section class="simul">
-        <div class="txt">
-          <h2>La Datáfora Interactiva</h2>
-          <p>
-            Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
-            se actualizan la distribución y el intervalo. No requiere saber R.
-          </p>
-          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir la Datáfora</a>
-        </div>
-        <img
-          width="748"
-          height="820"
-          src="img/poder-de-r.webp"
-          alt="Flor camina con lentes oscuros y un abrigo largo"
-          loading="lazy"
-        />
-      </section>
     </main>
     <footer>
       <div class="b">
@@ -270,5 +328,6 @@
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="libro.js"></script>
   </body>
 </html>
