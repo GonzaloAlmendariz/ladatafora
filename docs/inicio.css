@@ -169,6 +169,7 @@
   list-style: none;
 }
 .conceptos li {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
