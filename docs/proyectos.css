@@ -262,7 +262,7 @@ html {
   }
 }
 
-/* Índice en pantallas medianas: el logo va sobre el nombre para que no se corte */
+/* Índice en pantallas medianas: el logo va sobre el nombre para que no se corte. El límite en vw atiende a quien usa letra grande */
 @media (min-width: 1001px) and (max-width: 1400px) {
   .indice.grupos {
     gap: 1.25rem;
@@ -271,7 +271,10 @@ html {
     padding: 0.875rem;
   }
   .indice.grupos b {
-    font-size: 1.125rem;
+    font-size: min(1.125rem, 1.8vw);
+  }
+  .indice.grupos span {
+    font-size: min(1rem, 1.6vw);
   }
   .indice.grupos b.con-logo {
     flex-direction: column;
