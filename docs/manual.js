@@ -86,10 +86,10 @@
 
 // Un resultado más ancho que media página va debajo de su código
 (() => {
-  const celdas = [...document.querySelectorAll(".doc .cell:has(> .code-copy-outer-scaffold + .cell-output)")];
+  const celdas = [...document.querySelectorAll(".doc .cell:has(> .code-copy-outer-scaffold + :is(.cell-output, .cell-output-display))")];
   const ajustar = () => {
     celdas.forEach((c) => c.classList.remove("ancha"));
-    const anchas = celdas.filter((c) => [...c.querySelectorAll(".cell-output pre")].some((p) => p.scrollWidth > p.clientWidth + 1));
+    const anchas = celdas.filter((c) => [...c.querySelectorAll(".cell-output pre, .cell-output-display :is(.tabla, .table-responsive, div[style*=overflow])")].some((p) => p.scrollWidth > p.clientWidth + 1));
     anchas.forEach((c) => c.classList.add("ancha"));
   };
   matchMedia("(min-width: 1400px)").addEventListener("change", ajustar);
