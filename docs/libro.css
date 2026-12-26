@@ -599,3 +599,20 @@ main {
     scroll-snap-align: start;
   }
 }
+/* Con cuatro tarjetas por fila, la letra de los gráficos bajaba de 12 px */
+@media (min-width: 1001px) and (max-width: 1400px) {
+  .casos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1121px) and (max-width: 1400px) {
+  .casos a {
+    grid-template: auto auto 1fr / minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 1.5rem;
+  }
+  .casos svg {
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+    margin: 0;
+  }
+}
