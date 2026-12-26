@@ -1,0 +1,262 @@
+/* Perfil: se carga después de web.css y usa sus colores y letras.
+   Los años en Literata ordenan toda la página. */
+.perfil h4 {
+  margin: 0;
+  font: 600 1.3125rem/1.25 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.perfil .anio h3,
+.perfil .cursos h3 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--magenta);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Presentación: el retrato llega al borde. El original mide 461 px de ancho */
+.pf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 32vw, 36rem);
+  background: #f8dfe8;
+}
+.pf-hero .txt {
+  display: grid;
+  align-content: center;
+  gap: 1.375rem;
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem) clamp(2.5rem, 5vw, 5rem) var(--m);
+}
+.pf-hero .rol {
+  color: var(--magenta);
+  font-size: clamp(1.3125rem, 2vw, 1.6875rem);
+}
+.pf-hero .grande {
+  max-width: 52ch;
+}
+.pf-hero > img {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100svh - 4rem);
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.pf-hero + .b {
+  padding-top: var(--hueco);
+}
+
+/* Experiencia: el año acompaña a sus trabajos */
+.anio {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  gap: 0 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+.anio h3 {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  margin: 1.625rem 0;
+}
+.anio li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0.75rem clamp(2rem, 4vw, 5rem);
+  padding: 1.75rem 0;
+}
+.anio li + li {
+  border-top: 1px solid var(--linea);
+}
+.anio li > div {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+}
+.cuando {
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+}
+
+/* Reconocimiento: la foto ocupa todo el alto de la franja */
+.pf-premio {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: var(--arena);
+}
+.pf-premio .txt {
+  display: grid;
+  align-content: center;
+  gap: 1.375rem;
+  padding: clamp(2.75rem, 5vw, 5rem) clamp(2rem, 4vw, 5rem) clamp(2.75rem, 5vw, 5rem) var(--m);
+}
+.pf-premio > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.credito {
+  font-size: 0.875rem;
+}
+.pf-premio + .b {
+  padding-top: var(--hueco);
+}
+
+/* Docencia */
+.pf-fotos {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.5rem;
+}
+.pf-fotos img {
+  height: clamp(18rem, 36vw, 46rem);
+  object-fit: cover;
+}
+.pf-fotos figure:first-child img {
+  object-position: 0 50%;
+  transform-origin: 0 50%;
+}
+.pf-fotos figure:last-child img {
+  object-position: 100% 75%;
+}
+.cursos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 5rem);
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+}
+.cursos h3 {
+  margin-bottom: 1.25rem;
+}
+.cursos li {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--linea);
+}
+.cursos h4 {
+  font-size: 1.1875rem;
+}
+
+/* Métodos y programas */
+.pf-metodos {
+  padding: clamp(2.75rem, 6vw, 5.5rem) var(--m);
+  background: #dfe4fd;
+}
+.pf-metodos dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem clamp(1.25rem, 2.5vw, 3rem);
+}
+.pf-metodos dt {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--tinta);
+  font: 600 1.3125rem/1.25 var(--serif);
+  letter-spacing: -0.015em;
+}
+.pf-metodos dd {
+  padding: 0.1875rem 0;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.pf-metodos + .b {
+  padding-top: var(--hueco);
+}
+
+/* Formación y otros trabajos */
+.pf-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hueco) clamp(2.25rem, 6vw, 6rem);
+}
+.pf-dos li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 1.375rem 0;
+  border-top: 1px solid var(--linea);
+}
+.pf-dos li > div {
+  display: grid;
+  gap: 0.375rem;
+}
+.num {
+  font: 600 1.3125rem/1.25 var(--serif);
+  color: var(--magenta);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (max-width: 1000px) {
+  .anio li {
+    grid-template-columns: 1fr;
+  }
+  .anio {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+  .pf-premio {
+    grid-template-columns: 1fr;
+  }
+  .pf-premio > img {
+    order: -1;
+    height: auto;
+  }
+  .pf-metodos dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .pf-hero,
+  .pf-fotos,
+  .cursos,
+  .pf-dos {
+    grid-template-columns: 1fr;
+  }
+  .pf-hero > img {
+    order: -1;
+    aspect-ratio: 1;
+    object-position: 50% 14%;
+  }
+  .pf-hero .txt {
+    gap: 1.125rem;
+    padding: 1.75rem var(--m) 2.5rem;
+  }
+  .anio {
+    grid-template-columns: 1fr;
+  }
+  .anio h3 {
+    position: static;
+    margin: 1.375rem 0 0;
+  }
+  .anio li {
+    padding: 1.125rem 0 1.5rem;
+  }
+  .pf-fotos img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .cursos > div {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    gap: 0 1rem;
+    border-top: 1px solid var(--linea);
+  }
+  .cursos {
+    gap: 0;
+  }
+  .perfil .cursos h3 {
+    margin: 1.125rem 0 0;
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .cursos li:first-child {
+    border-top: 0;
+  }
+  .pf-metodos dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-dos li {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+  }
+}
