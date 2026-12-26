@@ -646,3 +646,20 @@ main:has(> .aviso) + footer {
     padding-block: 0.75rem 1rem;
   }
 }
+
+@media (max-width: 22.4em) {
+  .franja .g {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .franja b {
+    font-size: min(1.0625rem, 6vw);
+  }
+}
+@media (max-width: 14em) {
+  .estudios li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estudios :is(span, div) {
+    grid-column: 1;
+  }
+}

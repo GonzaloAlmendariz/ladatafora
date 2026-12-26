@@ -50,7 +50,7 @@
   min-width: 0;
 }
 html {
-  font-size: clamp(16px, 10.6px + 0.375vw, 28px);
+  font-size: clamp(100%, 66.25% + 0.375vw, 175%);
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
 }
@@ -1330,6 +1330,10 @@ footer p {
   }
   .cab nav a {
     min-height: 2.875rem;
+  }
+  /* Con el texto ampliado, el menú ocupa dos líneas */
+  .cab nav {
+    flex-wrap: wrap;
   }
   html {
     scroll-padding-top: 3.75rem;
@@ -2742,4 +2746,36 @@ pre .ot {
 }
 .dos > div > .grande + .mas {
   margin-top: 1.75rem;
+}
+
+/* Teléfono angosto o con la letra ampliada en el navegador: em se mide con esa letra */
+@media (max-width: 22.4em) {
+  :is(p, li, span) {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  :is(h1, h2, h3, code, code span) {
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+  h1 {
+    font-size: min(2.25rem, 11vw);
+  }
+  h2,
+  h3.sec,
+  .con-logo {
+    font-size: min(1.75rem, 8.5vw) !important;
+  }
+  .cab nav {
+    gap: 0 1rem;
+    justify-content: flex-start;
+  }
+  .cab nav a {
+    font-size: min(1rem, 4.5vw);
+  }
+  footer nav {
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
 }

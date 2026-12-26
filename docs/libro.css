@@ -802,7 +802,7 @@ main {
     --ancho: min(60vw, 46svh);
   }
   .portada dl {
-    grid-template-columns: auto auto;
+    grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
     margin-top: 0;
   }
   .capitulos {
@@ -938,5 +938,18 @@ main {
     grid-area: 1 / 2 / 4 / 3;
     align-self: center;
     margin: 0;
+  }
+}
+
+@media (max-width: 22.4em) {
+  .capitulos,
+  .cine [role="tablist"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cap:not(.anexo) {
+    grid-template: 11.5rem auto / minmax(0, 1fr);
+  }
+  .cap:not(.anexo) > div {
+    grid-area: 2 / 1;
   }
 }
