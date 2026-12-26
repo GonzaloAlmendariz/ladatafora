@@ -9,6 +9,8 @@ export function ampliar(imagenes, excepto) {
   document.querySelectorAll(imagenes).forEach((img) => {
     if (excepto && img.closest(excepto)) return;
     const abrir = () => {
+      // Donde el botón no se muestra, la imagen ya se lee completa
+      if (!boton.offsetWidth) return;
       imagen.src = img.currentSrc || img.src;
       imagen.alt = img.alt;
       vista.setAttribute("aria-label", img.alt);
