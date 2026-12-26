@@ -318,3 +318,44 @@ html {
 #prosecnur {
   scroll-margin-top: 0;
 }
+
+/* Simulaciones de la Datáfora: cada tarjeta abre la suya */
+.sims {
+  background: #dfe4ff;
+}
+.sims li {
+  padding: 0;
+}
+.sims li a {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+  padding-bottom: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.sims li small {
+  margin-top: 0.75rem;
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--magenta);
+}
+.sims li a:hover h3 {
+  color: var(--magenta);
+}
+.sims li a:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 1101px) {
+  .sims li small {
+    padding-inline: 1.0625rem;
+  }
+}
+
+/* Pestañas con borde: se reconocen como botones */
+.visor .tabs button {
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+}
+.visor .tabs button[aria-selected="true"] {
+  border-color: transparent;
+}
