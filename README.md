@@ -9,7 +9,7 @@ GitHub Pages publica la carpeta `docs/` de la rama `main`. Son páginas HTML que
 | `docs/index.html` | Inicio |
 | `docs/proyectos.html` | Prosecnur, ArtTracker, FlowTracker, IncoreR y la Datáfora Interactiva |
 | `docs/libro.html` | Presentación del libro, que se publica desde su propio repositorio, `rparaelanalisisdedatos` |
-| `docs/cv.html` | Perfil |
+| `docs/cv.html` y `docs/perfil.css` | Perfil y sus estilos propios |
 | `docs/incorer.html` y `docs/manual-incorer.html` | Paquete IncoreR y su manual |
 | `docs/incorer-web.html` | IncoreR Web, una página con los datos incluidos que genera `incorer::explorar_incore()` |
 | `docs/guia-prosecnur.html` | Guía del paquete de R Prosecnur, anterior a la aplicación |
