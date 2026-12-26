@@ -23,6 +23,49 @@
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(prosecnur)</span></code></pre></div></div>
 </div>
 </section>
+<section id="índice-de-funciones" class="level2" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="índice-de-funciones"><span class="header-section-number">1.2</span> Índice de funciones</h3>
+<div class="indice-f">
+<div class="tabla" tabindex="0"><table class="caption-top table table-sm small">
+<caption>Consistencia de datos</caption>
+<thead><tr><th>Función</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><a href="#leer_xlsform_limpieza"><code>leer_xlsform_limpieza()</code></a></td><td>Lee el formulario XLSForm y organiza sus preguntas, opciones y secciones.</td></tr>
+<tr><td><a href="#graficarsecciones"><code>GraficarSecciones()</code></a></td><td>Dibuja las secciones del cuestionario y sus condiciones de apertura.</td></tr>
+<tr><td><a href="#graficarpreguntas"><code>GraficarPreguntas()</code></a></td><td>Resume en una cuadrícula las preguntas de cada sección.</td></tr>
+<tr><td><a href="#generar_plan_limpieza"><code>generar_plan_limpieza()</code></a></td><td>Construye las reglas de limpieza a partir del formulario.</td></tr>
+<tr><td><a href="#exportar_plan_limpieza"><code>exportar_plan_limpieza()</code></a></td><td>Guarda el plan en un Excel editable.</td></tr>
+<tr><td><a href="#cargar_plan_excel"><code>cargar_plan_excel()</code></a></td><td>Lee el plan después de su revisión en Excel.</td></tr>
+<tr><td><a href="#lectura-de-datos-y-lector_limpieza"><code>lector_limpieza()</code></a></td><td>Lee los datos exportados y une las hojas de las secciones repetidas.</td></tr>
+<tr><td><a href="#evaluar_consistencia"><code>evaluar_consistencia()</code></a></td><td>Aplica el plan a los datos y resume las inconsistencias.</td></tr>
+<tr><td><a href="#observaciones_regla"><code>observaciones_regla()</code></a></td><td>Extrae los casos que incumplen una regla.</td></tr>
+<tr><td><a href="#total_inconsistencias"><code>total_inconsistencias()</code></a></td><td>Cuenta las inconsistencias por regla y en total.</td></tr>
+<tr><td><a href="#reporte_bloques"><code>reporte_bloques()</code></a></td><td>Reúne la descripción, los resultados y los casos de cada regla.</td></tr>
+<tr><td><a href="#render_bloques_kable"><code>render_bloques_kable()</code></a></td><td>Presenta esos resultados en tablas HTML.</td></tr>
+<tr><td><a href="#flujo-de-auditoría"><code>auditar_regla()</code></a></td><td>Muestra en detalle una regla y los casos que la incumplen.</td></tr>
+</tbody>
+</table></div>
+<div class="tabla" tabindex="0"><table class="caption-top table table-sm small">
+<caption>Codificación de variables</caption>
+<thead><tr><th>Función</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><a href="#lectura-del-instrumento-para-codificación"><code>leer_instrumento_xlsform()</code></a></td><td>Lee el formulario y prepara sus columnas para la codificación.</td></tr>
+<tr><td><a href="#variante-repeat-detección-de-secciones-repetidas"><code>codif_detector_repeat()</code></a></td><td>Identifica las variables de las secciones repetidas.</td></tr>
+<tr><td><a href="#leer_datos"><code>leer_datos()</code></a></td><td>Lee los datos y conserva los nombres originales de las columnas.</td></tr>
+<tr><td><a href="#datos-con-repeats-lector-multitabla"><code>lector_codif_repeat()</code></a></td><td>Lee los datos con secciones repetidas, en varias hojas.</td></tr>
+<tr><td><a href="#escribir_plantilla_familias"><code>escribir_plantilla_familias()</code></a></td><td>Crea el Excel que relaciona cada pregunta con sus columnas de texto.</td></tr>
+<tr><td><a href="#escribir_plantilla_familias_repeat-versión-multitabla-para-grupos-repetidos"><code>escribir_plantilla_familias_repeat()</code></a></td><td>Crea el mismo Excel para datos con secciones repetidas.</td></tr>
+<tr><td><a href="#lector-de-la-plantilla-de-excel-de-familias"><code>leer_familias_clasificar()</code></a></td><td>Lee ese Excel ya revisado y verifica sus columnas.</td></tr>
+<tr><td><a href="#lector-de-la-plantilla-repeat-aware-multitabla"><code>leer_familias_clasificar_repeat()</code></a></td><td>Hace la misma lectura con secciones repetidas.</td></tr>
+<tr><td><a href="#constructor-de-plantilla-de-codificación"><code>construir_plantilla_desde_familias()</code></a></td><td>Construye la plantilla de codificación.</td></tr>
+<tr><td><a href="#formularios-con-grupos-repeat-versión-repeat-aware"><code>construir_plantilla_desde_familias_repeat()</code></a></td><td>Construye la plantilla con secciones repetidas.</td></tr>
+<tr><td><a href="#plantilla-editable-de-codificación"><code>exportar_plantilla_codificacion_xlsx()</code></a></td><td>Guarda la plantilla en un Excel, donde se asignan los códigos.</td></tr>
+<tr><td><a href="#cb86"><code>ppra_adaptar_data()</code></a></td><td>Incorpora los códigos a los datos.</td></tr>
+<tr><td><a href="#cb87"><code>ppra_adaptar_instrumento()</code></a></td><td>Incorpora los códigos al formulario.</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
 </section>
 <section id="consistencia-de-datos" class="level1" data-number="2">
 <h2 data-number="2"><span class="header-section-number">2</span> Consistencia de datos</h2>
@@ -3693,8 +3736,8 @@ select_one
 </section>
 <section id="plantilla-editable-de-codificación" class="level2" data-number="3.7">
 <h3 data-number="3.7" class="anchored" data-anchor-id="plantilla-editable-de-codificación"><span class="header-section-number">3.7</span> Plantilla editable de codificación</h3>
-<p>La función <code>exportar_plantilla_codificacion_xlsx()</code> es el <strong>punto mas importante de todo el flujo de recodificación</strong>. Es la etapa en la que el trabajo previo (la lectura del instrumento, la identificación de familias y la construcción de la plantilla base) se transforma finalmente en un <strong>entorno tangible de trabajo humano</strong>, accesible y estructurado.</p>
-<p>Esta función convierte esa estructura toda la estructura trabajada hasta ahora en un <strong>Excel navegable, visual y operativo</strong>, donde se puede revisar, decidir y documentar las recodificaciones sin necesidad de manipular directamente la base de datos.</p>
+<p>La función <code>exportar_plantilla_codificacion_xlsx()</code> es el <strong>punto más importante de todo el flujo de recodificación</strong>. Es la etapa en la que el trabajo previo (la lectura del instrumento, la identificación de familias y la construcción de la plantilla base) se transforma finalmente en un <strong>entorno tangible de trabajo humano</strong>, accesible y estructurado.</p>
+<p>Esta función convierte toda la estructura trabajada hasta ahora en un <strong>Excel navegable, visual y operativo</strong>, donde se puede revisar, decidir y documentar las recodificaciones sin necesidad de manipular directamente la base de datos.</p>
 <p>Su relevancia es doble: por un lado, <strong>traduce el lenguaje técnico de R a un formato comprensible</strong>, aplicando colores, etiquetas y enlaces que guían al usuario y por otro, <strong>preserva la trazabilidad y reproducibilidad</strong> del proceso, ya que cada decisión registrada en el Excel puede ser posteriormente leída, auditada y aplicada al conjunto de datos de manera automática.</p>
 <p>La función <strong>toma un objeto plantilla ya construido</strong> (<code>construir_plantilla_desde_familias()</code> o su variante <em>repeat-aware</em>) y lo <strong>vuelca a un Excel multihoja</strong> con encabezados en dos filas, <strong>colores por tipo de variable</strong> y una hoja <strong>NAVEGACION</strong> con hipervínculos para moverse por cada hoja.</p>
 <section id="parámetros-de-entrada-9" class="level3" data-number="3.7.1">

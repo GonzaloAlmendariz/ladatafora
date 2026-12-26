@@ -628,3 +628,36 @@
     max-height: 13cm;
   }
 }
+
+/* Índice de funciones de Prosecnur, una tabla por etapa */
+.doc .indice-f {
+  display: grid;
+  gap: 1.5rem;
+  max-width: none;
+}
+@media (min-width: 1440px) {
+  .doc .indice-f {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.doc .indice-f a {
+  text-decoration: none;
+}
+.doc .indice-f a:hover code {
+  background: var(--tinta);
+  color: #fff;
+}
+@media (min-width: 761px) {
+  .doc .indice-f td:first-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .doc .indice-f td code {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+}
+.doc .indice-f td::before {
+  display: none;
+}
