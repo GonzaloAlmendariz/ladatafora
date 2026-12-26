@@ -402,6 +402,14 @@ main:has(> .aviso) + footer {
   .hero h1 {
     font-size: 15.5vw;
   }
+  /* El nombre queda a la vista sin desplazar la página */
+  .hero .foto img {
+    height: clamp(15rem, 44svh, 26rem);
+    min-height: 0;
+  }
+  .hero figcaption {
+    text-wrap: balance;
+  }
   .hero .txt p {
     max-width: none;
   }

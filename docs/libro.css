@@ -534,7 +534,7 @@ main {
     columns: auto;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: min(78%, 19rem);
+    grid-auto-columns: min(88%, 23rem);
     gap: 1.5rem;
     margin-inline: calc(var(--m) * -1);
     padding-inline: var(--m);
