@@ -7,7 +7,7 @@
 
 <section id="introducción" class="level1" data-number="1">
 <h2 data-number="1"><span class="header-section-number">1</span> Introducción</h2>
-<p>El paquete <strong>prosecnur</strong> fue diseñado para acompañar el procesamiento una encuesta realizada en Kobo. En muchos proyectos de investigación o monitoreo social los cuestionarios se aplican mediante dispositivos móviles. Estas herramientas recogen la información en archivos estructurados que se conocen como <strong>formularios XLSForm</strong>. Detrás de ese nombre hay simplemente un archivo Excel que define las preguntas de la encuesta, sus opciones de respuesta y la forma en que se almacenará cada dato. Cuando la encuesta se completa, la información se descarga en una base de datos que refleja esa estructura. A menudo, sin embargo, esa base contiene errores menores, respuestas abiertas difíciles de interpretar o categorías que necesitan ser reagrupadas. El trabajo de limpieza y codificación consiste precisamente en revisar, corregir y documentar esas decisiones de manera transparente.</p>
+<p>El paquete <strong>prosecnur</strong> fue diseñado para acompañar el procesamiento de una encuesta realizada en Kobo. En muchos proyectos de investigación o monitoreo social los cuestionarios se aplican mediante dispositivos móviles. Estas herramientas recogen la información en archivos estructurados que se conocen como <strong>formularios XLSForm</strong>. Detrás de ese nombre hay simplemente un archivo Excel que define las preguntas de la encuesta, sus opciones de respuesta y la forma en que se almacenará cada dato. Cuando la encuesta se completa, la información se descarga en una base de datos que refleja esa estructura. A menudo, sin embargo, esa base contiene errores menores, respuestas abiertas difíciles de interpretar o categorías que necesitan ser reagrupadas. El trabajo de limpieza y codificación consiste precisamente en revisar, corregir y documentar esas decisiones de manera transparente.</p>
 <p><strong>Prosecnur</strong> surge de esa necesidad. Permite organizar la información sin alterar los datos originales, registrar cada corrección en un entorno controlado y traducir esas decisiones a un instrumento actualizado.</p>
 <p>El objetivo general es garantizar que los datos finales mantengan la coherencia interna del cuestionario, que las recodificaciones sean auditables y que las decisiones puedan revisarse en cualquier momento. El paquete reúne en un mismo espacio funciones que automatizan tareas, generan plantillas editables en Excel y reproducen la estructura del formulario sin exigir conocimientos técnicos avanzados. Cada etapa puede revisarse por separado, pero todas se articulan en una secuencia lógica que refleja el modo en que se trabaja realmente con datos de encuestas.</p>
 <p>En el fondo, <strong>prosecnur</strong> no busca solo procesar datos, sino <strong>hacer visible el proceso de construcción de la información</strong>. El usuario puede leer el instrumento, entender la lógica de cada pregunta, revisar la consistencia de las respuestas, aplicar reglas, crear plantillas de codificación y finalmente adaptar los datos y el formulario. Todo el flujo queda documentado y puede replicarse tantas veces como sea necesario, garantizando que el análisis posterior se base siempre en una versión limpia, coherente y trazable de la información.</p>
@@ -16,7 +16,7 @@
 <p>El flujo de trabajo del paquete <strong>Prosecnur</strong> puede entenderse como una secuencia que transforma dos insumos básicos en un conjunto ordenado de productos finales. Los insumos iniciales son el <strong>instrumento de la encuesta</strong> y la <strong>base de datos resultante de la recolección</strong>. A partir de ellos, el paquete conduce un proceso progresivo que atraviesa cuatro momentos fundamentales: lectura y validación del instrumento, evaluación de consistencia, codificación y adaptación.</p>
 <p>En la primera etapa, el instrumento se lee tal como fue diseñado. Se identifican las preguntas, los tipos de respuesta y las relaciones entre las partes del formulario. Esta lectura permite construir una representación estructurada del cuestionario, que luego se utilizará como referencia para todo el proceso. Básicamente, el paquete aprende cómo está construida la encuesta y cómo deben interpretarse sus columnas en los datos.</p>
 <p>En la segunda etapa, se realiza la <strong>evaluación de consistencia</strong>. Este paso consiste en revisar si las respuestas registradas por los encuestadores cumplen las reglas básicas del cuestionario. Por ejemplo, si una persona indicó que no asiste a la escuela, no debería aparecer luego una respuesta sobre el grado que cursa. Estas comparaciones se formulan como reglas automáticas que el paquete aplica sobre toda la base de datos, identificando casos inconsistentes y generando reportes que permiten decidir si es necesario corregir o mantener los valores observados. Esta fase no altera los datos originales: simplemente los revisa, los resume y los presenta de forma legible para luego ser corregidos.</p>
-<p>El tercer momento corresponde a la <strong>codificación de respuestas abiertas</strong>, se convierten preguntas abiertas y valores numéricos en categorías comparables. Aquí el paquete genera plantillas de trabajo en Excel que ordenan las variables, los campos asociados y las relaciones de dependencia entre las variables (una mapeo de la “familia”). Luego, esto da como resultado una plantilla de codificación en Excel que permite, a través de un llenaod específico la elaboración de categorías para las preguntas abiertas, rectificación a una variable ya existente o la creación de nuevas categorías.</p>
+<p>El tercer momento corresponde a la <strong>codificación de respuestas abiertas</strong>, se convierten preguntas abiertas y valores numéricos en categorías comparables. Aquí el paquete genera plantillas de trabajo en Excel que ordenan las variables, los campos asociados y las relaciones de dependencia entre las variables (un mapeo de la “familia”). Luego, esto da como resultado una plantilla de codificación en Excel que permite, a través de un llenado específico la elaboración de categorías para las preguntas abiertas, rectificación a una variable ya existente o la creación de nuevas categorías.</p>
 <p>Finalmente, en la etapa de <strong>adaptación</strong>, el paquete transforma la plantilla en un producto consolidado. Primero crea un nuevo archivo de datos con todas las columnas de recodificación integradas, respetando la estructura original del cuestionario. Luego adapta el propio instrumento XLSForm, incorporando las nuevas categorías y listas derivadas de la codificación.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
@@ -42,7 +42,7 @@
 <p>En términos prácticos, la función toma como entrada un archivo Excel que contiene las tres hojas que componen cualquier formulario ODK o KoBo: <strong>survey</strong>, <strong>choices</strong> y <strong>settings</strong>.</p>
 <section id="hoja-survey" class="level3" data-number="2.1.1">
 <h4 data-number="2.1.1" class="anchored" data-anchor-id="hoja-survey"><span class="header-section-number">2.1.1</span> Hoja survey</h4>
-<p>La hoja <strong>survey</strong> es el núcleo del formulario, ya que describe todas las preguntas, variables y estructuras jerárquicas del cuestionario. Cada fila corresponde a una unidad lógica (una pregunta al entrevistado, una nota o el incio/final de una sección del cuestionario) y las columnas especifican sus propiedades principales. Entre las más relevantes se encuentran:</p>
+<p>La hoja <strong>survey</strong> es el núcleo del formulario, ya que describe todas las preguntas, variables y estructuras jerárquicas del cuestionario. Cada fila corresponde a una unidad lógica (una pregunta al entrevistado, una nota o el inicio/final de una sección del cuestionario) y las columnas especifican sus propiedades principales. Entre las más relevantes se encuentran:</p>
 <ul>
 <li><p><strong>type</strong>, que indica el tipo de ítem (por ejemplo, select_one, integer, text, calculate, etc.), y define el comportamiento esperado de la pregunta.</p></li>
 <li><p><strong>name</strong>, que establece el nombre técnico de la variable en la base de datos final, asegurando su trazabilidad durante el procesamiento.</p></li>
@@ -204,7 +204,7 @@
 ==========================================================</code></pre>
 </div>
 </div>
-<p>Como se peude observar el lector ya genera una lectura general del instrumento y muestra su estructura. Hasta allí no hace falta nada mas. Sin embargo, otros parámetros están a disposición de las necesidades del usuario. Por ejemplo:</p>
+<p>Como se puede observar el lector ya genera una lectura general del instrumento y muestra su estructura. Hasta allí no hace falta nada mas. Sin embargo, otros parámetros están a disposición de las necesidades del usuario. Por ejemplo:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ejemplo <span class="ot">=</span> <span class="fu">leer_xlsform_limpieza</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"instrumento.xlsx"</span>,</span>
@@ -223,7 +223,7 @@
 </section>
 <section id="estructura-del-resultado" class="level3" data-number="2.1.4">
 <h4 data-number="2.1.4" class="anchored" data-anchor-id="estructura-del-resultado"><span class="header-section-number">2.1.4</span> Estructura del resultado</h4>
-<p>El objeto devuelto por la función es una <strong>lista jerárquica</strong> con los siguinetes objetos:</p>
+<p>El objeto devuelto por la función es una <strong>lista jerárquica</strong> con los siguientes objetos:</p>
 <p>Sus principales elementos son los siguientes:</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -2597,7 +2597,7 @@ select_one
 </div>
 <section id="lectura-del-instrumento-para-codificación" class="level2" data-number="3.1">
 <h3 data-number="3.1" class="anchored" data-anchor-id="lectura-del-instrumento-para-codificación"><span class="header-section-number">3.1</span> Lectura del instrumento para codificación</h3>
-<p>La función <code>leer_instrumento_xlsform()</code> realiza la <strong>lectura inicial del formulario XLSForm</strong>, a partir de las hojas <em>survey</em> y <em>choices</em> del archivo Excel del instrumento. Es el <strong>punto de partida del flujo de codificación</strong>, ya que permite transformar la estructura del cuestionarioen un objeto manejable dentro de R.</p>
+<p>La función <code>leer_instrumento_xlsform()</code> realiza la <strong>lectura inicial del formulario XLSForm</strong>, a partir de las hojas <em>survey</em> y <em>choices</em> del archivo Excel del instrumento. Es el <strong>punto de partida del flujo de codificación</strong>, ya que permite transformar la estructura del cuestionario en un objeto manejable dentro de R.</p>
 <p>Su propósito es <strong>entender la forma en que se registran las preguntas y las listas de opciones</strong>, sin reconstruir toda la lógica del formulario. Por lo que lee el instrumento “como es”, sin interpretar relevancias, saltos ni jerarquías, pero sí agregando un conjunto mínimo de columnas auxiliares que facilitan los pasos posteriores de codificación y documentación.</p>
 <p>A diferencia de <code>leer_xlsform_limpieza()</code>, que busca <strong>reconstruir la lógica completa del formulario</strong>, <code>leer_instrumento_xlsform()</code> se enfoca en <strong>preparar la estructura operativa</strong>: aquella que permite identificar preguntas, tipos, catálogos y textos en español, elementos esenciales para construir la plantilla de familias, detectar secciones <em>repeat</em> o vincular las preguntas con sus valores numéricos y abiertos.</p>
 <section id="finalidad-dentro-del-flujo-de-codificación" class="level3" data-number="3.1.1">
@@ -2927,7 +2927,7 @@ select_one
 [47] "redes_contacto/otro"               </code></pre>
 </div>
 </div>
-<p>Esta salida incluye estructuras la estrcutura clásica de Kobo:</p>
+<p>Esta salida incluye la estructura clásica de Kobo:</p>
 <ol type="1">
 <li><p><strong>Preguntas simples</strong> (integer, text, select_one, etc.), que se registran como <strong>una sola columna</strong>.</p>
 <ul>
@@ -3806,8 +3806,8 @@ select_one
 </div>
 </div>
 </section>
-<section id="estrcutura-del-resultado" class="level3" data-number="3.7.3">
-<h4 data-number="3.7.3" class="anchored" data-anchor-id="estrcutura-del-resultado"><span class="header-section-number">3.7.3</span> Estrcutura del resultado</h4>
+<section id="estructura-del-resultado" class="level3" data-number="3.7.3">
+<h4 data-number="3.7.3" class="anchored" data-anchor-id="estructura-del-resultado-37"><span class="header-section-number">3.7.3</span> Estrcutura del resultado</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div class="table-responsive">
@@ -4422,7 +4422,7 @@ select_one
 <li><p>Si en la columna de recodificación se escribe un 0, esa acción indica que la opción debe eliminarse para ese caso.</p></li>
 <li><p>Si se escribe un 1, se entiende que la opción debe añadirse aunque no haya estado seleccionada originalmente.</p></li>
 </ul>
-<p>En algunos casos, durante la revisión pueden aparecer respuestas que no existían en el catálogo inicial. Por ejemplo, si en una pregunta sobre “servicios del hogar” una persona menciona “servicio de jardinería” y esa categoría no estaba prevista, se puede generar mannualmente una nueva columna con el nombre servicios_hogar/jardineria_recod. En esa columna se marca con 1 a los casos donde esa nueva categoría aparece. De este modo, cada valor nuevo queda identificado y asociado al padre correspondiente.</p>
+<p>En algunos casos, durante la revisión pueden aparecer respuestas que no existían en el catálogo inicial. Por ejemplo, si en una pregunta sobre “servicios del hogar” una persona menciona “servicio de jardinería” y esa categoría no estaba prevista, se puede generar manualmente una nueva columna con el nombre servicios_hogar/jardineria_recod. En esa columna se marca con 1 a los casos donde esa nueva categoría aparece. De este modo, cada valor nuevo queda identificado y asociado al padre correspondiente.</p>
 <p>Al finalizar, la adaptación de datos consolida todas estas columnas y resume la información en una variable única llamada &lt;parent&gt;_recod. En ella se combinan, para cada fila, todas las opciones activas luego de aplicar las decisiones de recodificación. Esa columna sintetiza el conjunto de selecciones finales de cada caso y se convierte en la firma que define su estado en los datos adaptados. En la siguiente etapa, cuando se adapte el instrumento, esa firma servirá para ampliar el catálogo de opciones del <em>select multiple</em>, garantizando que toda categoría nueva registrada en los datos tenga un reflejo visible en el formulario final.</p>
 <div class="cell">
 <div class="cell-output-display">
