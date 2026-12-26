@@ -107,3 +107,11 @@ if (navigator.clipboard) {
   if (correo) agregarCopia(correo, "Copiar correo", "Correo copiado");
   $$("[data-copia]").forEach((el) => agregarCopia(el, el.dataset.copia, el.dataset.copiado));
 }
+
+// En las filas que se deslizan, la tarjeta enfocada con el teclado se muestra completa
+document.addEventListener("focusin", ({ target: e }) => {
+  if (!e.matches(":focus-visible")) return;
+  const { left, right } = e.getBoundingClientRect();
+  if (left < 0 || right > document.documentElement.clientWidth)
+    (e.closest("li") ?? e).scrollIntoView({ block: "nearest", inline: "center" });
+});
