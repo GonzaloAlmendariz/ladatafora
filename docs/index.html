@@ -69,7 +69,10 @@
             Estudié Ciencia Política y trabajo con encuestas: calculo la muestra, acompaño el campo y analizo los datos
             en R. También enseño estadística y programo aplicaciones.
           </p>
-          <p>En la Datáfora comparto ese trabajo.</p>
+          <p>
+            En la Datáfora comparto ese trabajo, un libro de estadística de acceso libre y simulaciones para aprender sin
+            saber R.
+          </p>
         </div>
         <figure class="foto">
           <div>
@@ -315,6 +318,37 @@
           <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
         </div>
       </section>
+
+      <section class="conceptos dat" aria-labelledby="t-conceptos">
+        <h3 id="t-conceptos">Conceptos de estadística</h3>
+        <ul>
+          <li>
+            <canvas data-concepto="muestreo" role="img" aria-label="Ocho personas elegidas al azar entre 32, varias veces"></canvas>
+            <h4>Muestreo aleatorio simple</h4>
+            <p>Cada persona de la población tiene la misma probabilidad de entrar en la muestra. Otra selección da otra muestra.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#tipos-de-muestreo">Capítulo 1<span class="solo-lector"> del libro: Muestreo aleatorio simple</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Simulación<span class="solo-lector">: Muestreo aleatorio simple</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="correlacion" role="img" aria-label="Nube de puntos con distintos valores del coeficiente de correlación"></canvas>
+            <h4>Correlación</h4>
+            <p>El coeficiente r va de −1 a 1. Cuanto más lejos está de 0, más se acercan los puntos a una recta.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Capítulo 4<span class="solo-lector"> del libro: Correlación</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Simulación<span class="solo-lector">: Correlación</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="numeros" role="img" aria-label="Proporción de veces que sale un 3 en cinco series de 300 lanzamientos de un dado"></canvas>
+            <h4>Ley de los grandes números</h4>
+            <p>La proporción de veces que un dado marca 3 varía mucho al inicio y se acerca a su probabilidad con más lanzamientos.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#la-probabilidad-como-frecuencia-relativa-a-largo-plazo">Capítulo 5<span class="solo-lector"> del libro: Ley de los grandes números</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Simulación<span class="solo-lector">: Ley de los grandes números</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="intervalos" role="img" aria-label="Intervalos de confianza del 95 % de cincuenta muestras y media de la población"></canvas>
+            <h4>Intervalo de confianza</h4>
+            <p>De cada cien muestras, cerca de 95 dan un intervalo del 95 % que contiene la media de la población.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#construcción-del-intervalo-de-confianza">Capítulo 6<span class="solo-lector"> del libro: Intervalo de confianza</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Simulación<span class="solo-lector">: Intervalo de confianza</span></a></p>
+          </li>
+        </ul>
+        <p class="fuente">Datos simulados.</p>
+      </section>
       <section class="banda inc" id="incorer">
         <h2 class="grupo">Paquete de R</h2>
         <div class="txt">
@@ -413,5 +447,6 @@
     </footer>
     <script type="module" src="web.js"></script>
     <script type="module" src="encuesta.js"></script>
+    <script type="module" src="conceptos.js"></script>
   </body>
 </html>
