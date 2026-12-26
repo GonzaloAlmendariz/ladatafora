@@ -1016,27 +1016,27 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">calculation</td>
-<td style="text-align: left;">Cuando *calculation* tiene contenido.</td>
+<td style="text-align: left;">Cuando <em>calculation</em> tiene contenido.</td>
 <td style="text-align: left;">El valor de la pregunta proviene de una fórmula.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">required</td>
-<td style="text-align: left;">Cuando *required* es verdadero o equivalente (TRUE, true(), 1, sí).</td>
+<td style="text-align: left;">Cuando <em>required</em> es verdadero o equivalente (TRUE, true(), 1, sí).</td>
 <td style="text-align: left;">La pregunta es obligatoria si la sección está abierta.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">constraint</td>
-<td style="text-align: left;">Cuando *constraint* tiene contenido.</td>
+<td style="text-align: left;">Cuando <em>constraint</em> tiene contenido.</td>
 <td style="text-align: left;">La respuesta debe cumplir una validación o rango.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">relevant</td>
-<td style="text-align: left;">Cuando *relevant* tiene contenido.</td>
+<td style="text-align: left;">Cuando <em>relevant</em> tiene contenido.</td>
 <td style="text-align: left;">La pregunta solo se muestra bajo cierta condición.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">choice_filter</td>
-<td style="text-align: left;">Cuando *choice_filter* tiene contenido.</td>
+<td style="text-align: left;">Cuando <em>choice_filter</em> tiene contenido.</td>
 <td style="text-align: left;">Las opciones se filtran en función de otra variable.</td>
 </tr>
 </tbody>
@@ -1477,7 +1477,7 @@
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Estructura del tibble de salida generado por `generar_plan_limpieza()`</caption>
+<caption>Estructura del tibble de salida generado por <code>generar_plan_limpieza()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Columna</th>
@@ -1491,7 +1491,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">Tabla</td>
-<td style="text-align: left;">Indica el nivel de aplicación de la regla: la hoja **principal** o, si corresponde, el nombre de la hoja **repetida** (repeat).</td>
+<td style="text-align: left;">Indica el nivel de aplicación de la regla: la hoja <strong>principal</strong> o, si corresponde, el nombre de la hoja <strong>repetida</strong> (repeat).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sección</td>
@@ -1503,7 +1503,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Tipo</td>
-<td style="text-align: left;">Subtipo informativo según el campo *type* del formulario, que describe el tipo de dato o estructura evaluada (por ejemplo: select_one, integer, calculate, repeat_min1).</td>
+<td style="text-align: left;">Subtipo informativo según el campo <em>type</em> del formulario, que describe el tipo de dato o estructura evaluada (por ejemplo: select_one, integer, calculate, repeat_min1).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Nombre de regla</td>
@@ -1523,7 +1523,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">Procesamiento</td>
-<td style="text-align: left;">Expresión en R que define la validación. Por convención, la regla devuelve **TRUE** cuando detecta una inconsistencia.</td>
+<td style="text-align: left;">Expresión en R que define la validación. Por convención, la regla devuelve <strong>TRUE</strong> cuando detecta una inconsistencia.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hoja base / Hoja Var1/2/3</td>
@@ -1657,7 +1657,7 @@
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Parámetros principales de la función `escribir_plan_limpieza()`</caption>
+<caption>Parámetros principales de la función <code>escribir_plan_limpieza()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
@@ -1668,22 +1668,22 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">plan</td>
-<td style="text-align: left;">Objeto principal con el plan de limpieza, en formato tibble o data.frame. Debe contener las columnas estándar generadas por `generar_plan_limpieza()`. Es la base sobre la cual se construyen las hojas del archivo final.</td>
-<td style="text-align: left;">*obligatorio*</td>
+<td style="text-align: left;">Objeto principal con el plan de limpieza, en formato tibble o data.frame. Debe contener las columnas estándar generadas por <code>generar_plan_limpieza()</code>. Es la base sobre la cual se construyen las hojas del archivo final.</td>
+<td style="text-align: left;"><em>obligatorio</em></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">x</td>
-<td style="text-align: left;">Objeto completo devuelto por `leer_xlsform_limpieza()`. Se utiliza para obtener las secciones, los metadatos del formulario y las listas de opciones (`choices`).</td>
-<td style="text-align: left;">*obligatorio*</td>
+<td style="text-align: left;">Objeto completo devuelto por <code>leer_xlsform_limpieza()</code>. Se utiliza para obtener las secciones, los metadatos del formulario y las listas de opciones (<code>choices</code>).</td>
+<td style="text-align: left;"><em>obligatorio</em></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">path</td>
 <td style="text-align: left;">Ruta donde se guardará el archivo Excel de salida. Si la carpeta no existe, se crea automáticamente.</td>
-<td style="text-align: left;">*obligatorio*</td>
+<td style="text-align: left;"><em>obligatorio</em></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">autor</td>
-<td style="text-align: left;">Nombre que aparecerá en los metadatos del archivo (campo *creator*). Permite identificar al responsable o autor del plan.</td>
+<td style="text-align: left;">Nombre que aparecerá en los metadatos del archivo (campo <em>creator</em>). Permite identificar al responsable o autor del plan.</td>
 <td style="text-align: left;">NULL</td>
 </tr>
 <tr class="odd">
@@ -1698,7 +1698,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">incluir</td>
-<td style="text-align: left;">Lista de indicadores lógicos que define qué hojas se crean dentro del archivo final. Por defecto, incluye el plan principal, un resumen, las secciones, el diccionario de variables, las listas de opciones (`choices`) y una hoja README.</td>
+<td style="text-align: left;">Lista de indicadores lógicos que define qué hojas se crean dentro del archivo final. Por defecto, incluye el plan principal, un resumen, las secciones, el diccionario de variables, las listas de opciones (<code>choices</code>) y una hoja README.</td>
 <td style="text-align: left;">list(plan = TRUE, resumen = TRUE, secciones = TRUE, diccionario = TRUE, choices = TRUE, readme = TRUE)</td>
 </tr>
 <tr class="even">
@@ -1948,36 +1948,36 @@ Procesamiento</code></pre>
 <tr class="odd">
 <td style="text-align: left;">observaciones_regla</td>
 <td style="text-align: left;">Extrae las filas donde la evaluación marcó inconsistencia (= TRUE) para una regla determinada. Permite revisar los casos concretos que incumplen la condición declarada.</td>
-<td style="text-align: left;">Lista devuelta por `evaluar_consistencia()` y el identificador de la regla (por ID, nombre o flag).</td>
+<td style="text-align: left;">Lista devuelta por <code>evaluar_consistencia()</code> y el identificador de la regla (por ID, nombre o flag).</td>
 <td style="text-align: left;">Tibble con los registros inconsistentes, ubicados en la tabla correspondiente (principal o hija si aplica).</td>
 <td style="text-align: left;">Inspección puntual y verificación de una regla específica.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">total_inconsistencias</td>
 <td style="text-align: left;">Calcula los totales y porcentajes de inconsistencias detectadas por regla, junto con un resumen global. Facilita una visión cuantitativa del conjunto.</td>
-<td style="text-align: left;">Lista de evaluación generada por `evaluar_consistencia()`.</td>
+<td style="text-align: left;">Lista de evaluación generada por <code>evaluar_consistencia()</code>.</td>
 <td style="text-align: left;">Lista con dos elementos: cabecera (totales globales) y detalle (por regla).</td>
 <td style="text-align: left;">Obtener una visión panorámica para priorizar revisión o limpieza.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">reporte_bloques</td>
 <td style="text-align: left;">Arma un resumen por regla que combina metadatos, conteos y una columna con los casos inconsistentes (tibble anidado).</td>
-<td style="text-align: left;">`evaluacion` y, opcionalmente, filtros por familias o identificadores de regla.</td>
-<td style="text-align: left;">Tibble donde cada fila representa una regla y la columna `casos` contiene los registros asociados.</td>
+<td style="text-align: left;"><code>evaluacion</code> y, opcionalmente, filtros por familias o identificadores de regla.</td>
+<td style="text-align: left;">Tibble donde cada fila representa una regla y la columna <code>casos</code> contiene los registros asociados.</td>
 <td style="text-align: left;">Preparar informes estructurados de resultados por conjunto de reglas.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">render_bloques_kable</td>
 <td style="text-align: left;">Presenta los bloques en HTML con formato legible y jerarquizado (texto + tablas).</td>
-<td style="text-align: left;">Objeto `bloques` de `reporte_bloques()`.</td>
+<td style="text-align: left;">Objeto <code>bloques</code> de <code>reporte_bloques()</code>.</td>
 <td style="text-align: left;">Salida HTML impresa en el documento.</td>
 <td style="text-align: left;">Generar reportes navegables con resumen y ejemplos por regla.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">auditar_regla</td>
 <td style="text-align: left;">Audita reglas específicas: muestra nombre, objetivo, expresión R y lista los casos que incumplen. Puede imprimir un resumen legible por consola.</td>
-<td style="text-align: left;">`ev`: objeto de `evaluar_consistencia()`; `ids`: vector de IDs (p. ej. c('INSE_025','ATRI_001')); `verbose`: imprime por regla si es TRUE.</td>
-<td style="text-align: left;">Lista con: `resumen` (tibble), `expresion` (chr), `objetivo` (chr) y `casos` (list-col por regla).</td>
+<td style="text-align: left;"><code>ev</code>: objeto de <code>evaluar_consistencia()</code>; <code>ids</code>: vector de IDs (p. ej. c('INSE_025','ATRI_001')); <code>verbose</code>: imprime por regla si es TRUE.</td>
+<td style="text-align: left;">Lista con: <code>resumen</code> (tibble), <code>expresion</code> (chr), <code>objetivo</code> (chr) y <code>casos</code> (list-col por regla).</td>
 <td style="text-align: left;">Revisión focalizada de reglas clave y documentación rápida para informes.</td>
 </tr>
 </tbody>
@@ -2695,7 +2695,7 @@ select_one
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">path</td>
-<td style="text-align: left;">Ruta al archivo Excel del formulario (.xlsx) que contiene las hojas *survey* y *choices*.</td>
+<td style="text-align: left;">Ruta al archivo Excel del formulario (.xlsx) que contiene las hojas <em>survey</em> y <em>choices</em>.</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 </tbody>
@@ -2723,22 +2723,22 @@ select_one
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">survey_raw</td>
-<td style="text-align: left;">Copia original de la hoja *survey*, sin modificaciones.</td>
+<td style="text-align: left;">Copia original de la hoja <em>survey</em>, sin modificaciones.</td>
 <td style="text-align: left;">Referencia directa al formulario original.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">choices_raw</td>
-<td style="text-align: left;">Copia original de la hoja *choices*, leída sin limpieza.</td>
+<td style="text-align: left;">Copia original de la hoja <em>choices</em>, leída sin limpieza.</td>
 <td style="text-align: left;">Revisión de catálogos tal como fueron definidos.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">survey</td>
-<td style="text-align: left;">Versión de *survey* con columnas auxiliares agregadas.</td>
-<td style="text-align: left;">Trabajo operativo para codificación y vinculación con *choices*.</td>
+<td style="text-align: left;">Versión de <em>survey</em> con columnas auxiliares agregadas.</td>
+<td style="text-align: left;">Trabajo operativo para codificación y vinculación con <em>choices</em>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">choices</td>
-<td style="text-align: left;">Versión de *choices* con auxiliares estandarizados.</td>
+<td style="text-align: left;">Versión de <em>choices</em> con auxiliares estandarizados.</td>
 <td style="text-align: left;">Cruce seguro entre preguntas y opciones de respuesta.</td>
 </tr>
 </tbody>
@@ -2836,12 +2836,12 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Parámetros de `leer_datos()`</caption>
+<caption>Parámetros de <code>leer_datos()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Valor por defecto`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Valor por defecto</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2864,7 +2864,7 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Estructura de salida de `leer_datos()`</caption>
+<caption>Estructura de salida de <code>leer_datos()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Elemento</th>
@@ -2881,7 +2881,7 @@ select_one
 <tr class="even">
 <td style="text-align: left;">clean</td>
 <td style="text-align: left;">Copia con nombres normalizados (clean_names).</td>
-<td style="text-align: left;">Cruces y joins con `survey$name`.</td>
+<td style="text-align: left;">Cruces y joins con <code>survey$name</code>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">name_map</td>
@@ -2953,12 +2953,12 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Parámetros de `lector_codif_repeat()`</caption>
+<caption>Parámetros de <code>lector_codif_repeat()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Valor por defecto`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Valor por defecto</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2984,7 +2984,7 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Estructura conceptual de la salida de `lector_codif_repeat()`</caption>
+<caption>Estructura conceptual de la salida de <code>lector_codif_repeat()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Elemento de la lista</th>
@@ -3055,12 +3055,12 @@ select_one
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">inst</td>
-<td style="text-align: left;">Instrumento leído con `leer_instrumento_xlsform()`. Debe contener las hojas *survey* y, si es posible, *survey_raw*.</td>
+<td style="text-align: left;">Instrumento leído con <code>leer_instrumento_xlsform()</code>. Debe contener las hojas <em>survey</em> y, si es posible, <em>survey_raw</em>.</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dat</td>
-<td style="text-align: left;">Salida de `leer_datos()` con las estructuras `$raw` y `$name_map`.</td>
+<td style="text-align: left;">Salida de <code>leer_datos()</code> con las estructuras <code>$raw</code> y <code>$name_map</code>.</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="odd">
@@ -3070,7 +3070,7 @@ select_one
 </tr>
 <tr class="even">
 <td style="text-align: left;">incluir_text_vars</td>
-<td style="text-align: left;">Indica si se incluirán también las preguntas `text` en la plantilla.</td>
+<td style="text-align: left;">Indica si se incluirán también las preguntas <code>text</code> en la plantilla.</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 </tbody>
@@ -3175,12 +3175,12 @@ select_one
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">inst</td>
-<td style="text-align: left;">Instrumento leído con `leer_instrumento_xlsform()`.</td>
+<td style="text-align: left;">Instrumento leído con <code>leer_instrumento_xlsform()</code>.</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">tabs</td>
-<td style="text-align: left;">Salida de `lector_codif_repeat()`, que contiene las hojas principales y repetidas con nombres originales.</td>
+<td style="text-align: left;">Salida de <code>lector_codif_repeat()</code>, que contiene las hojas principales y repetidas con nombres originales.</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="odd">
@@ -3190,7 +3190,7 @@ select_one
 </tr>
 <tr class="even">
 <td style="text-align: left;">incluir_text_vars</td>
-<td style="text-align: left;">Si TRUE, incluye también preguntas de tipo `text`.</td>
+<td style="text-align: left;">Si TRUE, incluye también preguntas de tipo <code>text</code>.</td>
 <td style="text-align: left;">TRUE</td>
 </tr>
 <tr class="odd">
@@ -3316,7 +3316,7 @@ select_one
 </tr>
 <tr class="odd">
 <td style="text-align: left;">text</td>
-<td style="text-align: left;">use==TRUE &amp; text_col **no** adoptada por SO/SM aceptada</td>
+<td style="text-align: left;">use==TRUE &amp; text_col <strong>no</strong> adoptada por SO/SM aceptada</td>
 <td style="text-align: left;">Evita duplicar textos ya tratados como detalle de una selección.</td>
 </tr>
 </tbody>
@@ -3332,12 +3332,12 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Parámetros de `leer_familias_clasificar()`</caption>
+<caption>Parámetros de <code>leer_familias_clasificar()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Valor por defecto`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Valor por defecto</code></th>
 </tr>
 </thead>
 <tbody>
@@ -3348,23 +3348,23 @@ select_one
 </tr>
 <tr class="even">
 <td style="text-align: left;">inst</td>
-<td style="text-align: left;">Instrumento leído con `leer_instrumento_xlsform()` (idealmente con `survey_raw` y `choices_raw`).</td>
+<td style="text-align: left;">Instrumento leído con <code>leer_instrumento_xlsform()</code> (idealmente con <code>survey_raw</code> y <code>choices_raw</code>).</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">dat</td>
-<td style="text-align: left;">Objeto de `leer_datos()` con al menos `$raw` (se usa para verificar existencia de columnas).</td>
+<td style="text-align: left;">Objeto de <code>leer_datos()</code> con al menos <code>$raw</code> (se usa para verificar existencia de columnas).</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sheet</td>
 <td style="text-align: left;">Nombre de la hoja dentro del Excel de familias.</td>
-<td style="text-align: left;">`"familias"`</td>
+<td style="text-align: left;"><code>"familias"</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">verbose</td>
 <td style="text-align: left;">Imprime resumen breve y ejemplos (adopciones / huérfanas).</td>
-<td style="text-align: left;">`TRUE`</td>
+<td style="text-align: left;"><code>TRUE</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -3394,37 +3394,37 @@ select_one
 </tr>
 <tr class="even">
 <td style="text-align: left;">select_multiple</td>
-<td style="text-align: left;">Subconjunto aceptado para `tipo == "select_multiple"`.</td>
-<td style="text-align: left;">Codificación de múltiples con `other_dummy_col` y `text_col`.</td>
+<td style="text-align: left;">Subconjunto aceptado para <code>tipo == "select_multiple"</code>.</td>
+<td style="text-align: left;">Codificación de múltiples con <code>other_dummy_col</code> y <code>text_col</code>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">select_one</td>
-<td style="text-align: left;">Subconjunto aceptado para `tipo == "select_one"`.</td>
+<td style="text-align: left;">Subconjunto aceptado para <code>tipo == "select_one"</code>.</td>
 <td style="text-align: left;">Codificación de abiertas asociadas a selección simple.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">text</td>
-<td style="text-align: left;">Subconjunto aceptado para `tipo == "text"` **no adoptado** por SO/SM.</td>
+<td style="text-align: left;">Subconjunto aceptado para <code>tipo == "text"</code> <strong>no adoptado</strong> por SO/SM.</td>
 <td style="text-align: left;">Textos finales a clasificar.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">familias_enriquecidas</td>
-<td style="text-align: left;">Filas aceptadas con `parent_label_es` y banderas (`falta_dummy_sm`, `falta_text`).</td>
+<td style="text-align: left;">Filas aceptadas con <code>parent_label_es</code> y banderas (<code>falta_dummy_sm</code>, <code>falta_text</code>).</td>
 <td style="text-align: left;">Chequeo rápido de faltantes clave.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">choices_usadas</td>
-<td style="text-align: left;">Catálogo por `list_norm` (code/label) para familias aceptadas.</td>
+<td style="text-align: left;">Catálogo por <code>list_norm</code> (code/label) para familias aceptadas.</td>
 <td style="text-align: left;">Guía de categorías oficiales durante la codificación.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">adopciones</td>
-<td style="text-align: left;">Mapeo de `text_col` → padre (parent/label/tipo) y si el padre existe en datos.</td>
+<td style="text-align: left;">Mapeo de <code>text_col</code> → padre (parent/label/tipo) y si el padre existe en datos.</td>
 <td style="text-align: left;">Auditoría de emparejamientos texto–selección.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">textos_huerfanos</td>
-<td style="text-align: left;">Lista de `text_col` sin adopción y motivo.</td>
+<td style="text-align: left;">Lista de <code>text_col</code> sin adopción y motivo.</td>
 <td style="text-align: left;">Pendientes de vincular o descartar justificadamente.</td>
 </tr>
 <tr class="odd">
@@ -3472,12 +3472,12 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Parámetros de `leer_familias_clasificar_repeat()`</caption>
+<caption>Parámetros de <code>leer_familias_clasificar_repeat()</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Valor por defecto`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Valor por defecto</code></th>
 </tr>
 </thead>
 <tbody>
@@ -3488,23 +3488,23 @@ select_one
 </tr>
 <tr class="even">
 <td style="text-align: left;">inst</td>
-<td style="text-align: left;">Instrumento leído con `leer_instrumento_xlsform()`.</td>
+<td style="text-align: left;">Instrumento leído con <code>leer_instrumento_xlsform()</code>.</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">tabs</td>
-<td style="text-align: left;">Lista de datos por hoja (salida de `lector_codif_repeat()`; p. ej. `main`, `s1`, `rpt_hhmnames`).</td>
+<td style="text-align: left;">Lista de datos por hoja (salida de <code>lector_codif_repeat()</code>; p. ej. <code>main</code>, <code>s1</code>, <code>rpt_hhmnames</code>).</td>
 <td style="text-align: left;">(obligatorio)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sheet</td>
 <td style="text-align: left;">Nombre de la hoja a leer.</td>
-<td style="text-align: left;">`"familias"`</td>
+<td style="text-align: left;"><code>"familias"</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">verbose</td>
 <td style="text-align: left;">Imprime resumen breve.</td>
-<td style="text-align: left;">`TRUE`</td>
+<td style="text-align: left;"><code>TRUE</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -3539,23 +3539,23 @@ select_one
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Objeto esperado / ejemplo`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Objeto esperado / ejemplo</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">inst</td>
-<td style="text-align: left;">Instrumento XLSForm leído sin normalización agresiva; debe incluir `survey` y `choices` (idealmente también `survey_raw`/`choices_raw` con etiquetas ES).</td>
+<td style="text-align: left;">Instrumento XLSForm leído sin normalización agresiva; debe incluir <code>survey</code> y <code>choices</code> (idealmente también <code>survey_raw</code>/<code>choices_raw</code> con etiquetas ES).</td>
 <td style="text-align: left;">inst &lt;- leer_instrumento_xlsform('instrumento.xlsx')</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dat</td>
-<td style="text-align: left;">Datos preparados con `leer_datos()`; contiene al menos `raw`.</td>
+<td style="text-align: left;">Datos preparados con <code>leer_datos()</code>; contiene al menos <code>raw</code>.</td>
 <td style="text-align: left;">dat &lt;- leer_datos('datos.xlsx')</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">split</td>
-<td style="text-align: left;">Resultado de `leer_familias_clasificar()` (o su versión repeat-aware) con subtablas `select_one`, `select_multiple`, `text` (y opcional `integer`).</td>
+<td style="text-align: left;">Resultado de <code>leer_familias_clasificar()</code> (o su versión repeat-aware) con subtablas <code>select_one</code>, <code>select_multiple</code>, <code>text</code> (y opcional <code>integer</code>).</td>
 <td style="text-align: left;">fam &lt;- leer_familias_clasificar('familias.xlsx', inst, dat)</td>
 </tr>
 </tbody>
@@ -3583,7 +3583,7 @@ select_one
 </tr>
 <tr class="even">
 <td style="text-align: left;">choices</td>
-<td style="text-align: left;">Catálogo final `list_norm / code / label_es` por familia SO/SM.</td>
+<td style="text-align: left;">Catálogo final <code>list_norm / code / label_es</code> por familia SO/SM.</td>
 <td style="text-align: left;">Etiquetado consistente (selecciones y dummies).</td>
 </tr>
 <tr class="odd">
@@ -3637,7 +3637,7 @@ select_one
 <td style="text-align: left;">select_one</td>
 <td style="text-align: left;">UUID · Índice · Código pulso · Selección (código) · Selección (label)</td>
 <td style="text-align: left;">text_col (si existe) · text_col_recod · Control</td>
-<td style="text-align: left;">Label recalculado en ES; orden por `q_order`.</td>
+<td style="text-align: left;">Label recalculado en ES; orden por <code>q_order</code>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">select_multiple</td>
@@ -3728,7 +3728,7 @@ select_one
 <td style="text-align: left;">plantilla</td>
 <td style="text-align: left;">lista con subelementos</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Objeto generado por el constructor (debe contener `diccionario`, `choices`, `familias`, `navegacion`, `sheets`).</td>
+<td style="text-align: left;">Objeto generado por el constructor (debe contener <code>diccionario</code>, <code>choices</code>, <code>familias</code>, <code>navegacion</code>, <code>sheets</code>).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">path_xlsx</td>
@@ -3740,13 +3740,13 @@ select_one
 <td style="text-align: left;">inst</td>
 <td style="text-align: left;">lista (opcional)</td>
 <td style="text-align: left;">NULL</td>
-<td style="text-align: left;">Instrumento leído. Si contiene `survey_raw`, se refuerzan etiquetas ES en DICCIONARIO.</td>
+<td style="text-align: left;">Instrumento leído. Si contiene <code>survey_raw</code>, se refuerzan etiquetas ES en DICCIONARIO.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">autofiltro</td>
 <td style="text-align: left;">lógico</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">Activa filtros en la **fila 2** (encabezados legibles).</td>
+<td style="text-align: left;">Activa filtros en la <strong>fila 2</strong> (encabezados legibles).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">congelar_encabezado</td>
@@ -3766,7 +3766,7 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Estructura mínima del objeto `plantilla`</caption>
+<caption>Estructura mínima del objeto <code>plantilla</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Elemento</th>
@@ -3778,27 +3778,27 @@ select_one
 <tr class="odd">
 <td style="text-align: left;">diccionario</td>
 <td style="text-align: left;">Variables con nombre técnico, etiqueta ES y tipo_base.</td>
-<td style="text-align: left;">Construye la hoja **DICCIONARIO**; se enriquecen etiquetas con `inst$survey_raw` si existe.</td>
+<td style="text-align: left;">Construye la hoja <strong>DICCIONARIO</strong>; se enriquecen etiquetas con <code>inst$survey_raw</code> si existe.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">choices</td>
-<td style="text-align: left;">Catálogo final por `parent_col`: `choice_code` y `choice_label`.</td>
-<td style="text-align: left;">Construye la hoja **CHOICES** y etiqueta dummies en SM.</td>
+<td style="text-align: left;">Catálogo final por <code>parent_col</code>: <code>choice_code</code> y <code>choice_label</code>.</td>
+<td style="text-align: left;">Construye la hoja <strong>CHOICES</strong> y etiqueta dummies en SM.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">familias</td>
-<td style="text-align: left;">Tabla con `tipo`, `parent_col`, `text_col`, `other_dummy_col`, `list_norm`…</td>
-<td style="text-align: left;">Puebla la hoja **FAMILIAS** y guía el coloreo por tipo.</td>
+<td style="text-align: left;">Tabla con <code>tipo</code>, <code>parent_col</code>, <code>text_col</code>, <code>other_dummy_col</code>, <code>list_norm</code>…</td>
+<td style="text-align: left;">Puebla la hoja <strong>FAMILIAS</strong> y guía el coloreo por tipo.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">navegacion</td>
-<td style="text-align: left;">Tabla con `hoja`, `tipo`, `n`.</td>
-<td style="text-align: left;">Construye **NAVEGACION** con hipervínculos y conteo de filas.</td>
+<td style="text-align: left;">Tabla con <code>hoja</code>, <code>tipo</code>, <code>n</code>.</td>
+<td style="text-align: left;">Construye <strong>NAVEGACION</strong> con hipervínculos y conteo de filas.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sheets</td>
-<td style="text-align: left;">Lista: una entrada por hoja de variable (datos + atributos `tipo` y `label_row`).</td>
-<td style="text-align: left;">Genera las **hojas por variable** con dos filas de encabezado y colores por tipo.</td>
+<td style="text-align: left;">Lista: una entrada por hoja de variable (datos + atributos <code>tipo</code> y <code>label_row</code>).</td>
+<td style="text-align: left;">Genera las <strong>hojas por variable</strong> con dos filas de encabezado y colores por tipo.</td>
 </tr>
 </tbody>
 </table></div>
@@ -3806,8 +3806,8 @@ select_one
 </div>
 </div>
 </section>
-<section id="estructura-del-resultado" class="level3" data-number="3.7.3">
-<h4 data-number="3.7.3" class="anchored" data-anchor-id="estructura-del-resultado-37"><span class="header-section-number">3.7.3</span> Estrcutura del resultado</h4>
+<section id="estructura-del-resultado-37" class="level3" data-number="3.7.3">
+<h4 data-number="3.7.3" class="anchored" data-anchor-id="estructura-del-resultado-37"><span class="header-section-number">3.7.3</span> Estructura del resultado</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div class="table-responsive">
@@ -3833,18 +3833,18 @@ select_one
 </tr>
 <tr class="odd">
 <td style="text-align: left;">CHOICES</td>
-<td style="text-align: left;">Catálogo por `list_name` y `parent_col`.</td>
-<td style="text-align: left;">Completa `list_name` cuando es posible; etiquetas siempre presentes.</td>
+<td style="text-align: left;">Catálogo por <code>list_name</code> y <code>parent_col</code>.</td>
+<td style="text-align: left;">Completa <code>list_name</code> cuando es posible; etiquetas siempre presentes.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">DICCIONARIO</td>
 <td style="text-align: left;">Resumen canónico de variables y etiquetas ES.</td>
-<td style="text-align: left;">Si `inst$survey_raw` tiene `label::spanish…`, se prioriza.</td>
+<td style="text-align: left;">Si <code>inst$survey_raw</code> tiene <code>label::spanish…</code>, se prioriza.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hojas por variable</td>
-<td style="text-align: left;">Datos caso a caso con columnas base y sus pares `_recod`.</td>
-<td style="text-align: left;">Dos filas de encabezado: fila 1 técnica (código crudo) y fila 2 legible (ES); colores por tipo; `_recod` reordenadas junto a su base.</td>
+<td style="text-align: left;">Datos caso a caso con columnas base y sus pares <code>_recod</code>.</td>
+<td style="text-align: left;">Dos filas de encabezado: fila 1 técnica (código crudo) y fila 2 legible (ES); colores por tipo; <code>_recod</code> reordenadas junto a su base.</td>
 </tr>
 </tbody>
 </table></div>
@@ -3993,31 +3993,31 @@ select_one
 <tr class="odd">
 <td style="text-align: left;">select_one (parent)</td>
 <td style="text-align: left;">UUID · Índice · Código pulso · Selección (código) · Selección (label)</td>
-<td style="text-align: left;">Columna `&lt;parent&gt;_recod`</td>
+<td style="text-align: left;">Columna <code>&lt;parent&gt;_recod</code></td>
 <td style="text-align: left;">El código o token final. Si se deja vacío, se mantiene el valor original.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">select_one (child)</td>
 <td style="text-align: left;">UUID · Índice · Código pulso · Texto asociado ('otro')</td>
-<td style="text-align: left;">Columna `&lt;text_col&gt;_recod`</td>
+<td style="text-align: left;">Columna <code>&lt;text_col&gt;_recod</code></td>
 <td style="text-align: left;">El código o token que corresponde al texto. Este valor reemplazará al del padre.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">select_multiple</td>
 <td style="text-align: left;">UUID · Índice · Código pulso · Seleccionadas · Seleccionadas_cod · Dummies (una por opción 0/1)</td>
-<td style="text-align: left;">Columnas `[dummy]_recod`</td>
-<td style="text-align: left;">`1` = mantener/agregar · `0` = eliminar · vacío = sin cambio.</td>
+<td style="text-align: left;">Columnas <code>[dummy]_recod</code></td>
+<td style="text-align: left;"><code>1</code> = mantener/agregar · <code>0</code> = eliminar · vacío = sin cambio.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">text</td>
 <td style="text-align: left;">UUID · Índice · Código pulso · texto_original</td>
-<td style="text-align: left;">Columna `&lt;var&gt;_recod`</td>
+<td style="text-align: left;">Columna <code>&lt;var&gt;_recod</code></td>
 <td style="text-align: left;">Versión normalizada, corregida o categorizada del texto.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">integer</td>
 <td style="text-align: left;">UUID · Índice · Código pulso · valor_original</td>
-<td style="text-align: left;">Columna `&lt;var&gt;_recod`</td>
+<td style="text-align: left;">Columna <code>&lt;var&gt;_recod</code></td>
 <td style="text-align: left;">Tramo o categoría asignada (por ejemplo, 'bajo', 'medio', 'alto').</td>
 </tr>
 </tbody>
@@ -4047,11 +4047,11 @@ select_one
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Interpretación de valores en columnas `_recod`</caption>
+<caption>Interpretación de valores en columnas <code>_recod</code></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Tipo de variable</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Valor en `_recod`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Valor en <code>_recod</code></th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Significado</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Resultado final</th>
 </tr>
@@ -4148,7 +4148,7 @@ select_one
 <td style="text-align: left;">El archivo de salida no podrá interpretarse correctamente.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Crear nuevas columnas sin sufijo `_recod`</td>
+<td style="text-align: left;">Crear nuevas columnas sin sufijo <code>_recod</code></td>
 <td style="text-align: left;">Falta de consistencia en l nomenclatura.</td>
 <td style="text-align: left;">La columna no será leída por el sistema.</td>
 </tr>
@@ -4199,24 +4199,24 @@ select_one
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Objeto esperado / ejemplo`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Objeto esperado / ejemplo</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">path_instrumento</td>
 <td style="text-align: left;">Archivo XLSX con hojas survey y choices.</td>
-<td style="text-align: left;">`instrumento.xlsx`</td>
+<td style="text-align: left;"><code>instrumento.xlsx</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">path_datos</td>
 <td style="text-align: left;">Excel de datos con hoja principal y hojas repeat cuando existan.</td>
-<td style="text-align: left;">`datos_codif.xlsx`</td>
+<td style="text-align: left;"><code>datos_codif.xlsx</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">path_plantilla</td>
 <td style="text-align: left;">Excel exportado de la plantilla editable de codificación.</td>
-<td style="text-align: left;">`PPRA_Plantilla_Codificacion.xlsx`</td>
+<td style="text-align: left;"><code>PPRA_Plantilla_Codificacion.xlsx</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sm_vars</td>
@@ -4236,12 +4236,12 @@ select_one
 <tr class="odd">
 <td style="text-align: left;">out_path</td>
 <td style="text-align: left;">Ruta del Excel de datos adaptados que preserva todas las hojas.</td>
-<td style="text-align: left;">`datos_adaptados.xlsx`</td>
+<td style="text-align: left;"><code>datos_adaptados.xlsx</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">path_familias</td>
 <td style="text-align: left;">Excel de familias con parent_col, list_norm y text_col cuando corresponda.</td>
-<td style="text-align: left;">`familias.xlsx`</td>
+<td style="text-align: left;"><code>familias.xlsx</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -4271,38 +4271,38 @@ select_one
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parámetro</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Descripción</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">`Objeto esperado / ejemplo`</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"><code>Objeto esperado / ejemplo</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">path_instrumento_in</td>
 <td style="text-align: left;">Instrumento XLSForm original.</td>
-<td style="text-align: left;">`instrumento.xlsx`</td>
+<td style="text-align: left;"><code>instrumento.xlsx</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">path_data_adaptada</td>
-<td style="text-align: left;">Datos adaptados multihoja o data.frame con columnas *_recod*.</td>
-<td style="text-align: left;">`datos_adaptados.xlsx`</td>
+<td style="text-align: left;">Datos adaptados multihoja o data.frame con columnas <em>_recod</em>.</td>
+<td style="text-align: left;"><code>datos_adaptados.xlsx</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">path_instrumento_out</td>
 <td style="text-align: left;">Instrumento XLSForm adaptado de salida.</td>
-<td style="text-align: left;">`instrumento_adaptado.xlsx`</td>
+<td style="text-align: left;"><code>instrumento_adaptado.xlsx</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sm_vars</td>
-<td style="text-align: left;">Padres de tipo select multiple para incorporar `&lt;parent&gt;_recod`.</td>
+<td style="text-align: left;">Padres de tipo select multiple para incorporar <code>&lt;parent&gt;_recod</code>.</td>
 <td style="text-align: left;">c('servicios_hogar','sintomas_ult_semana')</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">so_parent_vars</td>
-<td style="text-align: left;">Select one con decisión en el padre `&lt;parent&gt;_recod`.</td>
+<td style="text-align: left;">Select one con decisión en el padre <code>&lt;parent&gt;_recod</code>.</td>
 <td style="text-align: left;">c('ocupacion','educacion')</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">so_child_vars</td>
-<td style="text-align: left;">Select one con decisión en una hija `&lt;parent&gt;_&lt;alias&gt;_recod`.</td>
+<td style="text-align: left;">Select one con decisión en una hija <code>&lt;parent&gt;_&lt;alias&gt;_recod</code>.</td>
 <td style="text-align: left;">c('ocupacion')</td>
 </tr>
 <tr class="odd">
@@ -4354,14 +4354,14 @@ select_one
 <td style="text-align: left;">Padre</td>
 <td style="text-align: left;">ocupacion_recod</td>
 <td style="text-align: left;">vendedor_ambulante</td>
-<td style="text-align: left;">Columna `ocupacion_recod` junto a `ocupacion`</td>
+<td style="text-align: left;">Columna <code>ocupacion_recod</code> junto a <code>ocupacion</code></td>
 <td style="text-align: left;">Se incorpora la opción en la lista de choices</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Hijo</td>
 <td style="text-align: left;">ocupacion_otro_recod</td>
 <td style="text-align: left;">delivery_app</td>
-<td style="text-align: left;">Columna `ocupacion_otro_recod` insertada a la derecha del padre</td>
+<td style="text-align: left;">Columna <code>ocupacion_otro_recod</code> insertada a la derecha del padre</td>
 <td style="text-align: left;">Se crea una select one hija con su lista</td>
 </tr>
 </tbody>
@@ -4383,7 +4383,7 @@ select_one
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Opción</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Columna de trabajo</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Valor en *_recod*</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Valor en <em>_recod</em></th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Interpretación en datos</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Impacto posterior</th>
 </tr>
