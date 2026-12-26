@@ -32,8 +32,10 @@ html {
   white-space: nowrap;
   text-decoration: none;
 }
-.barra-p a:hover {
-  color: var(--magenta);
+@media (hover: hover) {
+  .barra-p a:hover {
+    color: var(--magenta);
+  }
 }
 .barra-p a:focus-visible {
   outline-offset: -3px;

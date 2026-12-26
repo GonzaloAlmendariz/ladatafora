@@ -91,6 +91,19 @@
     max-height: none;
   }
 }
+/* En el teléfono acostado la imagen ocupa todo el ancho y se desplaza */
+@media (max-height: 500px) and (min-width: 761px) {
+  .ampliada {
+    padding: 0.5rem 1rem;
+  }
+  .ampliada[open] {
+    gap: 0.375rem 1rem;
+  }
+  .ampliada img {
+    width: 100%;
+    max-height: none;
+  }
+}
 @media print {
   .ampliar {
     display: none;
