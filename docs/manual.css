@@ -557,3 +557,74 @@
     padding-top: 3.5rem;
   }
 }
+
+/* Impresión: solo el contenido, con el código sobre fondo claro */
+@page {
+  margin: 1.8cm 1.6cm;
+}
+@media print {
+  body > header,
+  body > footer,
+  .doc-toc,
+  .man nav,
+  .galeria,
+  .diagrama-nota,
+  .copiar,
+  .cell-output > .mas {
+    display: none !important;
+  }
+  .doc,
+  .doc :is(p, li, td, th) {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .doc pre,
+  .doc pre * {
+    background: #f6f1f3 !important;
+    color: #2b1420 !important;
+  }
+  .doc pre {
+    overflow: visible;
+    max-height: none !important;
+    padding: 0.75rem !important;
+    mask: none !important;
+    font-size: 8pt;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .doc :is(h2, h3, h4, h5) {
+    break-after: avoid;
+  }
+  .doc :is(figure, tr, img) {
+    break-inside: avoid;
+  }
+  .doc img {
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 21cm;
+    margin-inline: auto;
+  }
+  .doc .diagrama-ventana {
+    overflow: visible;
+  }
+  .doc .diagrama-ventana a {
+    display: none;
+  }
+  .doc table {
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .doc :is(td, th) {
+    padding: 0.3rem 0.4rem !important;
+  }
+  .doc td code {
+    padding: 0;
+    background: none;
+    font-size: 8pt;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .doc img:not([src*="Limpieza"], [src*="flujo_codif"]) {
+    max-height: 13cm;
+  }
+}
