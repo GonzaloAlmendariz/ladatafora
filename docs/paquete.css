@@ -1,0 +1,89 @@
+/* Página del paquete IncoreR. Usa los colores y las letras de web.css */
+.indice-inc {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 2rem clamp(2rem, 4vw, 5rem);
+  align-items: start;
+  padding: clamp(2.5rem, 4vw, 4.5rem) var(--m);
+  background: var(--tinta);
+  color: #fff;
+}
+.indice-inc h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 2.4vw, 2.75rem);
+}
+.indice-inc ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indice-inc li {
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+.indice-inc b {
+  display: block;
+  font: 600 clamp(3rem, 4.6vw, 5.5rem)/1 var(--serif);
+  letter-spacing: -0.03em;
+  color: #cfd6fc;
+}
+.indice-inc h3 {
+  margin: 0.5rem 0 0.375rem;
+}
+.muestras {
+  background: #ebeefe;
+  padding-block: clamp(2.5rem, 4vw, 4.5rem) !important;
+}
+.muestras-cab {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 0.75rem clamp(2rem, 4vw, 5rem);
+  align-items: baseline;
+  margin-bottom: 1.75rem;
+}
+.muestras-cab h2,
+.funciones .sec {
+  font-size: clamp(1.75rem, 2.4vw, 2.75rem);
+}
+.muestras .graf {
+  padding: 0;
+  background: none;
+}
+.muestras .graf img {
+  border-radius: var(--r);
+}
+.muestras figcaption {
+  display: grid;
+  gap: 0.25rem;
+}
+.muestras figcaption b {
+  font-weight: 600;
+}
+.muestras figcaption code {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.uso {
+  padding-top: clamp(2.5rem, 4vw, 4.5rem) !important;
+}
+@media (min-width: 1300px) {
+  .muestras .grafs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .funciones {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 0 clamp(2rem, 4vw, 5rem);
+    align-items: start;
+  }
+}
+@media (max-width: 1000px) {
+  .indice-inc,
+  .indice-inc ol,
+  .muestras-cab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

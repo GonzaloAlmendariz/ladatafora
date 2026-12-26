@@ -22,6 +22,7 @@
     <link rel="icon" href="icono.png" />
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="paquete.css" />
   </head>
   <body>
     <header class="cab">
@@ -38,8 +39,12 @@
             <div>
               <h1 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h1>
               <p class="grande">
-                Paquete de R que lee la base abierta del Índice de Competitividad Regional (INCORE) del Instituto
-                Peruano de Economía y genera tablas, mapas, series, fichas por región y simulaciones.
+                Paquete de R para consultar el Índice de Competitividad Regional (INCORE), que elabora el Instituto Peruano de
+                Economía (IPE).
+              </p>
+              <p>
+                Lee la base abierta del índice, la ordena por región, indicador y edición, y genera tablas, mapas, series, fichas
+                por región y simulaciones.
               </p>
               <div class="botones">
                 <a class="boton" href="manual-incorer.html">Leer el manual</a
@@ -109,8 +114,25 @@
           </div>
         </div>
       </section>
-      <section class="b">
-        <h2 class="sec">Gráficos</h2>
+      <section class="indice-inc">
+        <div>
+          <h2>Composición del índice</h2>
+          <p>
+            El INCORE compara a las regiones del Perú en una escala de 0 a 10. El paquete permite consultar cada nivel por
+            separado.
+          </p>
+        </div>
+        <ol>
+          <li><b>42</b><h3>Indicadores</h3><p>Cada valor, como el porcentaje de anemia infantil, se convierte en un puntaje de 0 a 10.</p></li>
+          <li><b>6</b><h3>Pilares</h3><p>Entorno económico, laboral, infraestructura, salud, educación e instituciones. Cada pilar promedia sus indicadores.</p></li>
+          <li><b>1</b><h3>Puntaje general</h3><p>Es el promedio de los seis pilares y define el puesto de cada una de las 25 regiones.</p></li>
+        </ol>
+      </section>
+      <section class="b muestras">
+        <div class="muestras-cab">
+          <h2>Gráficos</h2>
+          <p class="grande">Cada función devuelve un gráfico con su título, su unidad y la fuente de los datos.</p>
+        </div>
         <div class="grafs">
           <figure class="graf">
             <img
@@ -120,7 +142,7 @@
               alt="Mapa del Perú con el porcentaje de anemia infantil por región"
               loading="lazy"
             />
-            <figcaption>Mapa de un indicador, con <code>valor_mapa()</code></figcaption>
+            <figcaption><b>Mapa de un indicador</b><code>valor_mapa(2025, "SAL2")</code></figcaption>
           </figure>
           <figure class="graf">
             <img
@@ -130,7 +152,7 @@
               alt="Ficha de Cusco con sus pilares, su evolución y sus indicadores con mejor y peor puesto"
               loading="lazy"
             />
-            <figcaption>Ficha de una región, con <code>ficha_region()</code></figcaption>
+            <figcaption><b>Ficha de una región</b><code>ficha_region("Cusco", 2025)</code></figcaption>
           </figure>
           <figure class="graf">
             <img
@@ -140,7 +162,7 @@
               alt="Líneas con el puesto de cada región en las ediciones del índice"
               loading="lazy"
             />
-            <figcaption>Puestos por edición, con <code>general_puestos()</code></figcaption>
+            <figcaption><b>Puestos por edición</b><code>general_puestos()</code></figcaption>
           </figure>
           <figure class="graf">
             <img
@@ -150,11 +172,45 @@
               alt="Radar de los seis pilares para varias regiones"
               loading="lazy"
             />
-            <figcaption>Perfil por pilar, con <code>general_radar()</code></figcaption>
+            <figcaption><b>Perfil por pilar</b><code>general_radar()</code></figcaption>
           </figure>
         </div>
       </section>
-      <section class="b">
+      <section class="b uso">
+        <div>
+          <h2 class="sec">Instalación y uso</h2>
+          <pre tabindex="0"><span class="co"># install.packages("remotes")</span>
+remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmendariz/incorer"</span>)
+
+<span class="fu">library</span>(incorer)
+
+<span class="co"># Mapa de anemia infantil</span>
+<span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>, etiquetas = <span class="st">"region"</span>)
+
+<span class="co"># Ficha e informe de una región</span>
+<span class="fu">ficha_region</span>(<span class="st">"Cusco"</span>, 2025)
+<span class="fu">informe_region</span>(<span class="st">"Cusco"</span>, 2025, <span class="st">"cusco.docx"</span>)
+
+<span class="co"># Puno con 35 % de anemia y 70 % de saneamiento</span>
+<span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</pre>
+          <p class="nota">
+            La base se descarga del sitio del IPE la primera vez que se usa y queda guardada en la computadora.
+          </p>
+        </div>
+        <figure>
+          <div class="hoja">
+            <img
+              width="1100"
+              height="3280"
+              src="img/r-informe_region.webp"
+              alt="Informe de Cusco con sus cifras principales, sus pilares y el detalle de sus indicadores"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Informe de una región, con <code>informe_region()</code></figcaption>
+        </figure>
+      </section>
+      <section class="b funciones">
           <h2 class="sec">Funciones</h2>
           <dl class="met tres">
             <div>
@@ -202,40 +258,6 @@
               <dd>Fuente de origen de cada indicador</dd>
             </div>
           </dl>
-      </section>
-      <section class="b uso">
-        <div>
-          <h2 class="sec">Instalación y uso</h2>
-          <pre tabindex="0"><span class="co"># install.packages("remotes")</span>
-remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmendariz/incorer"</span>)
-
-<span class="fu">library</span>(incorer)
-
-<span class="co"># Mapa de anemia infantil</span>
-<span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>, etiquetas = <span class="st">"region"</span>)
-
-<span class="co"># Ficha e informe de una región</span>
-<span class="fu">ficha_region</span>(<span class="st">"Cusco"</span>, 2025)
-<span class="fu">informe_region</span>(<span class="st">"Cusco"</span>, 2025, <span class="st">"cusco.docx"</span>)
-
-<span class="co"># Puno con 35 % de anemia y 70 % de saneamiento</span>
-<span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</pre>
-          <p class="nota">
-            La base se descarga del sitio del IPE la primera vez que se usa y queda guardada en la computadora.
-          </p>
-        </div>
-        <figure>
-          <div class="hoja">
-            <img
-              width="1100"
-              height="3280"
-              src="img/r-informe_region.webp"
-              alt="Informe de Cusco con sus cifras principales, sus pilares y el detalle de sus indicadores"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>Informe de una región, con <code>informe_region()</code></figcaption>
-        </figure>
       </section>
       <section class="banda-inc">
         <div class="b">

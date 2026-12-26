@@ -23,6 +23,7 @@
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="prosecnur.css" />
+    <link rel="stylesheet" href="proyectos.css" />
   </head>
   <body>
     <header class="cab">
@@ -37,29 +38,39 @@
         <div class="presenta">
           <h1>Proyectos</h1>
           <p class="grande">
-            Programo aplicaciones para planificar encuestas, organizar proyectos y llevar las finanzas personales.
-            También escribí un libro de estadística, con simulaciones, y un paquete de R para consultar datos regionales.
+            Trabajo con encuestas y enseño estadística. Aquí reúno las aplicaciones que programo, el libro que escribí, con
+            sus simulaciones, y un paquete de R. Cada proyecto atiende una tarea concreta.
           </p>
         </div>
         <nav class="indice grupos" aria-label="Proyectos por categoría">
           <div class="g g3">
             <h2>Aplicaciones</h2>
-            <a class="pro" href="#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" /></a>
-            <a class="art" href="#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" /></a>
-            <a class="flow" href="#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" /></a>
+            <a class="pro" href="#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Planificar, supervisar y analizar encuestas</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" /></a>
+            <a class="art" href="#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Organizar el trabajo de un equipo</span><img width="880" height="1100" src="img/ind-art.webp" alt="" /></a>
+            <a class="flow" href="#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Administrar el dinero personal y del hogar</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" /></a>
           </div>
           <div class="g g2">
             <h2>Libro y simulaciones</h2>
-            <a class="lib" href="libro.html"><b>R para el análisis de datos</b><span>Libro de estadística</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" /></a>
-            <a class="dat" href="#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Simulaciones de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" /></a>
+            <a class="lib" href="#libro"><b>R para el análisis de datos</b><span>Aprender estadística y R desde el inicio</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" /></a>
+            <a class="dat" href="#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Probar los conceptos del libro</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" /></a>
           </div>
           <div class="g g1">
             <h2>Paquete de R</h2>
-            <a class="inc" href="#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" /></a>
+            <a class="inc" href="#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Consultar la competitividad de las regiones</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" /></a>
           </div>
         </nav>
       </section>
+      <nav class="barra-p" aria-label="Proyectos de esta página">
+        <a href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</a
+        ><a href="#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</a
+        ><a href="#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</a
+        ><a href="#libro"><img class="logo tapa" width="760" height="1081" src="img/portada.webp" alt="" />R para el análisis de datos</a
+        ><a href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />Datáfora Interactiva</a
+        ><a href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</a
+        ><a href="#conceptos">Conceptos en común</a>
+      </nav>
       <section class="psn pro" id="prosecnur">
+        <p class="grupo">Aplicaciones</p>
         <div class="psn-cab">
           <h2 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h2>
           <p class="grande">
@@ -67,7 +78,8 @@
             muestra hasta el reporte de resultados.
           </p>
           <p>
-            Desarrollada en Pulso PUCP.
+            Las tareas de una encuesta suelen repartirse entre varios programas y archivos. Prosecnur las reúne en un solo
+            archivo por estudio, y lo definido en una etapa se usa en las siguientes. La desarrollé en Pulso PUCP.
           </p>
         </div>
         <div class="psn-mesa" data-psn>
@@ -238,10 +250,12 @@
               <h2 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h2>
               <p class="grande">
                 Aplicación para la gestión de proyectos en equipo. Registra las actividades, los responsables y los
-                entregables de cada proyecto, y muestra su avance y la carga de cada persona.
+                entregables, y muestra el avance de cada proyecto y la carga de cada persona.
               </p>
-              <p>El cronograma se actualiza a partir de las notas de seguimiento. También conserva los acuerdos de cada reunión
-                y el reporte del día.</p>
+              <p>
+                Los cambios de fecha se acuerdan en reuniones y mensajes, y el cronograma queda desactualizado. En ArtTracker,
+                quien escribe la nota de seguimiento ve qué actividades cambian y actualiza el plan en el mismo paso.
+              </p>
             </div>
             <dl>
               <div>
@@ -411,12 +425,13 @@
             <div>
               <h2 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h2>
               <p class="grande">
-                Aplicación para la administración de finanzas personales. Registra cuentas, tarjetas y préstamos, calcula el
-                dinero disponible y estima el gasto al cierre del mes.
+                Aplicación para la administración de finanzas personales. Registra cuentas, tarjetas y préstamos, y calcula el
+                dinero disponible.
               </p>
               <p>
-                Incluye un perfil compartido para los gastos del hogar. Los datos se guardan en el equipo y se
-                sincronizan con cifrado de extremo a extremo.
+                El saldo de una cuenta no incluye las cuotas ni los gastos fijos por pagar. FlowTracker los descuenta y permite
+                simular una compra para ver cómo quedarían los meses siguientes. También tiene un perfil compartido para los
+                gastos del hogar.
               </p>
             </div>
             <dl>
@@ -427,6 +442,10 @@
               <div>
                 <dt>Uso</dt>
                 <dd>Finanzas personales y del hogar</dd>
+              </div>
+              <div>
+                <dt>Datos</dt>
+                <dd>En el equipo, con sincronización cifrada de extremo a extremo</dd>
               </div>
               <div>
                 <dt>Tecnología</dt>
@@ -563,12 +582,37 @@
           ></video>
         </div>
       </section>
+      <section class="obra" id="libro">
+        <p class="grupo">Libro y simulaciones</p>
+        <div class="obra-txt">
+          <h2>R para el análisis de datos</h2>
+          <p class="grande">
+            Libro de estadística en español, de acceso libre, para quienes empiezan sin formación matemática previa.
+          </p>
+          <p>
+            Quien aprende estadística con R se enfrenta a la vez con los conceptos y con el código. El libro explica primero cada
+            concepto con gráficos y ejemplos de las ciencias sociales, y después lo aplica en R.
+          </p>
+          <div class="botones">
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a
+            ><a class="boton borde" href="libro.html">Conocer el libro</a>
+          </div>
+        </div>
+        <div class="obra-pag">
+          <img width="1200" height="1707" src="img/portada-grande.webp" alt="Portada del libro R para el análisis de datos" loading="lazy" />
+          <img width="600" height="846" src="img/pag-24.webp" alt="Página sobre el muestreo sistemático y por conglomerados" loading="lazy" />
+          <img width="600" height="846" src="img/pag-298.webp" alt="Página sobre los tipos de error y el poder de la prueba" loading="lazy" />
+        </div>
+      </section>
       <section class="simul" id="datafora">
         <div class="txt">
           <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
           <p>
-            Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
-            se actualizan la distribución y el intervalo. No requiere saber R.
+            Simulaciones de los conceptos del libro, que funcionan en el navegador y no requieren saber R.
+          </p>
+          <p class="menor">
+            Algunos conceptos se entienden al repetir una muestra muchas veces, y eso no cabe en un gráfico impreso. En cada
+            simulación se cambian los valores y se observa el resultado, con el código para repetirla en R.
           </p>
           <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
         </div>
@@ -587,16 +631,18 @@
       </section>
       <section class="proy inc" id="incorer">
         <div class="b">
+          <p class="grupo">Paquete de R</p>
           <div class="cab-p">
             <div>
               <h2 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h2>
               <p class="grande">
-                Página de consulta del Índice de Competitividad Regional del IPE. Presenta los resultados por región, pilar e
-                indicador, y permite comparar regiones y simular cambios en su puntaje.
+                Paquete de R y página de consulta del Índice de Competitividad Regional (INCORE), que elabora el Instituto Peruano
+                de Economía (IPE).
               </p>
               <p>
-                Funciona sin conexión. Cada pantalla muestra el código de R que produce el mismo resultado con el
-                paquete IncoreR. Los gráficos se descargan como imagen, con título y fuente, y los datos, en CSV.
+                La edición 2025 reúne 42 indicadores de 25 regiones, y para seguir a una región en el tiempo hay que ordenar antes
+                la base. El paquete lo hace desde R. IncoreR Web ofrece las mismas consultas sin programar y muestra el
+                código de cada una.
               </p>
               <div class="botones">
                 <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a
@@ -822,6 +868,57 @@
           ></video>
         </div>
       </section>
+      <section class="comun" id="conceptos">
+        <div class="comun-cab">
+          <h2>Conceptos en común</h2>
+          <p class="grande">
+            El libro explica un concepto, la simulación permite repetirlo, y Prosecnur e IncoreR lo aplican a una encuesta o a
+            los datos de las regiones.
+          </p>
+        </div>
+        <section class="comun-f">
+          <h3>Muestreo</h3>
+          <ul tabindex="0" aria-label="Muestreo en los proyectos">
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#fig-muestreo-conglomerados"><img width="960" height="600" src="img/relacion/libro-muestreo.webp" alt="Seis distritos, tres de ellos seleccionados con todos sus habitantes" loading="lazy" /><b>Libro, capítulo 1</b><span>Muestreo por conglomerados: se eligen distritos al azar.</span></a>
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#datafora-muestreo"><img width="960" height="600" src="img/relacion/sim-muestreo.webp" alt="Seis barrios con las manzanas elegidas resaltadas" loading="lazy" /><b>Simulación</b><span>Seis manzanas elegidas al azar en un distrito inventado.</span></a>
+            </li>
+            <li>
+              <a href="#prosecnur"><img width="960" height="600" src="img/relacion/pro-muestreo.webp" alt="Mapa con una manzana seleccionada y el sentido de su recorrido" loading="lazy" /><b>Prosecnur</b><span>Manzana seleccionada para un estudio, con el inicio de su ruta.</span></a>
+            </li>
+          </ul>
+        </section>
+        <section class="comun-f">
+          <h3>Margen de error</h3>
+          <ul tabindex="0" aria-label="Margen de error en los proyectos">
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#fig-ancho-intervalo"><img width="960" height="600" src="img/relacion/libro-margen.webp" alt="Intervalos para muestras de 25, 100 y 400 personas" loading="lazy" /><b>Libro, capítulo 6</b><span>El intervalo se reduce al aumentar la muestra.</span></a>
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#datafora-intervalos-confianza"><img width="960" height="600" src="img/relacion/sim-margen.webp" alt="Cien intervalos de confianza alrededor de una proporción de 40 %" loading="lazy" /><b>Simulación</b><span>Intervalos de 100 muestras de una misma población.</span></a>
+            </li>
+            <li>
+              <a href="#prosecnur"><img width="960" height="600" src="img/relacion/pro-margen.webp" alt="Tabla con la población, la meta de encuestas y el margen de error de tres grupos" loading="lazy" /><b>Prosecnur</b><span>Meta de encuestas de cada grupo, con su margen de error.</span></a>
+            </li>
+          </ul>
+        </section>
+        <section class="comun-f">
+          <h3>Correlación</h3>
+          <ul tabindex="0" aria-label="Correlación en los proyectos">
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#fig-niveles-correlacion"><img width="960" height="600" src="img/relacion/libro-correlacion.webp" alt="Siete nubes de puntos con distinta correlación" loading="lazy" /><b>Libro, capítulo 4</b><span>Forma de la nube de puntos según el coeficiente.</span></a>
+            </li>
+            <li>
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#datafora-correlacion"><img width="960" height="600" src="img/relacion/sim-correlacion.webp" alt="Nube de puntos con una correlación de 0.70" loading="lazy" /><b>Simulación</b><span>Cambio de la nube al modificar la correlación.</span></a>
+            </li>
+            <li>
+              <a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/relacion/inc-correlacion.webp" alt="Regiones del Perú según uso de internet y formalidad laboral" loading="lazy" /><b>IncoreR Web</b><span>Uso de internet y formalidad laboral en las regiones.</span></a>
+            </li>
+          </ul>
+        </section>
+      </section>
     </main>
     <footer>
       <div class="b">
@@ -839,5 +936,6 @@
     </footer>
     <script type="module" src="web.js"></script>
     <script type="module" src="prosecnur.js"></script>
+    <script type="module" src="proyectos.js"></script>
   </body>
 </html>
