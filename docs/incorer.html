@@ -49,7 +49,7 @@
             <dl>
               <div>
                 <dt>Versión</dt>
-                <dd>0.4.0</dd>
+                <dd>0.6.0</dd>
               </div>
               <div>
                 <dt>Lenguaje</dt>
@@ -58,6 +58,10 @@
               <div>
                 <dt>Datos</dt>
                 <dd>25 regiones, 6 pilares y 42 indicadores, de 2016 a 2025</dd>
+              </div>
+              <div>
+                <dt>Fuente</dt>
+                <dd>INCORE 2025, <a href="https://incoreperu.pe">Instituto Peruano de Economía (IPE)</a></dd>
               </div>
               <div>
                 <dt>Licencia</dt>
@@ -83,7 +87,7 @@
           <figure class="graf">
             <img
               width="1600"
-              height="1280"
+              height="1376"
               src="img/r-ficha_region.webp"
               alt="Ficha de Cusco con sus pilares, su evolución y sus indicadores con mejor y peor puesto"
               loading="lazy"
@@ -152,6 +156,14 @@
               <dt><code>explorar_incore</code></dt>
               <dd>IncoreR Web, desde R</dd>
             </div>
+            <div>
+              <dt><code>citar_incore</code></dt>
+              <dd>Cita de la fuente para cada edición</dd>
+            </div>
+            <div>
+              <dt><code>fuentes_indicadores</code></dt>
+              <dd>Fuente de origen de cada indicador</dd>
+            </div>
           </dl>
         </div>
         <div>
@@ -202,6 +214,10 @@ remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmenda
       </section>
       <section class="b fuentes">
         <h2 class="sec">Fuentes y condiciones de uso</h2>
+        <p>
+          <b>Fuente: INCORE 2025, Instituto Peruano de Economía (IPE).</b> Todo trabajo que use estos datos debe citarla.
+          La función <code>citar_incore()</code> devuelve la cita de cada edición.
+        </p>
         <p>
           El INCORE es elaborado por el Instituto Peruano de Economía, que prohíbe su reproducción, modificación o
           distribución con fines comerciales sin autorización. Los límites regionales provienen de GADM, que permite el

@@ -146,6 +146,10 @@
   background: #f6eef1 !important;
   font-weight: 600;
 }
+.doc :is(th, td) > code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
 .doc :is(.gt_right, [style*="text-align: right"]) {
   text-align: right;
   font-variant-numeric: tabular-nums;
