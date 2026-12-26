@@ -406,9 +406,21 @@ h3.sec {
 .volumen {
   --ancho: min(27vw, 54svh, 34rem);
   --grosor: calc(var(--ancho) * 0.1);
+  position: relative;
+  isolation: isolate;
   justify-self: center;
   width: var(--ancho);
   perspective: calc(var(--ancho) * 4);
+}
+/* Sombra en su propio plano: dentro del volumen el navegador la corta */
+.volumen::before {
+  content: "";
+  position: absolute;
+  inset: 8% -5% -3% 5%;
+  z-index: -1;
+  background: #2b1420;
+  opacity: 0.6;
+  filter: blur(calc(var(--ancho) * 0.06));
 }
 .libro {
   position: relative;
@@ -440,7 +452,6 @@ h3.sec {
   inset: 0;
   border-radius: 3px;
   background: #4d0b29;
-  box-shadow: 0 2.5rem 4rem 0.5rem #2b1420a0;
   transform: translateZ(calc(var(--grosor) * -1));
 }
 .tomo .volumen {
@@ -1805,7 +1816,8 @@ pre .ot {
 /* Pantallas anchas: el texto al costado y la aplicación con el resto del ancho */
 @media (min-width: 1001px) {
   .hero .foto img {
-    min-height: min(46vw, calc(100svh - 4rem));
+    /* La portada y el resumen caben juntos en la primera pantalla */
+    min-height: min(46vw, max(31rem, calc(100svh - 12.25rem)));
   }
   .escena-carga {
     max-width: min(100%, 92vh);
@@ -2607,5 +2619,28 @@ pre .ot {
   }
   .v-datafora {
     background-image: url("video/df-limite-central-movil.webp");
+  }
+}
+
+/* Las tarjetas suben al entrar en pantalla */
+@media (min-width: 761px) {
+  @supports (animation-timeline: view()) {
+    .indice > *,
+    .detalle li,
+    .psn-det li,
+    .muestrario a,
+    .graf,
+    .capitulos > *,
+    .casos li,
+    .resumen + .b .p {
+      animation: sube linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes sube {
+      from {
+        translate: 0 3rem;
+      }
+    }
   }
 }
