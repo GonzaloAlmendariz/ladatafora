@@ -73,6 +73,35 @@ main {
 }
 
 /* Capítulos: todas las ilustraciones van recortadas al mismo formato (img/cap-*.webp) */
+.inicio-lectura {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0 0 2rem;
+}
+.inicio-lectura > div {
+  padding-top: 0.875rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.inicio-lectura dt {
+  font: 600 1.125rem/1.35 var(--serif);
+}
+.inicio-lectura dd {
+  margin: 0;
+  font-weight: 400;
+}
+.inicio-lectura a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.625rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+@media (max-width: 47.5em) {
+  .inicio-lectura {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .capitulos {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
