@@ -1,33 +1,29 @@
 // Movimiento e interacción de la web
 import { ESCENAS_CARGA } from "./escenas.js";
 
-const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 
-// Videos: se reproducen una vez al verse y se pueden detener o repetir
-$$("[data-pelicula]").forEach((caja) => {
-  const video = caja.querySelector("video"),
-    boton = caja.querySelector("button");
-  let detenido = quieto.matches;
-  const rotular = () => {
-    caja.classList.toggle("anda", !video.paused);
-    boton.textContent = !video.paused ? "Pausar" : video.ended ? "Repetir" : "Reproducir";
-  };
-  ["play", "pause", "ended"].forEach((e) => video.addEventListener(e, rotular));
-  boton.addEventListener("click", () => {
-    detenido = !video.paused;
-    if (video.paused) video.play();
-    else video.pause();
-  });
-  new IntersectionObserver(
-    ([e]) => {
-      if (e.isIntersecting && !detenido && !video.ended) video.play().catch(() => {});
-      else if (!e.isIntersecting && !video.paused) video.pause();
-    },
-    { threshold: 0.45 },
-  ).observe(video);
-  rotular();
-});
+// Videos: arrancan solos al verse y se repiten
+const videos = $$("[data-pelicula] video");
+const alVerse = new IntersectionObserver(
+  (vistos) =>
+    vistos.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }),
+  { threshold: 0.25 },
+);
+videos.forEach((v) => alVerse.observe(v));
+// Si el navegador bloquea el arranque, se reintenta con el primer gesto
+addEventListener(
+  "pointerdown",
+  () =>
+    videos.forEach((v) => {
+      alVerse.unobserve(v);
+      alVerse.observe(v);
+    }),
+  { once: true },
+);
 
 // Pestañas: flechas del teclado y una marca que se desplaza a la elegida
 function pestanas(botones, elegir) {
@@ -75,7 +71,7 @@ $$("[data-visor]").forEach((v) => {
 });
 addEventListener("resize", () => $$(".tabs").forEach(ubicarMarca));
 
-// Recorrido por los módulos de Prosecnur, con las escenas de la propia app. Una sola pasada
+// Recorrido por los módulos de Prosecnur, con las escenas de la propia app. Avanza solo y vuelve a empezar
 $$("[data-recorrido-m]").forEach((r) => {
   const botones = $$("[role=tab]", r),
     mesa = r.querySelector(".mesa"),
@@ -88,11 +84,11 @@ $$("[data-recorrido-m]").forEach((r) => {
     const b = botones[i];
     marcar(botones, i);
     botones.forEach((x) => x.classList.toggle("corre", x === b && seguir));
-    b.parentElement.scrollTo({ left: b.offsetLeft - 20, behavior: quieto.matches ? "auto" : "smooth" });
+    b.parentElement.scrollTo({ left: b.offsetLeft - 20, behavior: "smooth" });
     panel.setAttribute("aria-labelledby", b.id);
     desc.textContent = b.dataset.d;
     mesa.innerHTML = `<div class="escena-carga" aria-hidden="true" style="color:${b.style.getPropertyValue("--t")}"><svg viewBox="0 0 320 200">${ESCENAS_CARGA[b.dataset.c][b.dataset.e].svg()}</svg></div>`;
-    if (seguir && i < botones.length - 1) turno = setTimeout(() => elegir(i + 1, true), 4400);
+    if (seguir) turno = setTimeout(() => elegir((i + 1) % botones.length, true), 4400);
   };
   pestanas(botones, (i) => elegir(i));
   elegir(0);
@@ -100,7 +96,7 @@ $$("[data-recorrido-m]").forEach((r) => {
     ([e]) => {
       if (!e.isIntersecting || visto) return;
       visto = true;
-      if (!quieto.matches) elegir(0, true);
+      elegir(0, true);
     },
     { threshold: 0.5 },
   ).observe(mesa);
