@@ -441,3 +441,44 @@ html {
     scroll-snap-align: start;
   }
 }
+
+/* Impresión */
+@media print {
+  .barra-p,
+  .tabs,
+  .botones,
+  footer {
+    display: none !important;
+  }
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+  }
+  .detalle ul,
+  .psn-det ul,
+  .caps-p ul {
+    grid-auto-flow: row;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .detalle ul,
+  .psn-det ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .caps-p ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .detalle .movil,
+  .detalle .en-pestana {
+    display: none;
+  }
+  li,
+  h2,
+  dl,
+  .visor,
+  .pelicula,
+  .obra-pag {
+    break-inside: avoid;
+  }
+}
