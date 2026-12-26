@@ -265,6 +265,9 @@
   .pf-metodos dl > div:nth-child(n) {
     grid-column: auto;
   }
+  .pf-metodos dl > div:last-child {
+    grid-column: 1 / -1;
+  }
   .pf-dos li {
     grid-template-columns: 3.75rem minmax(0, 1fr);
   }

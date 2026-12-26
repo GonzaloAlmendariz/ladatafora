@@ -1433,25 +1433,28 @@ pre .ot {
 .grafs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 .graf {
   display: grid;
   grid-template-rows: 1fr auto;
+  padding: clamp(0.75rem, 2.2vw, 2.25rem) clamp(0.75rem, 2.2vw, 2.25rem) clamp(0.875rem, 1.4vw, 1.5rem);
+  border-radius: var(--r);
+  background: #ebeefe;
 }
 .graf img {
   width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 6 / 5;
   object-fit: contain;
-  padding: 1.25rem;
-  border: 1px solid var(--linea);
-  border-radius: var(--r);
+  padding: clamp(0.5rem, 1.2vw, 1.25rem);
+  border-radius: 0.625rem;
   background: #fff;
 }
 .graf figcaption {
-  margin-top: 0.625rem;
-  font-size: 0.9375rem;
+  margin-top: 0.875rem;
+  font-size: 1rem;
+  font-weight: 500;
 }
 .banda-inc {
   background: #cfd6fc;
@@ -1471,9 +1474,19 @@ pre .ot {
 .banda-inc + .b {
   padding-top: 0;
 }
+.fuentes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 4vw, 5rem);
+}
 .fuentes .sec {
   font-size: clamp(1.625rem, 2.6vw, 2.125rem);
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+}
+@media (max-width: 1000px) {
+  .fuentes {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 1000px) {
   .banda-inc .b {
@@ -1493,9 +1506,6 @@ pre .ot {
   .p.inc .cab-p {
     grid-template-columns: 1fr;
     align-items: start;
-  }
-  .graf img {
-    padding: 0.625rem;
   }
   .met div:has(code) {
     grid-template-columns: 1fr;
@@ -2457,10 +2467,12 @@ pre .ot {
 }
 
 /* Libro en Inicio */
-@media (max-width: 1000px) {
+@media (min-width: 761px) and (max-width: 1000px) {
   .tomo {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
+}
+@media (max-width: 1000px) {
   .muestrario a {
     font-size: 0.875rem;
     text-wrap: wrap;
