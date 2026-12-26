@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de IncoreR, Gonzalo Almendariz</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manual del paquete IncoreR 0.3.0, con un ejemplo de cada función."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:title" content="Manual de IncoreR, Gonzalo Almendariz"><meta property="og:description" content="Manual del paquete IncoreR 0.3.0, con un ejemplo de cada función."><meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><link rel="icon" href="icono.png"><link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="manual.css"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de IncoreR, Gonzalo Almendariz</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manual del paquete IncoreR 0.4.0, con un ejemplo de cada función."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:title" content="Manual de IncoreR, Gonzalo Almendariz"><meta property="og:description" content="Manual del paquete IncoreR 0.4.0, con un ejemplo de cada función."><meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><link rel="icon" href="icono.png"><link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="manual.css"></head><body>
 <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
 <main><section class="man"><div class="b"><h1>Manual de IncoreR</h1><p class="grande">Datos y gráficos del Índice de Competitividad Regional</p><nav aria-label="IncoreR"><a class="mas" href="incorer.html">Página del paquete</a><a class="mas" href="incorer-web.html">IncoreR Web</a></nav></div></section><article class="doc">
 
@@ -1265,25 +1265,29 @@
 </tr>
 <tr class="odd">
 <td>Región</td>
-<td>Pilares, indicadores, puestos por edición y regiones similares</td>
+<td>Pilares, indicadores, puestos por edición, aporte de cada pilar al cambio del puntaje y regiones similares</td>
 </tr>
 <tr class="even">
 <td>Comparación</td>
 <td>Hasta cinco regiones por pilar, por edición y por indicador</td>
 </tr>
 <tr class="odd">
+<td>Matriz</td>
+<td>Puntaje de todas las regiones en cada pilar e indicador</td>
+</tr>
+<tr class="even">
 <td>Relación</td>
 <td>Dispersión de dos indicadores, correlación e indicadores más asociados</td>
 </tr>
-<tr class="even">
-<td>Simulador</td>
-<td>Puntaje y puesto de una región si cambian sus indicadores</td>
-</tr>
 <tr class="odd">
+<td>Simulador</td>
+<td>Puntaje y puesto de una región si cambian sus indicadores, y valor necesario para subir un puesto</td>
+</tr>
+<tr class="even">
 <td>Datos</td>
 <td>Tabla ordenable y descarga en CSV</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Acerca del índice</td>
 <td>Cálculo, regiones, fuentes y condiciones de uso</td>
 </tr>
@@ -1291,17 +1295,17 @@
 </table></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Pantalla de inicio de IncoreR Web" loading="lazy" width="1600" height="1366" src="img/manual-incorer/35.webp" class="img-fluid figure-img"></p>
+<p><img alt="Pantalla de inicio de IncoreR Web" loading="lazy" width="1600" height="1257" src="img/manual-incorer/35.webp" class="img-fluid figure-img"></p>
 <figcaption>Pantalla de inicio de IncoreR Web</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Pantalla Simulador de IncoreR Web" loading="lazy" width="1600" height="1089" src="img/manual-incorer/36.webp" class="img-fluid figure-img"></p>
+<p><img alt="Pantalla Simulador de IncoreR Web" loading="lazy" width="1600" height="919" src="img/manual-incorer/36.webp" class="img-fluid figure-img"></p>
 <figcaption>Pantalla Simulador de IncoreR Web</figcaption>
 </figure>
 </div>
-<p>En los mapas de Inicio y Panorama, el botón “Recorrer ediciones” muestra una edición tras otra. El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. La dirección de la página guarda la región, el indicador, la edición y los valores simulados, de modo que se puede volver a la misma vista.</p>
+<p>Al abrir Inicio, el mapa y los puestos recorren las ediciones, de la primera a la más reciente. El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. La dirección de la página guarda la región, el indicador, la edición y los valores simulados, de modo que se puede volver a la misma vista.</p>
 <p>La página es un solo archivo HTML con los datos incluidos. Para guardarla o enviarla se indica una ruta:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="st">&quot;incorer-web.html&quot;</span>)</span></code></pre></div></div>
 <p>La dirección terminada en <code>#/muestra</code> abre una vista breve, con el mapa y el resumen de una región, para insertarla en otra página:</p>
