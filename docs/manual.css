@@ -25,6 +25,55 @@
   gap: 0.625rem;
   margin-top: 0.5rem;
 }
+.datos-man {
+  display: grid;
+  gap: 0 clamp(1.5rem, 2.5vw, 3rem);
+  margin: 0.75rem 0 0;
+}
+.datos-man > div {
+  padding-block: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.datos-man dt {
+  font-size: 0.9375rem;
+}
+.datos-man dd {
+  margin: 0.125rem 0 0;
+  font-weight: 600;
+}
+@media (max-width: 620px) {
+  .datos-man > div {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 0.5rem;
+  }
+  .datos-man dd {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+}
+@media (min-width: 621px) {
+  .datos-man {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1101px) {
+  .man .b {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+    padding-block: clamp(36px, 3.4vw, 60px);
+  }
+  .man .b > :not(.datos-man) {
+    grid-column: 1;
+  }
+  .datos-man {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+  }
+}
 .doc-layout {
   padding: 0 var(--m);
 }
@@ -34,6 +83,11 @@
   padding: clamp(32px, 4vw, 56px) 0 96px;
   line-height: 1.7;
   overflow-wrap: break-word;
+}
+/* Sin JavaScript no se arma el índice y el texto queda directo en la página */
+main > .doc {
+  box-sizing: content-box;
+  padding-inline: var(--m);
 }
 .doc :is(h2, h3, h4, h5) {
   margin: 2em 0 0.6em;
@@ -57,6 +111,11 @@
 }
 .doc > section:first-of-type {
   margin-top: 40px;
+}
+.doc > section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 .doc > section > h2:first-child {
   margin-top: 0;
