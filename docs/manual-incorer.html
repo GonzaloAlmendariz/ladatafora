@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de IncoreR, Gonzalo Almendariz</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manual del paquete IncoreR 0.4.0, con un ejemplo de cada función."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:title" content="Manual de IncoreR, Gonzalo Almendariz"><meta property="og:description" content="Manual del paquete IncoreR 0.4.0, con un ejemplo de cada función."><meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><link rel="icon" href="icono.png"><link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="manual.css"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de IncoreR, Gonzalo Almendariz</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manual del paquete IncoreR 0.6.0, con un ejemplo de cada función."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:title" content="Manual de IncoreR, Gonzalo Almendariz"><meta property="og:description" content="Manual del paquete IncoreR 0.6.0, con un ejemplo de cada función."><meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><link rel="icon" href="icono.png"><link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="manual.css"></head><body>
 <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
 <main><section class="man"><div class="b"><h1>Manual de IncoreR</h1><p class="grande">Datos y gráficos del Índice de Competitividad Regional</p><nav aria-label="IncoreR"><a class="mas" href="incorer.html">Página del paquete</a><a class="mas" href="incorer-web.html">IncoreR Web</a></nav></div></section><article class="doc">
 
@@ -6,9 +6,15 @@
 
 
 <p>El Índice de Competitividad Regional (INCORE) es elaborado por el Instituto Peruano de Economía (IPE). Reúne 42 indicadores en seis pilares y asigna a cada una de las 25 regiones del Perú un puntaje de 0 a 10. El paquete incorer lee la base abierta del índice y genera tablas y gráficos a partir de ella. Es un proyecto independiente del IPE.</p>
+<div class="fuente-datos">
+<p><strong>Fuente de los datos.</strong> Instituto Peruano de Economía. (2025). Índice de Competitividad Regional (INCORE) 2025 [Base de datos]. <a href="https://incoreperu.pe" class="uri">https://incoreperu.pe</a></p>
+<p>En todo trabajo que use estos datos corresponde citar esta fuente. <code>citar_incore()</code> devuelve la cita de cada edición.</p>
+</div>
 <p>Este manual muestra un uso básico de cada función y las opciones que más se emplean. La lista completa de argumentos está en la ayuda de R, por ejemplo con <code>?general_barras</code>.</p>
-<section id="instalación" class="level2">
-<h2 class="anchored" data-anchor-id="instalación">Instalación</h2>
+<section id="primeros-pasos" class="level1" data-number="1">
+<h2 data-number="1"><span class="header-section-number">1</span> Primeros pasos</h2>
+<section id="instalación" class="level2" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="instalación"><span class="header-section-number">1.1</span> Instalación</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(&quot;remotes&quot;)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;GonzaloAlmendariz/incorer&quot;</span>, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell">
@@ -16,8 +22,8 @@
 </div>
 <p>La primera función que necesite los datos descargará la base y la guardará en el equipo. Las siguientes consultas usan esa copia.</p>
 </section>
-<section id="funciones-por-tipo-de-resultado" class="level2">
-<h2 class="anchored" data-anchor-id="funciones-por-tipo-de-resultado">Funciones por tipo de resultado</h2>
+<section id="funciones-por-tipo-de-resultado" class="level2" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="funciones-por-tipo-de-resultado"><span class="header-section-number">1.2</span> Funciones por tipo de resultado</h3>
 <p>Los nombres de las funciones tienen dos partes. La primera indica el dato y la segunda, el tipo de resultado.</p>
 <div class="tabla" tabindex="0"><table class="caption-top table">
 <caption>Funciones del paquete según el dato y el resultado</caption>
@@ -94,10 +100,89 @@
 </table></div>
 <p>Para comparar dos ediciones están <code>general_cambio()</code>, <code>indc_cambio()</code> y <code>valor_cambio()</code>. La familia <code>bivalor_</code> compara dos o más indicadores entre sí.</p>
 </section>
-<section id="datos" class="level2">
-<h2 class="anchored" data-anchor-id="datos">Datos</h2>
+<section id="incorer-web" class="level2" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="incorer-web"><span class="header-section-number">1.3</span> IncoreR Web</h3>
+<p><code>explorar_incore()</code> abre en el navegador IncoreR Web, una página para consultar el índice sin escribir código.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="at">region =</span> <span class="st">&quot;Cusco&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="at">indicador =</span> <span class="st">&quot;SAL2&quot;</span>, <span class="at">edicion =</span> <span class="dv">2024</span>)</span></code></pre></div></div>
+<p>Los argumentos eligen lo que se muestra al abrir la página. En RStudio también está en el menú “Addins”.</p>
+<div class="tabla" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pantalla</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inicio</td>
+<td>Buscador, mapa, resumen de una región y accesos a las demás pantallas</td>
+</tr>
+<tr class="even">
+<td>Panorama</td>
+<td>Mapa, puestos, región elegida y evolución de un pilar o indicador</td>
+</tr>
+<tr class="odd">
+<td>Región</td>
+<td>Pilares, indicadores, puestos por edición, aporte de cada pilar al cambio del puntaje y regiones similares</td>
+</tr>
+<tr class="even">
+<td>Comparación</td>
+<td>Hasta cinco regiones por pilar, por edición y por indicador</td>
+</tr>
+<tr class="odd">
+<td>Matriz</td>
+<td>Puntaje de todas las regiones en cada pilar e indicador</td>
+</tr>
+<tr class="even">
+<td>Relación</td>
+<td>Dispersión de dos indicadores, correlación e indicadores más asociados</td>
+</tr>
+<tr class="odd">
+<td>Simulador</td>
+<td>Puntaje y puesto de una región si cambian sus indicadores, y valor necesario para subir un puesto</td>
+</tr>
+<tr class="even">
+<td>Datos</td>
+<td>Tabla ordenable y descarga en CSV</td>
+</tr>
+<tr class="odd">
+<td>Acerca del índice</td>
+<td>Usos, cálculo, regiones, condiciones del IPE y cita de los datos</td>
+</tr>
+</tbody>
+</table></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img alt="Pantalla de inicio de IncoreR Web" loading="lazy" src="img/manual-incorer/01.webp" class="img-fluid figure-img"></p>
+<figcaption>Pantalla de inicio de IncoreR Web</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img alt="Pantalla Simulador de IncoreR Web" loading="lazy" src="img/manual-incorer/02.webp" class="img-fluid figure-img"></p>
+<figcaption>Pantalla Simulador de IncoreR Web</figcaption>
+</figure>
+</div>
+<p>Al abrir Inicio, el mapa y los puestos recorren las ediciones, de la primera a la más reciente. El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. Cada gráfico se descarga como imagen PNG, y en “Región” hay un resumen escrito que se puede copiar. La dirección de la página guarda la región, el indicador, la edición y los valores simulados, de modo que se puede volver a la misma vista.</p>
+<p>La página es un solo archivo HTML con los datos incluidos. Para guardarla o enviarla se indica una ruta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="st">&quot;incorer-web.html&quot;</span>)</span></code></pre></div></div>
+<p>La dirección terminada en <code>#/muestra</code> abre una vista breve, con el mapa y el resumen de una región, para insertarla en otra página:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre tabindex="0" class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;incorer-web.html#/muestra&quot;</span><span class="ot"> title</span><span class="op">=</span><span class="st">&quot;IncoreR Web&quot;</span><span class="ot"> loading</span><span class="op">=</span><span class="st">&quot;lazy&quot;</span><span class="ot"> width</span><span class="op">=</span><span class="st">&quot;100%&quot;</span><span class="ot"> height</span><span class="op">=</span><span class="st">&quot;480&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span></code></pre></div></div>
+<p>El archivo contiene la base del IPE y está sujeto a sus condiciones de uso.</p>
+</section>
+</section>
+<section id="datos" class="level1" data-number="2">
+<h2 data-number="2"><span class="header-section-number">2</span> Datos</h2>
+<section id="base-de-datos" class="level2" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="base-de-datos"><span class="header-section-number">2.1</span> Base de datos</h3>
 <section id="puntaje-y-valor" class="level3">
-<h3 class="anchored" data-anchor-id="puntaje-y-valor">Puntaje y valor</h3>
+<h4 class="anchored" data-anchor-id="puntaje-y-valor">Puntaje y valor</h4>
 <p>Cada indicador aparece dos veces en la base. El puntaje va de 0 a 10 y permite comparar indicadores distintos. El valor está en la unidad original, por ejemplo un porcentaje o un monto en soles.</p>
 <p>En el puntaje, un número mayor siempre corresponde a una mejor situación. En el valor depende del indicador. Una región con más anemia tiene un valor más alto y un puntaje más bajo. Esto ocurre en 12 de los 42 indicadores:</p>
 <div class="cell">
@@ -183,10 +268,10 @@
 </div>
 </section>
 <section id="lectura-de-la-base" class="level3">
-<h3 class="anchored" data-anchor-id="lectura-de-la-base">Lectura de la base</h3>
+<h4 class="anchored" data-anchor-id="lectura-de-la-base">Lectura de la base</h4>
 <p><code>leer_incore()</code> devuelve los puntajes. <code>leer_total()</code> devuelve los puntajes y los valores.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leer_incore</span>(<span class="at">edicion =</span> <span class="dv">2025</span>, <span class="at">pilar =</span> <span class="st">&quot;SAL&quot;</span>, <span class="at">region =</span> <span class="st">&quot;Cusco&quot;</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leer_incore</span>(<span class="at">edicion =</span> <span class="dv">2025</span>, <span class="at">pilar =</span> <span class="st">&quot;SAL&quot;</span>, <span class="at">region =</span> <span class="st">&quot;Cusco&quot;</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 8 × 11
   edicion pilar indicador     unidad fuente nota  region etiqueta valor posicion
@@ -203,8 +288,8 @@
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leer_total</span>(<span class="at">edicion =</span> <span class="dv">2025</span>, <span class="at">indicador =</span> <span class="st">&quot;SAL2&quot;</span>, <span class="at">region =</span> <span class="st">&quot;Cusco&quot;</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(edicion, anio, indicador, unidad, valor)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leer_total</span>(<span class="at">edicion =</span> <span class="dv">2025</span>, <span class="at">indicador =</span> <span class="st">&quot;SAL2&quot;</span>, <span class="at">region =</span> <span class="st">&quot;Cusco&quot;</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(edicion, anio, indicador, unidad, valor)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 2 × 5
   edicion  anio indicador           unidad                                 valor
@@ -214,55 +299,24 @@
 </div>
 </div>
 </section>
-<section id="cálculo-del-puntaje" class="level3">
-<h3 class="anchored" data-anchor-id="cálculo-del-puntaje">Cálculo del puntaje</h3>
-<p>El puntaje general es el promedio simple de los seis pilares, y el de cada pilar es el promedio simple de sus indicadores. El valor de cada indicador se convierte en puntaje con una escala lineal que asigna 0 a un límite y 10 al otro. <code>escala_indicadores()</code> muestra esos límites.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">escala_indicadores</span>(<span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(codigo <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;SAL1&quot;</span>, <span class="st">&quot;SAL2&quot;</span>, <span class="st">&quot;SAL3&quot;</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(indicador, puntaje_0, puntaje_10, sentido)</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre tabindex="0"><code># A tibble: 3 × 4
-  indicador            puntaje_0 puntaje_10 sentido           
-  &lt;chr&gt;                    &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;             
-1 Desnutrición crónica      34.0        1.3 Reduce el puntaje 
-2 Anemia infantil           54.1       17.9 Reduce el puntaje 
-3 Vacunación                20.3       77.8 Aumenta el puntaje</code></pre>
-</div>
-</div>
-<p>Los límites se mantienen entre ediciones, por lo que los puntajes de distintos años se pueden comparar. La excepción es el logro en lectura (EDU2) de las ediciones 2017 y 2025, que tiene otra escala en la base. <code>verificar_base()</code> identifica estos casos.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">verificar_base</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(edicion, nivel, codigo, <span class="at">name =</span> <span class="st">&quot;regiones&quot;</span>)</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre tabindex="0"><code># A tibble: 3 × 4
-  edicion nivel     codigo regiones
-    &lt;int&gt; &lt;chr&gt;     &lt;chr&gt;     &lt;int&gt;
-1    2017 Indicador EDU2         25
-2    2025 General   GEN          25
-3    2025 Indicador EDU2         25</code></pre>
-</div>
-</div>
-<p>En 2025, el puntaje general publicado coincide con la escala habitual, mientras que los puntajes de EDU2 y del pilar Educación usan la otra. Por eso conviene revisar con el IPE esos dos datos antes de comparar Educación entre 2024 y 2025.</p>
-</section>
 <section id="año-de-la-edición-y-año-del-dato" class="level3">
-<h3 class="anchored" data-anchor-id="año-de-la-edición-y-año-del-dato">Año de la edición y año del dato</h3>
+<h4 class="anchored" data-anchor-id="año-de-la-edición-y-año-del-dato">Año de la edición y año del dato</h4>
 <p>La columna <code>edicion</code> es el año de publicación del índice y <code>anio</code> es el año del dato, que suele ser el anterior.</p>
 </section>
 <section id="cambio-de-base" class="level3">
-<h3 class="anchored" data-anchor-id="cambio-de-base">Cambio de base</h3>
-<p>La base inicial es la del INCORE 2025, con las ediciones de 2016 a 2025. <code>incore_base()</code> permite usar un archivo descargado del <a href="https://incoreperu.pe/recursos/banco-datos">banco de datos del IPE</a>. El cambio se aplica a todas las funciones hasta cerrar la sesión.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;datos/INCORE_2026.xlsx&quot;</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;inicial&quot;</span>)   <span class="co"># vuelve a la base inicial</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_actualizar</span>()      <span class="co"># borra la copia guardada</span></span></code></pre></div></div>
+<h4 class="anchored" data-anchor-id="cambio-de-base">Cambio de base</h4>
+<p>La base inicial es la del INCORE 2025, con las ediciones de 2016 a 2025. <code>incore_base()</code> permite usar un archivo descargado del <a href="https://incoreperu.pe/recursos/banco-datos">banco de datos del IPE</a>, como el de la edición 2026. Los nombres de los indicadores se toman de su edición más reciente. El cambio se aplica a todas las funciones hasta cerrar la sesión.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;datos/INCORE_2026.xlsx&quot;</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;inicial&quot;</span>)   <span class="co"># vuelve a la base inicial</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_actualizar</span>()      <span class="co"># borra la copia guardada</span></span></code></pre></div></div>
 </section>
 </section>
-<section id="selección-de-indicadores-y-regiones" class="level2">
-<h2 class="anchored" data-anchor-id="selección-de-indicadores-y-regiones">Selección de indicadores y regiones</h2>
+<section id="selección-de-indicadores-y-regiones" class="level2" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="selección-de-indicadores-y-regiones"><span class="header-section-number">2.2</span> Selección de indicadores y regiones</h3>
 <section id="catálogos" class="level3">
-<h3 class="anchored" data-anchor-id="catálogos">Catálogos</h3>
+<h4 class="anchored" data-anchor-id="catálogos">Catálogos</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">catalogo_pilar</span>()</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">catalogo_pilar</span>()</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 7 × 2
   codigo nombre                           
@@ -510,7 +564,7 @@
 </div>
 <p><code>buscar_indicador()</code> encuentra los indicadores que contienen una palabra, sin distinguir tildes ni mayúsculas.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">buscar_indicador</span>(<span class="st">&quot;brecha&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">buscar_indicador</span>(<span class="st">&quot;brecha&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 2 × 3
   codigo indicador                                 pilar  
@@ -522,10 +576,10 @@
 <p>Un indicador se puede escribir por código (<code>&quot;SAL2&quot;</code>), por número (<code>&quot;4.2&quot;</code>) o por nombre (<code>&quot;Anemia infantil&quot;</code>). También hay catálogos de regiones, <code>catalogo_region()</code>, y de ediciones, <code>catalogo_anio()</code>.</p>
 </section>
 <section id="regiones-y-grupos" class="level3">
-<h3 class="anchored" data-anchor-id="regiones-y-grupos">Regiones y grupos</h3>
+<h4 class="anchored" data-anchor-id="regiones-y-grupos">Regiones y grupos</h4>
 <p>El argumento <code>regiones</code> acepta nombres, códigos y grupos. Un guion delante excluye la región o el grupo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resolver_regiones_grupos</span>(<span class="fu">c</span>(<span class="st">&quot;gr_costa&quot;</span>, <span class="st">&quot;-Lima*&quot;</span>, <span class="st">&quot;CUS&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resolver_regiones_grupos</span>(<span class="fu">c</span>(<span class="st">&quot;gr_costa&quot;</span>, <span class="st">&quot;-Lima*&quot;</span>, <span class="st">&quot;CUS&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code> [1] &quot;Tumbes&quot;          &quot;Piura&quot;           &quot;Lambayeque&quot;      &quot;La Libertad&quot;    
  [5] &quot;Áncash&quot;          &quot;Ica&quot;             &quot;Arequipa&quot;        &quot;Moquegua&quot;       
@@ -534,8 +588,8 @@
 </div>
 <p>El paquete trae los grupos <code>gr_costa</code>, <code>gr_sierra</code>, <code>gr_selva</code>, <code>gr_norte</code> y <code>gr_sur</code>. Una región puede estar en más de uno, como Áncash, que figura en costa, sierra y norte. <code>incorer_get_region_groups()</code> muestra su composición e <code>incorer_set_region_groups()</code> permite crear otros.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">incorer_set_region_groups</span>(<span class="fu">list</span>(<span class="at">gr_altiplano =</span> <span class="fu">c</span>(<span class="st">&quot;Puno&quot;</span>, <span class="st">&quot;Cusco&quot;</span>)))</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">resolver_regiones_grupos</span>(<span class="st">&quot;gr_altiplano&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">incorer_set_region_groups</span>(<span class="fu">list</span>(<span class="at">gr_altiplano =</span> <span class="fu">c</span>(<span class="st">&quot;Puno&quot;</span>, <span class="st">&quot;Cusco&quot;</span>)))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">resolver_regiones_grupos</span>(<span class="st">&quot;gr_altiplano&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code>[1] &quot;Puno&quot;  &quot;Cusco&quot;</code></pre>
 </div>
@@ -543,13 +597,140 @@
 <p>Lima se divide en <code>Lima*</code>, que reúne Lima Metropolitana y Callao, y <code>Lima Provincias</code>. La fila <code>Perú</code> es el dato nacional que publica el IPE y aparece solo con <code>incluir_peru = TRUE</code>.</p>
 </section>
 </section>
-<section id="índice-general-y-pilares" class="level2">
-<h2 class="anchored" data-anchor-id="índice-general-y-pilares">Índice general y pilares</h2>
+<section id="cálculo-del-puntaje" class="level2" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="cálculo-del-puntaje"><span class="header-section-number">2.3</span> Cálculo del puntaje</h3>
+<p>El puntaje general es el promedio simple de los seis pilares, y el de cada pilar es el promedio simple de sus indicadores. El valor de cada indicador se convierte en puntaje con una escala lineal que asigna 0 a un límite y 10 al otro. <code>escala_indicadores()</code> muestra esos límites.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">escala_indicadores</span>(<span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(codigo <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;SAL1&quot;</span>, <span class="st">&quot;SAL2&quot;</span>, <span class="st">&quot;SAL3&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(indicador, puntaje_0, puntaje_10, sentido)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre tabindex="0"><code># A tibble: 3 × 4
+  indicador            puntaje_0 puntaje_10 sentido           
+  &lt;chr&gt;                    &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;             
+1 Desnutrición crónica      34.0        1.3 Reduce el puntaje 
+2 Anemia infantil           54.1       17.9 Reduce el puntaje 
+3 Vacunación                20.3       77.8 Aumenta el puntaje</code></pre>
+</div>
+</div>
+<p>Los límites se mantienen entre ediciones, por lo que los puntajes de distintos años se pueden comparar. La excepción es el logro en lectura (EDU2) de las ediciones 2017 y 2025, que tiene otra escala en la base. <code>verificar_base()</code> identifica estos casos.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">verificar_base</span>() <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(edicion, nivel, codigo, <span class="at">name =</span> <span class="st">&quot;regiones&quot;</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre tabindex="0"><code># A tibble: 3 × 4
+  edicion nivel     codigo regiones
+    &lt;int&gt; &lt;chr&gt;     &lt;chr&gt;     &lt;int&gt;
+1    2017 Indicador EDU2         25
+2    2025 General   GEN          25
+3    2025 Indicador EDU2         25</code></pre>
+</div>
+</div>
+<p>En 2025, el puntaje general publicado coincide con la escala habitual, mientras que los puntajes de EDU2 y del pilar Educación usan la otra. Por eso conviene revisar con el IPE esos dos datos antes de comparar Educación entre 2024 y 2025.</p>
+</section>
+<section id="usos-del-índice" class="level2" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="usos-del-índice"><span class="header-section-number">2.4</span> Usos del índice</h3>
+<p>El IPE presenta el puntaje como una medida para comparar las regiones en una misma edición, una región en el tiempo y varias regiones en el tiempo.</p>
+<div class="tabla" tabindex="0"><table class="caption-top table">
+<caption>Funciones por tipo de comparación</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparación</th>
+<th>Funciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regiones en una misma edición</td>
+<td><code>general_barras()</code>, <code>general_mapa()</code>, <code>indc_barras()</code>, <code>valor_barras()</code></td>
+</tr>
+<tr class="even">
+<td>Una región en el tiempo</td>
+<td><code>ficha_region()</code>, <code>informe_region()</code>, <code>general_puestos()</code></td>
+</tr>
+<tr class="odd">
+<td>Varias regiones en el tiempo</td>
+<td><code>general_largo()</code>, <code>general_heatmap()</code>, <code>general_cambio()</code></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="fuentes-y-notas-de-los-indicadores" class="level2" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="fuentes-y-notas-de-los-indicadores"><span class="header-section-number">2.5</span> Fuentes y notas de los indicadores</h3>
+<p><code>fuentes_indicadores()</code> reúne lo que el IPE informa sobre cada indicador en la base.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fuentes_indicadores</span>(<span class="fu">c</span>(<span class="st">&quot;SAL2&quot;</span>, <span class="st">&quot;INS7&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(codigo, fuente, anio, nota) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div></div>
+<div class="cell-output-display">
+<div class="tabla" tabindex="0"><table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 23%">
+<col style="width: 2%">
+<col style="width: 71%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">codigo</th>
+<th style="text-align: left;">fuente</th>
+<th style="text-align: right;">anio</th>
+<th style="text-align: left;">nota</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SAL2</td>
+<td style="text-align: left;">INEI-ENDES. Cálculos IPE.</td>
+<td style="text-align: right;">2024</td>
+<td style="text-align: left;">Se usa la nueva directriz OMS 2024 / RM 251-2024-MINSA.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INS7</td>
+<td style="text-align: left;">Censo Nacional de Comisarías, MININTER. Cálculos IPE.</td>
+<td style="text-align: right;">2024</td>
+<td style="text-align: left;">De 2015 a 2017 el % es del total de comisarías. De 2019 en adelante se consideran solo comisarías básicas. En 2018 se repiten los datos de 2017 por falta de datos.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<p>Algunos indicadores repiten el dato de un año anterior. La columna <code>repite_anterior</code> identifica las ediciones en las que todas las regiones tienen el mismo valor que en la edición previa. En ellas, el cambio es cero porque no hay un dato nuevo.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fuentes_indicadores</span>(<span class="at">ediciones =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(repite_anterior) <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(edicion, codigo, indicador)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre tabindex="0"><code># A tibble: 10 × 3
+   edicion codigo indicador                                 
+     &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;                                     
+ 1    2018 EDU2   Logro educativo en primaria en lectura    
+ 2    2018 EDU3   Logro educativo en primaria en matemáticas
+ 3    2019 INS7   Comisarías en buen estado                 
+ 4    2021 EDU2   Logro educativo en primaria en lectura    
+ 5    2021 EDU3   Logro educativo en primaria en matemáticas
+ 6    2022 EDU2   Logro educativo en primaria en lectura    
+ 7    2022 EDU3   Logro educativo en primaria en matemáticas
+ 8    2025 INF4   Acceso a agua clorada                     
+ 9    2025 INF5   Precio medio de electricidad              
+10    2025 INS7   Comisarías en buen estado                 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="tablas-y-gráficos" class="level1" data-number="3">
+<h2 data-number="3"><span class="header-section-number">3</span> Tablas y gráficos</h2>
+<section id="índice-general-y-pilares" class="level2" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="índice-general-y-pilares"><span class="header-section-number">3.1</span> Índice general y pilares</h3>
 <section id="tablas" class="level3">
-<h3 class="anchored" data-anchor-id="tablas">Tablas</h3>
+<h4 class="anchored" data-anchor-id="tablas">Tablas</h4>
 <p><code>general_tabla()</code> compara el puntaje general entre ediciones.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_selva&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_selva&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 5 × 4
   region        puntaje_2023 puntaje_2024 puntaje_2025
@@ -563,32 +744,32 @@
 </div>
 <p>Con <code>gt = TRUE</code> la tabla sale con formato, lista para un informe.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="byvomkhlft" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="utpjrhbwmk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="7" class="gt_heading gt_title gt_font_normal">Índice de Competitividad Regional</td>
+<td colspan="7" class="gt_heading gt_title gt_font_normal" style="color: #2B1420; font-family: Literata, Georgia, serif; font-weight: 600">Índice de Competitividad Regional</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Puntaje por pilar (0 a 10), INCORE 2025</td>
+<td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #5E4651">Puntaje por pilar (0 a 10), INCORE 2025</td>
 </tr>
 <tr class="gt_col_headings header">
-<th id="region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Región</th>
-<th id="Entorno-económico" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Entorno económico</th>
-<th id="Laboral" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Laboral</th>
-<th id="Infraestructura" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Infraestructura</th>
-<th id="Salud" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Salud</th>
-<th id="Educación" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Educación</th>
-<th id="Instituciones" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Instituciones</th>
+<th id="region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Región</th>
+<th id="Entorno-económico" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Entorno económico</th>
+<th id="Laboral" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Laboral</th>
+<th id="Infraestructura" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Infraestructura</th>
+<th id="Salud" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Salud</th>
+<th id="Educación" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Educación</th>
+<th id="Instituciones" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Instituciones</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="region">Apurímac</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Apurímac</td>
 <td class="gt_row gt_right" headers="Entorno-económico">3.80</td>
 <td class="gt_row gt_right" headers="Laboral">4.69</td>
 <td class="gt_row gt_right" headers="Infraestructura">5.09</td>
@@ -597,7 +778,7 @@
 <td class="gt_row gt_right" headers="Instituciones">3.98</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="region">Arequipa</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Arequipa</td>
 <td class="gt_row gt_right" headers="Entorno-económico">6.49</td>
 <td class="gt_row gt_right" headers="Laboral">6.76</td>
 <td class="gt_row gt_right" headers="Infraestructura">7.45</td>
@@ -606,7 +787,7 @@
 <td class="gt_row gt_right" headers="Instituciones">5.49</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="region">Ayacucho</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Ayacucho</td>
 <td class="gt_row gt_right" headers="Entorno-económico">3.33</td>
 <td class="gt_row gt_right" headers="Laboral">4.02</td>
 <td class="gt_row gt_right" headers="Infraestructura">5.70</td>
@@ -615,7 +796,7 @@
 <td class="gt_row gt_right" headers="Instituciones">3.80</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="region">Cusco</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Cusco</td>
 <td class="gt_row gt_right" headers="Entorno-económico">4.62</td>
 <td class="gt_row gt_right" headers="Laboral">5.37</td>
 <td class="gt_row gt_right" headers="Infraestructura">7.09</td>
@@ -624,7 +805,7 @@
 <td class="gt_row gt_right" headers="Instituciones">4.70</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="region">Ica</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Ica</td>
 <td class="gt_row gt_right" headers="Entorno-económico">7.17</td>
 <td class="gt_row gt_right" headers="Laboral">6.40</td>
 <td class="gt_row gt_right" headers="Infraestructura">5.82</td>
@@ -633,7 +814,7 @@
 <td class="gt_row gt_right" headers="Instituciones">4.86</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="region">Moquegua</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Moquegua</td>
 <td class="gt_row gt_right" headers="Entorno-económico">7.80</td>
 <td class="gt_row gt_right" headers="Laboral">6.68</td>
 <td class="gt_row gt_right" headers="Infraestructura">7.02</td>
@@ -642,7 +823,7 @@
 <td class="gt_row gt_right" headers="Instituciones">6.18</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="region">Puno</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Puno</td>
 <td class="gt_row gt_right" headers="Entorno-económico">3.47</td>
 <td class="gt_row gt_right" headers="Laboral">3.58</td>
 <td class="gt_row gt_right" headers="Infraestructura">3.99</td>
@@ -651,7 +832,7 @@
 <td class="gt_row gt_right" headers="Instituciones">3.77</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="region">Tacna</td>
+<td class="gt_row gt_left" headers="region" style="font-weight: 500">Tacna</td>
 <td class="gt_row gt_right" headers="Entorno-económico">4.38</td>
 <td class="gt_row gt_right" headers="Laboral">4.99</td>
 <td class="gt_row gt_right" headers="Infraestructura">7.36</td>
@@ -661,7 +842,7 @@
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
-<td colspan="7" class="gt_sourcenote">Fuente: INCORE, Instituto Peruano de Economía (IPE).</td>
+<td colspan="7" class="gt_sourcenote" style="color: #745F69">Fuente: INCORE 2025, Instituto Peruano de Economía (IPE).</td>
 </tr>
 </tfoot>
 
@@ -672,25 +853,25 @@
 </div>
 </section>
 <section id="barras" class="level3">
-<h3 class="anchored" data-anchor-id="barras">Barras</h3>
+<h4 class="anchored" data-anchor-id="barras">Barras</h4>
 <p><code>general_barras()</code> ordena las regiones por su puntaje. Con <code>pilar</code> se elige uno de los seis pilares.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">resaltar =</span> <span class="fu">c</span>(<span class="st">&quot;Arequipa&quot;</span>, <span class="st">&quot;Cusco&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">resaltar =</span> <span class="fu">c</span>(<span class="st">&quot;Arequipa&quot;</span>, <span class="st">&quot;Cusco&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje general por región, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/01.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje general por región, INCORE 2025" loading="lazy" src="img/manual-incorer/03.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje general por región, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">pilar =</span> <span class="st">&quot;SAL&quot;</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sierra&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">pilar =</span> <span class="st">&quot;SAL&quot;</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sierra&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025" loading="lazy" width="1600" height="838" src="img/manual-incorer/02.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025" loading="lazy" src="img/manual-incorer/04.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -698,14 +879,14 @@
 </div>
 </section>
 <section id="diferencia-con-el-promedio" class="level3">
-<h3 class="anchored" data-anchor-id="diferencia-con-el-promedio">Diferencia con el promedio</h3>
+<h4 class="anchored" data-anchor-id="diferencia-con-el-promedio">Diferencia con el promedio</h4>
 <p><code>general_media()</code> compara cada región con el promedio simple de las regiones elegidas. Con <code>promedio_nacional = TRUE</code> la comparación es con las 25 regiones.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_media</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">promedio_nacional =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_media</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">promedio_nacional =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Regiones del sur frente al promedio de las 25 regiones, INCORE 2025" loading="lazy" width="1600" height="800" src="img/manual-incorer/03.webp" class="img-fluid figure-img"></p>
+<p><img alt="Regiones del sur frente al promedio de las 25 regiones, INCORE 2025" loading="lazy" src="img/manual-incorer/05.webp" class="img-fluid figure-img"></p>
 <figcaption>Regiones del sur frente al promedio de las 25 regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -713,26 +894,27 @@
 </div>
 </section>
 <section id="mapa" class="level3">
-<h3 class="anchored" data-anchor-id="mapa">Mapa</h3>
+<h4 class="anchored" data-anchor-id="mapa">Mapa</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_mapa</span>(<span class="dv">2025</span>, <span class="at">etiquetas =</span> <span class="st">&quot;region&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_mapa</span>(<span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje general por región, INCORE 2025" loading="lazy" width="1600" height="1333" src="img/manual-incorer/04.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje general por región, INCORE 2025" loading="lazy" src="img/manual-incorer/06.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje general por región, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Cada región lleva su nombre y su dato. En las regiones del interior donde el nombre no entra se escribe el código, que se explica al pie. Con <code>etiquetas = &quot;texto&quot;</code> se muestra solo el dato y con <code>&quot;ninguna&quot;</code>, el mapa sin rótulos.</p>
+<p>En el puntaje, los límites de la escala de color son siempre 0 y 10, de modo que dos mapas se pueden comparar. El color cambia más rápido entre 3 y 8, donde está la mayoría de los puntajes generales.</p>
 <p>Con <code>zoom = TRUE</code> el mapa se ajusta a las regiones elegidas.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_mapa</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">pilar =</span> <span class="st">&quot;INF&quot;</span>, <span class="at">zoom =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">etiquetas =</span> <span class="st">&quot;region&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_mapa</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">pilar =</span> <span class="st">&quot;INF&quot;</span>, <span class="at">zoom =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025" loading="lazy" width="1600" height="1219" src="img/manual-incorer/05.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025" loading="lazy" src="img/manual-incorer/07.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -740,41 +922,41 @@
 </div>
 </section>
 <section id="series" class="level3">
-<h3 class="anchored" data-anchor-id="series">Series</h3>
-<p><code>general_largo()</code> muestra la evolución del puntaje. Con más de siete regiones destaca la primera y la última de la edición más reciente. <code>resaltar</code> permite elegir otras.</p>
+<h4 class="anchored" data-anchor-id="series">Series</h4>
+<p><code>general_largo()</code> muestra la evolución del puntaje. Con más de siete regiones destaca la primera y la última de la edición más reciente. <code>resaltar</code> permite elegir otras. El eje vertical muestra solo el tramo del puntaje que tiene datos.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_largo</span>(<span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">resaltar =</span> <span class="fu">c</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Puno&quot;</span>, <span class="st">&quot;Tacna&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_largo</span>(<span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">resaltar =</span> <span class="fu">c</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Puno&quot;</span>, <span class="st">&quot;Tacna&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje general, ediciones 2016 a 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/06.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje general, ediciones 2016 a 2025" loading="lazy" src="img/manual-incorer/08.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje general, ediciones 2016 a 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;AQP&quot;</span>, <span class="st">&quot;CUS&quot;</span>), <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;AQP&quot;</span>, <span class="st">&quot;CUS&quot;</span>), <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/07.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025" loading="lazy" src="img/manual-incorer/09.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Algunas ediciones repiten el dato de un año anterior porque no hubo una medición nueva. La columna <code>nota</code> de <code>leer_total()</code> lo indica para cada indicador, y conviene revisarla antes de interpretar un tramo sin cambios.</p>
+<p>Algunas ediciones repiten el dato de un año anterior porque no hubo una medición nueva. <code>fuentes_indicadores()</code> lo indica para cada indicador, y conviene revisarla antes de interpretar un tramo sin cambios.</p>
 </section>
 <section id="puestos" class="level3">
-<h3 class="anchored" data-anchor-id="puestos">Puestos</h3>
+<h4 class="anchored" data-anchor-id="puestos">Puestos</h4>
 <p><code>general_puestos()</code> muestra el puesto de cada región. Si no se indican regiones, destaca la que más puestos subió y la que más bajó.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_puestos</span>(<span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_puestos</span>(<span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puesto de las regiones en el puntaje general, ediciones 2016 a 2025" loading="lazy" width="1600" height="1295" src="img/manual-incorer/08.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puesto de las regiones en el puntaje general, ediciones 2016 a 2025" loading="lazy" src="img/manual-incorer/10.webp" class="img-fluid figure-img"></p>
 <figcaption>Puesto de las regiones en el puntaje general, ediciones 2016 a 2025</figcaption>
 </figure>
 </div>
@@ -782,13 +964,13 @@
 </div>
 </section>
 <section id="cambio-entre-dos-ediciones" class="level3">
-<h3 class="anchored" data-anchor-id="cambio-entre-dos-ediciones">Cambio entre dos ediciones</h3>
+<h4 class="anchored" data-anchor-id="cambio-entre-dos-ediciones">Cambio entre dos ediciones</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_cambio</span>(<span class="dv">2021</span>, <span class="dv">2025</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_cambio</span>(<span class="dv">2021</span>, <span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Cambio del puntaje general entre las ediciones 2021 y 2025" loading="lazy" width="1600" height="1219" src="img/manual-incorer/09.webp" class="img-fluid figure-img"></p>
+<p><img alt="Cambio del puntaje general entre las ediciones 2021 y 2025" loading="lazy" src="img/manual-incorer/11.webp" class="img-fluid figure-img"></p>
 <figcaption>Cambio del puntaje general entre las ediciones 2021 y 2025</figcaption>
 </figure>
 </div>
@@ -796,13 +978,13 @@
 </div>
 </section>
 <section id="mapa-de-calor" class="level3">
-<h3 class="anchored" data-anchor-id="mapa-de-calor">Mapa de calor</h3>
+<h4 class="anchored" data-anchor-id="mapa-de-calor">Mapa de calor</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_heatmap</span>(<span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">ordenar =</span> <span class="st">&quot;por_ultimo&quot;</span>, <span class="at">anotar =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_heatmap</span>(<span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">ordenar =</span> <span class="st">&quot;por_ultimo&quot;</span>, <span class="at">anotar =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje general por región y edición" loading="lazy" width="1600" height="1257" src="img/manual-incorer/10.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje general por región y edición" loading="lazy" src="img/manual-incorer/12.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje general por región y edición</figcaption>
 </figure>
 </div>
@@ -810,14 +992,14 @@
 </div>
 </section>
 <section id="radar" class="level3">
-<h3 class="anchored" data-anchor-id="radar">Radar</h3>
+<h4 class="anchored" data-anchor-id="radar">Radar</h4>
 <p><code>general_radar()</code> compara los seis pilares de unas pocas regiones. Si no se indican, elige la de mayor promedio, la central y la de menor promedio.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_radar</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;Moquegua&quot;</span>, <span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Loreto&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_radar</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;Moquegua&quot;</span>, <span class="st">&quot;Cusco&quot;</span>, <span class="st">&quot;Loreto&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje por pilar en tres regiones, INCORE 2025" loading="lazy" width="1600" height="1219" src="img/manual-incorer/11.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje por pilar en tres regiones, INCORE 2025" loading="lazy" src="img/manual-incorer/13.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje por pilar en tres regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -825,14 +1007,14 @@
 </div>
 </section>
 <section id="dispersión-por-pilar" class="level3">
-<h3 class="anchored" data-anchor-id="dispersión-por-pilar">Dispersión por pilar</h3>
+<h4 class="anchored" data-anchor-id="dispersión-por-pilar">Dispersión por pilar</h4>
 <p>Cada punto es una región y el rombo es el promedio.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_dispersion_pilares</span>(<span class="dv">2025</span>, <span class="at">resaltar =</span> <span class="fu">c</span>(<span class="st">&quot;Lima*&quot;</span>, <span class="st">&quot;Loreto&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_dispersion_pilares</span>(<span class="dv">2025</span>, <span class="at">resaltar =</span> <span class="fu">c</span>(<span class="st">&quot;Lima*&quot;</span>, <span class="st">&quot;Loreto&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de las regiones en cada pilar, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/12.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de las regiones en cada pilar, INCORE 2025" loading="lazy" src="img/manual-incorer/14.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de las regiones en cada pilar, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -840,13 +1022,13 @@
 </div>
 </section>
 <section id="distribución" class="level3">
-<h3 class="anchored" data-anchor-id="distribución">Distribución</h3>
+<h4 class="anchored" data-anchor-id="distribución">Distribución</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_distribucion</span>(<span class="dv">2025</span>, <span class="at">jitter =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">general_distribucion</span>(<span class="dv">2025</span>, <span class="at">jitter =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Distribución del puntaje de las regiones en cada pilar, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/13.webp" class="img-fluid figure-img"></p>
+<p><img alt="Distribución del puntaje de las regiones en cada pilar, INCORE 2025" loading="lazy" src="img/manual-incorer/15.webp" class="img-fluid figure-img"></p>
 <figcaption>Distribución del puntaje de las regiones en cada pilar, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -855,14 +1037,14 @@
 <p>La caja contiene la mitad central de las regiones y la línea que la divide es la mediana. Con <code>tipo = &quot;violin&quot;</code> se dibuja la densidad, y con <code>modo = &quot;general&quot;</code>, solo el índice general.</p>
 </section>
 </section>
-<section id="puntaje-de-los-indicadores" class="level2">
-<h2 class="anchored" data-anchor-id="puntaje-de-los-indicadores">Puntaje de los indicadores</h2>
+<section id="puntaje-de-los-indicadores" class="level2" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="puntaje-de-los-indicadores"><span class="header-section-number">3.2</span> Puntaje de los indicadores</h3>
 <p>Las funciones <code>indc_</code> usan el puntaje de 0 a 10. Las que comparan varios indicadores piden el pilar.</p>
 <section id="tabla" class="level3">
-<h3 class="anchored" data-anchor-id="tabla">Tabla</h3>
+<h4 class="anchored" data-anchor-id="tabla">Tabla</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_tabla</span>(<span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">indicadores =</span> <span class="fu">c</span>(<span class="st">&quot;EDU1&quot;</span>, <span class="st">&quot;EDU2&quot;</span>, <span class="st">&quot;EDU3&quot;</span>),</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">regiones =</span> <span class="st">&quot;gr_norte&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_tabla</span>(<span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">indicadores =</span> <span class="fu">c</span>(<span class="st">&quot;EDU1&quot;</span>, <span class="st">&quot;EDU2&quot;</span>, <span class="st">&quot;EDU3&quot;</span>),</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">regiones =</span> <span class="st">&quot;gr_norte&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 8 × 4
   region      EDU1_2025 EDU2_2025 EDU3_2025
@@ -880,24 +1062,24 @@
 <p>Con <code>largo = TRUE</code> la tabla tiene una fila por dato, el formato que usa ggplot2.</p>
 </section>
 <section id="barras-y-promedio" class="level3">
-<h3 class="anchored" data-anchor-id="barras-y-promedio">Barras y promedio</h3>
+<h4 class="anchored" data-anchor-id="barras-y-promedio">Barras y promedio</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_barras</span>(<span class="dv">2025</span>, <span class="at">indicador =</span> <span class="st">&quot;INF2&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_barras</span>(<span class="dv">2025</span>, <span class="at">indicador =</span> <span class="st">&quot;INF2&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de acceso a saneamiento, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/14.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de acceso a saneamiento, INCORE 2025" loading="lazy" src="img/manual-incorer/16.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de acceso a saneamiento, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_media</span>(<span class="dv">2025</span>, <span class="st">&quot;INF2&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_media</span>(<span class="dv">2025</span>, <span class="st">&quot;INF2&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de acceso a saneamiento frente al promedio, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/15.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de acceso a saneamiento frente al promedio, INCORE 2025" loading="lazy" src="img/manual-incorer/17.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de acceso a saneamiento frente al promedio, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -905,13 +1087,13 @@
 </div>
 </section>
 <section id="mapa-1" class="level3">
-<h3 class="anchored" data-anchor-id="mapa-1">Mapa</h3>
+<h4 class="anchored" data-anchor-id="mapa-1">Mapa</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de uso de internet, INCORE 2025" loading="lazy" width="1600" height="1333" src="img/manual-incorer/16.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de uso de internet, INCORE 2025" loading="lazy" src="img/manual-incorer/18.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de uso de internet, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -919,13 +1101,13 @@
 </div>
 </section>
 <section id="series-1" class="level3">
-<h3 class="anchored" data-anchor-id="series-1">Series</h3>
+<h4 class="anchored" data-anchor-id="series-1">Series</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;AQP&quot;</span>, <span class="st">&quot;CUS&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;AQP&quot;</span>, <span class="st">&quot;CUS&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" loading="lazy" width="1600" height="1333" src="img/manual-incorer/17.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" loading="lazy" src="img/manual-incorer/19.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025</figcaption>
 </figure>
 </div>
@@ -933,25 +1115,25 @@
 </div>
 </section>
 <section id="mapa-de-calor-1" class="level3">
-<h3 class="anchored" data-anchor-id="mapa-de-calor-1">Mapa de calor</h3>
+<h4 class="anchored" data-anchor-id="mapa-de-calor-1">Mapa de calor</h4>
 <p><code>indc_heatmap()</code> tiene dos modos. El primero cruza las regiones con los indicadores de un pilar. El segundo cruza las regiones con las ediciones para un solo indicador.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_heatmap</span>(<span class="st">&quot;indicadores&quot;</span>, <span class="at">pilar =</span> <span class="st">&quot;EDU&quot;</span>, <span class="at">edicion =</span> <span class="dv">2025</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_heatmap</span>(<span class="st">&quot;indicadores&quot;</span>, <span class="at">pilar =</span> <span class="st">&quot;EDU&quot;</span>, <span class="at">edicion =</span> <span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de los indicadores de Educación, INCORE 2025" loading="lazy" width="1600" height="1257" src="img/manual-incorer/18.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de los indicadores de Educación, INCORE 2025" loading="lazy" src="img/manual-incorer/20.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de los indicadores de Educación, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_heatmap</span>(<span class="st">&quot;tiempo&quot;</span>, <span class="at">indicador =</span> <span class="st">&quot;SAL3&quot;</span>, <span class="at">ediciones =</span> <span class="dv">2019</span><span class="sc">:</span><span class="dv">2025</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_heatmap</span>(<span class="st">&quot;tiempo&quot;</span>, <span class="at">indicador =</span> <span class="st">&quot;SAL3&quot;</span>, <span class="at">ediciones =</span> <span class="dv">2019</span><span class="sc">:</span><span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de vacunación por edición" loading="lazy" width="1600" height="1257" src="img/manual-incorer/19.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de vacunación por edición" loading="lazy" src="img/manual-incorer/21.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de vacunación por edición</figcaption>
 </figure>
 </div>
@@ -959,14 +1141,14 @@
 </div>
 </section>
 <section id="radar-1" class="level3">
-<h3 class="anchored" data-anchor-id="radar-1">Radar</h3>
+<h4 class="anchored" data-anchor-id="radar-1">Radar</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_radar</span>(<span class="dv">2025</span>, <span class="st">&quot;LAB&quot;</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;Ica&quot;</span>, <span class="st">&quot;Piura&quot;</span>, <span class="st">&quot;Puno&quot;</span>),</span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">etiquetas_indicadores =</span> <span class="st">&quot;nombre&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_radar</span>(<span class="dv">2025</span>, <span class="st">&quot;LAB&quot;</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;Ica&quot;</span>, <span class="st">&quot;Piura&quot;</span>, <span class="st">&quot;Puno&quot;</span>),</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">etiquetas_indicadores =</span> <span class="st">&quot;nombre&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de los indicadores laborales en tres regiones, INCORE 2025" loading="lazy" width="1600" height="1219" src="img/manual-incorer/20.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de los indicadores laborales en tres regiones, INCORE 2025" loading="lazy" src="img/manual-incorer/22.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de los indicadores laborales en tres regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -974,24 +1156,24 @@
 </div>
 </section>
 <section id="dispersión-y-distribución" class="level3">
-<h3 class="anchored" data-anchor-id="dispersión-y-distribución">Dispersión y distribución</h3>
+<h4 class="anchored" data-anchor-id="dispersión-y-distribución">Dispersión y distribución</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Puntaje de las regiones en los indicadores de Salud, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/21.webp" class="img-fluid figure-img"></p>
+<p><img alt="Puntaje de las regiones en los indicadores de Salud, INCORE 2025" loading="lazy" src="img/manual-incorer/23.webp" class="img-fluid figure-img"></p>
 <figcaption>Puntaje de las regiones en los indicadores de Salud, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_distribucion</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">indc_distribucion</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Distribución del puntaje en los indicadores de Salud, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/22.webp" class="img-fluid figure-img"></p>
+<p><img alt="Distribución del puntaje en los indicadores de Salud, INCORE 2025" loading="lazy" src="img/manual-incorer/24.webp" class="img-fluid figure-img"></p>
 <figcaption>Distribución del puntaje en los indicadores de Salud, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -999,13 +1181,13 @@
 </div>
 </section>
 </section>
-<section id="valor-de-los-indicadores" class="level2">
-<h2 class="anchored" data-anchor-id="valor-de-los-indicadores">Valor de los indicadores</h2>
+<section id="valor-de-los-indicadores" class="level2" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="valor-de-los-indicadores"><span class="header-section-number">3.3</span> Valor de los indicadores</h3>
 <p>Las funciones <code>valor_</code> usan la unidad original de cada indicador. La unidad aparece en el gráfico y la fuente, al pie. Cuando hay varios indicadores, cada uno tiene su panel y su escala, porque un porcentaje y un monto en soles no se pueden comparar en el mismo eje.</p>
 <section id="tabla-1" class="level3">
-<h3 class="anchored" data-anchor-id="tabla-1">Tabla</h3>
+<h4 class="anchored" data-anchor-id="tabla-1">Tabla</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_tabla</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>, <span class="at">indicadores =</span> <span class="fu">c</span>(<span class="st">&quot;SAL1&quot;</span>, <span class="st">&quot;SAL2&quot;</span>), <span class="at">regiones =</span> <span class="st">&quot;gr_sierra&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_tabla</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>, <span class="at">indicadores =</span> <span class="fu">c</span>(<span class="st">&quot;SAL1&quot;</span>, <span class="st">&quot;SAL2&quot;</span>), <span class="at">regiones =</span> <span class="st">&quot;gr_sierra&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 11 × 3
    region       SAL1_2025 SAL2_2025
@@ -1025,13 +1207,13 @@
 </div>
 </section>
 <section id="barras-1" class="level3">
-<h3 class="anchored" data-anchor-id="barras-1">Barras</h3>
+<h4 class="anchored" data-anchor-id="barras-1">Barras</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_barras</span>(<span class="dv">2025</span>, <span class="at">indicador =</span> <span class="st">&quot;SAL2&quot;</span>, <span class="at">incluir_peru =</span> <span class="cn">TRUE</span>, <span class="at">resaltar =</span> <span class="st">&quot;Perú&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_barras</span>(<span class="dv">2025</span>, <span class="at">indicador =</span> <span class="st">&quot;SAL2&quot;</span>, <span class="at">incluir_peru =</span> <span class="cn">TRUE</span>, <span class="at">resaltar =</span> <span class="st">&quot;Perú&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Porcentaje de niños con anemia por región, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/23.webp" class="img-fluid figure-img"></p>
+<p><img alt="Porcentaje de niños con anemia por región, INCORE 2025" loading="lazy" src="img/manual-incorer/25.webp" class="img-fluid figure-img"></p>
 <figcaption>Porcentaje de niños con anemia por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1039,13 +1221,13 @@
 </div>
 </section>
 <section id="mapa-2" class="level3">
-<h3 class="anchored" data-anchor-id="mapa-2">Mapa</h3>
+<h4 class="anchored" data-anchor-id="mapa-2">Mapa</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL2&quot;</span>, <span class="at">etiquetas =</span> <span class="st">&quot;region&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL2&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Porcentaje de niños con anemia por región, INCORE 2025" loading="lazy" width="1600" height="1333" src="img/manual-incorer/24.webp" class="img-fluid figure-img"></p>
+<p><img alt="Porcentaje de niños con anemia por región, INCORE 2025" loading="lazy" src="img/manual-incorer/26.webp" class="img-fluid figure-img"></p>
 <figcaption>Porcentaje de niños con anemia por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1053,13 +1235,13 @@
 </div>
 </section>
 <section id="series-2" class="level3">
-<h3 class="anchored" data-anchor-id="series-2">Series</h3>
+<h4 class="anchored" data-anchor-id="series-2">Series</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;AQP&quot;</span>, <span class="st">&quot;CUS&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">regiones =</span> <span class="fu">c</span>(<span class="st">&quot;AQP&quot;</span>, <span class="st">&quot;CUS&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" loading="lazy" width="1600" height="1333" src="img/manual-incorer/25.webp" class="img-fluid figure-img"></p>
+<p><img alt="Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" loading="lazy" src="img/manual-incorer/27.webp" class="img-fluid figure-img"></p>
 <figcaption>Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025</figcaption>
 </figure>
 </div>
@@ -1067,14 +1249,14 @@
 </div>
 </section>
 <section id="cambio-entre-dos-ediciones-1" class="level3">
-<h3 class="anchored" data-anchor-id="cambio-entre-dos-ediciones-1">Cambio entre dos ediciones</h3>
+<h4 class="anchored" data-anchor-id="cambio-entre-dos-ediciones-1">Cambio entre dos ediciones</h4>
 <p>En <code>valor_cambio()</code>, el color considera el sentido del indicador. Una reducción de la anemia es una mejora.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_cambio</span>(<span class="dv">2021</span>, <span class="dv">2025</span>, <span class="st">&quot;SAL2&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_cambio</span>(<span class="dv">2021</span>, <span class="dv">2025</span>, <span class="st">&quot;SAL2&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Cambio de la anemia infantil entre las ediciones 2021 y 2025" loading="lazy" width="1600" height="1219" src="img/manual-incorer/26.webp" class="img-fluid figure-img"></p>
+<p><img alt="Cambio de la anemia infantil entre las ediciones 2021 y 2025" loading="lazy" src="img/manual-incorer/28.webp" class="img-fluid figure-img"></p>
 <figcaption>Cambio de la anemia infantil entre las ediciones 2021 y 2025</figcaption>
 </figure>
 </div>
@@ -1082,24 +1264,24 @@
 </div>
 </section>
 <section id="dispersión-y-distribución-1" class="level3">
-<h3 class="anchored" data-anchor-id="dispersión-y-distribución-1">Dispersión y distribución</h3>
+<h4 class="anchored" data-anchor-id="dispersión-y-distribución-1">Dispersión y distribución</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">resaltar =</span> <span class="st">&quot;Loreto&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;EDU&quot;</span>, <span class="at">resaltar =</span> <span class="st">&quot;Loreto&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Valor de los indicadores de Educación en las regiones, INCORE 2025" loading="lazy" width="1600" height="1333" src="img/manual-incorer/27.webp" class="img-fluid figure-img"></p>
+<p><img alt="Valor de los indicadores de Educación en las regiones, INCORE 2025" loading="lazy" src="img/manual-incorer/29.webp" class="img-fluid figure-img"></p>
 <figcaption>Valor de los indicadores de Educación en las regiones, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_distribucion</span>(<span class="dv">2025</span>, <span class="st">&quot;LAB&quot;</span>, <span class="at">indicadores =</span> <span class="fu">c</span>(<span class="st">&quot;LAB2&quot;</span>, <span class="st">&quot;LAB4&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_distribucion</span>(<span class="dv">2025</span>, <span class="st">&quot;LAB&quot;</span>, <span class="at">indicadores =</span> <span class="fu">c</span>(<span class="st">&quot;LAB2&quot;</span>, <span class="st">&quot;LAB4&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Distribución de dos indicadores laborales, INCORE 2025" loading="lazy" width="1600" height="685" src="img/manual-incorer/28.webp" class="img-fluid figure-img"></p>
+<p><img alt="Distribución de dos indicadores laborales, INCORE 2025" loading="lazy" src="img/manual-incorer/30.webp" class="img-fluid figure-img"></p>
 <figcaption>Distribución de dos indicadores laborales, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1107,11 +1289,11 @@
 </div>
 <p><code>valor_ridgeline()</code> muestra cómo cambia la distribución de un indicador entre ediciones.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_ridgeline</span>(<span class="st">&quot;EDU2&quot;</span>, <span class="dv">2017</span><span class="sc">:</span><span class="dv">2025</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_ridgeline</span>(<span class="st">&quot;EDU2&quot;</span>, <span class="dv">2017</span><span class="sc">:</span><span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Distribución regional del logro en lectura por edición" loading="lazy" width="1600" height="1104" src="img/manual-incorer/29.webp" class="img-fluid figure-img"></p>
+<p><img alt="Distribución regional del logro en lectura por edición" loading="lazy" src="img/manual-incorer/31.webp" class="img-fluid figure-img"></p>
 <figcaption>Distribución regional del logro en lectura por edición</figcaption>
 </figure>
 </div>
@@ -1119,28 +1301,28 @@
 </div>
 </section>
 </section>
-<section id="relación-entre-indicadores" class="level2">
-<h2 class="anchored" data-anchor-id="relación-entre-indicadores">Relación entre indicadores</h2>
+<section id="relación-entre-indicadores" class="level2" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="relación-entre-indicadores"><span class="header-section-number">3.4</span> Relación entre indicadores</h3>
 <section id="dispersión" class="level3">
-<h3 class="anchored" data-anchor-id="dispersión">Dispersión</h3>
+<h4 class="anchored" data-anchor-id="dispersión">Dispersión</h4>
 <p><code>bivalor_dispersion()</code> coloca un indicador en cada eje. Cada punto es una región.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="st">&quot;LAB2&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="st">&quot;LAB2&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Uso de internet y formalidad laboral por región, INCORE 2025" loading="lazy" width="1600" height="1104" src="img/manual-incorer/30.webp" class="img-fluid figure-img"></p>
+<p><img alt="Uso de internet y formalidad laboral por región, INCORE 2025" loading="lazy" src="img/manual-incorer/32.webp" class="img-fluid figure-img"></p>
 <figcaption>Uso de internet y formalidad laboral por región, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="st">&quot;LAB2&quot;</span>, <span class="at">highlight_regiones =</span> <span class="st">&quot;gr_selva&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_dispersion</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="st">&quot;LAB2&quot;</span>, <span class="at">highlight_regiones =</span> <span class="st">&quot;gr_selva&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Regiones de la selva en la relación entre uso de internet y formalidad laboral" loading="lazy" width="1600" height="1104" src="img/manual-incorer/31.webp" class="img-fluid figure-img"></p>
+<p><img alt="Regiones de la selva en la relación entre uso de internet y formalidad laboral" loading="lazy" src="img/manual-incorer/33.webp" class="img-fluid figure-img"></p>
 <figcaption>Regiones de la selva en la relación entre uso de internet y formalidad laboral</figcaption>
 </figure>
 </div>
@@ -1148,13 +1330,13 @@
 </div>
 </section>
 <section id="correlaciones" class="level3">
-<h3 class="anchored" data-anchor-id="correlaciones">Correlaciones</h3>
+<h4 class="anchored" data-anchor-id="correlaciones">Correlaciones</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_correlaciones</span>(<span class="dv">2025</span>, <span class="fu">c</span>(<span class="st">&quot;INF2&quot;</span>, <span class="st">&quot;INF7&quot;</span>, <span class="st">&quot;SAL1&quot;</span>, <span class="st">&quot;EDU2&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_correlaciones</span>(<span class="dv">2025</span>, <span class="fu">c</span>(<span class="st">&quot;INF2&quot;</span>, <span class="st">&quot;INF7&quot;</span>, <span class="st">&quot;SAL1&quot;</span>, <span class="st">&quot;EDU2&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Correlación de Spearman entre cuatro indicadores, INCORE 2025" loading="lazy" width="1600" height="1219" src="img/manual-incorer/32.webp" class="img-fluid figure-img"></p>
+<p><img alt="Correlación de Spearman entre cuatro indicadores, INCORE 2025" loading="lazy" src="img/manual-incorer/34.webp" class="img-fluid figure-img"></p>
 <figcaption>Correlación de Spearman entre cuatro indicadores, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1163,14 +1345,14 @@
 <p>El coeficiente se calcula con 25 regiones. Mide si los indicadores varían juntos y no permite concluir que uno cause el otro. Por defecto es el de Spearman, y con <code>metodo = &quot;pearson&quot;</code> se obtiene el de Pearson.</p>
 </section>
 <section id="series-de-dos-indicadores" class="level3">
-<h3 class="anchored" data-anchor-id="series-de-dos-indicadores">Series de dos indicadores</h3>
+<h4 class="anchored" data-anchor-id="series-de-dos-indicadores">Series de dos indicadores</h4>
 <p><code>bivalor_largo()</code> muestra el promedio simple de las regiones elegidas, con un panel para cada indicador.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="st">&quot;ECO5&quot;</span>, <span class="st">&quot;ECO7&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bivalor_largo</span>(<span class="dv">2020</span><span class="sc">:</span><span class="dv">2025</span>, <span class="st">&quot;ECO5&quot;</span>, <span class="st">&quot;ECO7&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Tenencia de cuentas y billeteras digitales, promedio de las regiones" loading="lazy" width="1600" height="1104" src="img/manual-incorer/33.webp" class="img-fluid figure-img"></p>
+<p><img alt="Tenencia de cuentas y billeteras digitales, promedio de las regiones" loading="lazy" src="img/manual-incorer/35.webp" class="img-fluid figure-img"></p>
 <figcaption>Tenencia de cuentas y billeteras digitales, promedio de las regiones</figcaption>
 </figure>
 </div>
@@ -1178,34 +1360,35 @@
 </div>
 </section>
 </section>
-<section id="análisis-de-una-región" class="level2">
-<h2 class="anchored" data-anchor-id="análisis-de-una-región">Análisis de una región</h2>
-<section id="ficha" class="level3">
-<h3 class="anchored" data-anchor-id="ficha">Ficha</h3>
-<p><code>ficha_region()</code> reúne el puntaje y el puesto en cada pilar, la evolución frente al promedio y los indicadores en los que la región ocupa los primeros y los últimos puestos.</p>
+</section>
+<section id="analisis-region" class="level1" data-number="4">
+<h2 data-number="4"><span class="header-section-number">4</span> Análisis de una región</h2>
+<section id="ficha" class="level2" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="ficha"><span class="header-section-number">4.1</span> Ficha</h3>
+<p><code>ficha_region()</code> reúne las cifras principales y la ubicación de la región, su puntaje y su puesto en cada pilar, la evolución frente al promedio y los indicadores en los que la región ocupa los primeros y los últimos puestos.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ficha_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ficha_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Ficha de Cusco, INCORE 2025" loading="lazy" width="1600" height="1280" src="img/manual-incorer/34.webp" class="img-fluid figure-img"></p>
+<p><img alt="Ficha de Cusco, INCORE 2025" loading="lazy" src="img/manual-incorer/36.webp" class="img-fluid figure-img"></p>
 <figcaption>Ficha de Cusco, INCORE 2025</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="informe" class="level3">
-<h3 class="anchored" data-anchor-id="informe">Informe</h3>
-<p><code>informe_region()</code> genera un documento con la ficha, el detalle de los 42 indicadores y las regiones con un perfil similar. La extensión del archivo define el formato.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="st">&quot;cusco.html&quot;</span>)</span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="st">&quot;cusco.docx&quot;</span>)</span></code></pre></div></div>
+<section id="informe" class="level2" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="informe"><span class="header-section-number">4.2</span> Informe</h3>
+<p><code>informe_region()</code> genera un documento con las cifras y los gráficos de la ficha, el detalle de los 42 indicadores y las regiones con un perfil similar. La extensión del archivo define el formato.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="st">&quot;cusco.html&quot;</span>)</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="st">&quot;cusco.docx&quot;</span>)</span></code></pre></div></div>
 </section>
-<section id="regiones-con-un-perfil-similar" class="level3">
-<h3 class="anchored" data-anchor-id="regiones-con-un-perfil-similar">Regiones con un perfil similar</h3>
+<section id="regiones-con-un-perfil-similar" class="level2" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="regiones-con-un-perfil-similar"><span class="header-section-number">4.3</span> Regiones con un perfil similar</h3>
 <p><code>regiones_similares()</code> ordena las regiones según la distancia entre sus puntajes en los seis pilares. Una distancia de 1 equivale a una diferencia típica de un punto por pilar.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">regiones_similares</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="at">n =</span> <span class="dv">4</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">regiones_similares</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="at">n =</span> <span class="dv">4</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 5 × 8
   region          distancia   ECO   LAB   INF   SAL   EDU   INS
@@ -1218,13 +1401,13 @@
 </div>
 </div>
 </section>
-<section id="simulación" class="level3">
-<h3 class="anchored" data-anchor-id="simulación">Simulación</h3>
+<section id="simulación" class="level2" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="simulación"><span class="header-section-number">4.4</span> Simulación</h3>
 <p><code>simular_puntaje()</code> calcula el puntaje que tendría una región si cambiara el valor de uno o más indicadores. Los nuevos valores van en la unidad original. El ejemplo supone que en Puno la anemia baja a 35 % y el acceso a saneamiento sube a 70 %.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">simular_puntaje</span>(<span class="dv">2025</span>, <span class="st">&quot;Puno&quot;</span>, <span class="fu">c</span>(<span class="at">SAL2 =</span> <span class="dv">35</span>, <span class="at">INF2 =</span> <span class="dv">70</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(nombre, puntaje_actual, puntaje_simulado,</span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>                puesto_actual, puesto_simulado)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">simular_puntaje</span>(<span class="dv">2025</span>, <span class="st">&quot;Puno&quot;</span>, <span class="fu">c</span>(<span class="at">SAL2 =</span> <span class="dv">35</span>, <span class="at">INF2 =</span> <span class="dv">70</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(nombre, puntaje_actual, puntaje_simulado,</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>                puesto_actual, puesto_simulado)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 5 × 5
   nombre           puntaje_actual puntaje_simulado puesto_actual puesto_simulado
@@ -1239,90 +1422,19 @@
 <p>Todo lo demás se mantiene igual, también en las otras regiones. El resultado describe un escenario y no predice lo que ocurrirá.</p>
 </section>
 </section>
-<section id="incorer-web" class="level2">
-<h2 class="anchored" data-anchor-id="incorer-web">IncoreR Web</h2>
-<p><code>explorar_incore()</code> abre en el navegador IncoreR Web, una página para consultar el índice sin escribir código.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>()</span></code></pre></div></div>
-<div class="tabla" tabindex="0"><table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Pantalla</th>
-<th>Contenido</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Inicio</td>
-<td>Buscador, mapa, resumen de una región y accesos a las demás pantallas</td>
-</tr>
-<tr class="even">
-<td>Panorama</td>
-<td>Mapa, puestos, región elegida y evolución de un pilar o indicador</td>
-</tr>
-<tr class="odd">
-<td>Región</td>
-<td>Pilares, indicadores, puestos por edición, aporte de cada pilar al cambio del puntaje y regiones similares</td>
-</tr>
-<tr class="even">
-<td>Comparación</td>
-<td>Hasta cinco regiones por pilar, por edición y por indicador</td>
-</tr>
-<tr class="odd">
-<td>Matriz</td>
-<td>Puntaje de todas las regiones en cada pilar e indicador</td>
-</tr>
-<tr class="even">
-<td>Relación</td>
-<td>Dispersión de dos indicadores, correlación e indicadores más asociados</td>
-</tr>
-<tr class="odd">
-<td>Simulador</td>
-<td>Puntaje y puesto de una región si cambian sus indicadores, y valor necesario para subir un puesto</td>
-</tr>
-<tr class="even">
-<td>Datos</td>
-<td>Tabla ordenable y descarga en CSV</td>
-</tr>
-<tr class="odd">
-<td>Acerca del índice</td>
-<td>Cálculo, regiones, fuentes y condiciones de uso</td>
-</tr>
-</tbody>
-</table></div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img alt="Pantalla de inicio de IncoreR Web" loading="lazy" width="1600" height="1257" src="img/manual-incorer/35.webp" class="img-fluid figure-img"></p>
-<figcaption>Pantalla de inicio de IncoreR Web</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img alt="Pantalla Simulador de IncoreR Web" loading="lazy" width="1600" height="919" src="img/manual-incorer/36.webp" class="img-fluid figure-img"></p>
-<figcaption>Pantalla Simulador de IncoreR Web</figcaption>
-</figure>
-</div>
-<p>Al abrir Inicio, el mapa y los puestos recorren las ediciones, de la primera a la más reciente. El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. La dirección de la página guarda la región, el indicador, la edición y los valores simulados, de modo que se puede volver a la misma vista.</p>
-<p>La página es un solo archivo HTML con los datos incluidos. Para guardarla o enviarla se indica una ruta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">explorar_incore</span>(<span class="st">&quot;incorer-web.html&quot;</span>)</span></code></pre></div></div>
-<p>La dirección terminada en <code>#/muestra</code> abre una vista breve, con el mapa y el resumen de una región, para insertarla en otra página:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre tabindex="0" class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;incorer-web.html#/muestra&quot;</span><span class="ot"> title</span><span class="op">=</span><span class="st">&quot;IncoreR Web&quot;</span><span class="ot"> loading</span><span class="op">=</span><span class="st">&quot;lazy&quot;</span><span class="ot"> width</span><span class="op">=</span><span class="st">&quot;100%&quot;</span><span class="ot"> height</span><span class="op">=</span><span class="st">&quot;480&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span></code></pre></div></div>
-<p>El archivo contiene la base del IPE y está sujeto a sus condiciones de uso.</p>
-</section>
-<section id="personalización" class="level2">
-<h2 class="anchored" data-anchor-id="personalización">Personalización</h2>
+<section id="presentación" class="level1" data-number="5">
+<h2 data-number="5"><span class="header-section-number">5</span> Presentación</h2>
+<section id="personalización" class="level2" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="personalización"><span class="header-section-number">5.1</span> Personalización</h3>
 <section id="colores" class="level3">
-<h3 class="anchored" data-anchor-id="colores">Colores</h3>
+<h4 class="anchored" data-anchor-id="colores">Colores</h4>
 <p>Con la paleta por defecto, el color distingue solo lo que se destaca. Las paletas <code>&quot;ipe&quot;</code>, <code>&quot;okabe_ito&quot;</code> y <code>&quot;viridis&quot;</code> asignan un color a cada región. En los mapas y mapas de calor se puede elegir entre <code>&quot;blues&quot;</code>, <code>&quot;greens&quot;</code>, <code>&quot;viridis&quot;</code>, <code>&quot;cividis&quot;</code>, <code>&quot;magma&quot;</code> y <code>&quot;divergente&quot;</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="at">paleta =</span> <span class="st">&quot;viridis&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valor_mapa</span>(<span class="dv">2025</span>, <span class="st">&quot;INF7&quot;</span>, <span class="at">paleta =</span> <span class="st">&quot;viridis&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Mapa con la paleta viridis" loading="lazy" width="1600" height="1333" src="img/manual-incorer/37.webp" class="img-fluid figure-img"></p>
+<p><img alt="Mapa con la paleta viridis" loading="lazy" src="img/manual-incorer/37.webp" class="img-fluid figure-img"></p>
 <figcaption>Mapa con la paleta viridis</figcaption>
 </figure>
 </div>
@@ -1330,37 +1442,324 @@
 </div>
 </section>
 <section id="cambios-con-ggplot2" class="level3">
-<h3 class="anchored" data-anchor-id="cambios-con-ggplot2">Cambios con ggplot2</h3>
+<h4 class="anchored" data-anchor-id="cambios-con-ggplot2">Cambios con ggplot2</h4>
 <p>Los gráficos son objetos de ggplot2 y se modifican con sus funciones. <code>tema_incore()</code> aplica el estilo del paquete a otros gráficos.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_norte&quot;</span>) <span class="sc">+</span></span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Competitividad en el norte del Perú&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="fu">general_barras</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_norte&quot;</span>) <span class="sc">+</span></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Competitividad en el norte del Perú&quot;</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img alt="Gráfico con título propio" loading="lazy" width="1600" height="838" src="img/manual-incorer/38.webp" class="img-fluid figure-img"></p>
+<p><img alt="Gráfico con título propio" loading="lazy" src="img/manual-incorer/38.webp" class="img-fluid figure-img"></p>
 <figcaption>Gráfico con título propio</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>La letra se define una sola vez por sesión con <code>options(incorer.letra = &quot;Inter&quot;)</code>, siempre que esté instalada en el equipo.</p>
 </section>
-<section id="exportación" class="level3">
-<h3 class="anchored" data-anchor-id="exportación">Exportación</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>grafico <span class="ot">&lt;-</span> <span class="fu">general_barras</span>(<span class="dv">2025</span>)</span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;ranking.png&quot;</span>, grafico, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(tabla, <span class="st">&quot;ranking.docx&quot;</span>)</span></code></pre></div></div>
+<section id="letras" class="level3">
+<h4 class="anchored" data-anchor-id="letras">Letras</h4>
+<p>Los gráficos usan la letra del sistema. <code>letras_incore()</code> activa hasta cerrar la sesión las letras de este manual, Inter y Literata, que vienen con el paquete.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">letras_incore</span>()</span></code></pre></div></div>
+<p>Se necesitan los paquetes ragg y systemfonts. En RStudio hay que elegir AGG en las opciones globales, en “General”, “Graphics”. En un documento de Quarto o R Markdown se indica <code>dev: ragg_png</code>. Para usar una letra instalada en el equipo está <code>options(incorer.letra = &quot;Georgia&quot;)</code>.</p>
 </section>
 </section>
-<section id="fuentes-y-condiciones-de-uso" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes-y-condiciones-de-uso">Fuentes y condiciones de uso</h2>
-<p>El INCORE es elaborado por el Instituto Peruano de Economía, que prohíbe su reproducción, modificación o distribución con fines comerciales sin autorización. En los trabajos que usen estos datos corresponde citar al IPE y la edición.</p>
+<section id="exportación" class="level2" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="exportación"><span class="header-section-number">5.2</span> Exportación</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">letras_incore</span>()</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>grafico <span class="ot">&lt;-</span> <span class="fu">general_barras</span>(<span class="dv">2025</span>)</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;ranking.png&quot;</span>, grafico, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;cusco.png&quot;</span>, <span class="fu">ficha_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>), <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="fl">8.6</span>)</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(tabla, <span class="st">&quot;ranking.docx&quot;</span>)</span></code></pre></div></div>
+</section>
+</section>
+<section id="referencia" class="level1" data-number="6">
+<h2 data-number="6"><span class="header-section-number">6</span> Referencia</h2>
+<section id="índice-de-funciones" class="level2" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="índice-de-funciones"><span class="header-section-number">6.1</span> Índice de funciones</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="tabla" tabindex="0"><table class="caption-top table table-sm table-striped small">
+<caption>Funciones del paquete, en orden alfabético</caption>
+<colgroup>
+<col style="width: 35%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Función</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>bivalor_correlaciones()</code></td>
+<td style="text-align: left;">Correlaciones entre indicadores</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bivalor_dispersion()</code></td>
+<td style="text-align: left;">Relación entre dos indicadores</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bivalor_largo()</code></td>
+<td style="text-align: left;">Evolución de dos indicadores</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>buscar_indicador()</code></td>
+<td style="text-align: left;">Buscar indicadores por palabra</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>catalogo_anio()</code></td>
+<td style="text-align: left;">Catálogos de ediciones, pilares, indicadores y regiones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>catalogo_indicador()</code></td>
+<td style="text-align: left;">Catálogos de ediciones, pilares, indicadores y regiones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>catalogo_indicadores()</code></td>
+<td style="text-align: left;">Catálogos de ediciones, pilares, indicadores y regiones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>catalogo_pilar()</code></td>
+<td style="text-align: left;">Catálogos de ediciones, pilares, indicadores y regiones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>catalogo_region()</code></td>
+<td style="text-align: left;">Catálogos de ediciones, pilares, indicadores y regiones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>citar_incore()</code></td>
+<td style="text-align: left;">Cita de los datos del INCORE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>escala_indicadores()</code></td>
+<td style="text-align: left;">Escala con la que cada valor se convierte en puntaje</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>explorar_incore()</code></td>
+<td style="text-align: left;">IncoreR Web, la página para consultar el índice</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ficha_region()</code></td>
+<td style="text-align: left;">Ficha de una región</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fuentes_indicadores()</code></td>
+<td style="text-align: left;">Unidad, fuente y nota de cada indicador</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general_barras()</code></td>
+<td style="text-align: left;">Ranking de regiones por puntaje general</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>general_cambio()</code></td>
+<td style="text-align: left;">Cambio de cada región entre dos ediciones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general_dispersion_pilares()</code></td>
+<td style="text-align: left;">Puntaje de cada región en los pilares</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>general_distribucion()</code></td>
+<td style="text-align: left;">Distribución de los puntajes por pilar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general_heatmap()</code></td>
+<td style="text-align: left;">Mapa de calor del puntaje general por edición</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>general_largo()</code></td>
+<td style="text-align: left;">Evolución del puntaje general o de los pilares</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general_mapa()</code></td>
+<td style="text-align: left;">Mapa del puntaje general</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>general_media()</code></td>
+<td style="text-align: left;">Distancia de cada región al promedio</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general_puestos()</code></td>
+<td style="text-align: left;">Evolución de los puestos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>general_radar()</code></td>
+<td style="text-align: left;">Radar de los seis pilares</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general_tabla()</code></td>
+<td style="text-align: left;">Tabla del puntaje general por edición</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>incore_actualizar()</code></td>
+<td style="text-align: left;">Descargar de nuevo la base</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>incore_base()</code></td>
+<td style="text-align: left;">Base de datos que usa el paquete</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>incorer_get_region_groups()</code></td>
+<td style="text-align: left;">Grupos de regiones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>incorer_set_region_groups()</code></td>
+<td style="text-align: left;">Grupos de regiones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ind_tabla()</code></td>
+<td style="text-align: left;">Tabla del puntaje general o de los pilares</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>indc_barras()</code></td>
+<td style="text-align: left;">Ranking de regiones por indicador</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>indc_cambio()</code></td>
+<td style="text-align: left;">Cambio de cada región entre dos ediciones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>indc_dispersion()</code></td>
+<td style="text-align: left;">Valores de cada región en los indicadores de un pilar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>indc_distribucion()</code></td>
+<td style="text-align: left;">Distribución de los indicadores de un pilar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>indc_heatmap()</code></td>
+<td style="text-align: left;">Mapa de calor de indicadores</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>indc_largo()</code></td>
+<td style="text-align: left;">Evolución de los indicadores de un pilar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>indc_mapa()</code></td>
+<td style="text-align: left;">Mapa de un indicador</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>indc_media()</code></td>
+<td style="text-align: left;">Distancia de cada región al promedio en un indicador</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>indc_radar()</code></td>
+<td style="text-align: left;">Radar de los indicadores de un pilar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>indc_tabla()</code></td>
+<td style="text-align: left;">Tablas de los indicadores de un pilar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>informe_region()</code></td>
+<td style="text-align: left;">Informe de una región</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>leer_incore()</code></td>
+<td style="text-align: left;">Leer los puntajes del INCORE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>leer_total()</code></td>
+<td style="text-align: left;">Leer la base completa del INCORE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>letras_incore()</code></td>
+<td style="text-align: left;">Letras de los gráficos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mapa_peru()</code></td>
+<td style="text-align: left;">Descargar el mapa de las regiones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>regiones_similares()</code></td>
+<td style="text-align: left;">Regiones con un perfil similar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>resolver_regiones_grupos()</code></td>
+<td style="text-align: left;">Nombres de las regiones de una selección</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>simular_puntaje()</code></td>
+<td style="text-align: left;">Simular el puntaje de una región</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tema_incore()</code></td>
+<td style="text-align: left;">Tema de los gráficos del paquete</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>traducir_codigo()</code></td>
+<td style="text-align: left;">Traducir códigos a nombres con un catálogo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>valor_barras()</code></td>
+<td style="text-align: left;">Ranking de regiones por indicador</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>valor_cambio()</code></td>
+<td style="text-align: left;">Cambio de cada región entre dos ediciones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>valor_dispersion()</code></td>
+<td style="text-align: left;">Valores de cada región en los indicadores de un pilar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>valor_distribucion()</code></td>
+<td style="text-align: left;">Distribución de los indicadores de un pilar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>valor_largo()</code></td>
+<td style="text-align: left;">Evolución de los indicadores de un pilar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>valor_mapa()</code></td>
+<td style="text-align: left;">Mapa de un indicador</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>valor_ridgeline()</code></td>
+<td style="text-align: left;">Distribución de un indicador en varias ediciones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>valor_tabla()</code></td>
+<td style="text-align: left;">Tablas de los indicadores de un pilar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>verificar_base()</code></td>
+<td style="text-align: left;">Verificar los puntajes de la base</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</section>
+<section id="fuentes-y-condiciones-de-uso" class="level2" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="fuentes-y-condiciones-de-uso"><span class="header-section-number">6.2</span> Fuentes y condiciones de uso</h3>
+<p>El INCORE es elaborado por el Instituto Peruano de Economía. Los <a href="https://incoreperu.pe/terminos-y-politica-de-privacidad">términos de su sitio</a> admiten el uso con fines informativos y educativos, y prohíben la reproducción, modificación o distribución con fines comerciales sin autorización.</p>
+<p>En los trabajos que usen estos datos corresponde citar al IPE y la edición. <code>citar_incore()</code> devuelve la referencia:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">strwrap</span>(<span class="fu">citar_incore</span>(<span class="dv">2025</span>), <span class="dv">80</span>))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre tabindex="0"><code>Instituto Peruano de Economía. (2025). Índice de Competitividad Regional
+(INCORE) 2025 [Base de datos]. https://incoreperu.pe</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">citar_incore</span>(<span class="dv">2025</span>, <span class="at">formato =</span> <span class="st">&quot;bibtex&quot;</span>))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre tabindex="0"><code>@misc{incore2025,
+  author = {{Instituto Peruano de Economía}},
+  title = {Índice de Competitividad Regional (INCORE) 2025},
+  year = {2025},
+  note = {Base de datos},
+  url = {https://incoreperu.pe}
+}</code></pre>
+</div>
+</div>
 <p>Los límites regionales provienen de <a href="https://gadm.org/license.html">GADM</a>, que permite el uso académico y no comercial. El código del paquete tiene licencia MIT.</p>
+</section>
 </section>
 
 </article></main>
