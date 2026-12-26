@@ -632,38 +632,46 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>inst_rpt<span class="sc">$</span>meta<span class="sc">$</span>repeat_links</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 15 × 10
-   group_name      group_label     is_repeat parent_group parent_label profundidad
-   &lt;chr&gt;           &lt;chr&gt;           &lt;lgl&gt;     &lt;chr&gt;        &lt;chr&gt;              &lt;int&gt;
- 1 intro           Presentación d… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 2 consentimiento  Consentimiento  FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 3 hogar           Parte 1. Hogar  FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 4 rpt_personas    Personas del h… TRUE      hogar        Parte 1. Ho…           1
- 5 rpt_bicicletas  Bicicletas del… TRUE      hogar        Parte 1. Ho…           1
- 6 viajes          Parte 2. Viaje… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0
- 7 ruta            Ruta habitual … FALSE     viajes       Parte 2. Vi…           1
- 8 ciclovias       Uso de cicloví… FALSE     viajes       Parte 2. Vi…           1
- 9 no_uso          Motivos para n… FALSE     viajes       Parte 2. Vi…           1
-10 estacionamiento Estacionamiento FALSE     viajes       Parte 2. Vi…           1
-# ℹ 5 more rows
-# ℹ 4 more variables: tabla_hija &lt;chr&gt;, tabla_padre &lt;chr&gt;, key_child &lt;chr&gt;,
-#   key_parent &lt;chr&gt;</code></pre>
+   group_name  group_label is_repeat parent_group parent_label profundidad tabla_hija
+   &lt;chr&gt;       &lt;chr&gt;       &lt;lgl&gt;     &lt;chr&gt;        &lt;chr&gt;              &lt;int&gt; &lt;chr&gt;     
+ 1 intro       Presentaci… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 intro     
+ 2 consentimi… Consentimi… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 consentim…
+ 3 hogar       Parte 1. H… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 hogar     
+ 4 rpt_person… Personas d… TRUE      hogar        Parte 1. Ho…           1 rpt_perso…
+ 5 rpt_bicicl… Bicicletas… TRUE      hogar        Parte 1. Ho…           1 rpt_bicic…
+ 6 viajes      Parte 2. V… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 viajes    
+ 7 ruta        Ruta habit… FALSE     viajes       Parte 2. Vi…           1 ruta      
+ 8 ciclovias   Uso de cic… FALSE     viajes       Parte 2. Vi…           1 ciclovias 
+ 9 no_uso      Motivos pa… FALSE     viajes       Parte 2. Vi…           1 no_uso    
+10 estacionam… Estacionam… FALSE     viajes       Parte 2. Vi…           1 estaciona…
+11 seguridad   Parte 3. S… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 seguridad 
+12 equipo      Casco y lu… FALSE     seguridad    Parte 3. Se…           1 equipo    
+13 percepcion  Percepción… FALSE     seguridad    Parte 3. Se…           1 percepcion
+14 opinion     Parte 4. O… FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 opinion   
+15 cierre      Cierre de … FALSE     &lt;NA&gt;         &lt;NA&gt;                   0 cierre    
+# ℹ 3 more variables: tabla_padre &lt;chr&gt;, key_child &lt;chr&gt;, key_parent &lt;chr&gt;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>inst_rpt<span class="sc">$</span>meta<span class="sc">$</span>tabla_hojas</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code># A tibble: 16 × 4
-   nivel tabla           descripcion                           vinculo_con_padre
-   &lt;int&gt; &lt;chr&gt;           &lt;chr&gt;                                 &lt;chr&gt;            
- 1     0 (principal)     Encuesta principal                    &lt;NA&gt;             
- 2     1 ciclovias       Uso de ciclovías                      &lt;NA&gt;             
- 3     1 cierre          Cierre de la encuesta                 &lt;NA&gt;             
- 4     1 consentimiento  Consentimiento                        &lt;NA&gt;             
- 5     1 equipo          Casco y luces                         &lt;NA&gt;             
- 6     1 estacionamiento Estacionamiento                       &lt;NA&gt;             
- 7     1 hogar           Parte 1. Hogar                        &lt;NA&gt;             
- 8     1 intro           Presentación de la encuesta           &lt;NA&gt;             
- 9     1 no_uso          Motivos para no usar bicicleta        &lt;NA&gt;             
-10     1 opinion         Parte 4. Opinión sobre las ciclovías  &lt;NA&gt;             
-# ℹ 6 more rows</code></pre>
+   nivel tabla           descripcion                          vinculo_con_padre      
+   &lt;int&gt; &lt;chr&gt;           &lt;chr&gt;                                &lt;chr&gt;                  
+ 1     0 (principal)     Encuesta principal                   &lt;NA&gt;                   
+ 2     1 cierre          Cierre de la encuesta                &lt;NA&gt;                   
+ 3     1 consentimiento  Consentimiento                       &lt;NA&gt;                   
+ 4     1 hogar           Parte 1. Hogar                       &lt;NA&gt;                   
+ 5     1 intro           Presentación de la encuesta          &lt;NA&gt;                   
+ 6     1 opinion         Parte 4. Opinión sobre las ciclovías &lt;NA&gt;                   
+ 7     1 seguridad       Parte 3. Seguridad                   &lt;NA&gt;                   
+ 8     1 viajes          Parte 2. Viajes en la ciudad         &lt;NA&gt;                   
+ 9     2 ciclovias       Uso de ciclovías                     Se vincula por _parent…
+10     2 equipo          Casco y luces                        Se vincula por _parent…
+11     2 estacionamiento Estacionamiento                      Se vincula por _parent…
+12     2 no_uso          Motivos para no usar bicicleta       Se vincula por _parent…
+13     2 percepcion      Percepción de la calle               Se vincula por _parent…
+14     2 rpt_bicicletas  Bicicletas del hogar (repeat)        Se vincula por _parent…
+15     2 rpt_personas    Personas del hogar (repeat)          Se vincula por _parent…
+16     2 ruta            Ruta habitual en bicicleta           Se vincula por _parent…</code></pre>
 </div>
 </div>
 </section>
@@ -719,7 +727,7 @@
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img loading="lazy" alt="Mapa de un cuestionario con secciones normales, condicionales y repetibles, y la hoja que genera cada sección repetible" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-24-1.webp" class="img-fluid figure-img" width="960" height="765"></p>
+<p><img loading="lazy" alt="Mapa de un cuestionario con secciones normales, condicionales y repetibles, y la hoja que genera cada sección repetible" src="Guia_Prosecnur_files/figure-html/unnamed-chunk-24-1.webp" class="img-fluid figure-img" width="870" height="585"></p>
 </figure>
 </div>
 </div>
@@ -1109,8 +1117,9 @@
 </ul>
 <p>La lectura básica se puede hacer así:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>xl <span class="ot">=</span> <span class="fu">lector_limpieza</span>(<span class="st">"datos_repeat.xlsx"</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>xl <span class="ot">=</span> <span class="fu">lector_limpieza</span>(<span class="st">"datos_repeat.xlsx"</span>, <span class="at">hoja_principal =</span> <span class="st">"encuesta_hogares"</span>)</span></code></pre></div></div>
 </div>
+<p>En este ejemplo se indica la hoja principal porque la hoja de personas tiene más filas que la de hogares. Sin ese argumento, <code>lector_limpieza()</code> toma como principal la hoja con más filas.</p>
 <section id="parámetros-de-entrada-3" class="level3" data-number="2.4.1">
 <h4 data-number="2.4.1" class="anchored" data-anchor-id="parámetros-de-entrada-3"><span class="header-section-number">2.4.1</span> Parámetros de entrada</h4>
 <div class="cell">
@@ -1244,15 +1253,15 @@
 <pre tabindex="0"><code># A tibble: 6 × 3
   `_index` n_rpt_personas n_rpt_bicicletas
      &lt;dbl&gt;          &lt;int&gt;            &lt;int&gt;
-1        1              5                2
-2        2              5                2
+1        1              4                2
+2        2              3                1
 3        3              5                2
-4        4              5                2
-5        5              5                2
+4        4              2                0
+5        5              6                3
 6        6              4                1</code></pre>
 </div>
 </div>
-<p>Cada fila representa un registro del formulario principal (identificado por _index), mientras que las columnas n_ indican cuántas filas hijas tiene cada registro en las secciones repetidas. En este ejemplo, rpt_personas y rpt_bicicletas son los nombres de los grupos repeat. Los primeros hogares tienen cinco repeticiones en rpt_personas y dos en rpt_bicicletas, mientras que el sexto hogar muestra cuatro y una, respectivamente.</p>
+<p>Cada fila representa un registro del formulario principal (identificado por _index), mientras que las columnas n_ indican cuántas filas hijas tiene cada registro en las secciones repetidas. En este ejemplo, rpt_personas y rpt_bicicletas son los nombres de los grupos repeat. El primer hogar tiene cuatro repeticiones en rpt_personas y dos en rpt_bicicletas, mientras que el cuarto hogar muestra dos y ninguna, respectivamente.</p>
 <p>El objeto xl$meta$keys resume qué clave usa cada hoja y, cuando aplica, cuál es la clave de enlace hacia el padre.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>xl<span class="sc">$</span>meta<span class="sc">$</span>keys</span></code></pre></div></div>
@@ -1275,16 +1284,16 @@
 <pre tabindex="0"><code># A tibble: 6 × 4
   parent_key     n repeats_name parent_table    
   &lt;chr&gt;      &lt;int&gt; &lt;chr&gt;        &lt;chr&gt;           
-1 100000001      5 rpt_personas encuesta_hogares
-2 100000002      4 rpt_personas encuesta_hogares
-3 100000003      5 rpt_personas encuesta_hogares
-4 100000004      6 rpt_personas encuesta_hogares
-5 100000005      5 rpt_personas encuesta_hogares
-6 100000006      3 rpt_personas encuesta_hogares</code></pre>
+1 1              4 rpt_personas encuesta_hogares
+2 2              3 rpt_personas encuesta_hogares
+3 3              5 rpt_personas encuesta_hogares
+4 4              2 rpt_personas encuesta_hogares
+5 5              6 rpt_personas encuesta_hogares
+6 6              4 rpt_personas encuesta_hogares</code></pre>
 </div>
 </div>
 <p>Cada fila representa un registro del padre (parent_table = encuesta_hogares) y el número de filas hijas asociadas en una sección repetida (repeats_name, aquí rpt_personas). La columna parent_key identifica la fila del padre, n indica cuántas repeticiones se observaron para esa fila.</p>
-<p>Así, el caso con <code>parent_key = 100000004</code>, por ejemplo, tiene seis registros en rpt_personas, mientras que <code>100000006</code> tiene tres. Este resumen permite validar rápidamente que los conteos por hogar, persona o evento coinciden con lo esperado.</p>
+<p>Así, el caso con <code>parent_key = 5</code>, por ejemplo, tiene seis registros en rpt_personas, mientras que el caso 4 tiene dos. Este resumen permite validar rápidamente que los conteos por hogar, persona o evento coinciden con lo esperado.</p>
 <p>Cada fila representa la relación entre el formulario principal y una sección repetida.</p>
 <div class="cell">
 <div class="cell-output-display">
