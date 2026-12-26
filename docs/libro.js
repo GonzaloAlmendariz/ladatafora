@@ -105,3 +105,44 @@ casos.classList.add("anima");
 const personas = document.querySelector(".personas");
 personas.classList.add("anima");
 alLlegar.observe(personas);
+
+// Gráfico por capas: cada paso agrega una línea de código y su efecto en el gráfico
+const capas = document.querySelector("[data-capas]"),
+  lineas = [...capas.querySelectorAll("[data-capa]")],
+  hojas = [...capas.querySelectorAll(".hojas-capa img")],
+  notas = [...capas.querySelectorAll("figcaption p")];
+let capa = 0,
+  turno;
+function ponerCapa(n) {
+  capa = n;
+  lineas.forEach((b) => {
+    const k = Number(b.dataset.capa);
+    b.classList.toggle("puesta", k <= n);
+    if (k === n) b.setAttribute("aria-current", "step");
+    else b.removeAttribute("aria-current");
+  });
+  [hojas, notas].forEach((grupo) =>
+    grupo.forEach((el, i) => {
+      el.classList.toggle("vista", i === n - 1);
+      el.setAttribute("aria-hidden", i !== n - 1);
+    }),
+  );
+}
+function seguirCapas() {
+  clearTimeout(turno);
+  turno = setTimeout(
+    () => {
+      ponerCapa((capa % hojas.length) + 1);
+      seguirCapas();
+    },
+    capa === hojas.length ? 6000 : 3500,
+  );
+}
+lineas.forEach((b) =>
+  b.addEventListener("click", () => {
+    ponerCapa(Number(b.dataset.capa));
+    seguirCapas();
+  }),
+);
+ponerCapa(1);
+new IntersectionObserver(([v]) => (v.isIntersecting ? seguirCapas() : clearTimeout(turno)), { threshold: 0.3 }).observe(capas);

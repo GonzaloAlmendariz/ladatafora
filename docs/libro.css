@@ -113,6 +113,107 @@ main {
 }
 
 /* Páginas del libro: una franja que avanza sola */
+/* Gráfico por capas: el código del capítulo 3 y el gráfico que produce cada línea */
+.capas {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 5rem);
+  padding: clamp(3rem, 5vw, 6rem) var(--m);
+  background: #dfe3fb;
+}
+.capas h2 {
+  margin: 0 0 0.75rem;
+}
+.capas pre {
+  margin: 1.5rem 0;
+  padding: 0.75rem;
+  border-radius: var(--r);
+  background: #fff;
+}
+.capas code {
+  display: grid;
+  font: 500 clamp(0.8125rem, 0.95vw, 1.125rem)/1.6 "JetBrains Mono", ui-monospace, monospace;
+}
+.capas code button {
+  padding: 0.375rem 0.625rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: #6b5f67;
+  font: inherit;
+  text-align: left;
+  white-space: pre-wrap;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.capas code button:hover {
+  background: #f3f0f2;
+}
+.capas code .puesta {
+  color: var(--tinta);
+}
+.capas code [aria-current] {
+  background: #fae1ea;
+  color: var(--magenta);
+}
+.capas figure {
+  margin: 0;
+}
+.hojas-capa {
+  display: grid;
+  padding: clamp(0.5rem, 1.2vw, 1.25rem);
+  border-radius: var(--r);
+  background: #fff;
+}
+.hojas-capa img {
+  width: 100%;
+  height: auto;
+}
+.hojas-capa img,
+.capas figcaption p {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.capas .vista {
+  opacity: 1 !important;
+}
+.capas figcaption {
+  display: grid;
+  margin-top: 1rem;
+  color: inherit;
+  font-size: 1.125rem;
+}
+.capas figcaption p {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  /* El gráfico va antes del código, para ver los dos a la vez */
+  .capas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .codigo {
+    display: contents;
+  }
+  .codigo > * {
+    order: 2;
+    margin: 0 !important;
+  }
+  .codigo > :is(h2, p) {
+    order: 0;
+  }
+  .capas figure {
+    order: 1;
+  }
+  .capas code button {
+    min-height: 2.75rem;
+  }
+}
+
 .paginas {
   --hoja: clamp(13rem, 19vw, 26rem);
   --paso: 1.25rem;
