@@ -1126,18 +1126,7 @@
 <h4 data-number="2.4.2" class="anchored" data-anchor-id="estructura-de-salida"><span class="header-section-number">2.4.2</span> Estructura de salida</h4>
 <p><code>lector_limpieza()</code> devuelve una <strong>lista</strong> con estos componentes:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>lector_comp <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Componente, <span class="sc">~</span>Contenido, <span class="sc">~</span><span class="st">`</span><span class="at">Uso principal</span><span class="st">`</span>,</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data"</span>, <span class="st">"Lista de data.frames normalizados por hoja. La hoja principal incluye n_&lt;repeat&gt; para cada hija."</span>, <span class="st">"Permite trabajar con los datos por hoja y con el padre ya enriquecido."</span>,</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"counts"</span>, <span class="st">"Tibble con conteos por padre para cada repeat (parent_key, n, repeats_name, parent_table)."</span>, <span class="st">"Facilita auditar el enlace padre → hijo."</span>,</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"meta$main"</span>, <span class="st">"Nombre exacto de la hoja principal detectada."</span>, <span class="st">"Identifica la tabla “padre” del exporte."</span>,</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"meta$keys"</span>, <span class="st">"Claves detectadas por hoja (table, key, parent_key si aplica)."</span>, <span class="st">"Documenta y revisa la consistencia de las llaves."</span>,</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"meta$parent_map"</span>, <span class="st">"Mapa hijo → padre (child, parent)."</span>, <span class="st">"Permite visualizar la relación entre hojas."</span>,</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"meta$repeats_count"</span>, <span class="st">"Versión normalizada del repeats_count_map utilizado (sheet emparejado, expresión)."</span>, <span class="st">"Permite rastrear las expectativas utilizadas."</span>,</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rc_checks"</span>, <span class="st">"Lista por repeat con: by_parent (fila a fila: want_n, have_n, diff, status) y summary (conteo por estado)."</span>, <span class="st">"Diagnostica la cobertura observada frente a repeat_count."</span></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">kbl_pro</span>(lector_comp, <span class="at">caption =</span> <span class="st">"Componentes principales del objeto devuelto por lector_limpieza()"</span>)</span></code></pre></div></div>
+
 <div class="cell-output-display">
 <div class="table-responsive">
 <div class="tabla" tabindex="0"><table class="tabla-pro table table-striped table-hover table-condensed caption-top table-sm small">
@@ -1242,16 +1231,16 @@
 <pre tabindex="0"><code># A tibble: 6 × 4
   parent_key     n repeats_name parent_table
   &lt;chr&gt;      &lt;int&gt; &lt;chr&gt;        &lt;chr&gt;       
-1 101693518      5 S1           rpt_hhmnames
-2 102248012      4 S1           rpt_hhmnames
-3 102629334      5 S1           rpt_hhmnames
-4 102629609      6 S1           rpt_hhmnames
-5 102629779      5 S1           rpt_hhmnames
-6 102629857      3 S1           rpt_hhmnames</code></pre>
+1 100000001      5 S1           rpt_hhmnames
+2 100000002      4 S1           rpt_hhmnames
+3 100000003      5 S1           rpt_hhmnames
+4 100000004      6 S1           rpt_hhmnames
+5 100000005      5 S1           rpt_hhmnames
+6 100000006      3 S1           rpt_hhmnames</code></pre>
 </div>
 </div>
 <p>Cada fila representa un registro del padre (parent_table = rpt_hhmnames) y el número de filas hijas asociadas en una sección repetida (repeats_name, aquí S1). La columna parent_key identifica la fila del padre, n indica cuántas repeticiones se observaron para esa fila.</p>
-<p>Así, el caso con <code>parent_key = 102629609</code>, por ejemplo, tiene seis registros en S1, mientras que <code>102629857</code> tiene tres. Este resumen permite validar rápidamente que los conteos por hogar, persona o evento coinciden con lo esperado.</p>
+<p>Así, el caso con <code>parent_key = 100000004</code>, por ejemplo, tiene seis registros en S1, mientras que <code>100000006</code> tiene tres. Este resumen permite validar rápidamente que los conteos por hogar, persona o evento coinciden con lo esperado.</p>
 <p>Cada fila representa la relación entre el formulario principal y una sección repetida.</p>
 <div class="cell">
 <div class="cell-output-display">

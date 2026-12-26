@@ -234,6 +234,18 @@
   });
 })();
 
+// Dos figuras seguidas van lado a lado en pantallas anchas
+(() => {
+  document.querySelectorAll(".doc section > .quarto-figure + .quarto-figure").forEach((segunda) => {
+    const primera = segunda.previousElementSibling;
+    if (!primera?.matches(".quarto-figure")) return;
+    const par = document.createElement("div");
+    par.className = "figuras-par";
+    primera.before(par);
+    par.append(primera, segunda);
+  });
+})();
+
 // Índice de funciones de IncoreR: cada nombre lleva a su primer ejemplo
 (() => {
   const ejemplos = [...document.querySelectorAll(".doc pre.sourceCode")].map((p) => [p.closest(".cell, .code-copy-outer-scaffold, div.sourceCode") ?? p, p.textContent]);
