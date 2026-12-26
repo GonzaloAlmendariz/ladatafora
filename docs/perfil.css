@@ -160,6 +160,9 @@
 }
 
 /* Proyectos: seis tarjetas iguales, en seis, tres o dos columnas */
+.b.obras {
+  padding-bottom: var(--hueco);
+}
 .obras .indice {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-top: 0;
