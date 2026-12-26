@@ -22,6 +22,7 @@
     <link rel="icon" href="icono.png" />
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="perfil.css" />
   </head>
   <body>
     <header class="cab">
@@ -31,9 +32,9 @@
         ><a href="cv.html" aria-current="page">Perfil</a>
       </nav>
     </header>
-    <main>
-      <section class="b per">
-        <div>
+    <main class="perfil">
+      <section class="pf-hero">
+        <div class="txt">
           <h1>Gonzalo Almendariz Villanueva</h1>
           <p class="rol">Analista cuantitativo y desarrollador de aplicaciones para la investigación social</p>
           <p class="grande">
@@ -54,107 +55,117 @@
           alt="Retrato de Gonzalo Almendariz con camisa blanca"
         />
       </section>
-      <section class="b">
+      <section class="b" id="experiencia">
         <h2 class="sec">Experiencia</h2>
-        <ul class="filas">
-          <li>
-            <span class="f">Desde abril de 2026</span>
-            <div>
-              <h3>Analista de proyectos</h3>
-              <p class="org">Pulso PUCP</p>
+        <div class="anio">
+          <h3>2026</h3>
+          <ul>
+            <li>
+              <div>
+                <h4>Analista de proyectos</h4>
+                <p class="org">Pulso PUCP</p>
+                <p class="cuando">Desde abril</p>
+              </div>
               <p>
                 Coordinación del componente cuantitativo de los estudios: diseño muestral, revisión de instrumentos,
                 capacitación y supervisión del equipo encuestador, control de calidad, procesamiento en R y presentación
                 de resultados.
               </p>
-            </div>
-          </li>
-          <li>
-            <span class="f">Abril de 2026</span>
-            <div>
-              <h3>Analista de datos en la Sala Situacional por la Integridad de la Información Electoral</h3>
-              <p class="org">PNUD</p>
+            </li>
+            <li>
+              <div>
+                <h4>Analista de datos en la Sala Situacional por la Integridad de la Información Electoral</h4>
+                <p class="org">PNUD</p>
+                <p class="cuando">Abril</p>
+              </div>
               <p>
                 Análisis de la comunicación tóxica, los discursos de odio y la desinformación en la conversación
                 política digital durante la primera vuelta de las Elecciones Generales 2026. Diseño del tablero de la
                 sala.
               </p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2025 a marzo de 2026</span>
-            <div>
-              <h3>Practicante cuantitativo</h3>
-              <p class="org">Pulso PUCP</p>
+            </li>
+          </ul>
+        </div>
+        <div class="anio">
+          <h3>2025</h3>
+          <ul>
+            <li>
+              <div>
+                <h4>Practicante cuantitativo</h4>
+                <p class="org">Pulso PUCP</p>
+                <p class="cuando">Hasta marzo de 2026</p>
+              </div>
               <p>
                 Limpieza y consistencia de bases, revisiones automatizadas y gráficos reproducibles. Desarrollo de
                 <a href="proyectos.html#prosecnur">Prosecnur</a>.
               </p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2024</span>
-            <div>
-              <h3>Analista de datos de la consulta regional Voces para el Futuro</h3>
-              <p class="org">PNUD y CAF</p>
+            </li>
+          </ul>
+        </div>
+        <div class="anio">
+          <h3>2024</h3>
+          <ul>
+            <li>
+              <div>
+                <h4>Analista de datos de la consulta regional Voces para el Futuro</h4>
+                <p class="org">PNUD y CAF</p>
+              </div>
               <p>
                 Análisis en R de las respuestas de más de 1,000 participantes, con análisis de texto y de sentimiento en
                 las preguntas abiertas. Los hallazgos se presentaron en la 79.ª Asamblea General de la ONU.
-                <a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Ver el reporte</a>
+                <a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Ver&nbsp;el&nbsp;reporte</a>
               </p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2023</span>
-            <div>
-              <h3>Coordinador general del COIRECIP</h3>
-              <p class="org">Congreso de Ciencia Política, UNMSM</p>
+            </li>
+          </ul>
+        </div>
+        <div class="anio">
+          <h3>2023</h3>
+          <ul>
+            <li>
+              <div>
+                <h4>Coordinador general del COIRECIP</h4>
+                <p class="org">Congreso de Ciencia Política, UNMSM</p>
+              </div>
               <p>
                 Programa académico, convocatoria, logística híbrida y relación con medios. El congreso reunió a más de
                 300 asistentes y 40 ponencias.
               </p>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section class="premio">
-        <div class="b">
-          <div>
-            <h2>Mejor aporte anual</h2>
-            <p class="grande">
-              Primer reconocimiento del área de Consultorías y Servicios Especializados de Pulso PUCP, otorgado en 2025
-              por el desarrollo de Prosecnur.
-            </p>
-            <a
-              class="boton"
-              href="https://pulso.pucp.edu.pe/noticias/talento-pulso-pucp-conoce-a-gonzalo-almendariz-ganador-al-mejor-aporte-anual-en-el-area-de-consultorias"
-              >Leer la nota de Pulso PUCP</a
-            >
-          </div>
-          <figure class="foto">
-            <div>
-              <img
-                src="img/reconocimiento.webp"
-                width="1920"
-                height="1080"
-                alt="Gonzalo sostiene el diploma del reconocimiento junto a cuatro integrantes de Pulso PUCP"
-                loading="lazy"
-              />
-            </div>
-            <figcaption>Entrega del reconocimiento. Foto de Pulso PUCP</figcaption>
-          </figure>
+            </li>
+          </ul>
         </div>
       </section>
-      <section class="b">
+      <section class="pf-premio" id="reconocimiento">
+        <div class="txt">
+          <h2>Mejor aporte anual</h2>
+          <p class="grande">
+            Primer reconocimiento del área de Consultorías y Servicios Especializados de Pulso PUCP, otorgado en 2025
+            por el desarrollo de Prosecnur.
+          </p>
+          <a
+            class="boton"
+            href="https://pulso.pucp.edu.pe/noticias/talento-pulso-pucp-conoce-a-gonzalo-almendariz-ganador-al-mejor-aporte-anual-en-el-area-de-consultorias"
+            >Leer la nota de Pulso PUCP</a
+          >
+          <p class="credito">Entrega del reconocimiento. Foto de Pulso PUCP</p>
+        </div>
+        <img
+          src="img/reconocimiento.webp"
+          width="1920"
+          height="1080"
+          alt="Gonzalo sostiene el diploma del reconocimiento junto a cuatro integrantes de Pulso PUCP"
+          loading="lazy"
+        />
+      </section>
+      <section class="b" id="docencia">
         <h2 class="sec">Docencia</h2>
-        <div class="par">
+        <div class="pf-fotos">
           <figure class="foto">
             <div>
               <img
-                src="img/sesion.webp"
-                width="2000"
-                height="1333"
-                alt="Gonzalo explica un diagrama de caja a los estudiantes de un aula"
+                src="img/sesion-cerca.webp"
+                width="1470"
+                height="880"
+                alt="Gonzalo explica un gráfico de cajas proyectado en una pantalla"
                 loading="lazy"
               />
             </div>
@@ -173,85 +184,116 @@
             <figcaption>Clase de análisis de datos con R</figcaption>
           </figure>
         </div>
-        <ul class="filas doble">
-          <li>
-            <span class="f">2026</span>
-            <div>
-              <h3>Estadística descriptiva en R</h3>
-              <p class="org">Lab Datos Perú</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2026</span>
-            <div>
-              <h3>Inferencia en R</h3>
-              <p class="org">Lab Datos Perú</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2025</span>
-            <div>
-              <h3>R en niveles básico, intermedio y avanzado</h3>
-              <p class="org">Skill</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2025</span>
-            <div>
-              <h3>Análisis de datos cuantitativos con R aplicado a las ciencias sociales, 32 horas</h3>
-              <p class="org">Centro Cultural San Marcos, UNMSM</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2025</span>
-            <div>
-              <h3>Sesión de datos y visualización</h3>
-              <p class="org">Universidad del Pacífico</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2024</span>
-            <div>
-              <h3>Dominio R</h3>
-              <p class="org">Métrica 23</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2024</span>
-            <div>
-              <h3>Análisis estadístico con R</h3>
-              <p class="org">Métrica 23</p>
-            </div>
-          </li>
-          <li>
-            <span class="f">2024</span>
-            <div>
-              <h3>Ayudantía de cátedra en Metodología de la Investigación en Ciencia Política III</h3>
-              <p class="org">UNMSM</p>
-            </div>
-          </li>
-        </ul>
+        <div class="cursos">
+          <div>
+            <h3>2026</h3>
+            <ul>
+              <li>
+                <h4>Estadística descriptiva en R</h4>
+                <p class="org">Lab Datos Perú</p>
+              </li>
+              <li>
+                <h4>Inferencia en R</h4>
+                <p class="org">Lab Datos Perú</p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>2025</h3>
+            <ul>
+              <li>
+                <h4>R en niveles básico, intermedio y avanzado</h4>
+                <p class="org">Skill</p>
+              </li>
+              <li>
+                <h4>Análisis de datos cuantitativos con R aplicado a las ciencias sociales, 32 horas</h4>
+                <p class="org">Centro Cultural San Marcos, UNMSM</p>
+              </li>
+              <li>
+                <h4>Sesión de datos y visualización</h4>
+                <p class="org">Universidad del Pacífico</p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>2024</h3>
+            <ul>
+              <li>
+                <h4>Dominio R</h4>
+                <p class="org">Métrica 23</p>
+              </li>
+              <li>
+                <h4>Análisis estadístico con R</h4>
+                <p class="org">Métrica 23</p>
+              </li>
+              <li>
+                <h4>Ayudantía de cátedra en Metodología de la Investigación en Ciencia Política III</h4>
+                <p class="org">UNMSM</p>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
-      <section class="b dos texto">
+      <section class="pf-metodos">
+        <h2 class="sec">Métodos y programas</h2>
+        <dl>
+          <div>
+            <dt>Muestreo</dt>
+            <dd>Estratificado</dd>
+            <dd>Sistemático</dd>
+            <dd>Probabilidad proporcional al tamaño</dd>
+          </div>
+          <div>
+            <dt>Campo</dt>
+            <dd>KoboToolbox</dd>
+            <dd>XLSForm</dd>
+            <dd>SurveyMonkey</dd>
+          </div>
+          <div>
+            <dt>Análisis</dt>
+            <dd>R y tidyverse</dd>
+            <dd>Análisis de texto</dd>
+            <dd>SQL</dd>
+            <dd>Python</dd>
+            <dd>SPSS</dd>
+          </div>
+          <div>
+            <dt>Desarrollo</dt>
+            <dd>React</dd>
+            <dd>TypeScript</dd>
+            <dd>Electron</dd>
+            <dd>Plumber</dd>
+            <dd>Cloudflare Workers</dd>
+          </div>
+          <div>
+            <dt>Reportes</dt>
+            <dd>Quarto</dd>
+            <dd>Tableau</dd>
+            <dd>Excel</dd>
+            <dd>Power Query</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="b pf-dos">
         <div>
           <h2 class="sec">Formación</h2>
-          <ul class="filas">
+          <ul>
             <li>
-              <span class="f">2026</span>
+              <span class="num">2026</span>
               <div>
                 <h3>Bachiller en Ciencia Política</h3>
                 <p class="org">Universidad Nacional Mayor de San Marcos</p>
               </div>
             </li>
             <li>
-              <span class="f">2023</span>
+              <span class="num">2023</span>
               <div>
                 <h3>Data Analyst with R y Statistician with R</h3>
                 <p class="org">DataCamp, 88 horas</p>
               </div>
             </li>
             <li>
-              <span class="f">2018</span>
+              <span class="num">2018</span>
               <div>
                 <h3>Certificate in Advanced English, C1</h3>
                 <p class="org">Cambridge Assessment English</p>
@@ -260,49 +302,30 @@
           </ul>
         </div>
         <div>
-          <h2 class="sec">Métodos y programas</h2>
-          <dl class="met">
-            <div>
-              <dt>Muestreo</dt>
-              <dd>Estratificado, sistemático y con probabilidad proporcional al tamaño</dd>
-            </div>
-            <div>
-              <dt>Campo</dt>
-              <dd>KoboToolbox, XLSForm y SurveyMonkey</dd>
-            </div>
-            <div>
-              <dt>Análisis</dt>
-              <dd>R y tidyverse, análisis de texto, SQL, Python y SPSS</dd>
-            </div>
-            <div>
-              <dt>Desarrollo</dt>
-              <dd>React, TypeScript, Electron, Plumber y Cloudflare Workers</dd>
-            </div>
-            <div>
-              <dt>Reportes</dt>
-              <dd>Quarto, Tableau, Excel y Power Query</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-      <section class="b">
-        <h2 class="sec">Otros trabajos</h2>
-        <div class="rejilla dosc">
-          <div>
-            <h3>Gráficos para Pensión 65</h3>
-            <p class="org">Informe, 2024</p>
-            <p>
-              Visualizaciones de la población beneficiaria, con escalas y estilos comunes entre subgrupos y regiones.
-            </p>
-          </div>
-          <div>
-            <h3>Ley de Benford en las elecciones de 2021</h3>
-            <p class="org">Reporte, 2023</p>
-            <p>
-              Comparación de los primeros dígitos de los resultados electorales con la distribución de Benford y
-              revisión de sus supuestos.
-            </p>
-          </div>
+          <h2 class="sec">Otros trabajos</h2>
+          <ul>
+            <li>
+              <span class="num">2024</span>
+              <div>
+                <h3>Gráficos para Pensión 65</h3>
+                <p class="org">Informe</p>
+                <p>
+                  Visualizaciones de la población beneficiaria, con escalas y estilos comunes entre subgrupos y regiones.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="num">2023</span>
+              <div>
+                <h3>Ley de Benford en las elecciones de 2021</h3>
+                <p class="org">Reporte</p>
+                <p>
+                  Comparación de los primeros dígitos de los resultados electorales con la distribución de Benford y
+                  revisión de sus supuestos.
+                </p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
