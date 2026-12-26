@@ -404,7 +404,7 @@ h3.sec {
 }
 /* Libro como volumen, en Inicio y en la página Libro */
 .volumen {
-  --ancho: min(27vw, 54svh, 34rem);
+  --ancho: min(27vw, 47svh, 34rem);
   --grosor: calc(var(--ancho) * 0.1);
   position: relative;
   isolation: isolate;
@@ -1765,6 +1765,11 @@ pre .ot {
   line-height: 1.5;
 }
 @media (max-width: 1300px) {
+  .detalle {
+    grid-template-columns: minmax(0, 1fr) 14.5rem;
+  }
+}
+@media (max-width: 1100px) {
   .detalle ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
