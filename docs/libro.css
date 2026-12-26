@@ -1054,13 +1054,9 @@ main {
   .pantalla {
     justify-self: center;
     width: min(100%, 17.5rem);
-    aspect-ratio: 1080 / 1976;
+    aspect-ratio: 1 / 2;
     border: 0.4375rem solid #17151a;
     border-radius: 2.125rem;
-  }
-  /* El video empieza debajo del encabezado de la simulación, que salía cortado */
-  .pantalla video {
-    object-position: 50% 100%;
   }
   /* Las simulaciones de cada capítulo se recorren de lado */
   .simulaciones {
