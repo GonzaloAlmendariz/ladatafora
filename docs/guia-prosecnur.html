@@ -139,7 +139,7 @@
 </div>
 </div>
 </div>
-<p>En la mayoría de los casos, basta con usar la configuración por defecto, sólo dándole la ruta del XLS Froms. Esto leerá las etiquetas en español (label::es), generará prefijos en mayúsculas a partir de los nombres de grupo y mostrará en consola un resumen del formulario detectado.</p>
+<p>En la mayoría de los casos, basta con usar la configuración por defecto, solo dándole la ruta del XLSForm. Esto leerá las etiquetas en español (label::es), generará prefijos en mayúsculas a partir de los nombres de grupo y mostrará en consola un resumen del formulario detectado.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>inst <span class="ot">=</span> <span class="fu">leer_xlsform_limpieza</span>(<span class="st">"instrumento.xlsx"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
@@ -204,7 +204,7 @@
 ==========================================================</code></pre>
 </div>
 </div>
-<p>Como se puede observar el lector ya genera una lectura general del instrumento y muestra su estructura. Hasta allí no hace falta nada mas. Sin embargo, otros parámetros están a disposición de las necesidades del usuario. Por ejemplo:</p>
+<p>Como se puede observar el lector ya genera una lectura general del instrumento y muestra su estructura. Hasta allí no hace falta nada más. Sin embargo, otros parámetros están a disposición de las necesidades del usuario. Por ejemplo:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ejemplo <span class="ot">=</span> <span class="fu">leer_xlsform_limpieza</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"instrumento.xlsx"</span>,</span>
@@ -1292,7 +1292,7 @@
 <h3 data-number="2.5" class="anchored" data-anchor-id="generar_plan_limpieza"><span class="header-section-number">2.5</span> generar_plan_limpieza()</h3>
 <p>La función <code>generar_plan_limpieza()</code> es el componente principal de la limpieza ya que <strong>construye el Plan de Limpieza a partir del formulario</strong> leído con <code>leer_xlsform_limpieza()</code>. Su propósito es transformar la estructura declarativa del instrumento en un conjunto sistemático de <strong>reglas de validación</strong>, cada una con una lógica ejecutable y una descripción en lenguaje natural.</p>
 <p>El resultado es una <strong>tabla única</strong> en la que cada fila corresponde a una regla. La convención uniforme: cuando la expresión contenida en la columna <em>Procesamiento</em> evalúa a <strong>TRUE</strong>, significa que existe una <strong>inconsistencia</strong>.</p>
-<p>El plan final integra tanto la lógica del formulario (relevancia, obligatoriedad, restricciones) como los metadatos derivados (jerarquías, repeticiones, dependencias). De esta forma, cada regla es consciente del contexto en que debe aplicarse y sólo se activa cuando la sección, el grupo o la condición de apertura del formulario lo permiten.</p>
+<p>El plan final integra tanto la lógica del formulario (relevancia, obligatoriedad, restricciones) como los metadatos derivados (jerarquías, repeticiones, dependencias). De esta forma, cada regla es consciente del contexto en que debe aplicarse y solo se activa cuando la sección, el grupo o la condición de apertura del formulario lo permiten.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="table-responsive">
