@@ -16,7 +16,7 @@
 <p>El flujo de trabajo del paquete <strong>Prosecnur</strong> puede entenderse como una secuencia que transforma dos insumos básicos en un conjunto ordenado de productos finales. Los insumos iniciales son el <strong>instrumento de la encuesta</strong> y la <strong>base de datos resultante de la recolección</strong>. A partir de ellos, el paquete conduce un proceso progresivo que atraviesa cuatro momentos fundamentales: lectura y validación del instrumento, evaluación de consistencia, codificación y adaptación.</p>
 <p>En la primera etapa, el instrumento se lee tal como fue diseñado. Se identifican las preguntas, los tipos de respuesta y las relaciones entre las partes del formulario. Esta lectura permite construir una representación estructurada del cuestionario, que luego se utilizará como referencia para todo el proceso. Básicamente, el paquete aprende cómo está construida la encuesta y cómo deben interpretarse sus columnas en los datos.</p>
 <p>En la segunda etapa, se realiza la <strong>evaluación de consistencia</strong>. Este paso consiste en revisar si las respuestas registradas por los encuestadores cumplen las reglas básicas del cuestionario. Por ejemplo, si una persona indicó que no asiste a la escuela, no debería aparecer luego una respuesta sobre el grado que cursa. Estas comparaciones se formulan como reglas automáticas que el paquete aplica sobre toda la base de datos, identificando casos inconsistentes y generando reportes que permiten decidir si es necesario corregir o mantener los valores observados. Esta fase no altera los datos originales: simplemente los revisa, los resume y los presenta de forma legible para luego ser corregidos.</p>
-<p>El tercer momento corresponde a la <strong>codificación de respuestas abiertas</strong>, se convierten preguntas abiertas y valores numéricos en categorías comparables. Aquí el paquete genera plantillas de trabajo en Excel que ordenan las variables, los campos asociados y las relaciones de dependencia entre las variables (un mapeo de la “familia”). Luego, esto da como resultado una plantilla de codificación en Excel que permite, a través de un llenado específico la elaboración de categorías para las preguntas abiertas, rectificación a una variable ya existente o la creación de nuevas categorías.</p>
+<p>El tercer momento corresponde a la <strong>codificación de respuestas abiertas</strong>, en la que se convierten preguntas abiertas y valores numéricos en categorías comparables. Aquí el paquete genera plantillas de trabajo en Excel que ordenan las variables, los campos asociados y las relaciones de dependencia entre las variables (un mapeo de la “familia”). Luego, esto da como resultado una plantilla de codificación en Excel que permite, a través de un llenado específico, la elaboración de categorías para las preguntas abiertas, rectificación a una variable ya existente o la creación de nuevas categorías.</p>
 <p>Finalmente, en la etapa de <strong>adaptación</strong>, el paquete transforma la plantilla en un producto consolidado. Primero crea un nuevo archivo de datos con todas las columnas de recodificación integradas, respetando la estructura original del cuestionario. Luego adapta el propio instrumento XLSForm, incorporando las nuevas categorías y listas derivadas de la codificación.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
@@ -247,7 +247,7 @@
 ==========================================================</code></pre>
 </div>
 </div>
-<p>Como se puede observar el lector ya genera una lectura general del instrumento y muestra su estructura. Hasta allí no hace falta nada más. Sin embargo, otros parámetros están a disposición de las necesidades del usuario. Por ejemplo:</p>
+<p>Como se puede observar, el lector ya genera una lectura general del instrumento y muestra su estructura. Hasta allí no hace falta nada más. Sin embargo, otros parámetros están a disposición de las necesidades del usuario. Por ejemplo:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ejemplo <span class="ot">=</span> <span class="fu">leer_xlsform_limpieza</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"instrumento.xlsx"</span>,</span>
@@ -257,10 +257,10 @@
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div></div>
 </div>
-<p>En este ejemplo algunos parámetros adicionales que modifican la forma en que se interpreta la estructura del formulario.</p>
+<p>En este ejemplo, algunos parámetros adicionales modifican la forma en que se interpreta la estructura del formulario.</p>
 <ul>
 <li><p>origen_prefijo = “etiqueta_grupo” define que los prefijos automáticos se generen a partir de las etiquetas visibles de los grupos, y no desde sus nombres técnicos ni mediante deducción automática.</p></li>
-<li><p>A su vez, sufijo_prefijo = “” elimina el guion bajo que normalmente se agrega al final de cada prefijo, produciendo nombres de variables más compactos,</p></li>
+<li><p>A su vez, sufijo_prefijo = “” elimina el guion bajo que normalmente se agrega al final de cada prefijo, produciendo nombres de variables más compactos.</p></li>
 <li><p>verbose = FALSE desactiva los mensajes de resumen en consola.</p></li>
 </ul>
 </section>
@@ -319,7 +319,7 @@
 </section>
 <section id="survey" class="level3" data-number="2.1.5">
 <h4 data-number="2.1.5" class="anchored" data-anchor-id="survey"><span class="header-section-number">2.1.5</span> survey</h4>
-<p>Survey nos indica un data frame pro variables y sus características. Tomemos una muestra aleatoria de ejemplo:</p>
+<p>Survey nos indica un data frame por variables y sus características. Tomemos una muestra aleatoria de ejemplo:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">345</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>muestra <span class="ot">=</span> inst<span class="sc">$</span>survey[<span class="fu">sample</span>(<span class="fu">nrow</span>(inst<span class="sc">$</span>survey), <span class="dv">10</span>), </span>
@@ -682,7 +682,7 @@
 </div>
 </div>
 </div>
-<p>Si inst$meta$section_map está vacío, la función detiene con un error, ya que el gráfico se alimenta de ese mapa. En formularios sin repeats, la columna de repeats simplemente no mostrará cajas, y el flujo funciona igual.</p>
+<p>Si inst$meta$section_map está vacío, la función se detiene con un error, ya que el gráfico se alimenta de ese mapa. En formularios sin repeats, la columna de repeats simplemente no mostrará cajas, y el flujo funciona igual.</p>
 <p>En caso el instrumento tenga secciones repeat se muestran las hojas que crean en los datos:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>inst_rpt <span class="ot">=</span> <span class="fu">leer_xlsform_limpieza</span>(<span class="st">"instrumento_repeat.xlsx"</span>,</span>
@@ -1016,7 +1016,7 @@
 </div>
 </div>
 </div>
-<p>En la mayoría de casos, la configuración por defecto es suficiente, pero para presentaciones, puede ayudar introducir mas argumentos:</p>
+<p>En la mayoría de casos, la configuración por defecto es suficiente, pero para presentaciones, puede ayudar introducir más argumentos:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">=</span> <span class="fu">GraficarPreguntas</span>(</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  inst,</span>
@@ -1104,7 +1104,7 @@
 <li><p>normaliza los nombres de columnas,</p></li>
 <li><p>identifica la hoja principal y las hojas hijas,</p></li>
 <li><p>enlaza las relaciones padre–hijo,</p></li>
-<li><p>crea en el padre columnas de conteo n_<repeat></repeat></p></li>
+<li><p>crea en el padre columnas de conteo n_&lt;repeat&gt;</p></li>
 </ul>
 <p>La lectura básica se puede hacer así:</p>
 <div class="cell">
@@ -1163,7 +1163,7 @@
 <li><p>_submission__id ↔︎ _id (alternativa común en exportes de KoBo).</p></li>
 <li><p>Si ninguna pareja cubre la totalidad de casos, se adopta la combinación con cobertura mínima del 95 %.</p></li>
 </ul>
-<p>Una vez enlazadas las hojas, se crean en el padre las columnas de conteo n_<repeat>, que registran el número de filas hijas asociadas. En caso de no poder establecer el vínculo con certeza, se conserva igualmente la columna con valor 0, de modo que la salida sea estable</repeat></p>
+<p>Una vez enlazadas las hojas, se crean en el padre las columnas de conteo n_&lt;repeat&gt;, que registran el número de filas hijas asociadas. En caso de no poder establecer el vínculo con certeza, se conserva igualmente la columna con valor 0, de modo que la salida sea estable.</p>
 </section>
 <section id="estructura-de-salida" class="level3" data-number="2.4.2">
 <h4 data-number="2.4.2" class="anchored" data-anchor-id="estructura-de-salida"><span class="header-section-number">2.4.2</span> Estructura de salida</h4>
@@ -1251,7 +1251,7 @@
 6        6     4            1</code></pre>
 </div>
 </div>
-<p>Cada fila representa un registro del formulario principal (identificado por <em>index), mientras que las columnas n</em> indican cuántas filas hijas tiene cada registro en las secciones repetidas. En este ejemplo, n_S1 y n_CHILDEDUPE son los nombres de los grupos repeat. Los primeros hogares tienen cinco repeticiones en S1 y dos en CHILDEDUPE, mientras que el sexto hogar muestra cuatro y una, respectivamente.</p>
+<p>Cada fila representa un registro del formulario principal (identificado por _index), mientras que las columnas n_ indican cuántas filas hijas tiene cada registro en las secciones repetidas. En este ejemplo, n_S1 y n_CHILDEDUPE son los nombres de los grupos repeat. Los primeros hogares tienen cinco repeticiones en S1 y dos en CHILDEDUPE, mientras que el sexto hogar muestra cuatro y una, respectivamente.</p>
 <p>El objeto xl$meta$keys resume qué clave usa cada hoja y, cuando aplica, cuál es la clave de enlace hacia el padre.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>xl<span class="sc">$</span>meta<span class="sc">$</span>keys</span></code></pre></div></div>
@@ -1323,7 +1323,7 @@
 <section id="generar_plan_limpieza" class="level2" data-number="2.5">
 <h3 data-number="2.5" class="anchored" data-anchor-id="generar_plan_limpieza"><span class="header-section-number">2.5</span> generar_plan_limpieza()</h3>
 <p>La función <code>generar_plan_limpieza()</code> es el componente principal de la limpieza ya que <strong>construye el Plan de Limpieza a partir del formulario</strong> leído con <code>leer_xlsform_limpieza()</code>. Su propósito es transformar la estructura declarativa del instrumento en un conjunto sistemático de <strong>reglas de validación</strong>, cada una con una lógica ejecutable y una descripción en lenguaje natural.</p>
-<p>El resultado es una <strong>tabla única</strong> en la que cada fila corresponde a una regla. La convención uniforme: cuando la expresión contenida en la columna <em>Procesamiento</em> evalúa a <strong>TRUE</strong>, significa que existe una <strong>inconsistencia</strong>.</p>
+<p>El resultado es una <strong>tabla única</strong> en la que cada fila corresponde a una regla. La convención es uniforme: cuando la expresión contenida en la columna <em>Procesamiento</em> evalúa a <strong>TRUE</strong>, significa que existe una <strong>inconsistencia</strong>.</p>
 <p>El plan final integra tanto la lógica del formulario (relevancia, obligatoriedad, restricciones) como los metadatos derivados (jerarquías, repeticiones, dependencias). De esta forma, cada regla es consciente del contexto en que debe aplicarse y solo se activa cuando la sección, el grupo o la condición de apertura del formulario lo permiten.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1482,7 +1482,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">incluir</td>
-<td style="text-align: left;">Lista de banderas lógicas para elegir qué familias de reglas generar (ver 'Qué reglas genera' más abajo).</td>
+<td style="text-align: left;">Lista de banderas lógicas para elegir qué familias de reglas generar (ver la descripción de cada tipo de regla).</td>
 <td style="text-align: left;">ver defecto</td>
 </tr>
 <tr class="odd">
@@ -1838,9 +1838,9 @@ Procesamiento</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">=</span> <span class="fu">cargar_plan_excel</span>(<span class="st">"plan_limpieza.xlsx"</span>, </span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">sheet =</span> <span class="st">"PLN"</span>)</span></code></pre></div></div>
 </div>
-<p><strong>El plan editado a mano se respeta todo</strong>: si hubo algún ajuste en el texto en <strong>Objetivo</strong>, se csmbió e el <strong>Procesamiento</strong> o se añadieron indicaciones de agregación (<strong>Agreg Var2/Var3</strong>), esos cambios pasan tal cual a la evaluación.</p>
+<p><strong>El plan editado a mano se respeta todo</strong>: si hubo algún ajuste en el texto de <strong>Objetivo</strong>, se cambió el <strong>Procesamiento</strong> o se añadieron indicaciones de agregación (<strong>Agreg Var2/Var3</strong>), esos cambios pasan tal cual a la evaluación.</p>
 <ul>
-<li><p><strong>Columnas mínimas.</strong> Si falta alguna de las columnas obligatorias, la función detiene con un <strong>mensaje claro</strong> indicando cuáles faltan.</p></li>
+<li><p><strong>Columnas mínimas.</strong> Si falta alguna de las columnas obligatorias, la función se detiene con un <strong>mensaje claro</strong> indicando cuáles faltan.</p></li>
 <li><p><strong>Texto del procesamiento.</strong> El saneo evita errores típicos (comillas “curvas”, espacios no-rompibles, “=” en vez de “==”, paréntesis desbalanceados). No modifica la lógica de la regla: solo la hace <strong>sintácticamente segura</strong> para R.</p></li>
 <li><p><strong>Un solo data frame (sin repeats).</strong> Si el proyecto trabaja con <strong>una sola hoja de datos</strong>, puede dejar <strong>Tabla</strong> como (principal) o vacía en el plan, luego evaluar_consistencia() aplicará las reglas sobre ese data frame sin mayor configuración.</p></li>
 <li><p><strong>Con repeats (varias hojas).</strong> Si más adelante el plan hace referencia a <strong>hojas hijas</strong> y defines agregaciones (p.&nbsp;ej., Agreg Var2 = “sum”), esas indicaciones serán usadas por evaluar_consistencia() para cruzar tablas de forma controlada.</p></li>
@@ -1850,9 +1850,9 @@ Procesamiento</code></pre>
 <section id="evaluar_consistencia" class="level2" data-number="2.8">
 <h3 data-number="2.8" class="anchored" data-anchor-id="evaluar_consistencia"><span class="header-section-number">2.8</span> evaluar_consistencia()</h3>
 <p>La función <code>evaluar_consistencia()</code> aplica el <strong>plan de limpieza</strong> sobre una base de datos y genera un resumen de las inconsistencias detectadas.</p>
-<p>Es paso central del flujo, donde las reglas que construimos en la hoja <strong>Plan</strong> se ejecutan directamente sobre los datos reales, comparando valores, verificando cruces y generando los indicadores que marcarán observaciones. La función puede trabajar tanto con un solo data.frame (el caso más común), como con una lista de tablas si el formulario tuviera grupos repetidos.</p>
+<p>Es el paso central del flujo, donde las reglas que construimos en la hoja <strong>Plan</strong> se ejecutan directamente sobre los datos reales, comparando valores, verificando cruces y generando los indicadores que marcarán observaciones. La función puede trabajar tanto con un solo data.frame (el caso más común), como con una lista de tablas si el formulario tuviera grupos repetidos.</p>
 <p>Cuando el formulario sí contiene <strong>secciones repetidas</strong>, el flujo cambia ligeramente: los datos no deben leerse directamente desde Excel, sino mediante el <strong>lector de limpieza</strong> (<code>lector_limpieza()</code>), que se encarga de reconstruir la estructura jerárquica del formulario, identificar las relaciones padre–hijo y añadir los campos de vínculo necesarios (_parent_index, n_&lt;repeat&gt;, etc.).</p>
-<p>Siempre se usa el mismo principio, cada fila del plan representa una regla, y el resultado de esa regla es una nueva columna en la base, donde <strong>TRUE significa inconsistencia</strong>. La función recorre todas las reglas, interpreta sus expresiones escritas en la columna <strong>Procesamiento</strong> y las evalúa dentro de R, respetando las indicaciones del plan (tabla base, variables, agregaciones, etc.). Si el plan fue editado manualmente esos cambios se respetan sin requerir ningún ajuste adicional.</p>
+<p>Siempre se usa el mismo principio: cada fila del plan representa una regla, y el resultado de esa regla es una nueva columna en la base, donde <strong>TRUE significa inconsistencia</strong>. La función recorre todas las reglas, interpreta sus expresiones escritas en la columna <strong>Procesamiento</strong> y las evalúa dentro de R, respetando las indicaciones del plan (tabla base, variables, agregaciones, etc.). Si el plan fue editado manualmente, esos cambios se respetan sin requerir ningún ajuste adicional.</p>
 <section id="estructura-general-y-argumentos" class="level3" data-number="2.8.1">
 <h4 data-number="2.8.1" class="anchored" data-anchor-id="estructura-general-y-argumentos"><span class="header-section-number">2.8.1</span> Estructura general y argumentos</h4>
 <p>La función <code>evaluar_consistencia()</code> requiere dos insumos principales: los <strong>datos</strong> y el <strong>plan de limpieza</strong>.</p>
@@ -2619,7 +2619,7 @@ select_one
 </section>
 <section id="codificación-de-variables" class="level1" data-number="3">
 <h2 data-number="3"><span class="header-section-number">3</span> Codificación de variables</h2>
-<p>La codificación de variables es la etapa en la que la información recolectada se organiza y prepara para el análisis. Su propósito es traducir el contenido de las bases exportadas que incluyen columnas con textos abiertos y campos con muchas opciones o números en una estructura mas manejable con variable recodificadas que organicen y clasifiquen los registros que lo ameriten.</p>
+<p>La codificación de variables es la etapa en la que la información recolectada se organiza y prepara para el análisis. Su propósito es traducir el contenido de las bases exportadas, que incluyen columnas con textos abiertos y campos con muchas opciones o números, en una estructura más manejable, con variables recodificadas que organicen y clasifiquen los registros que lo ameriten.</p>
 <p>El paquete <strong>prosecnur</strong> automatiza gran parte de este proceso. A partir del formulario original y de los datos recolectados, detecta los tipos de preguntas, las relaciones entre variables principales y secundarias, y los campos de texto asociados a opciones “otros” o “especifique”. Con esa información construye plantillas editables en Excel que reúnen, en un mismo archivo, las columnas que deben revisarse o codificarse.</p>
 <p>La lógica de trabajo es progresiva. Primero se lee el instrumento para reconocer su estructura. Luego se preparan los datos en su forma limpia y se combinan ambos insumos para generar la plantilla de codificación. Esa plantilla es revisada manualmente, completando o corrigiendo las sugerencias automáticas, y finalmente se lee de nuevo para construir las bases codificadas y los instrumentos adaptados.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -2967,10 +2967,10 @@ select_one
 </ul></li>
 <li><p><strong>Preguntas de selección múltiple</strong> (select_multiple), que se dividen en:</p>
 <ul>
-<li><p>una <strong>columna principal</strong> (por ejemplo, servicios_hogar) donde se almacenan <strong>todas las opciones marcadas</strong> en un solo texto separado por espacios (a veces punto y comas), y</p></li>
+<li><p>una <strong>columna principal</strong> (por ejemplo, servicios_hogar) donde se almacenan <strong>todas las opciones marcadas</strong> en un solo texto separado por espacios (a veces punto y coma), y</p></li>
 <li><p>varias <strong>columnas auxiliares</strong> (dummies), cuyos nombres siguen el patrón parent/code, como: servicios_hogar/agua, servicios_hogar/luz, servicios_hogar/otro, con valores 1 (seleccionado) o 0 (no seleccionado).</p></li>
 </ul></li>
-<li><p><strong>Preguntas abiertas vinculadas a opciones “Otros”</strong>, identificadas con sufijo _otro o _specify, o como e haya llamado en el diseño dle cuestionario.</p>
+<li><p><strong>Preguntas abiertas vinculadas a opciones “Otros”</strong>, identificadas con sufijo _otro o _specify, o como se haya llamado en el diseño del cuestionario.</p>
 <ul>
 <li><p>Estas columnas almacenan <strong>el texto libre</strong> que la persona escribió cuando eligió la opción “Otros”.</p></li>
 <li><p>Por ejemplo: ocupacion_otro, servicios_hogar_otro, sintomas_ult_semana_otro.</p></li>
@@ -2978,7 +2978,7 @@ select_one
 </ol>
 </section>
 <section id="datos-con-repeats-lector-multitabla" class="level3" data-number="3.2.3">
-<h4 data-number="3.2.3" class="anchored" data-anchor-id="datos-con-repeats-lector-multitabla"><span class="header-section-number">3.2.3</span> Datos con repeats : lector multitabla</h4>
+<h4 data-number="3.2.3" class="anchored" data-anchor-id="datos-con-repeats-lector-multitabla"><span class="header-section-number">3.2.3</span> Datos con repeats: lector multitabla</h4>
 <p>Cuando el formulario tiene <strong>grupos repetidos</strong>, el exporte suele venir en <strong>varias hojas</strong> (padre + hijas). Para estos casos se incluye un lector orientado a codificación: <code>lector_codif_repeat()</code>. Esta función lee, desde un <strong>mismo Excel</strong>, la hoja principal y las hijas declaradas. Devuelve una <strong>lista</strong> donde cada elemento representa una hoja (p.&nbsp;ej., main, rpt_hhmnames, s1), y dentro de <strong>cada</strong> elemento se encuentran los tres componentes estándar de leer_datos().</p>
 <p>La salida es idónea para construir <strong>plantillas de codificación por nivel</strong> (padre o hija), sin perder el vínculo con los nombres originales.</p>
 <div class="cell">
@@ -3738,7 +3738,7 @@ select_one
 <h3 data-number="3.7" class="anchored" data-anchor-id="plantilla-editable-de-codificación"><span class="header-section-number">3.7</span> Plantilla editable de codificación</h3>
 <p>La función <code>exportar_plantilla_codificacion_xlsx()</code> es el <strong>punto más importante de todo el flujo de recodificación</strong>. Es la etapa en la que el trabajo previo (la lectura del instrumento, la identificación de familias y la construcción de la plantilla base) se transforma finalmente en un <strong>entorno tangible de trabajo humano</strong>, accesible y estructurado.</p>
 <p>Esta función convierte toda la estructura trabajada hasta ahora en un <strong>Excel navegable, visual y operativo</strong>, donde se puede revisar, decidir y documentar las recodificaciones sin necesidad de manipular directamente la base de datos.</p>
-<p>Su relevancia es doble: por un lado, <strong>traduce el lenguaje técnico de R a un formato comprensible</strong>, aplicando colores, etiquetas y enlaces que guían al usuario y por otro, <strong>preserva la trazabilidad y reproducibilidad</strong> del proceso, ya que cada decisión registrada en el Excel puede ser posteriormente leída, auditada y aplicada al conjunto de datos de manera automática.</p>
+<p>Su relevancia es doble: por un lado, <strong>traduce el lenguaje técnico de R a un formato comprensible</strong>, aplicando colores, etiquetas y enlaces que guían al usuario, y por otro, <strong>preserva la trazabilidad y reproducibilidad</strong> del proceso, ya que cada decisión registrada en el Excel puede ser posteriormente leída, auditada y aplicada al conjunto de datos de manera automática.</p>
 <p>La función <strong>toma un objeto plantilla ya construido</strong> (<code>construir_plantilla_desde_familias()</code> o su variante <em>repeat-aware</em>) y lo <strong>vuelca a un Excel multihoja</strong> con encabezados en dos filas, <strong>colores por tipo de variable</strong> y una hoja <strong>NAVEGACION</strong> con hipervínculos para moverse por cada hoja.</p>
 <section id="parámetros-de-entrada-9" class="level3" data-number="3.7.1">
 <h4 data-number="3.7.1" class="anchored" data-anchor-id="parámetros-de-entrada-9"><span class="header-section-number">3.7.1</span> Parámetros de entrada</h4>
@@ -4181,7 +4181,7 @@ select_one
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Crear nuevas columnas sin sufijo <code>_recod</code></td>
-<td style="text-align: left;">Falta de consistencia en l nomenclatura.</td>
+<td style="text-align: left;">Falta de consistencia en la nomenclatura.</td>
 <td style="text-align: left;">La columna no será leída por el sistema.</td>
 </tr>
 <tr class="even">
@@ -4217,7 +4217,7 @@ select_one
 <section id="adaptación-de-la-plantilla-a-los-datos-y-al-instrumento" class="level2" data-number="3.8">
 <h3 data-number="3.8" class="anchored" data-anchor-id="adaptación-de-la-plantilla-a-los-datos-y-al-instrumento"><span class="header-section-number">3.8</span> Adaptación: de la plantilla a los datos y al instrumento</h3>
 <p>La adaptación articula de forma coherente lo decidido en la plantilla editable con dos resultados verificables. Por un lado, un archivo de datos adaptados que respeta la estructura original y conserva las hojas repeat. Por otro, un instrumento XLSForm adaptado que incorpora las variables recodificadas nuevas surgidas durante la codificación.</p>
-<p>La lógica de trabajo es siempre, como ya vimos constante y facilmente auditable. Dejar una celda vacía significa conservar. Escribir un valor significa modificar. En <em>select one</em> el cambio ocurre en la columna &lt;parent&gt;_recod cuando la decisión se toma en la propia variable del padre. Si la decisión proviene de información asociada o de una subpregunta ubicada en otra hoja, la escritura ocurre en la columna de la hija y el proceso de adaptación traslada el resultado al entorno del padre con un alias explícito que mantiene la trazabilidad. En <em>select multiple</em> las dummies aceptan tres estados simples. Vacío para conservar. Cero para retirar la selección. Uno para agregarla. Cuando aparece una opción nueva se crea su columna *&lt;nueva_categoría&gt;_recod* y la adaptación registra el token para integrarlo luego en el instrumento. En variables de texto o numéricas la recodificación normaliza o agrupa sin alterar el valor base, lo que permite construir categorías consistentes sin perder el dato de origen.</p>
+<p>La lógica de trabajo es siempre, como ya vimos, constante y fácilmente auditable. Dejar una celda vacía significa conservar. Escribir un valor significa modificar. En <em>select one</em> el cambio ocurre en la columna &lt;parent&gt;_recod cuando la decisión se toma en la propia variable del padre. Si la decisión proviene de información asociada o de una subpregunta ubicada en otra hoja, la escritura ocurre en la columna de la hija y el proceso de adaptación traslada el resultado al entorno del padre con un alias explícito que mantiene la trazabilidad. En <em>select multiple</em> las dummies aceptan tres estados simples. Vacío para conservar. Cero para retirar la selección. Uno para agregarla. Cuando aparece una opción nueva se crea su columna &lt;nueva_categoría&gt;_recod y la adaptación registra el token para integrarlo luego en el instrumento. En variables de texto o numéricas la recodificación normaliza o agrupa sin alterar el valor base, lo que permite construir categorías consistentes sin perder el dato de origen.</p>
 <section id="entradas-y-salidas-del-proceso-y-forma-de-ejecución" class="level3" data-number="3.8.1">
 <h4 data-number="3.8.1" class="anchored" data-anchor-id="entradas-y-salidas-del-proceso-y-forma-de-ejecución"><span class="header-section-number">3.8.1</span> Entradas y salidas del proceso y forma de ejecución</h4>
 <p>La adaptación de datos lee el instrumento, los datos y la plantilla exportada. Ubica cada parent en su hoja de trabajo, inserta las columnas <em>_recod</em> a la derecha del parent, congela encabezados, ajusta anchos y colorea columnas nuevas para facilitar el control visual. A partir de ese resultado, la adaptación del instrumento recorre las columnas <em>_recod</em> producidas y crea en el XLSForm las preguntas y listas que reflejan las categorías finales. La correspondencia entre ambos productos es uno a uno. Toda decisión visible en los datos se expresa en el instrumento adaptado con igual semántica y con idénticos nombres.</p>
