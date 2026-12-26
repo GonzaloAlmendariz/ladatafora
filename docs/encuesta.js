@@ -155,7 +155,8 @@ function escribir(texto, x, y, { peso = 500, tam = letra, color = TINTA, alinear
   c.fillStyle = color;
   c.textAlign = alinear;
   c.font = `${peso} ${tam}px ${serif ? "Literata, Georgia, serif" : "Inter, system-ui, sans-serif"}`;
-  c.fillText(texto, x, y);
+  // Con poco ancho, el texto se estrecha en lugar de cortarse
+  c.fillText(texto, x, y, alinear === "left" ? Math.max(1, ancho - x) : undefined);
   c.globalAlpha = 1;
 }
 

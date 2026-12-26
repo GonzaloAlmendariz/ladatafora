@@ -508,7 +508,48 @@ main:has(> .aviso) + footer {
 }
 @media (max-width: 760px) {
   .encuesta {
-    min-height: 33rem;
+    min-height: 30rem;
+  }
+  /* Las cuatro etapas en dos filas y debajo la descripción de la que se dibuja, a la vista junto con la figura */
+  .etapas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1rem;
+    padding-bottom: 5rem;
+  }
+  .etapas button {
+    position: static;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+  }
+  .etapas button::before {
+    display: none;
+  }
+  .etapas button::after {
+    position: static;
+    order: -1;
+    transform: none;
+    background: linear-gradient(var(--magenta) 0 0) no-repeat #2b142033;
+    background-size: 0 100%;
+  }
+  .etapas [aria-current]::after {
+    transform: none;
+    background-size: calc(var(--avance, 0) * 100%) 100%;
+  }
+  .etapas b {
+    font-size: min(1.25rem, 6vw);
+  }
+  .etapas span {
+    position: absolute;
+    inset: auto 0 0;
+    height: 4.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .etapas [aria-current] span {
+    opacity: 1;
   }
   .hero h1 {
     font-size: 15.5vw;
