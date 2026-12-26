@@ -116,11 +116,6 @@
 .otras-r a:hover code {
   text-decoration: underline;
 }
-.mas a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-}
 @media (max-width: 1000px) {
   .indice-inc,
   .indice-inc ol,
@@ -129,8 +124,8 @@
   }
 }
 
-.muestras .mas {
-  margin-top: 1rem;
+.muestras .boton {
+  margin-top: 1.5rem;
 }
 @media (max-width: 600px) {
   .tarjetas-r {
