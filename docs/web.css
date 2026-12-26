@@ -1748,6 +1748,7 @@ pre .ot {
   background: #fff;
 }
 .detalle li :is(img, video) {
+  object-fit: cover;
   display: block;
   width: 100%;
   height: auto;
