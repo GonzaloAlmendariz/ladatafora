@@ -2650,3 +2650,8 @@ pre .ot {
     }
   }
 }
+
+/* Página no encontrada */
+.cabeza h1 + .grande {
+  margin: 1.25rem 0 2.5rem;
+}
