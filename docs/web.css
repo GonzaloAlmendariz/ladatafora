@@ -1736,8 +1736,11 @@ pre .ot {
   border-radius: var(--r);
   background: #fff;
 }
-.detalle li img {
+.detalle li :is(img, video) {
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 600;
   margin-bottom: 1.125rem;
   border-bottom: 1px solid var(--linea);
 }
