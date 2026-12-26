@@ -263,6 +263,39 @@
   });
 })();
 
+// Ampliación de los gráficos y capturas
+(() => {
+  const vista = document.createElement("dialog");
+  vista.className = "ampliada";
+  vista.innerHTML = '<div tabindex="0"><img alt="" /></div><p></p><button type="button">Cerrar</button>';
+  document.body.append(vista);
+  const imagen = vista.querySelector("img");
+  vista.addEventListener("click", () => vista.close());
+  document.querySelectorAll(".doc figure img, .doc .captura img").forEach((img) => {
+    if (img.closest(".galeria")) return;
+    const abrir = () => {
+      imagen.src = img.currentSrc || img.src;
+      imagen.alt = img.alt;
+      vista.setAttribute("aria-label", img.alt);
+      vista.querySelector("p").textContent = img.closest("figure")?.querySelector("figcaption")?.textContent.trim() ?? "";
+      vista.showModal();
+      vista.querySelector("button").focus();
+      imagen.parentElement.scrollTo(0, 0);
+    };
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "ampliar";
+    boton.textContent = "Ampliar";
+    boton.setAttribute("aria-label", `Ampliar: ${img.alt || "imagen"}`);
+    boton.addEventListener("click", abrir);
+    img.addEventListener("click", abrir);
+    const marco = document.createElement("span");
+    marco.className = "ampliable";
+    (img.closest(".captura") ?? img).before(marco);
+    marco.append(img.closest(".captura") ?? img, boton);
+  });
+})();
+
 // Buscador: secciones que contienen el texto, sin distinguir tildes ni mayúsculas
 (() => {
   const indice = document.querySelector(".doc-toc");
