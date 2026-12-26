@@ -195,9 +195,6 @@
   }
 }
 @media (max-width: 760px) {
-  .pf-metodos .enlace-ej {
-    margin-left: 0;
-  }
   .obras .indice:not(.grupos) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -300,7 +297,7 @@
   }
   .pf-metodos .enlace-ej {
     flex-basis: 100%;
-    margin: 0 0 0 11.25rem;
+    margin: 0;
     padding: 0;
   }
   .enlace-ej a {
@@ -383,6 +380,12 @@
 }
 
 /* Impresión: el perfil como hoja de vida, sin fotos de clases ni capturas */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .pf-metodos .enlace-ej {
+    margin-left: 11.25rem;
+  }
+}
+
 @media print {
   @page {
     margin: 10mm 15mm;
