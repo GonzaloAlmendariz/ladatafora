@@ -392,7 +392,23 @@
 .doc .sourceCode[id^="cb"] {
   scroll-margin-top: 7rem;
 }
+.doc :is(p, .quarto-figure):has(.captura) {
+  max-width: none;
+}
+.doc .captura img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+.doc figure img[width="437"] {
+  width: 27rem;
+}
 @media (max-width: 760px) {
+  .doc .captura img {
+    width: 56rem;
+    max-width: none;
+  }
   .diagrama-ventana {
     margin-inline: calc(var(--m) * -1);
     padding-inline: var(--m);

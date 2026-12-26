@@ -114,7 +114,7 @@
 // Posición de cada recuadro en la imagen: izquierda, arriba, ancho y alto, en porcentaje
 (() => {
   const diagramas = {
-    "Limpieza_consistencia_datos_trim.png": [
+    "Limpieza_consistencia_datos_trim.webp": [
       ["leer_xlsform_limpieza", 23.7, 17, 27.2, 3.8, "leer_xlsform_limpieza"],
       ["GraficarPreguntas", 55.6, 17, 27.2, 3.8, "graficarpreguntas"],
       ["GraficarSecciones", 55.6, 22.7, 27.2, 3.8, "graficarsecciones"],
@@ -128,7 +128,7 @@
       ["reporte_bloques", 66.2, 89.4, 23, 3.4, "reporte_bloques"],
       ["render_bloques_kable", 66.2, 95.6, 23, 3.5, "render_bloques_kable"],
     ],
-    "flujo_codif.png": [
+    "flujo_codif.webp": [
       ["leer_instrumento_xlsform", 24.3, 13.8, 27.5, 3.5, "lectura-del-instrumento-para-codificación"],
       ["codif_detector_repeat", 56, 20.6, 27.5, 3.3, "variante-repeat-detección-de-secciones-repetidas"],
       ["leer_datos", 23.8, 33.4, 27.5, 3.3, "leer_datos"],
@@ -218,6 +218,20 @@
   });
   grupos.forEach(({ grupo, lista }) => lista.children.length && galeria.append(grupo));
   if (vistas.size) seccion.querySelector("h2").after(galeria);
+})();
+
+// Capturas de Excel de la guía: a todo el ancho, y en el teléfono se desplazan hacia los lados
+(() => {
+  document.querySelectorAll('.doc img:is([src*="clipboard"], [src^="images/"])').forEach((img) => {
+    if (img.getAttribute("width") < 1000) return;
+    const ventana = document.createElement("div");
+    ventana.className = "diagrama-ventana captura";
+    ventana.tabIndex = 0;
+    ventana.setAttribute("role", "group");
+    ventana.setAttribute("aria-label", img.alt);
+    img.before(ventana);
+    ventana.append(img);
+  });
 })();
 
 // Índice de funciones de IncoreR: cada nombre lleva a su primer ejemplo
