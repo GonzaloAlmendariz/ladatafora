@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Proyectos, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Prosecnur, ArtTracker, FlowTracker, IncoreR y la Datáfora Interactiva: aplicaciones para encuestas, equipos, finanzas personales y análisis regional."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Proyectos, Gonzalo Almendariz" />
+    <meta
+      property="og:description"
+      content="Prosecnur, ArtTracker, FlowTracker, IncoreR y la Datáfora Interactiva: aplicaciones para encuestas, equipos, finanzas personales y análisis regional."
+    />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/proyectos.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/proyectos.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+  </head>
+  <body>
+    <header class="cab">
+      <a class="nom" href="index.html">Gonzalo Almendariz</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a
+        ><a href="libro.html">Libro</a><a href="cv.html">Perfil</a>
+      </nav>
+    </header>
+    <main>
+      <section class="b cabeza">
+        <h1>Proyectos</h1>
+        <nav aria-label="Proyectos">
+          <a href="#prosecnur">Prosecnur</a><a href="#arttracker">ArtTracker</a><a href="#flowtracker">FlowTracker</a
+          ><a href="#incorer">IncoreR</a><a href="#datafora">La Datáfora Interactiva</a>
+        </nav>
+      </section>
+      <section class="proy pro" id="prosecnur">
+        <div class="b">
+          <div class="cab-p">
+            <div>
+              <h2 style="view-transition-name: titulo-prosecnur">Prosecnur</h2>
+              <p class="grande">
+                Aplicación de escritorio para estudios por encuesta. Cubre el cuestionario, la muestra, las rutas de
+                campo, el monitoreo, el procesamiento y los reportes.
+              </p>
+              <p>
+                Desarrollada en Pulso PUCP, que en 2025 la reconoció como el mejor aporte anual del área de Consultorías
+                y Servicios Especializados.
+              </p>
+            </div>
+            <dl>
+              <div>
+                <dt>Tipo</dt>
+                <dd>Aplicación de escritorio para Mac y Windows</dd>
+              </div>
+              <div>
+                <dt>Uso</dt>
+                <dd>Estudios por encuesta</dd>
+              </div>
+              <div>
+                <dt>Tecnología</dt>
+                <dd>R, Plumber, React, TypeScript y Electron</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="visor" data-visor>
+            <div class="tabs" role="tablist" aria-label="Pantallas de Prosecnur">
+              <button
+                type="button"
+                role="tab"
+                id="t-v-prosecnur"
+                aria-controls="p-v-prosecnur"
+                aria-selected="true"
+                tabindex="0"
+              >
+                En uso</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-pro-rutas"
+                aria-controls="p-pro-rutas"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Rutas de campo</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-pro-formularios"
+                aria-controls="p-pro-formularios"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Cuestionario</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-pro-monitoreo"
+                aria-controls="p-pro-monitoreo"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Monitoreo</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-pro-validacion"
+                aria-controls="p-pro-validacion"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Validación</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-pro-laminas"
+                aria-controls="p-pro-laminas"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Láminas
+              </button>
+            </div>
+            <figure role="tabpanel" tabindex="0" id="p-v-prosecnur" aria-labelledby="t-v-prosecnur">
+              <div class="pelicula" data-pelicula style="view-transition-name: escena-prosecnur">
+                <video
+                  src="video/prosecnur.mp4"
+                  poster="video/prosecnur.webp"
+                  width="1920"
+                  height="1200"
+                  muted
+                  playsinline
+                  preload="none"
+                  aria-label="Uso de Prosecnur con datos ficticios"
+                ></video
+                ><button type="button"></button>
+              </div>
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-pro-rutas" aria-labelledby="t-pro-rutas" hidden>
+              <img
+                src="img/pro-rutas.webp"
+                width="1900"
+                height="1188"
+                alt="Mapa de Lima con distritos, manzanas seleccionadas y reemplazos"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-pro-formularios" aria-labelledby="t-pro-formularios" hidden>
+              <img
+                src="img/pro-formularios.webp"
+                width="1900"
+                height="1188"
+                alt="Constructor de cuestionarios con preguntas, secciones y validaciones"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-pro-monitoreo" aria-labelledby="t-pro-monitoreo" hidden>
+              <img
+                src="img/pro-monitoreo.webp"
+                width="1900"
+                height="1188"
+                alt="Avance del trabajo de campo frente a la meta"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-pro-validacion" aria-labelledby="t-pro-validacion" hidden>
+              <img
+                src="img/pro-validacion.webp"
+                width="1900"
+                height="1188"
+                alt="Exploración de una variable y reglas de consistencia"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-pro-laminas" aria-labelledby="t-pro-laminas" hidden>
+              <img
+                src="img/pro-laminas.webp"
+                width="1900"
+                height="1188"
+                alt="Editor de láminas con un gráfico de barras"
+                loading="lazy"
+              />
+            </figure>
+            <p class="pie">Pantallas con datos ficticios</p>
+          </div>
+        </div>
+      </section>
+      <section class="b">
+        <h3 class="sec">Módulos</h3>
+        <div class="recorrido-m" data-recorrido-m>
+          <div class="mods" role="tablist" aria-label="Módulos de Prosecnur">
+            <button
+              type="button"
+              role="tab"
+              id="m-calc"
+              aria-controls="escena"
+              aria-selected="true"
+              tabindex="0"
+              data-c="calc"
+              data-e="0"
+              data-d="Marco muestral, escenarios de tamaño y selección aleatoria de unidades, con su reporte metodológico."
+              style="--t: #7260ae"
+            >
+              Cálculo de muestra<i></i></button
+            ><button
+              type="button"
+              role="tab"
+              id="m-form"
+              aria-controls="escena"
+              aria-selected="false"
+              tabindex="-1"
+              data-c="form"
+              data-e="3"
+              data-d="Construcción y revisión de cuestionarios XLSForm, con saltos, condiciones y diagnóstico del instrumento."
+              style="--t: #6c6dbf"
+            >
+              Formularios<i></i></button
+            ><button
+              type="button"
+              role="tab"
+              id="m-rutas"
+              aria-controls="escena"
+              aria-selected="false"
+              tabindex="-1"
+              data-c="rutas"
+              data-e="0"
+              data-d="Muestreo territorial sobre cartografía: zonas, manzanas, viviendas, cuotas y reemplazos."
+              style="--t: #ac563b"
+            >
+              Hojas de ruta<i></i></button
+            ><button
+              type="button"
+              role="tab"
+              id="m-material"
+              aria-controls="escena"
+              aria-selected="false"
+              tabindex="-1"
+              data-c="material"
+              data-e="0"
+              data-d="Fichas con código QR, accesos y paquetes para cada unidad seleccionada."
+              style="--t: #4f752c"
+            >
+              Material de campo<i></i></button
+            ><button
+              type="button"
+              role="tab"
+              id="m-monitoreo"
+              aria-controls="escena"
+              aria-selected="false"
+              tabindex="-1"
+              data-c="monitoreo"
+              data-e="0"
+              data-d="Avance frente a las metas, control de calidad y tiempos atípicos, con respuestas de KoboToolbox y SurveyMonkey."
+              style="--t: #a0464e"
+            >
+              Monitoreo<i></i></button
+            ><button
+              type="button"
+              role="tab"
+              id="m-proc"
+              aria-controls="escena"
+              aria-selected="false"
+              tabindex="-1"
+              data-c="proc"
+              data-e="1"
+              data-d="Validación, limpieza, codificación de preguntas abiertas, ponderación, cruces y láminas en PowerPoint."
+              style="--t: #0f766e"
+            >
+              Procesamiento<i></i></button
+            ><button
+              type="button"
+              role="tab"
+              id="m-dash"
+              aria-controls="escena"
+              aria-selected="false"
+              tabindex="-1"
+              data-c="dash"
+              data-e="0"
+              data-d="Tablero interactivo de resultados con filtros y cruces, exportado como HTML."
+              style="--t: #4a6eb6"
+            >
+              Dashboard<i></i>
+            </button>
+          </div>
+          <div role="tabpanel" id="escena" aria-labelledby="m-calc">
+            <div class="mesa"></div>
+            <p class="desc">
+              Marco muestral, escenarios de tamaño y selección aleatoria de unidades, con su reporte metodológico.
+            </p>
+          </div>
+        </div>
+        <p class="nota">
+          Escenas de la aplicación, con cifras ilustrativas. Cada estudio se guarda en un solo archivo, en la
+          computadora de quien lo usa.
+        </p>
+        <a class="mas" href="guia-prosecnur.html">Guía del paquete de R anterior a la aplicación</a>
+      </section>
+      <section class="proy art" id="arttracker">
+        <div class="b">
+          <div class="cab-p">
+            <div>
+              <h2 style="view-transition-name: titulo-arttracker">ArtTracker</h2>
+              <p class="grande">
+                Aplicación para coordinar una cartera de estudios: prioridades del día, cronograma, entregables y carga
+                de cada persona del equipo.
+              </p>
+            </div>
+            <dl>
+              <div>
+                <dt>Tipo</dt>
+                <dd>Aplicación web y de escritorio para Mac</dd>
+              </div>
+              <div>
+                <dt>Uso</dt>
+                <dd>Coordinación de estudios y equipos</dd>
+              </div>
+              <div>
+                <dt>Tecnología</dt>
+                <dd>React, Cloudflare Workers y Electron</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="visor" data-visor>
+            <div class="tabs" role="tablist" aria-label="Pantallas de ArtTracker">
+              <button
+                type="button"
+                role="tab"
+                id="t-v-arttracker"
+                aria-controls="p-v-arttracker"
+                aria-selected="true"
+                tabindex="0"
+              >
+                En uso</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-art-proyectos"
+                aria-controls="p-art-proyectos"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Proyectos</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-art-hoy"
+                aria-controls="p-art-hoy"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Prioridades</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-art-calendario"
+                aria-controls="p-art-calendario"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Calendario</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-art-carga"
+                aria-controls="p-art-carga"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Carga del equipo
+              </button>
+            </div>
+            <figure role="tabpanel" tabindex="0" id="p-v-arttracker" aria-labelledby="t-v-arttracker">
+              <div class="pelicula" data-pelicula style="view-transition-name: escena-arttracker">
+                <video
+                  src="video/arttracker.mp4"
+                  poster="video/arttracker.webp"
+                  width="1920"
+                  height="1200"
+                  muted
+                  playsinline
+                  preload="none"
+                  aria-label="Uso de ArtTracker con datos ficticios"
+                ></video
+                ><button type="button"></button>
+              </div>
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-art-proyectos" aria-labelledby="t-art-proyectos" hidden>
+              <img
+                src="img/art-proyectos.webp"
+                width="1800"
+                height="1125"
+                alt="Lista de proyectos con etapa, avance, cronograma y próximas entregas"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-art-hoy" aria-labelledby="t-art-hoy" hidden>
+              <img
+                src="img/art-hoy.webp"
+                width="1800"
+                height="1125"
+                alt="Actividades atrasadas, de hoy y de los próximos días"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-art-calendario" aria-labelledby="t-art-calendario" hidden>
+              <img
+                src="img/art-calendario.webp"
+                width="1800"
+                height="1125"
+                alt="Calendario de diciembre con eventos, actividades y responsables"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-art-carga" aria-labelledby="t-art-carga" hidden>
+              <img
+                src="img/art-carga.webp"
+                width="1800"
+                height="1125"
+                alt="Actividades de la semana por cada persona del equipo"
+                loading="lazy"
+              />
+            </figure>
+            <p class="pie">Pantallas con datos ficticios</p>
+          </div>
+        </div>
+      </section>
+      <section class="b conm">
+        <div class="rejilla">
+          <div>
+            <h3>Proyectos por atención</h3>
+            <p>Etapa y avance de cada proyecto, con el motivo por el que necesita atención.</p>
+          </div>
+          <div>
+            <h3>Prioridades del día</h3>
+            <p>Lo atrasado, lo de hoy y lo que depende de otra persona, en una sola lista.</p>
+          </div>
+          <div>
+            <h3>Fechas y entregables</h3>
+            <p>Calendario y cronograma con las mismas actividades y entregas.</p>
+          </div>
+          <div>
+            <h3>Carga del equipo</h3>
+            <p>Actividades por persona y aviso de sobrecarga en las próximas semanas.</p>
+          </div>
+          <div>
+            <h3>Estado semanal</h3>
+            <p>Entregas, cambios y pendientes para la reunión del equipo.</p>
+          </div>
+          <div>
+            <h3>Notas y reuniones</h3>
+            <p>Bitácora, acuerdos y reporte del día, vinculados a cada proyecto.</p>
+          </div>
+        </div>
+        <img
+          class="movil"
+          src="img/art-movil.webp"
+          width="600"
+          height="1298"
+          alt="ArtTracker en el celular, lista de prioridades"
+          loading="lazy"
+        />
+      </section>
+      <section class="proy flow" id="flowtracker">
+        <div class="b">
+          <div class="cab-p">
+            <div>
+              <h2 style="view-transition-name: titulo-flowtracker">FlowTracker</h2>
+              <p class="grande">
+                Aplicación de finanzas personales: cuentas, tarjetas, préstamos, dinero disponible y proyección del
+                cierre del mes.
+              </p>
+            </div>
+            <dl>
+              <div>
+                <dt>Tipo</dt>
+                <dd>Aplicación web y de escritorio</dd>
+              </div>
+              <div>
+                <dt>Uso</dt>
+                <dd>Finanzas personales y del hogar</dd>
+              </div>
+              <div>
+                <dt>Tecnología</dt>
+                <dd>React, TypeScript y Cloudflare Workers</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="visor" data-visor>
+            <div class="tabs" role="tablist" aria-label="Pantallas de FlowTracker">
+              <button
+                type="button"
+                role="tab"
+                id="t-v-flowtracker"
+                aria-controls="p-v-flowtracker"
+                aria-selected="true"
+                tabindex="0"
+              >
+                En uso</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-flow-inicio"
+                aria-controls="p-flow-inicio"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Inicio</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-flow-analisis"
+                aria-controls="p-flow-analisis"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Análisis</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-flow-plan"
+                aria-controls="p-flow-plan"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Plan
+              </button>
+            </div>
+            <figure role="tabpanel" tabindex="0" id="p-v-flowtracker" aria-labelledby="t-v-flowtracker">
+              <div class="pelicula" data-pelicula style="view-transition-name: escena-flowtracker">
+                <video
+                  src="video/flowtracker.mp4"
+                  poster="video/flowtracker.webp"
+                  width="1920"
+                  height="1200"
+                  muted
+                  playsinline
+                  preload="none"
+                  aria-label="Uso de FlowTracker con datos ficticios"
+                ></video
+                ><button type="button"></button>
+              </div>
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-flow-inicio" aria-labelledby="t-flow-inicio" hidden>
+              <img
+                src="img/flow-inicio.webp"
+                width="1800"
+                height="1125"
+                alt="Dinero disponible, capacidad de pago y pendientes del mes"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-flow-analisis" aria-labelledby="t-flow-analisis" hidden>
+              <img
+                src="img/flow-analisis.webp"
+                width="1800"
+                height="1125"
+                alt="Proyección de gasto al cierre y paso de los ingresos al ahorro"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-flow-plan" aria-labelledby="t-flow-plan" hidden>
+              <img
+                src="img/flow-plan.webp"
+                width="1800"
+                height="1125"
+                alt="Presupuesto por categoría y gastos fijos del mes"
+                loading="lazy"
+              />
+            </figure>
+            <p class="pie">Pantallas con datos ficticios</p>
+          </div>
+        </div>
+      </section>
+      <section class="b conm">
+        <div class="rejilla">
+          <div>
+            <h3>Disponible</h3>
+            <p>Saldo de las cuentas menos los pagos pendientes del periodo.</p>
+          </div>
+          <div>
+            <h3>Tarjetas y préstamos</h3>
+            <p>Fechas de corte y de pago, cuotas y capacidad de pago por sueldo.</p>
+          </div>
+          <div>
+            <h3>Presupuesto</h3>
+            <p>Límites por categoría, con los gastos fijos y variables por separado.</p>
+          </div>
+          <div>
+            <h3>Análisis</h3>
+            <p>Proyección de cierre, comparación con meses anteriores y patrimonio neto.</p>
+          </div>
+          <div>
+            <h3>Gastos del hogar</h3>
+            <p>Perfil compartido con el aporte de cada integrante.</p>
+          </div>
+          <div>
+            <h3>Privacidad</h3>
+            <p>Datos guardados en el equipo y sincronizados con cifrado de extremo a extremo.</p>
+          </div>
+        </div>
+        <img
+          class="movil"
+          src="img/flow-movil-analisis.webp"
+          width="600"
+          height="1298"
+          alt="FlowTracker en el celular, proyección de gasto"
+          loading="lazy"
+        />
+      </section>
+      <section class="proy inc" id="incorer">
+        <div class="b">
+          <div class="cab-p">
+            <div>
+              <h2 style="view-transition-name: titulo-incorer">IncoreR</h2>
+              <p class="grande">
+                Página interactiva sobre el Índice de Competitividad Regional del IPE: mapa, perfil de cada región,
+                comparaciones, relación entre indicadores y simulador.
+              </p>
+              <p>
+                Funciona sin conexión. Cada pantalla muestra el código de R que produce el mismo resultado con el
+                paquete IncoreR.
+              </p>
+              <div class="botones">
+                <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a
+                ><a class="boton borde" href="incorer.html">Ver el paquete de R</a>
+              </div>
+            </div>
+            <dl>
+              <div>
+                <dt>Tipo</dt>
+                <dd>Página web y paquete de R</dd>
+              </div>
+              <div>
+                <dt>Uso</dt>
+                <dd>Análisis de la competitividad regional</dd>
+              </div>
+              <div>
+                <dt>Datos</dt>
+                <dd>INCORE, ediciones de 2016 a 2025</dd>
+              </div>
+              <div>
+                <dt>Tecnología</dt>
+                <dd>R, JavaScript y ggplot2</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="visor" data-visor>
+            <div class="tabs" role="tablist" aria-label="Pantallas de IncoreR Web">
+              <button
+                type="button"
+                role="tab"
+                id="t-v-incorer"
+                aria-controls="p-v-incorer"
+                aria-selected="true"
+                tabindex="0"
+              >
+                En uso</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-inc-inicio"
+                aria-controls="p-inc-inicio"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Inicio</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-inc-panorama"
+                aria-controls="p-inc-panorama"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Panorama</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-inc-region"
+                aria-controls="p-inc-region"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Región</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-inc-comparacion"
+                aria-controls="p-inc-comparacion"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Comparación</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-inc-relacion"
+                aria-controls="p-inc-relacion"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Relación</button
+              ><button
+                type="button"
+                role="tab"
+                id="t-inc-simulador"
+                aria-controls="p-inc-simulador"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Simulador
+              </button>
+            </div>
+            <figure role="tabpanel" tabindex="0" id="p-v-incorer" aria-labelledby="t-v-incorer">
+              <div class="pelicula" data-pelicula style="view-transition-name: escena-incorer">
+                <video
+                  src="video/incorer.mp4"
+                  poster="video/incorer.webp"
+                  width="1920"
+                  height="1200"
+                  muted
+                  playsinline
+                  preload="none"
+                  aria-label="Uso de IncoreR Web: mapa de regiones, perfil de Cusco, comparación, relación entre indicadores y simulador"
+                ></video
+                ><button type="button"></button>
+              </div>
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-inicio" aria-labelledby="t-inc-inicio" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-inicio.webp"
+                alt="Pantalla de inicio con el mapa del Perú, el buscador y el resumen de Moquegua"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-panorama" aria-labelledby="t-inc-panorama" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-panorama.webp"
+                alt="Mapa de anemia infantil por región, con los puestos y el detalle de Puno"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-region" aria-labelledby="t-inc-region" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-region.webp"
+                alt="Perfil de Cusco con sus seis pilares, sus indicadores y su evolución"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-comparacion" aria-labelledby="t-inc-comparacion" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-comparacion.webp"
+                alt="Puntajes por pilar y evolución de Cusco, Puno y Arequipa"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-relacion" aria-labelledby="t-inc-relacion" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-relacion.webp"
+                alt="Dispersión de las regiones según uso de internet y formalidad laboral"
+                loading="lazy"
+              />
+            </figure>
+            <figure role="tabpanel" tabindex="0" id="p-inc-simulador" aria-labelledby="t-inc-simulador" hidden>
+              <img
+                width="1920"
+                height="1200"
+                src="img/inc-simulador.webp"
+                alt="Puntaje de Puno con otros valores de anemia y vacunación"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="b conm">
+        <div class="rejilla">
+          <div>
+            <h3>Inicio</h3>
+            <p>Buscador, resumen de una región y recorrido del mapa por las ediciones de 2016 a 2025.</p>
+          </div>
+          <div>
+            <h3>Panorama</h3>
+            <p>Mapa, puestos y evolución del índice, de cada pilar y de sus 42 indicadores.</p>
+          </div>
+          <div>
+            <h3>Región</h3>
+            <p>Pilares, indicadores, puestos por edición y regiones con un perfil similar.</p>
+          </div>
+          <div>
+            <h3>Comparación</h3>
+            <p>Hasta cinco regiones por pilar, por edición y por indicador.</p>
+          </div>
+          <div>
+            <h3>Relación</h3>
+            <p>Dispersión de dos indicadores y su correlación entre regiones.</p>
+          </div>
+          <div>
+            <h3>Simulador</h3>
+            <p>Puntaje y puesto de una región con otros valores en sus indicadores.</p>
+          </div>
+          <div>
+            <h3>Datos</h3>
+            <p>Tabla ordenable con descarga en CSV.</p>
+          </div>
+          <div>
+            <h3>Acerca de</h3>
+            <p>Cálculo del índice, regiones, fuentes y condiciones de uso.</p>
+          </div>
+        </div>
+        <img
+          class="movil"
+          width="600"
+          height="1298"
+          src="img/inc-movil.webp"
+          alt="IncoreR Web en el celular, mapa de regiones"
+          loading="lazy"
+        />
+      </section>
+      <section class="simul" id="datafora">
+        <div class="txt">
+          <h2>La Datáfora Interactiva</h2>
+          <p>
+            Simulaciones de los conceptos del libro. Al cambiar el tamaño de la muestra, la varianza o la correlación,
+            se actualizan la distribución y el intervalo. No requiere saber R.
+          </p>
+          <a class="boton" href="https://np6xsv-gonzalo-almendariz.shinyapps.io/dinstats/">Abrir la aplicación</a>
+        </div>
+        <img
+          width="748"
+          height="820"
+          src="img/poder-de-r.webp"
+          alt="Flor camina con lentes oscuros y un abrigo largo"
+          loading="lazy"
+        />
+      </section>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contacto</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Enlaces">
+          <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a
+          ><a href="https://rpubs.com/Gonzalo_Almendariz">RPubs</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web.js"></script>
+  </body>
+</html>

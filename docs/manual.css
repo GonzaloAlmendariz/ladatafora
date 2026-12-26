@@ -1,0 +1,218 @@
+/* Manuales: portada, índice y texto */
+.man {
+  background: var(--arena);
+}
+.man .b {
+  display: grid;
+  gap: 16px;
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.man h1 {
+  font-size: clamp(38px, 4.6vw, 60px);
+}
+.man nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.man .mas {
+  color: var(--tinta);
+}
+.doc-layout {
+  padding: 0 var(--m);
+}
+.doc {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 56px) 0 96px;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.doc :is(h2, h3, h4, h5) {
+  margin: 2em 0 0.6em;
+}
+.doc h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+.doc h3 {
+  font-size: clamp(22px, 2.2vw, 27px);
+}
+.doc h4 {
+  font-size: 20px;
+}
+.doc h5 {
+  font-size: 18px;
+}
+.doc > section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 2px solid var(--tinta);
+}
+.doc > section:first-of-type {
+  margin-top: 40px;
+}
+.doc > section > h2:first-child {
+  margin-top: 0;
+}
+.doc section {
+  scroll-margin-top: 72px;
+}
+.doc .header-section-number {
+  color: var(--magenta);
+  margin-right: 0.35em;
+}
+.doc p {
+  max-width: none;
+  margin-bottom: 1.1em;
+}
+.doc :is(ul, ol) {
+  margin: 0 0 1.2em;
+  padding-left: 1.4em;
+  list-style: revert;
+}
+.doc li {
+  margin-bottom: 0.4em;
+}
+.doc a:not(.sourceCode a) {
+  color: var(--enlace);
+}
+.doc blockquote {
+  margin: 1.6em 0;
+  padding: 18px 24px;
+  background: #dfe4fd;
+  border-radius: 10px;
+}
+.doc blockquote > :last-child {
+  margin-bottom: 0;
+}
+.doc :not(pre) > code {
+  background: #f6eef1;
+  padding: 2px 6px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.doc pre {
+  margin: 1.5em 0;
+}
+.doc pre code {
+  font-size: inherit;
+}
+.doc pre a {
+  color: inherit;
+  text-decoration: none;
+}
+.doc .cell-output pre,
+.doc pre[style] {
+  background: #f8f2f4 !important;
+  color: var(--tinta);
+  border: 1px solid var(--linea);
+}
+.doc figure,
+.doc .cell-output-display {
+  margin: 1.8em 0;
+}
+.doc :is(figure, .cell-output-display) img {
+  width: 100%;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+.doc :is(figcaption, caption) {
+  margin-top: 8px;
+  font-size: 15px;
+  text-align: left;
+  color: var(--tinta-2);
+}
+.doc caption {
+  caption-side: top;
+  margin: 0;
+  padding: 0 0 10px;
+}
+.doc .tabla {
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+.doc table {
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.doc :is(th, td) {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+  vertical-align: top;
+}
+.doc thead th {
+  background: #f6eef1 !important;
+  font-weight: 600;
+}
+.doc :is(.gt_right, [style*="text-align: right"]) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.doc-toc {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.doc-toc summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.doc-toc ul {
+  margin-top: 4px;
+}
+.doc-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--tinta-2);
+  text-decoration: none;
+}
+.doc-toc .sub a {
+  padding-left: 24px;
+}
+.doc-toc a:hover,
+.doc-toc a.activo {
+  background: #dfe4fd;
+  color: var(--tinta);
+}
+.doc-toc a.activo {
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .doc-toc a {
+    min-height: 44px;
+  }
+}
+@media (min-width: 1200px) {
+  .doc-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+  .doc-toc {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    margin-top: 40px;
+  }
+  .doc {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (max-width: 1199px) {
+  .doc-toc {
+    max-width: 800px;
+    margin: 24px auto 0;
+    padding: 4px 18px;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+  }
+}
