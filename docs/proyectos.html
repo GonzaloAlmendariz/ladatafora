@@ -34,9 +34,12 @@
     <main>
       <section class="b cabeza">
         <h1>Proyectos</h1>
-        <nav aria-label="Proyectos">
-          <a href="#prosecnur">Prosecnur</a><a href="#arttracker">ArtTracker</a><a href="#flowtracker">FlowTracker</a
-          ><a href="#incorer">IncoreR</a><a href="#datafora">La Datáfora Interactiva</a>
+        <nav class="indice" aria-label="Proyectos">
+          <a class="pro" href="#prosecnur"><b>Prosecnur</b><span>Estudios por encuesta</span></a
+          ><a class="art" href="#arttracker"><b>ArtTracker</b><span>Coordinación de equipos</span></a
+          ><a class="flow" href="#flowtracker"><b>FlowTracker</b><span>Finanzas personales</span></a
+          ><a class="inc" href="#incorer"><b>IncoreR</b><span>Competitividad regional</span></a
+          ><a class="dat" href="#datafora"><b>La Datáfora Interactiva</b><span>Simulaciones de estadística</span></a>
         </nav>
       </section>
       <section class="proy pro" id="prosecnur">
@@ -127,18 +130,17 @@
               </button>
             </div>
             <figure role="tabpanel" tabindex="0" id="p-v-prosecnur" aria-labelledby="t-v-prosecnur">
-              <div class="pelicula" data-pelicula style="view-transition-name: escena-prosecnur">
+              <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
                 <video
-                  src="video/prosecnur.mp4"
-                  poster="video/prosecnur.webp"
-                  width="1920"
-                  height="1200"
                   muted
                   loop
                   playsinline
                   preload="none"
                   aria-label="Uso de Prosecnur: rutas de campo en el mapa de Lima y recorrido de los formularios de una manzana y de una jornada según su GPS, con datos ficticios"
-                ></video>
+                >
+                  <source src="video/prosecnur-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                  <source src="video/prosecnur.mp4" type="video/mp4" />
+                </video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-pro-rutas" aria-labelledby="t-pro-rutas" hidden>
@@ -375,18 +377,17 @@
               </button>
             </div>
             <figure role="tabpanel" tabindex="0" id="p-v-arttracker" aria-labelledby="t-v-arttracker">
-              <div class="pelicula" data-pelicula style="view-transition-name: escena-arttracker">
+              <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
                 <video
-                  src="video/arttracker.mp4"
-                  poster="video/arttracker.webp"
-                  width="1920"
-                  height="1200"
                   muted
                   loop
                   playsinline
                   preload="none"
                   aria-label="Uso de ArtTracker: una nota que cambia fechas, asigna personas y termina actividades del plan mientras se escribe, con datos ficticios"
-                ></video>
+                >
+                  <source src="video/arttracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                  <source src="video/arttracker.mp4" type="video/mp4" />
+                </video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-art-proyectos" aria-labelledby="t-art-proyectos" hidden>
@@ -456,14 +457,16 @@
             <p>Bitácora, acuerdos y reporte del día, vinculados a cada proyecto.</p>
           </div>
         </div>
-        <img
-          class="movil"
-          src="img/art-movil.webp"
-          width="600"
-          height="1298"
-          alt="ArtTracker en el celular, lista de prioridades"
-          loading="lazy"
-        />
+        <div class="movil v-arttracker" data-pelicula>
+          <video
+            src="video/arttracker-movil.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="ArtTracker en el celular: prioridades, nota que cambia fechas y calendario, con datos ficticios"
+          ></video>
+        </div>
       </section>
       <section class="proy flow" id="flowtracker">
         <div class="b">
@@ -531,18 +534,17 @@
               </button>
             </div>
             <figure role="tabpanel" tabindex="0" id="p-v-flowtracker" aria-labelledby="t-v-flowtracker">
-              <div class="pelicula" data-pelicula style="view-transition-name: escena-flowtracker">
+              <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
                 <video
-                  src="video/flowtracker.mp4"
-                  poster="video/flowtracker.webp"
-                  width="1920"
-                  height="1200"
                   muted
                   loop
                   playsinline
                   preload="none"
                   aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
-                ></video>
+                >
+                  <source src="video/flowtracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                  <source src="video/flowtracker.mp4" type="video/mp4" />
+                </video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-flow-inicio" aria-labelledby="t-flow-inicio" hidden>
@@ -603,14 +605,16 @@
             <p>Datos guardados en el equipo y sincronizados con cifrado de extremo a extremo.</p>
           </div>
         </div>
-        <img
-          class="movil"
-          src="img/flow-movil-analisis.webp"
-          width="600"
-          height="1298"
-          alt="FlowTracker en el celular, proyección de gasto"
-          loading="lazy"
-        />
+        <div class="movil v-flowtracker" data-pelicula>
+          <video
+            src="video/flowtracker-movil.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="FlowTracker en el celular: simulación de un gasto, movimientos y plan del mes, con datos ficticios"
+          ></video>
+        </div>
       </section>
       <section class="proy inc" id="incorer">
         <div class="b">
@@ -726,18 +730,17 @@
               </button>
             </div>
             <figure role="tabpanel" tabindex="0" id="p-v-incorer" aria-labelledby="t-v-incorer">
-              <div class="pelicula" data-pelicula style="view-transition-name: escena-incorer">
+              <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
                 <video
-                  src="video/incorer.mp4"
-                  poster="video/incorer.webp"
-                  width="1920"
-                  height="1200"
                   muted
                   loop
                   playsinline
                   preload="none"
                   aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
-                ></video>
+                >
+                  <source src="video/incorer-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                  <source src="video/incorer.mp4" type="video/mp4" />
+                </video>
               </div>
             </figure>
             <figure role="tabpanel" tabindex="0" id="p-inc-inicio" aria-labelledby="t-inc-inicio" hidden>
@@ -841,14 +844,16 @@
             <p>Tabla ordenable con descarga en CSV.</p>
           </div>
         </div>
-        <img
-          class="movil"
-          width="600"
-          height="1298"
-          src="img/inc-movil.webp"
-          alt="IncoreR Web en el celular, mapa de regiones"
-          loading="lazy"
-        />
+        <div class="movil v-incorer" data-pelicula>
+          <video
+            src="video/incorer-movil.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="IncoreR Web en el celular: panorama, región, simulador y mapa por ediciones"
+          ></video>
+        </div>
       </section>
       <section class="simul" id="datafora">
         <div class="txt">
