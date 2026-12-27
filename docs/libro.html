@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre."
+      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre. Incluye simulaciones, una guía de métodos según la pregunta, ejercicios resueltos y descarga en PDF y EPUB."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="R para el análisis de datos, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre."
+      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre. Incluye simulaciones, una guía de métodos según la pregunta, ejercicios resueltos y descarga en PDF y EPUB."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.jpg" />
@@ -23,6 +23,28 @@
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="libro.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": "R para el análisis de datos",
+        "author": {
+          "@type": "Person",
+          "name": "Gonzalo Almendariz Villanueva",
+          "url": "https://gonzaloalmendariz.github.io/ladatafora/"
+        },
+        "illustrator": {
+          "@type": "Person",
+          "name": "Rafaela Prado"
+        },
+        "isbn": "978-612-03-0846-2",
+        "datePublished": "2025",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "url": "https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/",
+        "image": "https://gonzaloalmendariz.github.io/ladatafora/img/portada-grande.webp"
+      }
+    </script>
   </head>
   <body>
     <header class="cab">
@@ -77,11 +99,35 @@
             </div>
           </dl>
       </section>
+      <nav class="indice-libro" aria-label="Secciones de esta página">
+        <a href="#capitulos">Capítulos</a>
+        <a href="#metodos">Métodos</a>
+        <a href="#codigo">Gráfico por capas</a>
+        <a href="#paginas">Páginas y descarga</a>
+        <a href="#flor">Flor</a>
+        <a href="#datafora">Simulaciones</a>
+        <a href="#ejercicios">Ejercicios</a>
+        <a href="#autor">Autor y cita</a>
+      </nav>
       <section class="b" id="capitulos">
         <h2 class="sec">Capítulos</h2>
+        <dl class="inicio-lectura" aria-label="Capítulo inicial según la experiencia">
+          <div>
+            <dt>Sin estudios previos de estadística</dt>
+            <dd><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">Capítulo 1</a> Datos, variables y muestreo, sin código.</dd>
+          </div>
+          <div>
+            <dt>Con estadística básica y sin experiencia en&nbsp;R</dt>
+            <dd><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#instalación-de-r-y-de-rstudio-o-positron">Capítulo 2</a> Instalación de R y primeras líneas de código.</dd>
+          </div>
+          <div>
+            <dt>Con experiencia en&nbsp;R</dt>
+            <dd><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">Capítulo 4</a> Análisis de una variable y de la relación entre dos.</dd>
+          </div>
+        </dl>
         <div class="capitulos">
           <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">
-            <img width="900" height="900" src="img/cap-1.webp" alt="Flor saluda junto a un escritorio con libros y una computadora" loading="lazy" />
+            <img width="900" height="900" src="img/cap-1.webp" srcset="img/cap-1-s.webp 440w, img/cap-1.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor saluda junto a un escritorio con libros y una computadora" loading="lazy" />
             <div>
               <small>Capítulo 1</small>
               <h3>Fundamentos de la estadística</h3>
@@ -89,7 +135,7 @@
             </div>
           </a>
           <a class="cap c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html">
-            <img width="900" height="900" src="img/cap-2.webp" alt="Flor camina con lentes oscuros y un abrigo largo entre letras griegas" loading="lazy" />
+            <img width="900" height="900" src="img/cap-2.webp" srcset="img/cap-2-s.webp 440w, img/cap-2.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor camina con lentes oscuros y un abrigo largo entre letras griegas" loading="lazy" />
             <div>
               <small>Capítulo 2</small>
               <h3>Fundamentos de R</h3>
@@ -97,7 +143,7 @@
             </div>
           </a>
           <a class="cap c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html">
-            <img width="900" height="900" src="img/cap-3.webp" alt="Flor suelda dos tablas con una máscara de protección" loading="lazy" />
+            <img width="900" height="900" src="img/cap-3.webp" srcset="img/cap-3-s.webp 440w, img/cap-3.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor suelda dos tablas con una máscara de protección" loading="lazy" />
             <div>
               <small>Capítulo 3</small>
               <h3>Integración con tidyverse</h3>
@@ -105,7 +151,7 @@
             </div>
           </a>
           <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">
-            <img width="900" height="900" src="img/cap-4.webp" alt="Una máquina convierte líneas desordenadas en curvas y Flor medita encima" loading="lazy" />
+            <img width="900" height="900" src="img/cap-4.webp" srcset="img/cap-4-s.webp 440w, img/cap-4.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Una máquina convierte líneas desordenadas en curvas y Flor medita encima" loading="lazy" />
             <div>
               <small>Capítulo 4</small>
               <h3>Estadística descriptiva</h3>
@@ -113,7 +159,7 @@
             </div>
           </a>
           <a class="cap c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html">
-            <img width="900" height="900" src="img/cap-5.webp" alt="Flor lanza una moneda entre dos puertas con probabilidad 0.5" loading="lazy" />
+            <img width="900" height="900" src="img/cap-5.webp" srcset="img/cap-5-s.webp 440w, img/cap-5.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor lanza una moneda entre dos puertas con probabilidad 0.5" loading="lazy" />
             <div>
               <small>Capítulo 5</small>
               <h3>Probabilidad</h3>
@@ -121,7 +167,7 @@
             </div>
           </a>
           <a class="cap c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html">
-            <img width="900" height="900" src="img/cap-6.webp" alt="Flor sostiene una bandera en el valor crítico, entre dos distribuciones" loading="lazy" />
+            <img width="900" height="900" src="img/cap-6.webp" srcset="img/cap-6-s.webp 440w, img/cap-6.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor sostiene una bandera en el valor crítico, entre dos distribuciones" loading="lazy" />
             <div>
               <small>Capítulo 6</small>
               <h3>Estadística inferencial</h3>
@@ -129,7 +175,7 @@
             </div>
           </a>
           <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html">
-            <img width="900" height="900" src="img/cap-7.webp" alt="Flor piensa frente a una pizarra con los grupos A, B y C" loading="lazy" />
+            <img width="900" height="900" src="img/cap-7.webp" srcset="img/cap-7-s.webp 440w, img/cap-7.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor piensa frente a una pizarra con los grupos A, B y C" loading="lazy" />
             <div>
               <small>Capítulo 7</small>
               <h3>Comparación de grupos</h3>
@@ -137,7 +183,7 @@
             </div>
           </a>
           <a class="cap c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html">
-            <img width="900" height="900" src="img/cap-8.webp" alt="Flor intenta encajar piezas de distinta forma en un molde circular" loading="lazy" />
+            <img width="900" height="900" src="img/cap-8.webp" srcset="img/cap-8-s.webp 440w, img/cap-8.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor intenta encajar piezas de distinta forma en un molde circular" loading="lazy" />
             <div>
               <small>Capítulo 8</small>
               <h3>Regresión</h3>
@@ -158,32 +204,128 @@
           </a>
         </div>
       </section>
-      <section class="paginas" aria-labelledby="t-paginas">
-        <h2 class="sec" id="t-paginas">Páginas interiores</h2>
+      <section class="metodos" id="metodos" aria-labelledby="t-metodos">
+        <h2 id="t-metodos">Método según la pregunta</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="24" width="112" height="20" rx="3" fill="#c9c2c6"/><rect x="4" y="24" width="64" height="20" rx="3" fill="#5b6fe0"/><path d="M56 54L80 54" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M56 50L56 58" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M80 50L80 58" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="68.0" cy="54.0" r="3.2" fill="#a0134f"/></svg>
+            <h3>¿Qué porcentaje de la población comparte una opinión?</h3>
+            <p>Intervalo de confianza para una proporción</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#intervalo-de-confianza-para-una-proporción">Capítulo 6<span class="solo-lector">: Intervalo de confianza para una proporción</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Simulación<span class="solo-lector">: Intervalo de confianza para una proporción</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><polyline points="4.0,61.6 6.8,61.2 9.6,60.6 12.4,59.6 15.2,58.0 18.0,55.8 20.8,52.6 23.6,48.6 26.4,43.6 29.2,37.9 32.0,32.0 34.8,26.2 37.6,21.2 40.4,17.7 43.2,16.1 46.0,16.5 48.8,19.0 51.6,23.2 54.4,28.6 57.2,34.5 60.0,40.4 62.8,45.8 65.6,50.4 68.4,54.1 71.2,56.8 74.0,58.8 76.8,60.1 79.6,60.9 82.4,61.4 85.2,61.7 88.0,61.9 90.8,61.9 93.6,62.0 96.4,62.0 99.2,62.0 102.0,62.0 104.8,62.0 107.6,62.0 110.4,62.0 113.2,62.0 116.0,62.0" fill="#5b6fe0" fill-opacity=".22" stroke="#5b6fe0" stroke-width="2"/><polyline points="4.0,62.0 6.8,62.0 9.6,62.0 12.4,62.0 15.2,62.0 18.0,62.0 20.8,62.0 23.6,62.0 26.4,61.9 29.2,61.9 32.0,61.8 34.8,61.5 37.6,61.1 40.4,60.4 43.2,59.2 46.0,57.5 48.8,55.0 51.6,51.6 54.4,47.2 57.2,42.0 60.0,36.2 62.8,30.3 65.6,24.7 68.4,20.1 71.2,17.1 74.0,16.0 76.8,17.1 79.6,20.1 82.4,24.7 85.2,30.3 88.0,36.2 90.8,42.0 93.6,47.2 96.4,51.6 99.2,55.0 102.0,57.5 104.8,59.2 107.6,60.4 110.4,61.1 113.2,61.5 116.0,61.8" fill="#a0134f" fill-opacity=".22" stroke="#a0134f" stroke-width="2"/><path d="M44 16L44 62" stroke="#5b6fe0" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M74 16L74 62" stroke="#a0134f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M4 62H116" stroke="#2b1420" stroke-width="1"/></svg>
+            <h3>¿Dos grupos tienen promedios distintos?</h3>
+            <p>Prueba t para muestras independientes</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-entre-dos-medias">Capítulo 7<span class="solo-lector">: Prueba t para muestras independientes</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Simulación<span class="solo-lector">: Prueba t para muestras independientes</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M30 52L90 40" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 45L90 30" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 58L90 49" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 36L90 24" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 49L90 28" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 41L90 33" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><circle cx="30.0" cy="52.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="45.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="58.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="36.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="49.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="41.0" r="3.4" fill="#5b6fe0"/><circle cx="90.0" cy="40.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="30.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="49.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="24.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="28.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="33.0" r="3.4" fill="#a0134f"/></svg>
+            <h3>¿Cambió el promedio de un mismo grupo entre dos momentos?</h3>
+            <p>Prueba t para muestras pareadas</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparaciones-de-dos-grupos-relacionados">Capítulo 7<span class="solo-lector">: Prueba t para muestras pareadas</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="20.5" cy="49.1" r="2.6" fill="#5b6fe0"/><circle cx="15.4" cy="51.1" r="2.6" fill="#5b6fe0"/><circle cx="24.7" cy="42.6" r="2.6" fill="#5b6fe0"/><circle cx="24.1" cy="45.5" r="2.6" fill="#5b6fe0"/><circle cx="14.7" cy="41.9" r="2.6" fill="#5b6fe0"/><circle cx="15.8" cy="44.9" r="2.6" fill="#5b6fe0"/><circle cx="22.5" cy="45.4" r="2.6" fill="#5b6fe0"/><circle cx="18.5" cy="41.3" r="2.6" fill="#5b6fe0"/><circle cx="26.5" cy="51.5" r="2.6" fill="#5b6fe0"/><circle cx="21.9" cy="41.5" r="2.6" fill="#5b6fe0"/><circle cx="33.5" cy="55.4" r="2.6" fill="#5b6fe0"/><circle cx="19.8" cy="47.4" r="2.6" fill="#5b6fe0"/><path d="M10 44L38 44" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="52.9" cy="37.8" r="2.6" fill="#5b6fe0"/><circle cx="66.3" cy="37.5" r="2.6" fill="#5b6fe0"/><circle cx="53.6" cy="26.5" r="2.6" fill="#5b6fe0"/><circle cx="57.4" cy="29.8" r="2.6" fill="#5b6fe0"/><circle cx="61.0" cy="35.9" r="2.6" fill="#5b6fe0"/><circle cx="54.1" cy="34.8" r="2.6" fill="#5b6fe0"/><circle cx="63.6" cy="29.3" r="2.6" fill="#5b6fe0"/><circle cx="61.7" cy="36.3" r="2.6" fill="#5b6fe0"/><circle cx="59.1" cy="30.7" r="2.6" fill="#5b6fe0"/><circle cx="64.0" cy="44.2" r="2.6" fill="#5b6fe0"/><circle cx="54.9" cy="27.5" r="2.6" fill="#5b6fe0"/><circle cx="67.5" cy="30.7" r="2.6" fill="#5b6fe0"/><path d="M46 34L74 34" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="100.6" cy="16.0" r="2.6" fill="#5b6fe0"/><circle cx="88.4" cy="36.3" r="2.6" fill="#5b6fe0"/><circle cx="94.4" cy="20.2" r="2.6" fill="#5b6fe0"/><circle cx="95.8" cy="16.6" r="2.6" fill="#5b6fe0"/><circle cx="86.8" cy="15.0" r="2.6" fill="#5b6fe0"/><circle cx="97.5" cy="11.1" r="2.6" fill="#5b6fe0"/><circle cx="103.5" cy="16.4" r="2.6" fill="#5b6fe0"/><circle cx="97.9" cy="28.5" r="2.6" fill="#5b6fe0"/><circle cx="97.6" cy="8.9" r="2.6" fill="#5b6fe0"/><circle cx="104.9" cy="23.1" r="2.6" fill="#5b6fe0"/><circle cx="95.5" cy="18.9" r="2.6" fill="#5b6fe0"/><circle cx="100.0" cy="18.2" r="2.6" fill="#5b6fe0"/><path d="M82 20L110 20" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <h3>¿Tres o más grupos tienen promedios distintos?</h3>
+            <p>ANOVA</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-de-múltiples-grupos">Capítulo 7<span class="solo-lector">: ANOVA</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">Simulación<span class="solo-lector">: ANOVA</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="12" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="12" y="46.2" width="24" height="16.8" rx="2" fill="#5b6fe0"/><rect x="48" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="48" y="35.0" width="24" height="28.0" rx="2" fill="#5b6fe0"/><rect x="84" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="84" y="22.7" width="24" height="40.3" rx="2" fill="#5b6fe0"/></svg>
+            <h3>¿Dos variables categóricas están asociadas?</h3>
+            <p>Prueba chi-cuadrado</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#chi-cuadrado">Capítulo 7<span class="solo-lector">: Prueba chi-cuadrado</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Simulación<span class="solo-lector">: Prueba chi-cuadrado</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="11.9" cy="59.3" r="2.6" fill="#5b6fe0"/><circle cx="15.9" cy="51.5" r="2.6" fill="#5b6fe0"/><circle cx="18.3" cy="45.0" r="2.6" fill="#5b6fe0"/><circle cx="19.7" cy="55.4" r="2.6" fill="#5b6fe0"/><circle cx="22.9" cy="57.2" r="2.6" fill="#5b6fe0"/><circle cx="26.7" cy="44.1" r="2.6" fill="#5b6fe0"/><circle cx="27.7" cy="38.1" r="2.6" fill="#5b6fe0"/><circle cx="31.9" cy="43.8" r="2.6" fill="#5b6fe0"/><circle cx="34.0" cy="42.8" r="2.6" fill="#5b6fe0"/><circle cx="36.8" cy="40.7" r="2.6" fill="#5b6fe0"/><circle cx="39.6" cy="49.8" r="2.6" fill="#5b6fe0"/><circle cx="44.6" cy="33.1" r="2.6" fill="#5b6fe0"/><circle cx="45.7" cy="46.4" r="2.6" fill="#5b6fe0"/><circle cx="49.0" cy="29.8" r="2.6" fill="#5b6fe0"/><circle cx="52.3" cy="31.3" r="2.6" fill="#5b6fe0"/><circle cx="56.7" cy="38.0" r="2.6" fill="#5b6fe0"/><circle cx="57.3" cy="40.7" r="2.6" fill="#5b6fe0"/><circle cx="61.3" cy="37.4" r="2.6" fill="#5b6fe0"/><circle cx="64.6" cy="33.0" r="2.6" fill="#5b6fe0"/><circle cx="68.5" cy="30.1" r="2.6" fill="#5b6fe0"/><circle cx="71.2" cy="29.0" r="2.6" fill="#5b6fe0"/><circle cx="74.3" cy="30.2" r="2.6" fill="#5b6fe0"/><circle cx="75.5" cy="25.2" r="2.6" fill="#5b6fe0"/><circle cx="78.9" cy="26.5" r="2.6" fill="#5b6fe0"/><circle cx="81.6" cy="27.1" r="2.6" fill="#5b6fe0"/><circle cx="86.1" cy="21.8" r="2.6" fill="#5b6fe0"/><circle cx="89.3" cy="25.1" r="2.6" fill="#5b6fe0"/><circle cx="89.9" cy="23.7" r="2.6" fill="#5b6fe0"/><circle cx="92.9" cy="31.1" r="2.6" fill="#5b6fe0"/><circle cx="96.0" cy="19.6" r="2.6" fill="#5b6fe0"/><circle cx="98.9" cy="13.9" r="2.6" fill="#5b6fe0"/><circle cx="102.6" cy="12.7" r="2.6" fill="#5b6fe0"/><circle cx="105.9" cy="13.5" r="2.6" fill="#5b6fe0"/><circle cx="107.8" cy="18.3" r="2.6" fill="#5b6fe0"/></svg>
+            <h3>¿Dos variables numéricas están relacionadas?</h3>
+            <p>Correlación</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Capítulo 4<span class="solo-lector">: Correlación</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Simulación<span class="solo-lector">: Correlación</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="11.7" cy="54.5" r="2.6" fill="#5b6fe0"/><circle cx="15.1" cy="57.5" r="2.6" fill="#5b6fe0"/><circle cx="22.9" cy="53.5" r="2.6" fill="#5b6fe0"/><circle cx="28.2" cy="54.0" r="2.6" fill="#5b6fe0"/><circle cx="30.3" cy="38.7" r="2.6" fill="#5b6fe0"/><circle cx="34.9" cy="42.7" r="2.6" fill="#5b6fe0"/><circle cx="37.7" cy="41.5" r="2.6" fill="#5b6fe0"/><circle cx="42.3" cy="43.8" r="2.6" fill="#5b6fe0"/><circle cx="47.9" cy="43.3" r="2.6" fill="#5b6fe0"/><circle cx="52.1" cy="24.5" r="2.6" fill="#5b6fe0"/><circle cx="59.2" cy="38.2" r="2.6" fill="#5b6fe0"/><circle cx="60.7" cy="26.2" r="2.6" fill="#5b6fe0"/><circle cx="64.7" cy="34.0" r="2.6" fill="#5b6fe0"/><circle cx="73.4" cy="20.2" r="2.6" fill="#5b6fe0"/><circle cx="76.0" cy="26.6" r="2.6" fill="#5b6fe0"/><circle cx="78.8" cy="29.9" r="2.6" fill="#5b6fe0"/><circle cx="85.2" cy="21.0" r="2.6" fill="#5b6fe0"/><circle cx="87.4" cy="21.5" r="2.6" fill="#5b6fe0"/><circle cx="94.2" cy="21.2" r="2.6" fill="#5b6fe0"/><circle cx="100.8" cy="15.3" r="2.6" fill="#5b6fe0"/><circle cx="104.8" cy="12.4" r="2.6" fill="#5b6fe0"/><circle cx="108.6" cy="18.0" r="2.6" fill="#5b6fe0"/><path d="M8 56.4L112 9.6" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M52 36.6H80V24" fill="none" stroke="#2b1420" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+            <h3>¿Cuánto cambia una variable por cada unidad adicional de otra?</h3>
+            <p>Regresión lineal simple</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-lineal-simple">Capítulo 8<span class="solo-lector">: Regresión lineal simple</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Simulación<span class="solo-lector">: Regresión lineal simple</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="20.6" cy="62.3" r="2.2" fill="#5b6fe0"/><circle cx="26.1" cy="63.2" r="2.2" fill="#5b6fe0"/><circle cx="42.6" cy="60.0" r="2.2" fill="#5b6fe0"/><circle cx="54.3" cy="51.6" r="2.2" fill="#5b6fe0"/><circle cx="65.1" cy="48.5" r="2.2" fill="#5b6fe0"/><circle cx="69.6" cy="51.1" r="2.2" fill="#5b6fe0"/><circle cx="79.1" cy="48.9" r="2.2" fill="#5b6fe0"/><circle cx="90.3" cy="45.3" r="2.2" fill="#5b6fe0"/><circle cx="101.1" cy="41.2" r="2.2" fill="#5b6fe0"/><path d="M8 64.2L112 41.4" stroke="#5b6fe0" stroke-width="2" stroke-linecap="round"/><circle cx="18.7" cy="41.8" r="2.2" fill="#a0134f"/><circle cx="29.4" cy="39.2" r="2.2" fill="#a0134f"/><circle cx="37.5" cy="44.8" r="2.2" fill="#a0134f"/><circle cx="45.3" cy="39.8" r="2.2" fill="#a0134f"/><circle cx="63.2" cy="34.8" r="2.2" fill="#a0134f"/><circle cx="69.3" cy="35.6" r="2.2" fill="#a0134f"/><circle cx="85.6" cy="32.1" r="2.2" fill="#a0134f"/><circle cx="98.6" cy="31.6" r="2.2" fill="#a0134f"/><circle cx="103.3" cy="25.0" r="2.2" fill="#a0134f"/><path d="M8 48.2L112 25.4" stroke="#a0134f" stroke-width="2" stroke-linecap="round"/><circle cx="11.6" cy="31.9" r="2.2" fill="#1f7a55"/><circle cx="30.3" cy="27.2" r="2.2" fill="#1f7a55"/><circle cx="43.1" cy="28.7" r="2.2" fill="#1f7a55"/><circle cx="50.6" cy="23.9" r="2.2" fill="#1f7a55"/><circle cx="58.3" cy="26.0" r="2.2" fill="#1f7a55"/><circle cx="71.7" cy="17.3" r="2.2" fill="#1f7a55"/><circle cx="78.1" cy="19.2" r="2.2" fill="#1f7a55"/><circle cx="87.9" cy="18.3" r="2.2" fill="#1f7a55"/><circle cx="109.7" cy="11.4" r="2.2" fill="#1f7a55"/><path d="M8 34.2L112 11.399999999999999" stroke="#1f7a55" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>¿Se mantiene la relación al controlar por otras variables?</h3>
+            <p>Regresión múltiple</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-múltiple">Capítulo 8<span class="solo-lector">: Regresión múltiple</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Simulación<span class="solo-lector">: Regresión múltiple</span></a></p>
+          </li>
+        </ul>
+      </section>
+      <section class="capas" id="codigo" data-capas aria-labelledby="t-capas">
+        <div class="codigo">
+          <h2 id="t-capas">Gráfico por capas</h2>
+          <p>Código del capítulo 3. Cada línea agrega una parte del gráfico.</p>
+          <pre><code><button type="button" data-capa="1"><span style="--s: 0">ggplot(gapminder,</span
+            ><span style="--s: 7">       aes(x = gdpPercap, y = lifeExp,</span></button>
+<button type="button" data-capa="4"><span style="--s: 11">           color = continent)) +</span></button>
+<button type="button" data-capa="2"><span style="--s: 2">  geom_point() +</span></button>
+<button type="button" data-capa="3"><span style="--s: 2">  scale_x_log10() +</span></button>
+<button type="button" data-capa="5"><span style="--s: 2">  labs(title = "PIB per cápita y esperanza de vida",</span
+            ><span style="--s: 7">       x = "PIB per cápita (dólares, escala logarítmica)",</span
+            ><span style="--s: 7">       y = "Esperanza de vida (años)",</span
+            ><span style="--s: 7">       color = "Continente")</span></button></code></pre>
+          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#fundamentos-de-ggplot2">Leer el capítulo 3</a>
+        </div>
+        <figure>
+          <div class="hojas-capa">
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-aes-t.webp" /><img width="1400" height="784" src="img/capa-aes.webp" srcset="img/capa-aes-s.webp 760w, img/capa-aes.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Ejes de PIB per cápita y esperanza de vida, sin puntos" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-geom-t.webp" /><img width="1400" height="784" src="img/capa-geom.webp" srcset="img/capa-geom-s.webp 760w, img/capa-geom.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Los puntos se concentran a la izquierda, en los valores bajos de PIB per cápita" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-escala-t.webp" /><img width="1400" height="784" src="img/capa-escala.webp" srcset="img/capa-escala-s.webp 760w, img/capa-escala.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Con la escala logarítmica, a mayor PIB per cápita, mayor esperanza de vida" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-color-t.webp" /><img width="1400" height="784" src="img/capa-color.webp" srcset="img/capa-color-s.webp 760w, img/capa-color.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Los mismos puntos, con un color por continente" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-labs-t.webp" /><img class="vista" width="1400" height="784" src="img/capa-labs.webp" srcset="img/capa-labs-s.webp 760w, img/capa-labs.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Gráfico terminado, con título, ejes y leyenda en español" loading="lazy" /></picture>
+          </div>
+          <figcaption>
+              <p>aes() asigna el PIB per cápita al eje horizontal y la esperanza de vida al eje vertical.</p>
+              <p>geom_point() dibuja un punto por cada país y año.</p>
+              <p>scale_x_log10() pasa el eje horizontal a escala logarítmica. La relación entre las dos variables se ve mejor.</p>
+              <p>color = continent da un color a los puntos de cada continente.</p>
+              <p class="vista">labs() agrega el título y los nombres de los ejes y de la leyenda.</p>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="paginas" id="paginas" aria-labelledby="t-paginas">
+        <div class="cab-pag">
+          <h2 id="t-paginas">Páginas interiores</h2>
+          <div class="botones">
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.pdf">Descargar PDF, 19 MB</a
+            ><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.epub">Descargar EPUB, 36 MB</a>
+          </div>
+        </div>
         <div class="banda">
           <div>
             <img width="600" height="846" src="img/pag-15.webp" alt="Apertura del capítulo 1" loading="lazy" />
-            <img width="600" height="846" src="img/pag-24.webp" alt="Muestreo sistemático y por conglomerados" loading="lazy" />
-            <img width="600" height="846" src="img/pag-102.webp" alt="Creación de columnas con mutate" loading="lazy" />
-            <img width="600" height="846" src="img/pag-156.webp" alt="Curvas de densidad y curtosis" loading="lazy" />
-            <img width="600" height="846" src="img/pag-236.webp" alt="Probabilidad acumulada" loading="lazy" />
-            <img width="600" height="846" src="img/pag-271.webp" alt="Distribución t según los grados de libertad" loading="lazy" />
-            <img width="600" height="846" src="img/pag-298.webp" alt="Errores de tipo I y II, y poder de la prueba" loading="lazy" />
-            <img width="600" height="846" src="img/pag-396.webp" alt="Intercepto y pendiente de una recta" loading="lazy" />
-            <img width="600" height="846" src="img/pag-408.webp" alt="Lectura del resumen de una regresión" loading="lazy" />
-            <img width="600" height="846" src="img/pag-423.webp" alt="Plano de regresión" loading="lazy" />
+            <img width="600" height="846" src="img/pag-25.webp" alt="Muestreo estratificado y sistemático" loading="lazy" />
+            <img width="600" height="846" src="img/pag-60.webp" alt="Tipos de objetos en R" loading="lazy" />
+            <img width="600" height="846" src="img/pag-120.webp" alt="Capas de un gráfico de ggplot2" loading="lazy" />
+            <img width="600" height="846" src="img/pag-158.webp" alt="Posición de la media y de la mediana" loading="lazy" />
+            <img width="600" height="846" src="img/pag-260.webp" alt="De la población a la distribución muestral" loading="lazy" />
+            <img width="600" height="846" src="img/pag-289.webp" alt="Grados de libertad y distribución t" loading="lazy" />
+            <img width="600" height="846" src="img/pag-382.webp" alt="Personas observadas y esperadas en cada combinación" loading="lazy" />
+            <img width="600" height="846" src="img/pag-434.webp" alt="Intercepto y pendiente de una recta" loading="lazy" />
+            <img width="600" height="846" src="img/pag-467.webp" alt="Plano de regresión" loading="lazy" />
           </div>
           <div aria-hidden="true">
             <img width="600" height="846" src="img/pag-15.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-24.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-102.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-156.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-236.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-271.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-298.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-396.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-408.webp" alt="" loading="lazy" />
-            <img width="600" height="846" src="img/pag-423.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-25.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-60.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-120.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-158.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-260.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-289.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-382.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-434.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-467.webp" alt="" loading="lazy" />
           </div>
         </div>
       </section>
@@ -192,6 +334,8 @@
           width="853"
           height="1300"
           src="img/flor-pinta.webp"
+          srcset="img/flor-pinta-s.webp 640w, img/flor-pinta.webp 853w"
+          sizes="(max-width: 760px) 80vw, 46vw"
           alt="Flor pinta diagramas de caja en un caballete"
           loading="lazy"
         />
@@ -202,56 +346,83 @@
             confían en el Congreso del Perú y qué factores se asocian con esa confianza. Usa las 1200 entrevistas peruanas del
             Latinobarómetro 2023.
           </p>
-          <ul class="casos">
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#flor-y-el-diseño-de-su-estudio"
-                ><small>Capítulo 1</small><b>Diseño del estudio</b><span>Población, muestra y variables</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#flor-y-sus-primeros-cálculos-en-r"
-                ><small>Capítulo 2</small><b>Primeros cálculos</b><span>Objetos, vectores y funciones de R</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#flor-y-la-base-del-latinobarómetro"
-                ><small>Capítulo 3</small><b>Base del Latinobarómetro</b><span>Selección y transformación de datos</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#flor-y-la-confianza-en-las-instituciones"
-                ><small>Capítulo 4</small><b>Confianza en las instituciones</b><span>Tablas, promedios y gráficos</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#flor-y-la-variación-entre-encuestas"
-                ><small>Capítulo 5</small><b>Variación entre encuestas</b><span>Simulación con la distribución binomial</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#flor-y-la-confianza-en-el-congreso"
-                ><small>Capítulo 6</small><b>Confianza en el Congreso</b><span>Intervalo de confianza y contraste</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#flor-y-la-confianza-de-hombres-y-mujeres"
-                ><small>Capítulo 7</small><b>Hombres y mujeres</b><span>Comparación de dos proporciones</span></a
-              >
-            </li>
-            <li>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#flor-y-los-factores-asociados-con-la-confianza"
-                ><small>Capítulo 8</small><b>Factores asociados</b><span>Regresión lineal simple y múltiple</span></a
-              >
-            </li>
-          </ul>
+          <figure class="personas">
+            <svg viewBox="0 0 600 200" role="img" aria-label="1200 puntos, uno por persona entrevistada. 60 confían, 1134 no confían y 6 no respondieron">
+              <defs>
+                <pattern id="p-si" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.1" fill="#a0134f" /></pattern>
+                <pattern id="p-no" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#c39b58" /></pattern>
+                <pattern id="p-nr" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.9" fill="none" stroke="#8a6a30" /></pattern>
+              </defs>
+              <rect width="600" height="190" fill="url(#p-no)" />
+              <rect class="confian" width="600" height="10" fill="url(#p-si)" />
+              <rect y="190" width="540" height="10" fill="url(#p-no)" />
+              <rect x="540" y="190" width="60" height="10" fill="url(#p-nr)" />
+            </svg>
+            <figcaption>
+              <b>60 de 1194 personas confían algo o mucho en el Congreso (5.0&nbsp;%).</b> Otras seis no respondieron.
+            </figcaption>
+          </figure>
         </div>
+      </section>
+      <section class="estudio" aria-label="El estudio de Flor por capítulo">
+        <ul class="casos">
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#flor-y-el-diseño-de-su-estudio"
+            ><small>Capítulo 1</small><b>Diseño del estudio</b><span>Cinco variables de la encuesta y su tipo</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="26" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">Confianza en el Congreso</text><text x="300" y="26" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="38" x2="300" y2="38" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="61" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Satisfacción con la democracia</text><text x="300" y="61" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="73" x2="300" y2="73" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="96" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Situación económica</text><text x="300" y="96" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="108" x2="300" y2="108" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="131" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Sexo</text><text x="300" y="131" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Binaria</text><line x1="0" y1="143" x2="300" y2="143" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="166" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Edad</text><text x="300" y="166" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Numérica</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#flor-y-sus-primeros-cálculos-en-r"
+            ><small>Capítulo 2</small><b>Primeros cálculos</b><span>Respondieron 1194 de las 1200 personas</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="0" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="36" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">13</text><text x="36" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Mucha</text><rect x="76" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="112" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">47</text><text x="112" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Algo</text><rect x="152" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="188" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">292</text><text x="188" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Poca</text><rect x="228" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="264" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">842</text><text x="264" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Ninguna</text><text x="0" y="160" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Suma: 1194</text><text x="300" y="160" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Sin respuesta: 6</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#flor-y-la-base-del-latinobarómetro"
+            ><small>Capítulo 3</small><b>Base del Latinobarómetro</b><span>El 70.5&nbsp;% no confía nada en el Congreso</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="0" y1="150" x2="300" y2="150" stroke="#2b1420" stroke-width="1"/><rect x="8" y="148.075" width="58" height="1.925" rx="0" fill="#a0134f"/><text x="37" y="140.075" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">1.1 %</text><text x="37" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Mucha</text><rect x="83" y="143.175" width="58" height="6.825" rx="0" fill="#a0134f"/><text x="112" y="135.175" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">3.9 %</text><text x="112" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Algo</text><rect x="158" y="107.125" width="58" height="42.88" rx="0" fill="#a0134f"/><text x="187" y="99.125" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">24.5 %</text><text x="187" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Poca</text><rect x="233" y="26.625" width="58" height="123.4" rx="0" fill="#a0134f"/><text x="262" y="18.625" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">70.5 %</text><text x="262" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Ninguna</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#flor-y-la-confianza-en-las-instituciones"
+            ><small>Capítulo 4</small><b>Confianza en las instituciones</b><span>Personas que confían algo o mucho en cada institución</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="14" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Iglesia</text><rect x="140" y="3" width="107.8" height="14" rx="1" fill="#958b90"/><text x="253.82" y="14" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">59.9 %</text><text x="0" y="34" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Ejército</text><rect x="140" y="23" width="81" height="14" rx="1" fill="#958b90"/><text x="227" y="34" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">45.0 %</text><text x="0" y="54" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Policía</text><rect x="140" y="43" width="58.14" height="14" rx="1" fill="#958b90"/><text x="204.14" y="54" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">32.3 %</text><text x="0" y="74" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Institución electoral</text><rect x="140" y="63" width="54.9" height="14" rx="1" fill="#958b90"/><text x="200.9" y="74" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">30.5 %</text><text x="0" y="94" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Poder Judicial</text><rect x="140" y="83" width="32.04" height="14" rx="1" fill="#958b90"/><text x="178.04" y="94" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">17.8 %</text><text x="0" y="114" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Presidencia</text><rect x="140" y="103" width="21.96" height="14" rx="1" fill="#958b90"/><text x="167.96" y="114" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">12.2 %</text><text x="0" y="134" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Gobierno</text><rect x="140" y="123" width="16.74" height="14" rx="1" fill="#958b90"/><text x="162.74" y="134" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">9.3 %</text><text x="0" y="154" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Partidos políticos</text><rect x="140" y="143" width="14.04" height="14" rx="1" fill="#958b90"/><text x="160.04" y="154" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">7.8 %</text><text x="0" y="174" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">Congreso</text><rect x="140" y="163" width="9" height="14" rx="1" fill="#a0134f"/><text x="155" y="174" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">5.0 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#flor-y-la-variación-entre-encuestas"
+            ><small>Capítulo 5</small><b>Variación entre encuestas</b><span>Diez encuestas simuladas si en la población confiara el 5&nbsp;%</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="150" y1="2" x2="150" y2="142" stroke="#2b1420" stroke-width="1.5"/><circle cx="186" cy="12" r="5" fill="#4fa070"/><circle cx="144" cy="25" r="5" fill="#4fa070"/><circle cx="144" cy="38" r="5" fill="#4fa070"/><circle cx="168" cy="51" r="5" fill="#4fa070"/><circle cx="150" cy="64" r="5" fill="#4fa070"/><circle cx="48" cy="77" r="5" fill="#4fa070"/><circle cx="108" cy="90" r="5" fill="#4fa070"/><circle cx="204" cy="103" r="5" fill="#4fa070"/><circle cx="138" cy="116" r="5" fill="#4fa070"/><circle cx="144" cy="129" r="5" fill="#4fa070"/><line x1="0" y1="146" x2="300" y2="146" stroke="#2b1420" stroke-width="1"/><text x="30" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3 %</text><text x="90" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">4 %</text><text x="150" y="166" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">5 %</text><text x="210" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6 %</text><text x="270" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#flor-y-la-confianza-en-el-congreso"
+            ><small>Capítulo 6</small><b>Confianza en el Congreso</b><span>Intervalo de confianza del 95&nbsp;% para la población</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="78" y1="78" x2="228" y2="78" stroke="#a0134f" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="78" r="10" fill="#a0134f" stroke="#fff" stroke-width="3"/><text x="150" y="52" text-anchor="middle" font-weight="600" fill="#a0134f" font-size="19">5.0 %</text><text x="78" y="108" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3.8 %</text><text x="228" y="108" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6.3 %</text><line x1="270" y1="30" x2="270" y2="146" stroke="#958b90" stroke-width="1.5" stroke-dasharray="4 4"/><text x="274" y="20" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Informe de 2021</text><line x1="0" y1="146" x2="300" y2="146" stroke="#2b1420" stroke-width="1"/><text x="30" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3 %</text><text x="90" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">4 %</text><text x="150" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">5 %</text><text x="210" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6 %</text><text x="270" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#flor-y-la-confianza-de-hombres-y-mujeres"
+            ><small>Capítulo 7</small><b>Hombres y mujeres</b><span>Personas que confían en el Congreso, según su sexo</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="22" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Hombres</text><text x="300" y="22" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Base: 598</text><rect x="0" y="34" width="300" height="34" rx="3" fill="#e9e1e5"/><rect x="0" y="34" width="19.2" height="34" rx="2" fill="#a0134f"/><text x="27.2" y="56" text-anchor="start" font-weight="600" fill="#a0134f" font-size="16">6.4 %</text><text x="0" y="104" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Mujeres</text><text x="300" y="104" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Base: 596</text><rect x="0" y="116" width="300" height="34" rx="3" fill="#e9e1e5"/><rect x="0" y="116" width="11.1" height="34" rx="2" fill="#a0134f"/><text x="19.1" y="138" text-anchor="start" font-weight="600" fill="#a0134f" font-size="16">3.7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#flor-y-los-factores-asociados-con-la-confianza"
+            ><small>Capítulo 8</small><b>Factores asociados</b><span>Relación de cada factor con la confianza en nueve instituciones</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="172" y1="4" x2="172" y2="146" stroke="#2b1420" stroke-width="1"/><text x="164" y="166" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Menos confianza</text><text x="300" y="166" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Más confianza</text><text x="0" y="20" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Satisfacción con</text><text x="0" y="36" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">la democracia</text><line x1="247.7" y1="22" x2="282.9" y2="22" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="265.3" cy="22" r="6" fill="#a0134f"/><text x="0" y="63" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Economía</text><line x1="219.7" y1="58" x2="249" y2="58" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="234.3" cy="58" r="6" fill="#a0134f"/><text x="0" y="99" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Mujer</text><line x1="132" y1="94" x2="181.5" y2="94" stroke="#958b90" stroke-width="4" stroke-linecap="round"/><circle cx="156.5" cy="94" r="6" fill="#958b90"/><text x="0" y="135" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Edad, 10 años</text><line x1="148.8" y1="130" x2="164.3" y2="130" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="156.5" cy="130" r="6" fill="#a0134f"/></svg></a
+          >
+        </li>
+        </ul>
+        <p class="fuente">Datos: Latinobarómetro 2023, Perú.</p>
       </section>
       <section class="datafora" id="datafora">
         <div class="cab-d">
           <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
           <div>
             <p>
-              Veinte simulaciones de los conceptos del libro. Cada una incluye retos y el código para repetirla en R. No
+              Simulaciones de los conceptos del libro. Cada una incluye retos y el código para repetirla en R. No
               requiere saber R.
             </p>
             <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
@@ -263,7 +434,7 @@
                 <b>Teorema del límite central</b><span>Las medias se acercan a la curva normal al aumentar el tamaño de la muestra.</span><i></i>
               </button>
               <button type="button" role="tab" id="t-correlacion" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="correlacion">
-                <b>Correlación</b><span>Los puntos se acercan a la recta o se dispersan según el valor de r.</span><i></i>
+                <b>Correlación</b><span>Los puntos se acercan a la recta o se dispersan según el valor de&nbsp;r.</span><i></i>
               </button>
               <button type="button" role="tab" id="t-intervalos-confianza" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="intervalos-confianza">
                 <b>Intervalos de confianza</b><span>Cien muestras y cuántas contienen el valor de la población.</span><i></i>
@@ -335,7 +506,133 @@
             </div>
         </div>
       </section>
-      <section class="b dos inv">
+      <section class="ejercicios" id="ejercicios" aria-labelledby="t-ejercicios">
+        <h2 id="t-ejercicios">Ejercicios</h2>
+        <p class="intro">Una pregunta de cada capítulo del libro. Al elegir una opción se muestra la respuesta explicada.</p>
+        <ul>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 1</p>
+            <h3 id="ej-1">Para un estudio sobre el uso del transporte público, se divide a la población según su nivel socioeconómico (alto, medio, bajo) y se selecciona al azar una muestra proporcional de cada grupo. ¿Qué tipo de muestreo se aplica?</h3>
+            <ol aria-labelledby="ej-1">
+              <li><button type="button"><b>a)</b><span>Aleatorio simple</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>Estratificado</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Sistemático</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Por conglomerados</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> La población se divide en estratos y se seleccionan personas al azar dentro de todos ellos. En el muestreo por conglomerados, en cambio, solo se seleccionan algunos grupos.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#ejercicios">Ejercicios del capítulo 1</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 2</p>
+            <h3 id="ej-2">¿Qué tipo de elemento es, en ese orden, cada uno de estos valores: <code>TRUE</code>, <code>12.5</code> y <code>"Rojo"</code>?</h3>
+            <ol aria-labelledby="ej-2">
+              <li><button type="button" data-correcta><b>a)</b><span>Lógico, numérico, carácter</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Ordinal, continuo, nominal</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Carácter, numérico, lógico</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Entero, lógico, nominal</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> Las opciones b y d mezclan los tipos de elementos de R con los tipos de variables del capítulo 1. Ordinal, continuo y nominal describen variables, mientras que <code>class()</code> devuelve <code>logical</code>, <code>numeric</code> y <code>character</code>.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#ejercicios">Ejercicios del capítulo 2</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 3</p>
+            <h3 id="ej-3">Los nombres de las columnas de una base contienen espacios y mayúsculas. ¿Qué paquete y qué función los convierten a un formato uniforme?</h3>
+            <ol aria-labelledby="ej-3">
+              <li><button type="button"><b>a)</b><span><code>tidyr</code> y <code>drop_na()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span><code>janitor</code> y <code>clean_names()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span><code>dplyr</code> y <code>mutate()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span><code>tibble</code> y <code>glimpse()</code></span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> <code>clean_names()</code> convierte los nombres a minúsculas y reemplaza los espacios por guiones bajos. Así, <code>Ingreso Mensual</code> pasa a ser <code>ingreso_mensual</code>.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#ejercicios">Ejercicios del capítulo 3</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 4</p>
+            <h3 id="ej-4">La correlación entre la edad y las horas de uso de redes sociales es de −0.72. ¿Qué afirmación es correcta?</h3>
+            <ol aria-labelledby="ej-4">
+              <li><button type="button"><b>a)</b><span>Las personas mayores tienden a pasar más tiempo en redes sociales.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>La edad y el uso de redes sociales no están asociados.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>c)</b><span>Las personas mayores tienden a pasar menos tiempo en redes sociales.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Envejecer causa una reducción del 72&nbsp;% en el uso de redes sociales.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción c.</strong> El signo negativo indica que, a mayor edad, el uso tiende a ser menor. Una correlación no es un porcentaje y tampoco demuestra una relación causal, por lo que la opción d tiene dos errores.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#ejercicios">Ejercicios del capítulo 4</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 5</p>
+            <h3 id="ej-5">Ana obtiene 650 puntos en un examen con media 500 y desviación estándar 100. Juan obtiene 85 puntos en otro examen, con media 75 y desviación estándar 10. ¿Quién tuvo un mejor desempeño en relación con su grupo?</h3>
+            <ol aria-labelledby="ej-5">
+              <li><button type="button" data-correcta><b>a)</b><span>Ana</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Juan</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Ambos tuvieron el mismo desempeño relativo</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>No se puede determinar con esta información</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> El puntaje de Ana equivale a z = (650 − 500) / 100 = 1.5 y el de Juan, a z = (85 − 75) / 10 = 1. Ana está más desviaciones estándar por encima de la media de su grupo.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#ejercicios">Ejercicios del capítulo 5</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 6</p>
+            <h3 id="ej-6">Con una misma muestra se calculan dos intervalos de confianza para la media, uno al 95&nbsp;% y otro al 99&nbsp;%. ¿Cómo es el segundo en comparación con el primero?</h3>
+            <ol aria-labelledby="ej-6">
+              <li><button type="button"><b>a)</b><span>Más estrecho</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>Más amplio</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Igual</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Más estrecho o más amplio, según la desviación estándar</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> Un nivel de confianza mayor utiliza un valor crítico mayor, lo que aumenta el margen de error. Para ganar confianza sin perder precisión se necesita una muestra más grande.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#ejercicios">Ejercicios del capítulo 6</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 7</p>
+            <h3 id="ej-7">El intervalo de confianza del 95&nbsp;% para la diferencia entre la aprobación de una política en dos regiones va de −0.02 a 0.10. ¿Cuál es la interpretación correcta?</h3>
+            <ol aria-labelledby="ej-7">
+              <li><button type="button" data-correcta><b>a)</b><span>No hay evidencia suficiente de que la aprobación difiera entre las regiones.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>La aprobación es igual en ambas regiones.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Se rechaza la hipótesis nula, porque casi todo el intervalo es positivo.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>La diferencia es de 10 puntos porcentuales.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> El intervalo incluye el cero, así que los datos son compatibles con que no haya diferencia. También son compatibles con una diferencia de hasta 10 puntos, por lo que no se puede afirmar que las proporciones sean iguales (opción b).</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#ejercicios">Ejercicios del capítulo 7</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Capítulo 8</p>
+            <h3 id="ej-8">Un modelo tiene un coeficiente de determinación R² de 0.67. ¿Qué significa?</h3>
+            <ol aria-labelledby="ej-8">
+              <li><button type="button"><b>a)</b><span>El modelo es significativo en el 67&nbsp;% de los casos.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>El modelo explica el 67&nbsp;% de la variabilidad de y en los datos.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>El modelo acierta el 67&nbsp;% de sus predicciones.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>La correlación entre x e y es de 0.67.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Respuesta</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> El R² es la proporción de la variabilidad de y que explica el modelo. No indica el porcentaje de aciertos ni es la correlación. En una regresión simple, la correlación es la raíz cuadrada de R², con el signo de la pendiente: aquí, 0.82 o −0.82.</p>
+            </details>
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#ejercicios">Ejercicios del capítulo 8</a>
+          </li>
+        </ul>
+      </section>
+      <section class="b dos inv" id="autor">
         <figure class="foto alta">
           <div>
             <img
@@ -355,6 +652,34 @@
             dictado cursos de R en San Marcos, Skill, Métrica 23 y Lab Datos Perú.
           </p>
           <a class="boton" href="cv.html">Ver mi trayectoria</a>
+          <div class="cita origen">
+            <h3>Origen del libro</h3>
+            <blockquote>
+              <p>
+                "La idea de este libro surgió a inicios de 2024, cuando tuve la oportunidad de ejercer como asistente de
+                cátedra en el curso de estadística con R en la Escuela Profesional de Ciencia Política de la Universidad
+                Nacional Mayor de San Marcos."
+              </p>
+              <p>"En ese sentido, este libro fue concebido como un recurso libre y lo seguirá siendo."</p>
+            </blockquote>
+            <p class="fuente">
+              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/intro.html">Introducción del libro</a>
+            </p>
+          </div>
+          <div class="cita">
+            <h3>Cita en formato APA</h3>
+            <p data-copia="Copiar cita" data-copiado="Cita copiada">
+              Almendariz Villanueva, G. (2025). <em>R para el análisis de datos</em>.
+              https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/
+            </p>
+          </div>
+          <div class="cita">
+            <h3>Correcciones</h3>
+            <p>
+              Los errores y las sugerencias sobre el libro se reciben en
+              <a href="mailto:gonzaloalmendariz@gmail.com?subject=Correcci%C3%B3n%20del%20libro">gonzaloalmendariz@gmail.com</a>.
+            </p>
+          </div>
         </div>
       </section>
     </main>

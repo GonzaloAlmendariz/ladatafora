@@ -2,18 +2,18 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Gonzalo Almendariz Villanueva</title>
+    <title>Gonzalo Almendariz Villanueva, La Datáfora</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Trabajo de Gonzalo Almendariz con encuestas y análisis de datos en R: estudios, aplicaciones, cursos y el libro R para el análisis de datos."
+      content="Trabajo de Gonzalo Almendariz con encuestas y datos en R: estudios, aplicaciones, cursos, un libro de estadística de acceso libre y simulaciones."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="Gonzalo Almendariz Villanueva" />
     <meta
       property="og:description"
-      content="Trabajo de Gonzalo Almendariz con encuestas y análisis de datos en R: estudios, aplicaciones, cursos y el libro R para el análisis de datos."
+      content="Trabajo de Gonzalo Almendariz con encuestas y datos en R: estudios, aplicaciones, cursos, un libro de estadística de acceso libre y simulaciones."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
@@ -28,6 +28,29 @@
         if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
         sessionStorage.setItem("visto", "1");
       } catch {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gonzalo Almendariz Villanueva",
+        "url": "https://gonzaloalmendariz.github.io/ladatafora/",
+        "image": "https://gonzaloalmendariz.github.io/ladatafora/img/retrato-dia.webp",
+        "jobTitle": "Analista cuantitativo",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Pulso PUCP"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Nacional Mayor de San Marcos"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/",
+          "https://github.com/GonzaloAlmendariz",
+          "https://rpubs.com/Gonzalo_Almendariz"
+        ]
+      }
     </script>
   </head>
   <body>
@@ -46,7 +69,10 @@
             Estudié Ciencia Política y trabajo con encuestas: calculo la muestra, acompaño el campo y analizo los datos
             en R. También enseño estadística y programo aplicaciones.
           </p>
-          <p>En la Datáfora comparto ese trabajo.</p>
+          <p>
+            En la Datáfora comparto ese trabajo, un libro de estadística de acceso libre y simulaciones para aprender sin
+            saber R.
+          </p>
         </div>
         <figure class="foto">
           <div>
@@ -70,7 +96,7 @@
         </div>
         <div class="g g2">
           <h2>Libro y simulaciones</h2>
-          <a class="lib" href="#libro"><img class="logo tapa" width="760" height="1081" src="img/portada.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de estadística de acceso libre</span></a>
+          <a class="lib" href="#libro"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de estadística de acceso libre</span></a>
           <a class="dat" href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Simulaciones de estadística</span></a>
         </div>
         <div class="g g1">
@@ -82,26 +108,40 @@
         <div class="txt">
           <h2>Trabajo con encuestas</h2>
           <p>En Pulso PUCP participo en cada etapa de un estudio.</p>
+          <ol class="etapas">
+            <li>
+              <button type="button" data-etapa>
+                <b>Muestra</b>
+                <span>Diseño estratificado, sistemático y con probabilidad proporcional al tamaño.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Campo</b>
+                <span>Capacitación y supervisión del equipo encuestador, con control de calidad.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Procesamiento</b>
+                <span>Limpieza, consistencia y análisis de las bases en R.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Resultados</b>
+                <span>Gráficos reproducibles, reportes y presentación de los hallazgos.</span>
+              </button>
+            </li>
+          </ol>
           <a class="boton borde" href="cv.html">Ver mi trayectoria</a>
         </div>
-        <dl class="etapas">
-          <div>
-            <dt>Muestra</dt>
-            <dd>Diseño estratificado, sistemático y con probabilidad proporcional al tamaño.</dd>
-          </div>
-          <div>
-            <dt>Campo</dt>
-            <dd>Capacitación y supervisión del equipo encuestador, con control de calidad.</dd>
-          </div>
-          <div>
-            <dt>Procesamiento</dt>
-            <dd>Limpieza, consistencia y análisis de las bases en R.</dd>
-          </div>
-          <div>
-            <dt>Resultados</dt>
-            <dd>Gráficos reproducibles, reportes y presentación de los hallazgos.</dd>
-          </div>
-        </dl>
+        <div class="encuesta" data-encuesta>
+          <canvas
+            role="img"
+            aria-label="Ejemplo con datos simulados: de 1200 personas en cuatro zonas se seleccionan 120, se completan sus encuestas, se revisa la base y sus respuestas forman un gráfico de barras. Frecuencia de uso de la bicicleta: todos los días, 15 %; una vez por semana, 25 %; una vez al mes, 30 %; casi nunca, 20 %; nunca, 10 %"
+          ></canvas>
+        </div>
         <h3 class="tambien">Otros estudios en los que participé</h3>
         <ul class="estudios">
           <li>
@@ -111,13 +151,25 @@
               Análisis de discursos de odio y desinformación, y diseño del tablero de la Sala Situacional por la
               Integridad de la Información Electoral, del PNUD.
             </p>
+            <a href="https://www.undp.org/es/node/578506">Nota del PNUD</a>
           </li>
           <li>
             <span>2024</span>
             <h3>Voces para el Futuro, consulta regional</h3>
             <p>
-              Análisis de texto y de sentimiento de más de 1,000 respuestas, para el PNUD y CAF.
+              Análisis en R de las respuestas de más de 1000 participantes, con análisis de texto y de sentimiento en
+              las preguntas abiertas, para el PNUD y CAF.
             </p>
+            <a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Reporte de resultados</a>
+          </li>
+          <li>
+            <span>2023</span>
+            <h3>Ley de Benford en las elecciones de 2021</h3>
+            <p>
+              Comparación de los primeros dígitos de los resultados electorales con la distribución de Benford, y
+              revisión de sus supuestos.
+            </p>
+            <a href="https://rpubs.com/Gonzalo_Almendariz/1154285">Reporte sobre la ley de Benford</a>
           </li>
         </ul>
       </section>
@@ -139,7 +191,7 @@
                 preload="none"
                 aria-label="Uso de Prosecnur: estudio sobre el uso de la bicicleta en Lima, con datos ficticios"
               >
-                <source src="video/prosecnur-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/prosecnur-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/prosecnur.mp4" type="video/mp4" />
               </video>
             </div>
@@ -162,7 +214,7 @@
                 preload="none"
                 aria-label="Uso de ArtTracker: una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad, con datos ficticios"
               >
-                <source src="video/arttracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/arttracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/arttracker.mp4" type="video/mp4" />
               </video>
             </div>
@@ -184,7 +236,7 @@
                 preload="none"
                 aria-label="Uso de FlowTracker: simulación de un gasto con tarjeta, cambio de la fecha de compra y del número de cuotas, y análisis del mes, con datos ficticios"
               >
-                <source src="video/flowtracker-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/flowtracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/flowtracker.mp4" type="video/mp4" />
               </video>
             </div>
@@ -210,7 +262,7 @@
           <h3>R para el análisis de datos</h3>
           <p>
             Libro de estadística en español para quienes empiezan sin formación matemática previa. Se lee completo en
-            línea. También he dictado cursos de R y estadística en la UNMSM, Skill, Métrica 23 y Lab Datos Perú.
+            línea.
           </p>
           <div class="botones">
             <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a
@@ -253,7 +305,7 @@
             preload="none"
             aria-label="Uso de la simulación del teorema del límite central"
           >
-            <source src="video/df-limite-central-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+            <source src="video/df-limite-central-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
             <source src="video/df-limite-central.mp4" type="video/mp4" />
           </video>
         </div>
@@ -264,6 +316,43 @@
             actualizan la distribución y el intervalo. No requiere saber R.
           </p>
           <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Abrir las simulaciones</a>
+        </div>
+      </section>
+
+      <section class="conceptos dat" aria-labelledby="t-conceptos">
+        <h3 id="t-conceptos">Conceptos de estadística</h3>
+        <ul>
+          <li>
+            <canvas data-concepto="muestreo" role="img" aria-label="Ocho personas elegidas al azar entre 32, varias veces"></canvas>
+            <h4>Muestreo aleatorio simple</h4>
+            <p>Cada persona de la población tiene la misma probabilidad de entrar en la muestra. Otra selección da otra muestra.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#tipos-de-muestreo">Capítulo 1<span class="solo-lector"> del libro: Muestreo aleatorio simple</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Simulación<span class="solo-lector">: Muestreo aleatorio simple</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="correlacion" role="img" aria-label="Nube de puntos con distintos valores del coeficiente de correlación"></canvas>
+            <h4>Correlación</h4>
+            <p>El coeficiente r va de −1 a 1. Cuanto más lejos está de 0, más se acercan los puntos a una recta.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Capítulo 4<span class="solo-lector"> del libro: Correlación</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Simulación<span class="solo-lector">: Correlación</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="numeros" role="img" aria-label="Proporción de veces que sale un 3 en cinco series de 300 lanzamientos de un dado"></canvas>
+            <h4>Ley de los grandes números</h4>
+            <p>La proporción de veces que un dado marca 3 varía mucho al inicio y se acerca a su probabilidad con más lanzamientos.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#la-probabilidad-como-frecuencia-relativa-a-largo-plazo">Capítulo 5<span class="solo-lector"> del libro: Ley de los grandes números</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Simulación<span class="solo-lector">: Ley de los grandes números</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="intervalos" role="img" aria-label="Intervalos de confianza del 95 % de cincuenta muestras y media de la población"></canvas>
+            <h4>Intervalo de confianza</h4>
+            <p>De cada cien muestras, cerca de 95 dan un intervalo del 95 % que contiene la media de la población.</p>
+            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#construcción-del-intervalo-de-confianza">Capítulo 6<span class="solo-lector"> del libro: Intervalo de confianza</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Simulación<span class="solo-lector">: Intervalo de confianza</span></a></p>
+          </li>
+        </ul>
+        <div class="pie-conceptos">
+          <p class="fuente">Datos simulados.</p>
+          <div class="botones">
+            <a class="boton borde" href="libro.html#metodos">Elegir un método según la pregunta</a
+            ><a class="boton" href="libro.html#ejercicios">Resolver ejercicios del libro</a>
+          </div>
         </div>
       </section>
       <section class="banda inc" id="incorer">
@@ -295,10 +384,53 @@
                 preload="none"
                 aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
               >
-                <source src="video/incorer-movil.mp4" media="(max-width: 760px)" type="video/mp4" />
+                <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/incorer.mp4" type="video/mp4" />
               </video>
             </div>
+      </section>
+      <section class="clases" id="docencia">
+        <img
+          src="img/clase-r.webp"
+          width="1200"
+          height="1200"
+          alt="Gonzalo explica código de R proyectado sobre una pizarra con anotaciones"
+          loading="lazy"
+        />
+        <div class="txt">
+          <h2>Clases de R y estadística</h2>
+          <ul>
+            <li>
+              <span>2026</span>
+              <div>
+                <h3>Estadística descriptiva e inferencia en R</h3>
+                <p>Lab Datos Perú</p>
+              </div>
+            </li>
+            <li>
+              <span>2025</span>
+              <div>
+                <h3>Análisis de datos cuantitativos con R aplicado a las ciencias sociales</h3>
+                <p>Centro Cultural San Marcos, UNMSM</p>
+              </div>
+            </li>
+            <li>
+              <span>2025</span>
+              <div>
+                <h3>R en niveles básico, intermedio y avanzado</h3>
+                <p>Skill</p>
+              </div>
+            </li>
+            <li>
+              <span>2024</span>
+              <div>
+                <h3>Dominio R y Análisis estadístico con R</h3>
+                <p>Métrica 23</p>
+              </div>
+            </li>
+          </ul>
+          <a class="boton" href="cv.html#docencia">Ver todos los cursos</a>
+        </div>
       </section>
       <p class="aviso">
         Los videos muestran casos ficticios: un estudio sobre el uso de la bicicleta en Prosecnur, un equipo de estudios
@@ -320,5 +452,7 @@
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="encuesta.js"></script>
+    <script type="module" src="conceptos.js"></script>
   </body>
 </html>
