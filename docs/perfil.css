@@ -82,7 +82,7 @@
   color: var(--tinta-2);
 }
 
-/* Reconocimiento: la foto ocupa todo el alto de la franja */
+/* Reconocimientos: la foto se ve completa junto al texto */
 .pf-premio {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -95,9 +95,31 @@
   padding: clamp(2.75rem, 5vw, 5rem) clamp(2rem, 4vw, 5rem) clamp(2.75rem, 5vw, 5rem) var(--m);
 }
 .pf-premio > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  align-self: center;
+  width: calc(100% - var(--m));
+  height: auto;
+  border-radius: 0.875rem;
+}
+.pf-recon {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-recon li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+}
+.pf-recon span,
+.pf-recon h3 {
+  font: 600 1.25rem/1.3 var(--serif);
+}
+.pf-recon span {
+  color: var(--magenta);
+}
+.pf-recon p {
+  margin: 0.25rem 0 0;
 }
 .credito {
   font-size: 0.875rem;
@@ -108,7 +130,8 @@
   }
   .pf-premio > img {
     order: -1;
-    height: auto;
+    width: 100%;
+    border-radius: 0;
   }
 }
 .pf-premio blockquote {
@@ -276,7 +299,8 @@
   }
   .pf-premio > img {
     order: -1;
-    height: auto;
+    width: 100%;
+    border-radius: 0;
   }
   /* Una fila por grupo */
   .pf-metodos dl {

@@ -49,7 +49,7 @@
             <dl>
               <div>
                 <dt>Versión</dt>
-                <dd>0.6.0</dd>
+                <dd>0.8.0</dd>
               </div>
               <div>
                 <dt>Lenguaje</dt>
@@ -190,6 +190,22 @@
               <dd>Puntaje y puesto con otros valores</dd>
             </div>
             <div>
+              <dt><code>brecha_regiones</code></dt>
+              <dd>Distancia entre las regiones con mayor y menor puntaje</dd>
+            </div>
+            <div>
+              <dt><code>diferencia_regiones</code></dt>
+              <dd>Pilares e indicadores que separan a dos regiones</dd>
+            </div>
+            <div>
+              <dt><code>rango_puestos</code></dt>
+              <dd>Puestos que ocuparía cada región con otros pesos para los pilares</dd>
+            </div>
+            <div>
+              <dt><code>ponderar_pilares</code></dt>
+              <dd>Puntaje y puesto con los pesos que se elijan</dd>
+            </div>
+            <div>
               <dt><code>explorar_incore</code></dt>
               <dd>IncoreR Web, desde R</dd>
             </div>
@@ -202,6 +218,9 @@
               <dd>Fuente de origen de cada indicador</dd>
             </div>
           </dl>
+          <p class="nota">
+            La simulación, la distancia y la diferencia entre regiones, y los resultados con otros pesos son cálculos propios de IncoreR a partir de los datos del INCORE. No son datos del IPE.
+          </p>
       </section>
       <section class="b uso">
         <div>
@@ -243,7 +262,8 @@ remotes::<span class="fu">install_github</span>(<span class="st">"GonzaloAlmenda
             <h2 class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR Web</h2>
             <p class="grande">
               Página de consulta del Índice de Competitividad Regional del IPE. Presenta los resultados por región, pilar e
-              indicador, y permite comparar regiones y simular cambios en su puntaje. Los gráficos se descargan como imagen y cada región
+              indicador. Permite comparar regiones, simular cambios en su puntaje y calcular el puesto que tendrían si unos pilares
+              pesaran más que otros. Los gráficos se descargan como imagen y cada región
               tiene un resumen escrito que se copia.
             </p>
             <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a>
