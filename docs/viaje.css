@@ -401,3 +401,10 @@
     display: none;
   }
 }
+@media print {
+  .vj-paso,
+  .vj-cerca li,
+  .vj-fila li {
+    break-inside: avoid;
+  }
+}
