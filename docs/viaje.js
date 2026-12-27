@@ -80,7 +80,7 @@ function presentar(vj) {
       med.setProperty("--corte", `${(1 - entra) * 100}%`);
       med.setProperty("--pv", `${(1 - entra) * 22}%`);
       med.setProperty("--vm", entra > 0 && sale < 1 ? "visible" : "hidden");
-      const o = i ? lim((entra - 0.5) * 2) : lim((lado - 0.55) / 0.45),
+      const o = i ? lim((entra - 0.5) * 2) : entre(u, INICIO - 0.1, INICIO + 0.15),
         f = lim(sale * 2);
       txt.setProperty("--o", o * (1 - f));
       txt.setProperty("--y", `${(1 - o) * 70 - f * 70}px`);
