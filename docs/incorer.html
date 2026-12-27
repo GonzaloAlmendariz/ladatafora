@@ -231,7 +231,7 @@
           <li><a href="manual-incorer.html#informe"><code>informe_region()</code><span>Informe con los 42 indicadores de una región, como página web o documento de Word</span></a></li>
           <li><a href="manual-incorer.html#regiones-con-un-perfil-similar"><code>regiones_similares()</code><span>Regiones con los puntajes más parecidos en los seis pilares</span></a></li>
           <li><a href="manual-incorer.html#simulación"><code>simular_puntaje()</code><span>Puntaje y puesto que tendría una región si cambiaran sus datos</span></a></li>
-          <li><a href="manual-incorer.html#brechas"><code>brecha_regiones()</code><span>Distancia entre las regiones con mayor puntaje y las de menor puntaje, y su cambio en el tiempo</span></a></li>
+          <li><a href="manual-incorer.html#brechas"><code>brecha_regiones()</code><span>Diferencia entre las regiones con mayor puntaje y las de menor puntaje, y su cambio en el tiempo</span></a></li>
           <li><a href="manual-incorer.html#diferencia"><code>diferencia_regiones()</code><span>Pilares e indicadores en los que una región supera a otra, y puntos que aporta cada uno</span></a></li>
           <li><a href="manual-incorer.html#ponderacion"><code>rango_puestos()</code><span>Puestos que ocuparía cada región si unos pilares contaran más que otros</span></a></li>
           <li><a href="manual-incorer.html#incorer-web"><code>explorar_incore()</code><span>IncoreR Web, abierta desde R</span></a></li>
@@ -239,7 +239,7 @@
           <li><a href="manual-incorer.html#fuentes-y-notas-de-los-indicadores"><code>fuentes_indicadores()</code><span>Institución que produjo cada indicador y año del dato</span></a></li>
         </ul>
         <p class="nota">
-          La simulación, la distancia y la diferencia entre regiones, y los puestos con otro peso de los pilares son cálculos propios de IncoreR a
+          La simulación, las diferencias entre regiones y los puestos con otro peso de los pilares son cálculos propios de IncoreR a
           partir de los datos del INCORE. No son datos del IPE.
         </p>
         <a class="boton borde" href="manual-incorer.html#tablas-y-gráficos">Todos los gráficos en el manual</a>
@@ -314,9 +314,9 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
             <li><a href="incorer-web.html#/region?r=CUS"><img width="960" height="600" src="img/detalle/inc-region.webp" alt="Puntaje y puesto de una región" loading="lazy" /><h3>Datos de una región</h3><p>Puntaje y puesto de una región, y comparación con el promedio.</p></a></li>
             <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP,PUN"><img width="960" height="600" src="img/detalle/inc-comparacion.webp" alt="Evolución de tres regiones" loading="lazy" /><h3>Comparación entre regiones</h3><p>Resultados de hasta cinco regiones en un mismo gráfico.</p></a></li>
             <li><a href="incorer-web.html#/matriz"><img width="960" height="600" src="img/detalle/inc-matriz.webp" alt="Puntajes de siete regiones por pilar" loading="lazy" /><h3>Tabla de puntajes</h3><p>Puntajes de todas las regiones, con un color más oscuro para los más altos.</p></a></li>
-            <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación entre dos indicadores</h3><p>Dos indicadores en un gráfico, con un punto por región.</p></a></li>
+            <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación entre dos datos</h3><p>Dos indicadores en un gráfico, con un punto por región.</p></a></li>
             <li><a href="incorer-web.html#/simulador?r=CUS"><img width="960" height="600" src="img/detalle/inc-simulador.webp" alt="Cambio de un indicador y puntaje que resulta" loading="lazy" /><h3>Efecto de cambiar un dato</h3><p>Puntaje y puesto que tendría una región si cambiara un dato.</p></a></li>
-            <li><a href="incorer-web.html#/brechas"><img width="960" height="600" src="img/detalle/inc-brechas.webp" alt="Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, de 2016 a 2025" loading="lazy" /><h3>Distancia entre regiones</h3><p>Diferencia entre las cinco regiones con mayor puntaje y las cinco con menor puntaje, por año. Es un cálculo propio.</p></a></li>
+            <li><a href="incorer-web.html#/brechas"><img width="960" height="600" src="img/detalle/inc-brechas.webp" alt="Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, de 2016 a 2025" loading="lazy" /><h3>Diferencia entre regiones</h3><p>Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, por año. Es un cálculo propio.</p></a></li>
             <li><a href="incorer-web.html#/ponderacion?r=MDD"><img width="960" height="600" src="img/detalle/inc-ponderacion.webp" alt="Puestos que puede ocupar cada región según el peso de los pilares" loading="lazy" /><h3>Puesto según el peso de cada pilar</h3><p>En el índice, los seis pilares cuentan lo mismo. Esta pantalla muestra el puesto si alguno cuenta más. Es un cálculo propio.</p></a></li>
           </ul>
         </div>
