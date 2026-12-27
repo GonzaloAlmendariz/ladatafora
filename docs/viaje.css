@@ -170,12 +170,23 @@
   .vj-paso .c b {
     font-size: 2.5rem;
   }
+  /* La cifra va debajo del video, para que este ocupe casi todo el ancho */
+  .viva .vj-paso .txt {
+    display: contents;
+  }
+  .viva .vj-paso .t {
+    margin-top: -0.5rem;
+  }
+  .viva .vj-paso .c {
+    order: 1;
+    margin-top: 0;
+  }
   .vj-paso {
     gap: 1.125rem;
     padding: 1.25rem var(--m) 1.5rem;
   }
   .vj-paso video {
-    height: clamp(17rem, 100svh - var(--barra) - var(--texto, 14rem) - 3.875rem, 114vw);
+    height: clamp(17rem, 100svh - var(--barra) - var(--texto, 14rem) - 3.75rem, 114vw);
     aspect-ratio: 0.8;
   }
 }
