@@ -1,14 +1,14 @@
-// Presentación de cada aplicación: el avance de la página mueve la ventana, los textos y los detalles
+// Presentación de cada aplicación: el avance de la página mueve la ventana y los textos
 const ancha = matchMedia("(min-width: 62.5625em) and (min-height: 33em)");
 const telefono = matchMedia("(max-width: 47.5em)");
 const lim = (x) => Math.max(0, Math.min(1, x));
 const suave = (x) => x * x * (3 - 2 * x);
 const entre = (u, a, b) => suave(lim((u - a) / (b - a)));
 
-// Pantallas de avance: la ventana crece hasta 0.55, pasa a la derecha entre 0.8 y INICIO, y cada función dura DURA
-const INICIO = 1.6,
-  DURA = 1.1,
-  CAMBIO = 0.42;
+// Pantallas de avance: la ventana crece hasta 0.55, pasa a la derecha entre 0.7 e INICIO, y cada función dura DURA
+const INICIO = 1.4,
+  DURA = 0.88,
+  CAMBIO = 0.36;
 
 // Se descarga el video que se ve y el siguiente, y solo se reproduce el que se ve
 const archivo = (v) => `video/${v.dataset.nombre}${telefono.matches ? "-movil" : ""}`;
@@ -29,7 +29,6 @@ function presentar(vj) {
     tramo = vj.querySelector(".vj-pasos"),
     escena = vj.querySelector(".vj-escena"),
     idea = vj.querySelector(".vj-idea"),
-    piezas = $$(".vj-cerca li"),
     fila = vj.querySelector(".vj-fila");
   vj.style.setProperty("--largo", INICIO + pasos.length * DURA + 0.9);
 
@@ -65,7 +64,7 @@ function presentar(vj) {
   function moverVentana(alto) {
     const u = -(tramo.getBoundingClientRect().top - (alto - H)) / H;
     const crece = entre(u, -0.75, 0.55),
-      lado = entre(u, 0.8, INICIO);
+      lado = entre(u, 0.7, INICIO);
     const s = (0.62 + 0.38 * crece) * (1 - lado) + (Wd / Wv) * lado;
     const vx = ((W - Wd) / 2 - m) * lado;
     pasos.forEach((q, i) => {
@@ -88,7 +87,7 @@ function presentar(vj) {
     });
     const cerca = u > -1.2 && u < INICIO + pasos.length * DURA + 1;
     const i = cerca ? Math.max(0, Math.min(pasos.length - 1, Math.floor((u - INICIO + CAMBIO / 2) / DURA))) : -1;
-    escena.style.backgroundColor = u > 0.95 ? pasos[Math.max(i, 0)].style.getPropertyValue("--fondo") : "";
+    escena.style.backgroundColor = u > 0.85 ? pasos[Math.max(i, 0)].style.getPropertyValue("--fondo") : "";
     elegir(i);
   }
 
@@ -116,13 +115,6 @@ function presentar(vj) {
     palabras.forEach((s, i) => (s.style.opacity = 0.28 + 0.72 * lim((p - i) / 6)));
     if (ancha.matches) moverVentana(alto);
     else moverTarjetas(alto);
-    piezas.forEach((l) => {
-      const y = parseFloat(l.dataset.y || 0);
-      const t = l.getBoundingClientRect().top - y;
-      const n = (1 - suave(lim((alto - t) / (alto * 0.55)))) * 90;
-      l.dataset.y = n;
-      l.style.setProperty("--sube", `${n}px`);
-    });
   }
 
   function elegir(i) {

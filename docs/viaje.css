@@ -180,74 +180,6 @@
   }
 }
 
-/* Detalles */
-.vj-cerca {
-  position: relative;
-  z-index: 1;
-  padding: clamp(3.5rem, 7vw, 7rem) var(--m);
-  background: #e9edf5;
-  color: var(--tinta);
-}
-.vj-cerca > h3,
-.vj-mas h3 {
-  font-size: clamp(2.125rem, 4vw, 4.25rem);
-  line-height: 1.05;
-}
-.vj-cerca > ul {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: clamp(1.75rem, 3vw, 3.25rem);
-}
-.vj-cerca li {
-  display: flex;
-  grid-column: span 6;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: #fff;
-  transform: translateY(var(--sube, 0px));
-}
-.vj-cerca li.g {
-  grid-column: 1 / -1;
-}
-@media (min-width: 62.5625em) {
-  .vj-cerca li.g {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-    gap: 0;
-  }
-  .vj-cerca li.g .txt {
-    padding-bottom: clamp(1.25rem, 2vw, 2.25rem);
-  }
-}
-.vj-cerca .txt {
-  padding: clamp(1.25rem, 2vw, 2.25rem) clamp(1.25rem, 2vw, 2.25rem) 0;
-}
-.vj-cerca h4 {
-  margin: 0;
-  font: 600 clamp(1.375rem, 1.9vw, 2.125rem) / 1.15 var(--serif);
-  letter-spacing: -0.015em;
-}
-.vj-cerca li p {
-  margin-top: 0.625rem;
-  font-size: clamp(1.0625rem, 1.1vw, 1.1875rem);
-  line-height: 1.5;
-}
-.vj-cerca b.n {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #a0464e;
-  font: 600 clamp(3.5rem, 6.4vw, 7rem) / 1 var(--serif);
-  letter-spacing: -0.04em;
-}
-.vj-cerca li :is(img, video) {
-  width: 100%;
-  height: auto;
-  background: none;
-}
 /* Fila de las demás tareas */
 .vj-mas {
   position: relative;
@@ -328,6 +260,10 @@
   border-radius: 0.875rem;
   object-fit: cover;
 }
+.vj-mas h3 {
+  font-size: clamp(2.125rem, 4vw, 4.25rem);
+  line-height: 1.05;
+}
 .vj-fila h4 {
   margin: 1.25rem 0 0.375rem;
   font: 600 clamp(1.375rem, 1.7vw, 1.875rem) / 1.2 var(--serif);
@@ -365,12 +301,6 @@
 .vj-fin .botones {
   margin-top: 2rem;
 }
-@media (max-width: 62.5em) {
-  .vj-cerca li,
-  .vj-cerca li.g {
-    grid-column: 1 / -1;
-  }
-}
 @media (max-width: 47.5em) {
   .vj-fila {
     gap: 0.75rem;
@@ -403,7 +333,6 @@
 }
 @media print {
   .vj-paso,
-  .vj-cerca li,
   .vj-fila li {
     break-inside: avoid;
   }
