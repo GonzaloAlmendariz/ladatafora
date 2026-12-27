@@ -13,6 +13,26 @@
   min-height: min(38rem, calc(100svh - 14rem));
 }
 
+/* Página de error: 404.html usa esta hoja y la misma lista de proyectos */
+.perdida {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.375rem;
+  min-height: 46svh;
+  padding: clamp(3rem, 7vw, 7rem) var(--m);
+  background: var(--arena);
+  --f: var(--tinta);
+  --c: var(--arena);
+}
+.perdida h1 {
+  font-size: clamp(2.75rem, 6vw, 8rem);
+  line-height: 1;
+}
+.perdida p {
+  font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+}
+
 /* Proyectos por categoría, bajo la portada */
 .franja {
   display: grid;
@@ -131,46 +151,177 @@
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
 }
 
-/* Etapas de una encuesta */
-.etapas {
+/* Conceptos del libro: cada figura muestra el concepto con datos simulados (conceptos.js) */
+.conceptos {
+  padding: 0 var(--m) clamp(3rem, 5.5vw, 6.5rem);
+}
+.conceptos h3 {
+  padding-top: clamp(1.5rem, 2.4vw, 2.5rem);
+  border-top: 1px solid #2b142060;
+  font-size: clamp(1.75rem, 2.4vw, 3rem);
+}
+.conceptos ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 2.5vw, 3rem) clamp(1.25rem, 3vw, 3.5rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
 }
-.etapas div {
-  padding-top: 1.125rem;
-  border-top: 2px solid var(--magenta);
+.conceptos li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: var(--r);
+  background: #fff;
 }
-.etapas dt {
-  font: 600 clamp(1.375rem, 1.8vw, 2rem)/1.2 var(--serif);
+.conceptos canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.25rem;
 }
-.etapas dd {
-  margin-top: 0.5rem;
-  max-width: 34ch;
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.5;
+.conceptos h4 {
+  margin: 0;
+  font: 600 1.375rem/1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+.conceptos li p {
+  margin: 0.5rem 0 0;
+}
+.conceptos li .ir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.conceptos .ir a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.pie-conceptos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.conceptos .fuente {
+  font-size: 0.875rem;
+}
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 68.75em) {
+  .conceptos ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 37.5em) {
+  /* En el teléfono se recorren de lado */
+  .conceptos ul {
+    grid-template-columns: repeat(4, 82%);
+    margin-inline: calc(-1 * var(--m));
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .conceptos li {
+    scroll-snap-align: start;
+  }
+}
+
+/* Etapas de una encuesta: la lista sigue a la figura y permite elegir una etapa */
+.arena .txt {
+  align-self: start;
+  gap: 1.25rem;
+}
+.etapas {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.etapas button {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.875rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.etapas button::before,
+.etapas button::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #2b142033;
+}
+.etapas button::after {
+  background: var(--magenta);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.etapas [aria-current]::after {
+  transform: scaleX(var(--avance, 0));
+}
+.etapas b {
+  font: 600 1.375rem/1.2 var(--serif);
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+.etapas :is([aria-current], button:hover) b {
+  color: var(--magenta);
+}
+.etapas span {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.encuesta {
+  align-self: stretch;
+  min-height: min(36rem, 80svh);
+  position: relative;
+}
+.encuesta canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }
 
 .estudios {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 .estudios li {
   display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: clamp(1.25rem, 2.5vw, 3rem);
-  align-items: start;
-}
-.estudios li > :not(span) {
-  grid-column: 2;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
 }
 .estudios span {
-  grid-row: 1 / 3;
-  font: 600 clamp(3rem, 5vw, 7rem)/0.95 var(--serif);
+  margin-bottom: 1rem;
+  font: 600 clamp(2.75rem, 4vw, 5.5rem)/0.95 var(--serif);
   letter-spacing: -0.04em;
   color: var(--magenta);
 }
@@ -188,6 +339,14 @@
   font-size: clamp(1.5rem, 2vw, 2.25rem);
   line-height: 1.2;
   letter-spacing: -0.015em;
+}
+.estudios a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.375rem;
+  font-weight: 600;
+  text-underline-offset: 5px;
 }
 .estudios h3 {
   margin: 0 0 0.5rem;
@@ -218,6 +377,45 @@
 .banda.inc .pelicula {
   display: none;
 }
+/* Clases */
+.clases {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: #f8dfe8;
+}
+.clases > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 60%;
+}
+.clases .txt {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  padding: clamp(3rem, 5.5vw, 6.5rem) var(--m) clamp(3rem, 5.5vw, 6.5rem) clamp(2rem, 4vw, 5rem);
+}
+.clases h2 {
+  font-size: clamp(2.25rem, 3.8vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.clases li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid #2b142033;
+}
+.clases li span {
+  font: 600 1.5rem/1.2 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--magenta);
+}
+.clases li p {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
 .aviso {
   max-width: none;
   padding: 1.25rem var(--m);
@@ -230,7 +428,7 @@ main:has(> .aviso) + footer {
   border-top: 1px solid #ffffff2e;
 }
 
-@media (max-width: 1450px) {
+@media (max-width: 90.625em) {
   .franja a {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -243,7 +441,16 @@ main:has(> .aviso) + footer {
     width: 2.275rem;
   }
 }
-@media (max-width: 1000px) {
+/* La muestra interactiva necesita unos 750 px de ancho. Con menos se ve el video */
+@media (max-width: 79.375em) {
+  .banda .muestra {
+    display: none;
+  }
+  .banda.inc .pelicula {
+    display: block;
+  }
+}
+@media (max-width: 62.5em) {
   .franja {
     grid-template-columns: 2fr 1fr;
     row-gap: 0;
@@ -266,16 +473,97 @@ main:has(> .aviso) + footer {
   .mitades .banda:last-child {
     padding-inline: var(--m);
   }
-  .banda .muestra {
-    display: none;
+}
+@media (max-width: 62.5em) {
+  /* En una columna la figura va entre el título y la lista de etapas */
+  .arena .txt {
+    display: contents;
   }
-  .banda.inc .pelicula {
-    display: block;
+  .arena .txt > p {
+    margin-top: -1.25rem;
+    font-size: 1.125rem;
+  }
+  .encuesta {
+    order: 1;
+    min-height: 38rem;
+  }
+  .etapas {
+    order: 2;
+  }
+  .arena .boton {
+    order: 3;
+  }
+  .tambien,
+  .estudios {
+    order: 4;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estudios li {
+    grid-template: auto auto auto / 7.5rem minmax(0, 1fr);
+  }
+  .estudios li > :not(span) {
+    grid-column: 2;
+  }
+  .estudios span {
+    grid-row: 1 / 4;
+    margin: 0;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
+  .encuesta {
+    min-height: 30rem;
+  }
+  /* Las cuatro etapas en dos filas y debajo la descripción de la que se dibuja, a la vista junto con la figura */
+  .etapas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1rem;
+    padding-bottom: 5rem;
+  }
+  .etapas button {
+    position: static;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+  }
+  .etapas button::before {
+    display: none;
+  }
+  .etapas button::after {
+    position: static;
+    order: -1;
+    transform: none;
+    background: linear-gradient(var(--magenta) 0 0) no-repeat #2b142033;
+    background-size: 0 100%;
+  }
+  .etapas [aria-current]::after {
+    transform: none;
+    background-size: calc(var(--avance, 0) * 100%) 100%;
+  }
+  .etapas b {
+    font-size: min(1.25rem, 6vw);
+  }
+  .etapas span {
+    position: absolute;
+    inset: auto 0 0;
+    height: 4.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .etapas [aria-current] span {
+    opacity: 1;
+  }
   .hero h1 {
     font-size: 15.5vw;
+  }
+  /* El nombre queda a la vista sin desplazar la página */
+  .hero .foto img {
+    height: clamp(15rem, 44svh, 26rem);
+    min-height: 0;
+  }
+  .hero figcaption {
+    text-wrap: balance;
   }
   .hero .txt p {
     max-width: none;
@@ -301,6 +589,134 @@ main:has(> .aviso) + footer {
     margin: 0;
   }
   .estudios {
+    gap: 0;
+  }
+  .estudios li {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    padding: 1rem 0 0.5rem;
+    border-top: 1px solid #2b142033;
+  }
+  .estudios span {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .clases {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .clases > img {
+    aspect-ratio: 4 / 3;
+  }
+  .clases .txt {
+    padding-inline: var(--m);
+  }
+  .clases li {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+  }
+}
+@media (max-width: 47.5em) {
+  /* El video empieza debajo del encabezado de la simulación, que salía cortado */
+  .dat .pelicula {
+    aspect-ratio: 1080 / 1976;
+    background-position: 50% 100%;
+  }
+  .dat .pelicula video {
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+/* Teléfono apaisado: el nombre y la foto van lado a lado */
+@media (min-width: 37.5em) and (max-width: 62.5em) and (max-height: 31.25em) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: calc(100svh - 4rem);
+  }
+  .hero .txt {
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+  }
+  .hero h1 {
+    font-size: 2.75rem;
+  }
+  .hero .txt p {
+    font-size: 1.0625rem;
+  }
+  .hero .foto {
+    order: 0;
+  }
+  .hero .foto > div {
+    height: 100%;
+  }
+  .hero .foto img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .hero figcaption {
+    position: absolute;
+    padding: 0.375rem 0.75rem;
+  }
+}
+@media (min-width: 47.5625em) {
+  /* El video termina donde termina la simulación, sin la franja blanca de abajo */
+  .dat .pelicula {
+    aspect-ratio: 1920 / 1116;
+    background-position: 50% 0;
+  }
+  .dat .pelicula video {
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+/* Portátiles de poca altura: los seis proyectos se ven completos al abrir la página */
+@media (min-width: 62.5625em) and (max-height: 57.5em) {
+  .hero .txt {
+    padding-block: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 4.7vw, 5rem);
+  }
+  .hero .txt p {
+    max-width: 42ch;
+    font-size: 1.125rem;
+  }
+  .hero .foto img {
+    height: calc(100svh - 18.5rem);
+    min-height: 23rem;
+  }
+  .franja h2 {
+    padding-block: 0.75rem 0.5rem;
+  }
+  .franja .logo:not(.tapa) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .franja .logo.tapa {
+    width: 2rem;
+  }
+  .franja a {
+    min-height: 7rem;
+    padding-block: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 22.4em) {
+  .franja .g {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .franja b {
+    font-size: min(1.0625rem, 6vw);
+  }
+  .etapas b {
+    font-size: min(1.2rem, 5.2vw);
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+}
+@media (max-width: 14em) {
+  .estudios li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estudios :is(span, div) {
+    grid-column: 1;
   }
 }
