@@ -23,6 +23,7 @@
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="prosecnur.css" />
+    <link rel="stylesheet" href="viaje.css" />
     <link rel="stylesheet" href="ampliar.css" />
     <link rel="stylesheet" href="proyectos.css" />
   </head>
@@ -71,129 +72,123 @@
         ><a href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</a
         ><a href="#conceptos">Conceptos en común</a>
       </nav>
-      <section class="psn pro" id="prosecnur">
-        <p class="grupo">Aplicaciones</p>
-        <div class="psn-cab">
+      <section class="vj pro" id="prosecnur" data-viaje>
+        <div class="vj-cab">
+          <p class="grupo">Aplicaciones</p>
           <h2 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h2>
-          <p class="grande">
-            Aplicación de escritorio para hacer encuestas. Sirve para definir a cuántas personas entrevistar y dónde, seguir las
-            entrevistas mientras se realizan y presentar los resultados.
-          </p>
           <p>
-            En una encuesta se entrevista a una parte de la población, llamada muestra, para conocer lo que piensa o hace el conjunto.
-            Ese trabajo suele repartirse entre varios programas. Prosecnur lo reúne en un solo archivo por estudio, y lo definido
-            en una etapa se usa en las siguientes. La desarrollé en Pulso PUCP.
+            Aplicación de escritorio para hacer encuestas. Sirve para definir a cuántas personas entrevistar y dónde, seguir las
+            entrevistas mientras se realizan y presentar los resultados. La desarrollé en Pulso PUCP.
           </p>
         </div>
-        <div class="psn-mesa" data-psn>
-          <div class="psn-mods" role="tablist" aria-label="Módulos de Prosecnur" aria-orientation="vertical">
-            <div class="psn-m activo" role="presentation" style="--t: #ac563b">
-              <button type="button" role="tab" id="psn-t-rutas" aria-controls="psn-p-rutas" aria-selected="true" tabindex="0">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zM15 5.764v15M9 3.236v15"/></svg>Hojas de ruta
-              </button>
-              <div class="psn-d"><p>Reparto de las entrevistas entre los distritos y elección al azar, en el mapa, de las manzanas que se visitarán.</p></div>
-              <i aria-hidden="true"></i>
+        <p class="vj-idea">
+          En una encuesta se entrevista a una parte de la población, llamada muestra, para conocer lo que piensa o hace el conjunto.
+          Prosecnur reúne ese trabajo en un solo archivo por estudio, y lo definido en una etapa se usa en las siguientes.
+        </p>
+        <div class="vj-pasos">
+          <div class="vj-escena">
+            <div class="vj-paso" style="--fondo: #5b2a1c">
+              <div class="txt">
+                <h3>Hojas de ruta</h3>
+                <p class="t">Reparto de las entrevistas entre los distritos y elección al azar, en el mapa, de las manzanas que se visitarán.</p>
+                <p class="c"><b>800</b>entrevistas en 8 distritos, en el estudio de ejemplo</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="rutas" aria-label="Hojas de ruta: reparto por distrito en el mapa de Lima y acercamiento a una manzana seleccionada, con datos ficticios"></video></div>
             </div>
-            <div class="psn-m" role="presentation" style="--t: #a0464e">
-              <button type="button" role="tab" id="psn-t-monitoreo" aria-controls="psn-p-monitoreo" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Monitoreo
-              </button>
-              <div class="psn-d"><p>Entrevistas hechas y pendientes, y ubicación de cada una en el mapa para comprobar que se hizo en el lugar asignado.</p></div>
-              <i aria-hidden="true"></i>
+            <div class="vj-paso" style="--fondo: #5a1f29">
+              <div class="txt">
+                <h3>Monitoreo</h3>
+                <p class="t">Entrevistas hechas y pendientes, y ubicación de cada una en el mapa para comprobar que se hizo en el lugar asignado.</p>
+                <p class="c"><b>498</b>de las 800 entrevistas del ejemplo, ya hechas</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="monitoreo" aria-label="Monitoreo: avance de las entrevistas y recorrido de una jornada según su GPS, con datos ficticios"></video></div>
             </div>
-            <div class="psn-m" role="presentation" style="--t: #0f766e">
-              <button type="button" role="tab" id="psn-t-codificacion" aria-controls="psn-p-codificacion" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5" fill="currentColor"/></svg>Codificación
-              </button>
-              <div class="psn-d"><p>Agrupación de las respuestas que cada persona dio con sus propias palabras, para contar cuántas dijeron algo similar.</p></div>
-              <i aria-hidden="true"></i>
+            <div class="vj-paso" style="--fondo: #0a4540">
+              <div class="txt">
+                <h3>Codificación</h3>
+                <p class="t">Agrupación de las respuestas que cada persona dio con sus propias palabras, para contar cuántas dijeron algo similar.</p>
+                <p class="c"><b>320</b>respuestas por clasificar en el ejemplo</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="codificacion" aria-label="Codificación: respuestas abiertas que se arrastran a su código, con datos ficticios"></video></div>
             </div>
-            <div class="psn-m" role="presentation" style="--t: #0f766e">
-              <button type="button" role="tab" id="psn-t-graficos" aria-controls="psn-p-graficos" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Editor de gráficos
-              </button>
-              <div class="psn-d"><p>Elección del gráfico, las respuestas y los colores de cada lámina. El resultado es una presentación de PowerPoint.</p></div>
-              <i aria-hidden="true"></i>
-            </div>
-            <p class="psn-g" role="presentation">Otras tareas</p>
-            <div class="psn-m otra" role="presentation" style="--t: #7260ae">
-              <button type="button" role="tab" id="psn-t-muestra" aria-controls="psn-p-muestra" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>Cálculo de muestra
-              </button>
-              <div class="psn-d"><p>Número de personas por entrevistar según el margen de error, que es la diferencia máxima que se espera entre la muestra y toda la población.</p></div>
-              <i aria-hidden="true"></i>
-            </div>
-            <div class="psn-m otra" role="presentation" style="--t: #6c6dbf">
-              <button type="button" role="tab" id="psn-t-formularios" aria-controls="psn-p-formularios" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516M8 18h1"/></svg>Editor de formularios
-              </button>
-              <div class="psn-d"><p>Preparación del cuestionario, con las condiciones que definen qué preguntas recibe cada persona, y prueba antes de las entrevistas.</p></div>
-              <i aria-hidden="true"></i>
-            </div>
-            <div class="psn-m otra" role="presentation" style="--t: #4f752c">
-              <button type="button" role="tab" id="psn-t-material" aria-controls="psn-p-material" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 8h-3"/><path d="m15 2-1 2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3"/><path d="M16.899 22A5 5 0 0 0 7.1 22M9 2l3 6"/><circle cx="12" cy="15" r="3"/></svg>Material de campo
-              </button>
-              <div class="psn-d"><p>Hojas impresas que lleva cada encuestador: datos de la manzana, plano de la zona y camino que debe seguir.</p></div>
-              <i aria-hidden="true"></i>
-            </div>
-            <div class="psn-m otra" role="presentation" style="--t: #0f766e">
-              <button type="button" role="tab" id="psn-t-procesamiento" aria-controls="psn-p-procesamiento" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>Analítica
-              </button>
-              <div class="psn-d"><p>Comparación de las respuestas entre grupos, como las regiones, y de cada grupo con el total de personas entrevistadas.</p></div>
-              <i aria-hidden="true"></i>
-            </div>
-            <div class="psn-m otra" role="presentation" style="--t: #4a6eb6">
-              <button type="button" role="tab" id="psn-t-presentaciones" aria-controls="psn-p-presentaciones" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Tableros
-              </button>
-              <div class="psn-d"><p>Página web con los gráficos del estudio, en la que se elige el grupo que se quiere consultar.</p></div>
-              <i aria-hidden="true"></i>
-            </div>
-            <div class="psn-m otra" role="presentation" style="--t: #4a6eb6">
-              <button type="button" role="tab" id="psn-t-recorridos" aria-controls="psn-p-recorridos" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Recorridos
-              </button>
-              <div class="psn-d"><p>Presentación a pantalla completa, con gráficos que cambian al avanzar.</p></div>
-              <i aria-hidden="true"></i>
+            <div class="vj-paso" style="--fondo: #123a6b">
+              <div class="txt">
+                <h3>Editor de gráficos</h3>
+                <p class="t">Elección del gráfico, las respuestas y los colores de cada lámina. El resultado es una presentación de PowerPoint.</p>
+                <p class="c"><b>43 %</b>de los ciclistas del ejemplo usa una bicicleta propia</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="graficos" aria-label="Editor de gráficos: galería de tipos y cambio de barras a dona, con datos ficticios"></video></div>
             </div>
           </div>
-          <div class="psn-cine" style="view-transition-name: escena-prosecnur">
-            <div role="tabpanel" id="psn-p-rutas" aria-labelledby="psn-t-rutas" class="activo">
-              <video muted playsinline preload="none" data-nombre="rutas" aria-label="Hojas de ruta: reparto por distrito en el mapa de Lima y acercamiento a una manzana seleccionada, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-monitoreo" aria-labelledby="psn-t-monitoreo" inert>
-              <video muted playsinline preload="none" data-nombre="monitoreo" aria-label="Monitoreo: avance de las entrevistas y recorrido de una jornada según su GPS, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-codificacion" aria-labelledby="psn-t-codificacion" inert>
-              <video muted playsinline preload="none" data-nombre="codificacion" aria-label="Codificación: respuestas abiertas que se arrastran a su código, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-graficos" aria-labelledby="psn-t-graficos" inert>
-              <video muted playsinline preload="none" data-nombre="graficos" aria-label="Editor de gráficos: galería de tipos y cambio de barras a dona, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-muestra" aria-labelledby="psn-t-muestra" inert>
-              <video muted playsinline preload="none" data-nombre="muestra" aria-label="Cálculo de muestra: cambio del margen de error y nuevo número de encuestas, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-formularios" aria-labelledby="psn-t-formularios" inert>
-              <video muted playsinline preload="none" data-nombre="formularios" aria-label="Editor de formularios: edición de una pregunta, mapa de condiciones y prueba del cuestionario, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-material" aria-labelledby="psn-t-material" inert>
-              <video muted playsinline preload="none" data-nombre="material" aria-label="Material de campo: ficha de trabajo de campo, plano de la zona y camino del encuestador, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-procesamiento" aria-labelledby="psn-t-procesamiento" inert>
-              <video muted playsinline preload="none" data-nombre="procesamiento" aria-label="Analítica: seguridad de la ruta en cada región y lámina con el resultado, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-presentaciones" aria-labelledby="psn-t-presentaciones" inert>
-              <video muted playsinline preload="none" data-nombre="presentaciones" aria-label="Tableros: tablero de resultados filtrado por región, con datos ficticios"></video>
-            </div>
-            <div role="tabpanel" id="psn-p-recorridos" aria-labelledby="psn-t-recorridos" inert>
-              <video muted playsinline preload="none" data-nombre="recorridos" aria-label="Recorridos: edición de las escenas y presentación a pantalla completa, con datos ficticios"></video>
-            </div>
-          </div>
-          <p class="psn-texto"></p>
         </div>
-        <dl class="psn-datos">
+        <div class="vj-cerca">
+          <h3>Revisión y comparación</h3>
+          <ul>
+            <li class="g">
+              <div class="txt">
+                <h4>Recorrido por GPS</h4>
+                <p>Orden, hora y lugar de las entrevistas de un día. Permite comprobar que se hicieron en la manzana asignada.</p>
+              </div>
+              <div data-pelicula><video width="1600" height="1000" src="video/pro-gps.mp4" poster="img/detalle/pro-gps.webp" muted loop playsinline preload="none" aria-label="Recorrido de una encuestadora ficticia en una manzana"></video></div>
+            </li>
+            <li>
+              <div class="txt">
+                <b class="n">300 m</b>
+                <h4>Entrevistas en observación</h4>
+                <p>Las registradas a más de esa distancia de su manzana, y las muy breves, se separan con el motivo para revisarlas.</p>
+              </div>
+              <img src="img/detalle/pro-observacion.webp" width="960" height="600" alt="Entrevistas en observación por distancia o por duración corta" loading="lazy" />
+            </li>
+            <li>
+              <div class="txt">
+                <h4>Comparación entre grupos</h4>
+                <p>Respuestas en las que un grupo se diferencia del total. En el ejemplo, la respuesta "Buena" es menos frecuente en provincia.</p>
+              </div>
+              <img src="img/detalle/pro-cruce.webp" width="960" height="600" alt="Diferencias en la seguridad de la ruta por región" loading="lazy" />
+            </li>
+          </ul>
+        </div>
+        <div class="vj-mas">
+          <header>
+            <h3>Otras tareas</h3>
+            <div class="vj-flechas">
+              <button type="button" aria-label="Tarea anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+              <button type="button" aria-label="Tarea siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+            </div>
+          </header>
+          <ul class="vj-fila" tabindex="0" aria-label="Otras tareas de Prosecnur">
+          <li>
+            <video width="2560" height="1600" muted playsinline preload="none" data-nombre="muestra" aria-label="Cálculo de muestra: cambio del margen de error y nuevo número de encuestas, con datos ficticios"></video>
+            <h4>Cálculo de muestra</h4>
+            <p>Número de personas por entrevistar según el margen de error, que es la diferencia máxima que se espera entre la muestra y toda la población.</p>
+          </li>
+          <li>
+            <video width="2560" height="1600" muted playsinline preload="none" data-nombre="formularios" aria-label="Editor de formularios: edición de una pregunta, mapa de condiciones y prueba del cuestionario, con datos ficticios"></video>
+            <h4>Editor de formularios</h4>
+            <p>Preparación del cuestionario, con las condiciones que definen qué preguntas recibe cada persona, y prueba antes de las entrevistas.</p>
+          </li>
+          <li>
+            <video width="2560" height="1600" muted playsinline preload="none" data-nombre="material" aria-label="Material de campo: ficha de trabajo de campo, plano de la zona y camino del encuestador, con datos ficticios"></video>
+            <h4>Material de campo</h4>
+            <p>Hojas impresas que lleva cada encuestador: datos de la manzana, plano de la zona y camino que debe seguir.</p>
+          </li>
+          <li>
+            <video width="2560" height="1600" muted playsinline preload="none" data-nombre="procesamiento" aria-label="Analítica: seguridad de la ruta en cada región y lámina con el resultado, con datos ficticios"></video>
+            <h4>Analítica</h4>
+            <p>Comparación de las respuestas entre grupos, como las regiones, y de cada grupo con el total de personas entrevistadas.</p>
+          </li>
+          <li>
+            <video width="2560" height="1600" muted playsinline preload="none" data-nombre="presentaciones" aria-label="Tableros: tablero de resultados filtrado por región, con datos ficticios"></video>
+            <h4>Tableros</h4>
+            <p>Página web con los gráficos del estudio, en la que se elige el grupo que se quiere consultar.</p>
+          </li>
+          <li>
+            <video width="2560" height="1600" muted playsinline preload="none" data-nombre="recorridos" aria-label="Recorridos: edición de las escenas y presentación a pantalla completa, con datos ficticios"></video>
+            <h4>Recorridos</h4>
+            <p>Presentación a pantalla completa, con gráficos que cambian al avanzar.</p>
+          </li>
+          </ul>
+          <dl class="psn-datos">
           <div>
             <dt>Plataforma</dt>
             <dd>Mac y Windows</dd>
@@ -211,26 +206,8 @@
             <dd>Encuesta ficticia sobre el uso de la bicicleta</dd>
           </div>
         </dl>
-      </section>
-      <section class="psn-det" aria-label="Funciones de Prosecnur">
-        <ul tabindex="0">
-          <li>
-            <div data-pelicula><video width="1600" height="1000" src="video/pro-gps.mp4" poster="img/detalle/pro-gps.webp" muted loop playsinline preload="none" aria-label="Recorrido de una encuestadora ficticia en una manzana"></video></div>
-            <h3>Recorrido por GPS</h3>
-            <p>Orden, hora y lugar de las entrevistas de un día. Permite comprobar que se hicieron en la manzana asignada.</p>
-          </li>
-          <li>
-            <img src="img/detalle/pro-observacion.webp" width="960" height="600" alt="Entrevistas en observación por distancia o por duración corta" loading="lazy" />
-            <h3>Entrevistas en observación</h3>
-            <p>Entrevistas muy breves o registradas a más de 300 metros de su manzana, con el motivo para revisarlas.</p>
-          </li>
-          <li>
-            <img src="img/detalle/pro-cruce.webp" width="960" height="600" alt="Diferencias en la seguridad de la ruta por región" loading="lazy" />
-            <h3>Comparación entre grupos</h3>
-            <p>Respuestas en las que un grupo se diferencia del total. En el ejemplo, la respuesta "Buena" es menos frecuente en provincia.</p>
-          </li>
-        </ul>
-        <a class="boton borde" href="guia-prosecnur.html">Guía de la versión anterior, para R</a>
+          <a class="boton borde" href="guia-prosecnur.html">Guía de la versión anterior, para R</a>
+        </div>
       </section>
       <section class="proy art" id="arttracker">
         <div class="b">
@@ -913,7 +890,7 @@
       </div>
     </footer>
     <script type="module" src="web.js"></script>
-    <script type="module" src="prosecnur.js"></script>
+    <script type="module" src="viaje.js"></script>
     <script type="module" src="proyectos.js"></script>
   </body>
 </html>
