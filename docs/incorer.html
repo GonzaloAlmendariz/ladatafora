@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Paquete de R para analizar el Índice de Competitividad Regional del IPE: tablas, mapas, fichas por región y simulaciones."
+      content="Paquete de R para comparar las regiones del Perú con los datos del Índice de Competitividad Regional del Instituto Peruano de Economía: tablas, mapas y gráficos."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="IncoreR, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="Paquete de R para analizar el Índice de Competitividad Regional del IPE: tablas, mapas, fichas por región y simulaciones."
+      content="Paquete de R para comparar las regiones del Perú con los datos del Índice de Competitividad Regional del Instituto Peruano de Economía: tablas, mapas y gráficos."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-incorer.jpg" />
@@ -41,15 +41,18 @@
             <div>
               <h1 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h1>
               <p class="grande">
-                Paquete de R para consultar el Índice de Competitividad Regional (INCORE), que elabora el Instituto Peruano de
-                Economía (IPE).
+                Paquete de R para comparar las regiones del Perú en economía, empleo, infraestructura, salud, educación e
+                instituciones.
               </p>
               <p>
-                Lee la base abierta del índice, la ordena por región, indicador y edición, y genera tablas, mapas, series, fichas
-                por región y simulaciones.
+                R es un programa gratuito de análisis de datos, y un paquete le agrega funciones. IncoreR descarga los datos del Índice
+                de Competitividad Regional (INCORE), que publica el Instituto Peruano de Economía (IPE), los ordena y produce con
+                ellos tablas, mapas y gráficos. Quien no usa R puede consultar los mismos datos en
+                IncoreR Web.
               </p>
               <div class="botones">
                 <a class="boton" href="manual-incorer.html">Leer el manual</a
+                ><a class="boton borde" href="incorer-web.html">Abrir IncoreR Web</a
                 ><a class="boton borde" href="https://github.com/GonzaloAlmendariz/incorer">Ver el código en GitHub</a>
               </div>
             </div>
@@ -59,12 +62,12 @@
                 <dd>0.6.0</dd>
               </div>
               <div>
-                <dt>Lenguaje</dt>
+                <dt>Programa necesario</dt>
                 <dd>R 4.2 o superior</dd>
               </div>
               <div>
                 <dt>Datos</dt>
-                <dd>25 regiones, 6 pilares y 42 indicadores, de 2016 a 2025</dd>
+                <dd>25 regiones y 42 indicadores, de 2016 a 2025</dd>
               </div>
               <div>
                 <dt>Fuente</dt>
@@ -72,7 +75,7 @@
               </div>
               <div>
                 <dt>Licencia</dt>
-                <dd>MIT</dd>
+                <dd>MIT, que permite usar y modificar el código</dd>
               </div>
             </dl>
           </div>
@@ -120,8 +123,8 @@
         <div>
           <h2>Composición del índice</h2>
           <p>
-            El INCORE compara a las regiones del Perú en una escala de 0 a 10. El paquete permite consultar cada nivel por
-            separado.
+            El INCORE resume la situación de cada región en un puntaje de 0 a 10, donde 10 es lo más favorable. El puntaje se obtiene en
+            tres niveles, y el paquete permite consultar cada uno.
           </p>
           <p class="ejemplo-inc">Ejemplo: Cusco en la edición 2024. Fuente: INCORE 2025, Instituto Peruano de Economía (IPE).</p>
         </div>
@@ -129,13 +132,13 @@
           <li>
             <b>42</b>
             <h3>Indicadores</h3>
-            <p>Cada valor, como el porcentaje de anemia infantil, se convierte en un puntaje de 0 a 10.</p>
+            <p>Son los datos de partida, como el porcentaje de niños con anemia. Cada uno se convierte en un puntaje de 0 a 10.</p>
             <ul class="cuadros" aria-label="Puntaje de Cusco en los siete indicadores de cada pilar"><li><span class="pil">Entorno económico</span><i style="background:#908aaf;color:#0d0408" title="PBI real en logaritmos">5.3</i><i style="background:#73678c;color:#fff" title="Trabajadores en grandes empresas (más de 100 trabajadores)">3.2</i><i style="background:#877fa4;color:#0d0408" title="Gasto real per cápita mensual">4.6</i><i style="background:#66587c;color:#fff" title="Apertura externa">2.2</i><i style="background:#a6a5ca;color:#0d0408" title="Tenencia de cuentas">7.0</i><i style="background:#908aaf;color:#0d0408" title="Acceso al crédito">5.3</i><i style="background:#5e4d71;color:#fff" title="Billeteras digitales">1.5</i></li><li><span class="pil">Laboral</span><i style="background:#6e6085;color:#fff" title="Ingreso por hora por trabajo">2.7</i><i style="background:#7f759a;color:#0d0408" title="Formalidad laboral">4.0</i><i style="background:#8d86ab;color:#0d0408" title="Trabajadores que ganan menos que el salario mínimo">5.0</i><i style="background:#9d9abf;color:#0d0408" title="Jóvenes que no estudian ni trabajan">6.3</i><i style="background:#756a8e;color:#fff" title="Fuerza laboral educada">3.3</i><i style="background:#a6a4ca;color:#0d0408" title="Brecha de género en participación laboral">6.9</i><i style="background:#908aaf;color:#0d0408" title="Brecha de género en ingresos laborales">5.3</i></li><li><span class="pil">Infraestructura</span><i style="background:#c0c4ea;color:#0d0408" title="Hogares con acceso a agua">8.9</i><i style="background:#a9a8ce;color:#0d0408" title="Hogares con acceso a saneamiento">7.2</i><i style="background:#a9a8ce;color:#0d0408" title="Continuidad en la provisión de agua">7.2</i><i style="background:#8d86ab;color:#0d0408" title="Acceso a agua clorada">5.1</i><i style="background:#786c91;color:#fff" title="Precio medio de electricidad">3.5</i><i style="background:#acacd1;color:#0d0408" title="Densidad del transporte aéreo nacional">7.4</i><i style="background:#a3a1c7;color:#0d0408" title="Uso de internet">6.7</i></li><li><span class="pil">Salud</span><i style="background:#adadd3;color:#0d0408" title="Desnutrición crónica">7.5</i><i style="background:#8a82a7;color:#0d0408" title="Anemia infantil">4.8</i><i style="background:#b6b8dd;color:#0d0408" title="Vacunación">8.1</i><i style="background:#c0c4ea;color:#0d0408" title="Embarazo adolescente">8.9</i><i style="background:#837a9f;color:#0d0408" title="Cobertura del personal médico público">4.3</i><i style="background:#a7a5cb;color:#0d0408" title="Desabastecimiento de medicamentos">7.0</i><i style="background:#948fb4;color:#0d0408" title="Camas hospitalarias">5.6</i></li><li><span class="pil">Educación</span><i style="background:#b7b9df;color:#0d0408" title="Conclusión secundaria">8.2</i><i style="background:#918ab0;color:#0d0408" title="Logro educativo en primaria en lectura">5.3</i><i style="background:#80769b;color:#0d0408" title="Logro educativo en primaria en matemáticas">4.1</i><i style="background:#8d86ab;color:#0d0408" title="Colegios con acceso a internet">5.1</i><i style="background:#bec1e7;color:#0d0408" title="Locales escolares con acceso a electricidad">8.7</i><i style="background:#837ba0;color:#0d0408" title="Locales escolares con acceso a agua">4.4</i><i style="background:#837b9f;color:#0d0408" title="Locales escolares con acceso a desagüe">4.4</i></li><li><span class="pil">Instituciones</span><i style="background:#6f6286;color:#fff" title="Percepción de la gestión pública regional">2.8</i><i style="background:#857ca1;color:#0d0408" title="Recaudación municipal por habitante">4.5</i><i style="background:#cbd1f7;color:#0d0408" title="Atomización de proyectos">9.7</i><i style="background:#7c7297;color:#0d0408" title="Resolución de expedientes judiciales">3.8</i><i style="background:#b3b4d9;color:#0d0408" title="Conflictividad social">7.9</i><i style="background:#81789d;color:#0d0408" title="Victimización por hechos delictivos">4.2</i><i style="background:#706488;color:#fff" title="Comisarías en buen estado">2.9</i></li></ul>
           </li>
           <li>
             <b>6</b>
             <h3>Pilares</h3>
-            <p>Cada pilar es el promedio de sus siete indicadores.</p>
+            <p>Son los temas que agrupan a los indicadores. El puntaje de cada pilar es el promedio de sus siete indicadores.</p>
             <ul class="barras-p" aria-label="Puntaje de Cusco en cada pilar"><li><span>Entorno económico</span><b style="--v:41.6%"></b><em>4.2</em></li><li><span>Laboral</span><b style="--v:48.0%"></b><em>4.8</em></li><li><span>Infraestructura</span><b style="--v:65.6%"></b><em>6.6</em></li><li><span>Salud</span><b style="--v:66.2%"></b><em>6.6</em></li><li><span>Educación</span><b style="--v:57.4%"></b><em>5.7</em></li><li><span>Instituciones</span><b style="--v:51.1%"></b><em>5.1</em></li></ul>
           </li>
           <li>
@@ -154,8 +157,8 @@
         <div class="muestras-cab">
           <h2>Funciones</h2>
           <p class="grande">
-            Las funciones de consulta devuelven una tabla o un gráfico con su título, su unidad y la fuente de los datos. Las tarjetas llevan al
-            ejemplo del manual.
+            Una función es una instrucción escrita que se da a R. Con cada una de estas se obtiene una tabla o un gráfico con su título, su
+            unidad y la fuente de los datos. Las tarjetas llevan al ejemplo del manual.
           </p>
         </div>
         <ul class="tarjetas-r">
@@ -163,7 +166,7 @@
             <a href="manual-incorer.html#barras">
               <img width="800" height="552" src="img/funciones/03.webp" alt="Barras con el puntaje general de las 25 regiones" loading="lazy" />
               <h3>Puntaje general y de los pilares</h3>
-              <p>Barras, series, mapas y puestos del índice.</p>
+              <p>Resultado de cada región en barras, mapas y líneas de tiempo.</p>
               <code>general_barras(2025)</code>
             </a>
           </li>
@@ -171,7 +174,7 @@
             <a href="manual-incorer.html#puntaje-de-los-indicadores">
               <img width="800" height="628" src="img/funciones/20.webp" alt="Mapa de calor con el puntaje de cada región en los indicadores de educación" loading="lazy" />
               <h3>Puntaje de los indicadores</h3>
-              <p>Los 42 indicadores en una escala de 0 a 10.</p>
+              <p>Los 42 indicadores en la misma escala, de 0 a 10. El color más oscuro indica un puntaje mayor.</p>
               <code>indc_heatmap("indicadores", pilar = "EDU")</code>
             </a>
           </li>
@@ -179,7 +182,7 @@
             <a href="manual-incorer.html#valor-de-los-indicadores">
               <img width="800" height="666" src="img/funciones/r-valor_mapa.webp" alt="Mapa del Perú con el porcentaje de anemia infantil por región" loading="lazy" />
               <h3>Valor de los indicadores</h3>
-              <p>Cada indicador en su unidad original.</p>
+              <p>El dato original, como el porcentaje de niños con anemia.</p>
               <code>valor_mapa(2025, "SAL2")</code>
             </a>
           </li>
@@ -187,7 +190,7 @@
             <a href="manual-incorer.html#relación-entre-indicadores">
               <img width="800" height="610" src="img/funciones/34.webp" alt="Matriz de correlaciones entre saneamiento, internet, desnutrición y lectura" loading="lazy" />
               <h3>Relación entre indicadores</h3>
-              <p>Dispersión y correlación de dos o más indicadores.</p>
+              <p>Indicadores que aumentan o disminuyen juntos, por ejemplo internet y lectura.</p>
               <code>bivalor_correlaciones(2025, ...)</code>
             </a>
           </li>
@@ -195,7 +198,7 @@
             <a href="manual-incorer.html#cambio-entre-dos-ediciones">
               <img width="800" height="610" src="img/funciones/11.webp" alt="Puntaje general de cada región en 2021 y en 2025" loading="lazy" />
               <h3>Cambio entre ediciones</h3>
-              <p>Diferencia de cada región entre dos años.</p>
+              <p>Puntos que ganó o perdió cada región entre dos años.</p>
               <code>general_cambio(2021, 2025)</code>
             </a>
           </li>
@@ -203,7 +206,7 @@
             <a href="manual-incorer.html#puestos">
               <img width="800" height="648" src="img/funciones/r-general_puestos.webp" alt="Líneas con el puesto de cada región en las ediciones del índice" loading="lazy" />
               <h3>Puestos por edición</h3>
-              <p>Puesto de cada región desde 2016.</p>
+              <p>Lugar que ocupó cada región en cada año desde 2016.</p>
               <code>general_puestos(2016:2025)</code>
             </a>
           </li>
@@ -211,7 +214,7 @@
             <a href="manual-incorer.html#dispersión-y-distribución-1">
               <img width="800" height="552" src="img/funciones/31.webp" alt="Distribución del logro en lectura entre las regiones, de 2017 a 2025" loading="lazy" />
               <h3>Distribución</h3>
-              <p>Dispersión de las regiones en un indicador.</p>
+              <p>Cuánto se parecen o se diferencian las regiones en un indicador.</p>
               <code>valor_ridgeline("EDU2", 2017:2025)</code>
             </a>
           </li>
@@ -219,18 +222,18 @@
             <a href="manual-incorer.html#ficha">
               <img width="800" height="688" src="img/funciones/r-ficha_region.webp" alt="Ficha de Cusco con sus pilares, su evolución y sus indicadores con mejor y peor puesto" loading="lazy" />
               <h3>Ficha de una región</h3>
-              <p>Pilares, evolución e indicadores en una lámina.</p>
+              <p>Resultados de una región reunidos en una lámina.</p>
               <code>ficha_region("Cusco", 2025)</code>
             </a>
           </li>
         </ul>
         <ul class="otras-r" aria-label="Otras funciones">
-          <li><a href="manual-incorer.html#informe"><code>informe_region()</code><span>Detalle de los 42 indicadores de una región, en HTML o Word</span></a></li>
-          <li><a href="manual-incorer.html#regiones-con-un-perfil-similar"><code>regiones_similares()</code><span>Regiones con los puntajes más cercanos en los seis pilares</span></a></li>
-          <li><a href="manual-incorer.html#simulación"><code>simular_puntaje()</code><span>Puntaje y puesto de una región con otros valores</span></a></li>
+          <li><a href="manual-incorer.html#informe"><code>informe_region()</code><span>Informe con los 42 indicadores de una región, como página web o documento de Word</span></a></li>
+          <li><a href="manual-incorer.html#regiones-con-un-perfil-similar"><code>regiones_similares()</code><span>Regiones con los puntajes más parecidos en los seis pilares</span></a></li>
+          <li><a href="manual-incorer.html#simulación"><code>simular_puntaje()</code><span>Puntaje y puesto que tendría una región si cambiaran sus datos</span></a></li>
           <li><a href="manual-incorer.html#incorer-web"><code>explorar_incore()</code><span>IncoreR Web, abierta desde R</span></a></li>
-          <li><a href="manual-incorer.html#fuentes-y-condiciones-de-uso"><code>citar_incore()</code><span>Cita de la fuente para cada edición</span></a></li>
-          <li><a href="manual-incorer.html#fuentes-y-notas-de-los-indicadores"><code>fuentes_indicadores()</code><span>Institución de origen y año de cada indicador</span></a></li>
+          <li><a href="manual-incorer.html#fuentes-y-condiciones-de-uso"><code>citar_incore()</code><span>Texto para citar los datos de cada edición</span></a></li>
+          <li><a href="manual-incorer.html#fuentes-y-notas-de-los-indicadores"><code>fuentes_indicadores()</code><span>Institución que produjo cada indicador y año del dato</span></a></li>
         </ul>
         <a class="boton borde" href="manual-incorer.html#tablas-y-gráficos">Todos los gráficos en el manual</a>
       </section>
@@ -247,7 +250,9 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
 <span class="fu">informe_region</span>(<span class="st">"Cusco"</span>, 2025, <span class="st">"cusco.docx"</span>)</span><span class="l l-sim"><span class="co"># Puno con 35 % de anemia y 70 % de saneamiento</span>
 <span class="fu">simular_puntaje</span>(2025, <span class="st">"Puno"</span>, <span class="fu">c</span>(SAL2 = 35, INF2 = 70))</span></pre></div>
           <p class="nota">
-            La base se descarga del sitio del IPE la primera vez que se usa y queda guardada en la computadora.
+            Las dos primeras líneas instalan el paquete y se usan una sola vez. La primera se ejecuta sin el signo #. Las demás líneas
+            con ese signo son comentarios. Los datos se descargan del sitio del IPE en el primer uso y quedan guardados en la
+            computadora.
           </p>
         </div>
         <div class="visor resultados" data-visor>
@@ -279,9 +284,9 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
           <div>
             <h2 class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR Web</h2>
             <p class="grande">
-              Página de consulta del Índice de Competitividad Regional del IPE. Presenta los resultados por región, pilar e
-              indicador, y permite comparar regiones y simular cambios en su puntaje. Los gráficos se descargan como imagen y cada región
-              tiene un resumen escrito que se copia.
+              Página web para consultar los mismos datos sin instalar R ni programar. Muestra los resultados de cada región, los
+              compara con los de otras y permite simular cambios en su puntaje. Los gráficos se descargan como imagen y cada región
+              tiene un resumen escrito que se puede copiar.
             </p>
             <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a>
           </div>
@@ -291,19 +296,19 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
               loop
               playsinline
               preload="none"
-              aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
+              aria-label="Uso de IncoreR Web: mapa de regiones, datos de una región, comparación con otras y simulador de su puntaje"
             >
               <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
               <source src="video/incorer.mp4" type="video/mp4" />
             </video>
           </div>
           <ul class="pantallas-w" aria-label="Pantallas de IncoreR Web">
-            <li><a href="incorer-web.html#/panorama"><img width="960" height="600" src="img/detalle/inc-panorama.webp" alt="Mapa y puestos de las regiones" loading="lazy" /><h3>Panorama</h3><p>Mapa y puestos de las 25 regiones, de 2016 a 2025.</p></a></li>
-            <li><a href="incorer-web.html#/region?r=CUS"><img width="960" height="600" src="img/detalle/inc-region.webp" alt="Puntaje y puesto de una región" loading="lazy" /><h3>Región</h3><p>Pilares, indicadores y evolución de una región.</p></a></li>
-            <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP,PUN"><img width="960" height="600" src="img/detalle/inc-comparacion.webp" alt="Evolución de tres regiones" loading="lazy" /><h3>Comparación</h3><p>Hasta cinco regiones en un mismo gráfico.</p></a></li>
-            <li><a href="incorer-web.html#/matriz"><img width="960" height="600" src="img/detalle/inc-matriz.webp" alt="Puntajes de siete regiones por pilar" loading="lazy" /><h3>Matriz</h3><p>Puntajes de todas las regiones en cada pilar e indicador.</p></a></li>
-            <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación</h3><p>Dispersión y correlación de dos indicadores.</p></a></li>
-            <li><a href="incorer-web.html#/simulador?r=CUS"><img width="960" height="600" src="img/detalle/inc-simulador.webp" alt="Cambio de un indicador y puntaje que resulta" loading="lazy" /><h3>Simulador</h3><p>Puntaje y puesto con otros valores.</p></a></li>
+            <li><a href="incorer-web.html#/panorama"><img width="960" height="600" src="img/detalle/inc-panorama.webp" alt="Mapa y puestos de las regiones" loading="lazy" /><h3>Panorama</h3><p>Mapa y lista de las 25 regiones según su puntaje, de 2016 a 2025.</p></a></li>
+            <li><a href="incorer-web.html#/region?r=CUS"><img width="960" height="600" src="img/detalle/inc-region.webp" alt="Puntaje y puesto de una región" loading="lazy" /><h3>Región</h3><p>Temas en los que una región destaca o está por debajo del promedio.</p></a></li>
+            <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP,PUN"><img width="960" height="600" src="img/detalle/inc-comparacion.webp" alt="Evolución de tres regiones" loading="lazy" /><h3>Comparación</h3><p>Resultados de hasta cinco regiones en un mismo gráfico.</p></a></li>
+            <li><a href="incorer-web.html#/matriz"><img width="960" height="600" src="img/detalle/inc-matriz.webp" alt="Puntajes de siete regiones por pilar" loading="lazy" /><h3>Matriz</h3><p>Tabla de colores con los puntajes de todas las regiones.</p></a></li>
+            <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación</h3><p>Dos indicadores en un gráfico, con un punto por región.</p></a></li>
+            <li><a href="incorer-web.html#/simulador?r=CUS"><img width="960" height="600" src="img/detalle/inc-simulador.webp" alt="Cambio de un indicador y puntaje que resulta" loading="lazy" /><h3>Simulador</h3><p>Puntaje y puesto que tendría una región si cambiara un dato.</p></a></li>
           </ul>
         </div>
       </section>
@@ -328,7 +333,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
           <h3>Condiciones</h3>
           <p>
             El IPE elabora el INCORE y prohíbe su reproducción, modificación o distribución con fines comerciales sin
-            autorización. Los límites regionales provienen de GADM, que permite el uso académico y no comercial. IncoreR es
+            autorización. Los límites de las regiones en los mapas provienen de GADM, una base de mapas del mundo que permite el uso académico y no comercial. IncoreR es
             independiente del IPE.
           </p>
         </div>

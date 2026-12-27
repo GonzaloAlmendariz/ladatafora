@@ -281,7 +281,11 @@
   .tarjetas-r h3 {
     font-size: 1rem;
   }
-  .tarjetas-r :is(p, code) {
+  .tarjetas-r p {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .tarjetas-r code {
     display: none;
   }
 }
