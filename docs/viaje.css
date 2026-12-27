@@ -2,7 +2,7 @@
 .vj {
   --barra: 3.25rem;
   --pantalla: calc(100svh - var(--barra));
-  background: #00205b;
+  background: var(--base);
   color: #fff;
 }
 .vj-cab {
@@ -55,24 +55,42 @@
   background: #d5dff0;
 }
 
-/* Computadora: una sola ventana, que crece, se corre a la derecha y cambia de pantalla */
-@media (min-width: 62.5625em) and (min-height: 33em) {
-  .vj-pasos {
-    position: relative;
-    height: calc(var(--pantalla) * 6.9);
+/* Sin JavaScript y al imprimir: una función debajo de otra */
+.vj-paso {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  padding: 2.5rem var(--m);
+  background: var(--fondo);
+}
+.vj-paso .med {
+  overflow: hidden;
+  border-radius: 0.875rem;
+}
+@media (min-width: 62.5625em) {
+  .vj:not(.viva) .vj-paso {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   }
-  .vj-escena {
+}
+
+/* Computadora: una sola ventana, que crece, se corre a la derecha y cambia de pantalla */
+@media screen and (min-width: 62.5625em) and (min-height: 33em) {
+  .viva .vj-pasos {
+    position: relative;
+    height: calc(var(--pantalla) * var(--largo));
+  }
+  .viva .vj-escena {
     position: sticky;
     top: var(--barra);
     height: var(--pantalla);
     overflow: hidden;
-    background: #00205b;
+    background: var(--base);
     transition: background-color 0.7s;
   }
-  .vj-paso {
+  .viva .vj-paso {
     display: contents;
   }
-  .vj-paso .txt {
+  .viva .vj-paso .txt {
     position: absolute;
     top: 50%;
     left: var(--m);
@@ -81,7 +99,7 @@
     transform: translateY(calc(-50% + var(--y, 60px)));
     visibility: var(--v, hidden);
   }
-  .vj-paso .med {
+  .viva .vj-paso .med {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -95,14 +113,14 @@
     visibility: var(--vm, visible);
     will-change: transform, clip-path;
   }
-  .vj-paso .med video {
+  .viva .vj-paso .med video {
     height: 100%;
     object-fit: cover;
     transform: translateY(var(--pv, 0%));
   }
 }
 /* Teléfono y tableta: cada función ocupa la pantalla y la siguiente se desliza encima */
-@media (max-width: 62.5em), (max-height: 32.99em) {
+@media screen and (max-width: 62.5em), screen and (max-height: 32.99em) {
   .vj-cab {
     grid-template-columns: 1fr;
   }
@@ -224,8 +242,8 @@
 .vj-mas {
   position: relative;
   z-index: 1;
-  padding: clamp(3.5rem, 7vw, 7rem) 0 clamp(2.5rem, 4vw, 4rem);
-  background: #00205b;
+  padding: clamp(3.5rem, 7vw, 7rem) 0 0;
+  background: var(--base);
 }
 .vj-mas header {
   display: flex;
@@ -256,7 +274,7 @@
 @media (hover: hover) {
   .vj-flechas button:hover:enabled {
     background: #fff;
-    color: #00205b;
+    color: var(--base);
   }
 }
 .vj-flechas button:disabled {
@@ -275,7 +293,7 @@
   position: relative;
   display: flex;
   gap: 1.25rem;
-  margin: clamp(1.75rem, 3vw, 3rem) 0;
+  margin: clamp(1.75rem, 3vw, 3rem) 0 0;
   padding: 0 var(--m);
   overflow-x: auto;
   scroll-padding: 0 var(--m);
@@ -309,13 +327,33 @@
   font-size: 1.0625rem;
   line-height: 1.5;
 }
-.vj-mas .psn-datos {
-  margin: 0 var(--m) 2rem;
+
+/* Datos y accesos */
+.vj-fin {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 4vw, 4rem) var(--m);
+  background: var(--base);
+}
+.vj-fin dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
   padding-top: 1.5rem;
   border-top: 1px solid rgb(255 255 255 / 0.25);
 }
-.vj-mas > .boton {
-  margin-left: var(--m);
+.vj-fin dt {
+  font-size: 0.9375rem;
+  opacity: 0.8;
+}
+.vj-fin dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.vj-fin .botones {
+  margin-top: 2rem;
 }
 @media (max-width: 62.5em) {
   .vj-cerca li,
@@ -339,8 +377,17 @@
   }
 }
 @media print {
-  .vj-pasos,
-  .vj-escena {
-    height: auto;
+  .vj-idea span {
+    opacity: 1 !important;
+  }
+  .vj-fila {
+    flex-wrap: wrap;
+  }
+  .vj-fila li {
+    width: 48%;
+    min-width: 0;
+  }
+  .vj-flechas {
+    display: none;
   }
 }
