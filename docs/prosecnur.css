@@ -93,6 +93,27 @@
 .psn-m.activo .psn-d p {
   padding-bottom: 1rem;
 }
+/* Las tareas principales van primero. Las demás ocupan menos espacio */
+.psn-g {
+  padding: 1rem 0 0.375rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  font-size: 0.9375rem;
+  color: #c3cde0;
+}
+.psn-m.otra button {
+  min-height: 2.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.psn-m.otra svg {
+  width: 1.625rem;
+  height: 1.625rem;
+  padding: 0.3125rem;
+  border-radius: 0.375rem;
+}
+.psn-m.otra .psn-d p {
+  padding-left: 2.375rem;
+}
 .psn-m i {
   position: absolute;
   inset: -1px 0 auto;
@@ -111,7 +132,7 @@
   overflow: hidden;
   aspect-ratio: 1920 / 1200;
   border-radius: 0.75rem;
-  background: #eef1f6 url("video/pro-muestra.webp") center / cover;
+  background: #eef1f6 url("video/pro-rutas.webp") center / cover;
 }
 .psn-cine > div {
   position: absolute;
@@ -189,12 +210,12 @@
   font-size: 1rem;
   line-height: 1.5;
 }
-.psn-det .mas {
+.psn-det .boton {
   justify-self: start;
 }
 
 /* En pantallas bajas, la aplicación cabe completa junto a sus módulos */
-@media (min-width: 1001px) {
+@media (min-width: 62.5625em) {
   .psn-mesa {
     grid-template-columns: minmax(17rem, 1fr) minmax(0, min(76%, calc((100svh - 7rem) * 1.6)));
   }
@@ -211,7 +232,7 @@
     padding-left: 2.625rem;
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .psn-cab {
     grid-template-columns: 1fr;
   }
@@ -253,8 +274,12 @@
     inset: auto 0 0;
     height: 3px;
   }
-  .psn-d {
+  .psn-d,
+  .psn-g {
     display: none;
+  }
+  .psn-m.otra button {
+    min-height: 2.75rem;
   }
   .psn-cine {
     align-self: stretch;
@@ -272,7 +297,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .psn-cine {
     aspect-ratio: 4 / 5;
   }
@@ -292,8 +317,20 @@
     scroll-snap-align: start;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .psn-cine {
-    background-image: url("video/pro-muestra-movil.webp");
+    background-image: url("video/pro-rutas-movil.webp");
+  }
+}
+
+/* Letra del navegador muy ampliada en el teléfono: una sola columna */
+@media (max-width: 17em) {
+  .pro dl,
+  .psn dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .pro dd,
+  .psn dd {
+    overflow-wrap: anywhere;
   }
 }
