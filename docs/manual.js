@@ -372,6 +372,10 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
         ev.preventDefault();
         history.pushState(null, "", a.href);
         if (!matchMedia("(min-width: 75em)").matches) indice.open = false;
+        // Una lista o un resultado reducido se muestra completo si el término está en la parte oculta
+        e.closest(".corta")?.querySelector(".mas")?.click();
+        const reducida = e.closest(".casos-5");
+        if (reducida) (reducida.closest(".tabla") ?? reducida).nextElementSibling.click();
         const destino = e.closest("tr, pre") ?? e;
         destino.scrollIntoView({ block: e === t ? "start" : "center" });
         destino.classList.remove("hallado");

@@ -17,7 +17,9 @@ function cargar(v) {
   v.dataset.archivo = archivo(v);
   v.poster = `${archivo(v)}.webp`;
   v.preload = "auto";
+  const seguia = !v.paused; // al cambiar de tamaño de pantalla, el video en curso continúa
   v.src = `${archivo(v)}.mp4`;
+  if (seguia) reproducir(v);
 }
 const reproducir = (v) => v.paused && v.play().catch(() => {});
 
