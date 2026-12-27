@@ -23,6 +23,32 @@
     <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="perfil.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Gonzalo Almendariz Villanueva",
+          "url": "https://gonzaloalmendariz.github.io/ladatafora/",
+          "image": "https://gonzaloalmendariz.github.io/ladatafora/img/retrato-dia.webp",
+          "jobTitle": "Analista cuantitativo",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Pulso PUCP"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad Nacional Mayor de San Marcos"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/",
+            "https://github.com/GonzaloAlmendariz",
+            "https://rpubs.com/Gonzalo_Almendariz"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <header class="cab">
@@ -40,6 +66,8 @@
           <p class="grande">
             Diseño muestras, coordino estudios por encuesta y programo las herramientas con las que se planifican, se
             supervisan y se analizan.
+            También enseño estadística y R, y escribí el libro
+            <a href="libro.html">R para el análisis de datos</a>.
           </p>
           <div class="botones">
             <a class="boton" href="mailto:gonzaloalmendariz@gmail.com">Escribir un correo</a
@@ -82,6 +110,7 @@
                 Análisis de la comunicación tóxica, los discursos de odio y la desinformación en la conversación
                 política digital durante la primera vuelta de las Elecciones Generales 2026. Diseño del tablero de la
                 sala.
+                <a href="https://www.undp.org/es/node/578506">Ver la nota</a>
               </p>
             </li>
           </ul>
@@ -111,7 +140,7 @@
                 <p class="org">PNUD y CAF</p>
               </div>
               <p>
-                Análisis en R de las respuestas de más de 1,000 participantes, con análisis de texto y de sentimiento en
+                Análisis en R de las respuestas de más de 1000 participantes, con análisis de texto y de sentimiento en
                 las preguntas abiertas. Los hallazgos se presentaron en la 79.ª Asamblea General de la ONU.
                 <a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Ver&nbsp;el&nbsp;reporte</a>
               </p>
@@ -141,15 +170,25 @@
             Primer reconocimiento del área de Consultorías y Servicios Especializados de Pulso PUCP, otorgado en 2025
             por el desarrollo de Prosecnur.
           </p>
+          <blockquote>
+            <p>
+              "Cuando se abrió la posibilidad de postular a una plaza, y además vinculada al análisis de datos
+              cuantitativos, que es el ámbito en el que me gusta trabajar, me sentí motivado por la posibilidad de
+              formar parte del equipo y aportar desde ese rol".
+            </p>
+          </blockquote>
+          <p class="credito">Entrevista de Pulso PUCP, enero de 2026</p>
           <a
             class="boton"
             href="https://pulso.pucp.edu.pe/noticias/talento-pulso-pucp-conoce-a-gonzalo-almendariz-ganador-al-mejor-aporte-anual-en-el-area-de-consultorias"
-            >Leer la nota de Pulso PUCP</a
+            >Leer la entrevista</a
           >
           <p class="credito">Entrega del reconocimiento. Foto de Pulso PUCP</p>
         </div>
         <img
           src="img/reconocimiento.webp"
+          srcset="img/reconocimiento-s.webp 1000w, img/reconocimiento.webp 1920w"
+          sizes="(max-width: 1000px) 100vw, 58vw"
           width="1920"
           height="1080"
           alt="Gonzalo sostiene el diploma del reconocimiento junto a cuatro integrantes de Pulso PUCP"
@@ -204,10 +243,12 @@
               <li>
                 <h4>R en niveles básico, intermedio y avanzado</h4>
                 <p class="org">Skill</p>
+                <p>De setiembre a diciembre.</p>
               </li>
               <li>
-                <h4>Análisis de datos cuantitativos con R aplicado a las ciencias sociales, 32 horas</h4>
+                <h4>Análisis de datos cuantitativos con R aplicado a las ciencias sociales</h4>
                 <p class="org">Centro Cultural San Marcos, UNMSM</p>
+                <p>32 horas lectivas.</p>
               </li>
               <li>
                 <h4>Sesión de datos y visualización</h4>
@@ -229,18 +270,20 @@
               <li>
                 <h4>Ayudantía de cátedra en Metodología de la Investigación en Ciencia Política III</h4>
                 <p class="org">UNMSM</p>
+                <p>Sesiones de nivelación y talleres de refuerzo en estadística y programación en R.</p>
               </li>
             </ul>
           </div>
         </div>
       </section>
       <section class="b obras">
-        <h2 class="sec">Aplicaciones y libro</h2>
-        <nav class="indice" aria-label="Aplicaciones y libro">
+        <h2 class="sec">Proyectos</h2>
+        <nav class="indice" aria-label="Proyectos">
           <a class="pro" href="proyectos.html#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" loading="lazy" /></a>
           <a class="art" href="proyectos.html#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" loading="lazy" /></a>
           <a class="flow" href="proyectos.html#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" loading="lazy" /></a>
-          <a class="lib" href="libro.html"><b>R para el análisis de datos</b><span>Libro de acceso libre</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" loading="lazy" /></a>
+          <a class="lib" href="libro.html"><b class="con-logo"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" />R para el análisis de datos</b><span>Libro de acceso libre</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" loading="lazy" /></a>
+          <a class="dat" href="proyectos.html#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Simulaciones de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" loading="lazy" /></a>
           <a class="inc" href="proyectos.html#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" loading="lazy" /></a>
         </nav>
       </section>
@@ -252,12 +295,14 @@
             <dd>Estratificado</dd>
             <dd>Sistemático</dd>
             <dd>Probabilidad proporcional al tamaño</dd>
+            <dd class="enlace-ej"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Simulación de muestreo</a></dd>
           </div>
           <div>
             <dt>Campo</dt>
             <dd>KoboToolbox</dd>
             <dd>XLSForm</dd>
             <dd>SurveyMonkey</dd>
+            <dd class="enlace-ej"><a href="proyectos.html#prosecnur">Campo en Prosecnur</a></dd>
           </div>
           <div>
             <dt>Análisis</dt>
@@ -266,6 +311,7 @@
             <dd>SQL</dd>
             <dd>Python</dd>
             <dd>SPSS</dd>
+            <dd class="enlace-ej"><a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Reporte con análisis de texto</a></dd>
           </div>
           <div>
             <dt>Desarrollo</dt>
@@ -274,6 +320,7 @@
             <dd>Electron</dd>
             <dd>Plumber</dd>
             <dd>Cloudflare Workers</dd>
+            <dd class="enlace-ej"><a href="proyectos.html">Aplicaciones desarrolladas</a></dd>
           </div>
           <div>
             <dt>Reportes</dt>
@@ -281,6 +328,7 @@
             <dd>Tableau</dd>
             <dd>Excel</dd>
             <dd>Power Query</dd>
+            <dd class="enlace-ej"><a href="libro.html">Libro elaborado en Quarto</a></dd>
           </div>
         </dl>
       </section>
@@ -332,6 +380,7 @@
                 <p>
                   Comparación de los primeros dígitos de los resultados electorales con la distribución de Benford y
                   revisión de sus supuestos.
+                  <a href="https://rpubs.com/Gonzalo_Almendariz/1154285">Ver el&nbsp;reporte</a>
                 </p>
               </div>
             </li>

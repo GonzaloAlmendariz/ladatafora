@@ -15,6 +15,10 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+.perfil {
+  --hueco: clamp(3rem, 5vw, 5.5rem);
+}
+
 /* Presentación: el retrato llega al borde. El original mide 461 px de ancho */
 .pf-hero {
   display: grid;
@@ -98,6 +102,23 @@
 .credito {
   font-size: 0.875rem;
 }
+@media (max-width: 75em) {
+  .pf-premio {
+    grid-template-columns: 1fr;
+  }
+  .pf-premio > img {
+    order: -1;
+    height: auto;
+  }
+}
+.pf-premio blockquote {
+  margin: 0;
+  padding-top: 1.375rem;
+  border-top: 1px solid #2b142050;
+}
+.pf-premio blockquote p {
+  margin: 0;
+}
 .pf-premio + .b {
   padding-top: var(--hueco);
 }
@@ -138,6 +159,47 @@
   font-size: 1.1875rem;
 }
 
+/* Proyectos: seis tarjetas iguales, en seis, tres o dos columnas */
+.b.obras {
+  padding-bottom: var(--hueco);
+}
+.obras .indice {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 0;
+}
+.obras .indice:not(.grupos) a:nth-child(n) {
+  grid-column: auto;
+  grid-template: auto auto 1fr / minmax(0, 1fr);
+}
+.obras .indice b {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 0.625rem;
+  font-size: 1.1875rem;
+}
+.obras .logo.tapa {
+  width: 1.75rem;
+  height: 2.5rem;
+  border-radius: 0.125rem;
+}
+.obras .indice:not(.grupos) a:nth-child(n) > img {
+  grid-area: auto;
+  align-self: end;
+  margin-top: 1rem;
+}
+@media (max-width: 71.875em) {
+  .obras .indice:not(.grupos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 47.5em) {
+  .obras .indice:not(.grupos) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Métodos y programas */
 .pf-metodos {
   padding: clamp(2.75rem, 6vw, 5.5rem) var(--m);
@@ -159,6 +221,21 @@
   padding: 0.1875rem 0;
   font-weight: 400;
   line-height: 1.45;
+}
+/* Un ejemplo por grupo, alineado al pie de la columna */
+.pf-metodos dl > div {
+  display: flex;
+  flex-direction: column;
+}
+.pf-metodos .enlace-ej {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.enlace-ej a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-weight: 600;
+  text-underline-offset: 5px;
 }
 .pf-metodos + .b {
   padding-top: var(--hueco);
@@ -187,7 +264,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .anio li {
     grid-template-columns: 1fr;
   }
@@ -201,17 +278,33 @@
     order: -1;
     height: auto;
   }
+  /* Una fila por grupo */
   .pf-metodos dl {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   .pf-metodos dl > div {
-    grid-column: span 2;
+    flex-flow: row wrap;
+    gap: 0.25rem 1.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid #2b142040;
   }
-  .pf-metodos dl > div:nth-child(n + 4) {
-    grid-column: span 3;
+  .pf-metodos dt {
+    flex: 0 0 9.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pf-metodos .enlace-ej {
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .enlace-ej a {
+    padding-block: 0.625rem;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .pf-hero,
   .pf-fotos,
   .cursos,
@@ -237,6 +330,22 @@
   .anio li {
     padding: 1.125rem 0 1.5rem;
   }
+  /* Las fotos se recorren de lado */
+  .pf-fotos {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 0.75rem;
+    margin-inline: calc(var(--m) * -1);
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .pf-fotos figure {
+    scroll-snap-align: start;
+  }
   .pf-fotos img {
     height: auto;
     aspect-ratio: 4 / 3;
@@ -259,16 +368,196 @@
   .cursos li:first-child {
     border-top: 0;
   }
-  .pf-metodos dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pf-metodos dl > div {
+    column-gap: 1.25rem;
   }
-  .pf-metodos dl > div:nth-child(n) {
-    grid-column: auto;
-  }
-  .pf-metodos dl > div:last-child {
-    grid-column: 1 / -1;
+  .pf-metodos dt {
+    flex-basis: 100%;
   }
   .pf-dos li {
     grid-template-columns: 3.75rem minmax(0, 1fr);
+  }
+}
+
+/* Impresión: el perfil como hoja de vida, sin fotos de clases ni capturas */
+@media (min-width: 47.5625em) and (max-width: 62.5em) {
+  .pf-metodos .enlace-ej {
+    margin-left: 11.25rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 10mm 15mm;
+  }
+  html {
+    font-size: 11px;
+  }
+  body {
+    --m: 0;
+    background: #fff;
+  }
+  .perfil * {
+    animation: none !important;
+  }
+  .cab,
+  .botones,
+  .pf-premio > img,
+  .pf-premio .boton,
+  .pf-premio blockquote,
+  .credito,
+  .pf-fotos,
+  .obras .indice a > img,
+  .copiar,
+  footer h2 {
+    display: none !important;
+  }
+  .perfil {
+    --hueco: 1.5rem;
+  }
+  .perfil .b,
+  .pf-metodos {
+    padding: 1.25rem 0 0 !important;
+  }
+  .perfil .sec,
+  .pf-premio h2 {
+    margin-bottom: 0.625rem;
+    font-size: 1.75rem;
+    break-after: avoid;
+  }
+  .pf-hero,
+  .pf-premio,
+  .pf-metodos,
+  footer {
+    background: none;
+    color: var(--tinta);
+  }
+  .pf-hero {
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    align-items: center;
+  }
+  .pf-hero .txt,
+  .pf-premio .txt {
+    gap: 0.5rem;
+    padding: 0 2rem 0 0;
+  }
+  .pf-hero h1 {
+    font-size: 2.75rem;
+  }
+  .pf-hero > img {
+    order: 0;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    border-radius: 0.375rem;
+  }
+  .pf-premio {
+    display: block;
+    padding-top: 1.25rem;
+    break-inside: avoid;
+  }
+  .anio {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .perfil .anio h3,
+  .perfil .cursos h3 {
+    position: static;
+    margin: 0.875rem 0 0;
+    font-size: 1.75rem;
+  }
+  .anio li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.25rem 1.5rem;
+    padding: 0.875rem 0;
+    break-inside: avoid;
+  }
+  .cursos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
+  }
+  .perfil .cursos h3 {
+    margin: 0 0 0.375rem;
+  }
+  .cursos > div {
+    break-inside: avoid;
+  }
+  .cursos li p:not(.org) {
+    margin-top: -0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+  .cursos li,
+  .pf-dos li {
+    padding: 0.4375rem 0;
+    break-inside: avoid;
+  }
+  .obras {
+    break-inside: avoid;
+  }
+  .obras .indice:not(.grupos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+  .obras .indice:not(.grupos) a:nth-child(n) {
+    overflow: visible;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--tinta);
+  }
+  .obras .indice b {
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+  }
+  .obras .logo {
+    display: none;
+  }
+  .enlace-ej {
+    display: none;
+  }
+  .pf-metodos dl > div {
+    padding: 0.5rem 0;
+    break-inside: avoid;
+  }
+  .pf-dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  footer {
+    break-inside: avoid;
+  }
+  footer .b {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.25rem 0 0;
+  }
+  .correo {
+    overflow-wrap: normal;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 1.25rem;
+  }
+  footer nav {
+    display: block;
+  }
+  footer nav a {
+    display: block;
+    min-height: 0;
+    text-decoration: none;
+  }
+  footer nav a::after {
+    content: ": " attr(href);
+  }
+  footer p {
+    display: none;
+  }
+}
+
+@media (max-width: 22.4em) {
+  .obras .indice:not(.grupos) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
