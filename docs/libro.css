@@ -1189,6 +1189,45 @@ main {
   }
 }
 
+/* Presentación: cada foto ocupa el ancho que le toca para que las tres midan lo mismo de alto */
+#presentacion .grande {
+  max-width: 44rem;
+}
+.fotos-presentacion {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.fotos-presentacion figure {
+  flex: calc(var(--forma)) 1 0;
+  min-width: 0;
+}
+.fotos-presentacion img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--forma);
+  object-fit: cover;
+}
+@media (max-width: 47.5em) {
+  .fotos-presentacion {
+    gap: 0.75rem;
+    margin-inline: calc(var(--m) * -1);
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .fotos-presentacion figure {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+  .fotos-presentacion img {
+    width: auto;
+    height: 16rem;
+  }
+}
+
 /* Origen del libro, con las palabras de su introducción */
 .origen blockquote {
   margin: 0.75rem 0 0;
