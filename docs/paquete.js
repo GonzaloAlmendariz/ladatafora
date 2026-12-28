@@ -67,7 +67,7 @@ async function mostrar(a) {
 const alLeer = new IntersectionObserver((v) => v.forEach((x) => x.isIntersecting && mostrar(x.target)), { rootMargin: "-45% 0px -54%" });
 funciones.forEach((a) => {
   alLeer.observe(a);
-  a.addEventListener("pointerenter", () => mostrar(a));
+  a.addEventListener("pointermove", () => mostrar(a));
   a.addEventListener("focus", () => mostrar(a));
 });
 mostrar(funciones[0]);
