@@ -37,14 +37,17 @@ addEventListener(
   { once: true },
 );
 
-// En el teléfono, la barra del navegador lleva el color del encabezado: el de la portada y, después, blanco
+// La barra del navegador en el teléfono, y el encabezado en Firefox, llevan el color de la portada y, después, blanco
 const portada = document.querySelector("main > :first-child");
-if (portada && CSS.supports("(animation-timeline: view()) and (timeline-scope: --portada)")) {
+if (portada) {
   const color = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
   const barra = document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));
   const resto = color("--papel") || "#fff";
   new IntersectionObserver(
-    ([{ isIntersecting }]) => (barra.content = (isIntersecting && color("--cab-f")) || resto),
+    ([{ isIntersecting }]) => {
+      barra.content = (isIntersecting && color("--cab-f")) || resto;
+      document.body.classList.toggle("tras-portada", !isIntersecting);
+    },
     { rootMargin: "-64px 0px 0px" },
   ).observe(portada);
 }
