@@ -234,8 +234,9 @@
 }
 .obra h2 {
   position: absolute;
-  top: clamp(3rem, 5vw, 6rem);
-  left: var(--m);
+  inset: 0 0 auto;
+  padding: 0 var(--m) 1.25rem;
+  background: var(--ciruela, #2b1420);
 }
 .obra .txt {
   display: grid;
@@ -585,6 +586,22 @@
   }
 }
 
+/* El menú toma fondo apenas la foto empieza a pasar por debajo */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 47.5625em) {
+    .casa .cab.cab {
+      animation: menu-con-fondo linear both;
+      animation-timeline: scroll();
+      animation-range: 0 6rem;
+    }
+  }
+}
+@keyframes menu-con-fondo {
+  to {
+    background: var(--papel);
+  }
+}
+
 /* Impresión */
 @media print {
   @page {
@@ -653,7 +670,8 @@
 /* Sin JavaScript no quedan figuras vacías */
 @media (scripting: none) {
   .encuesta,
-  .conceptos canvas {
+  .conceptos :is(canvas, .control),
+  .regiones .pelicula {
     display: none;
   }
   .encuestas > .txt {

@@ -327,3 +327,79 @@ body.casa:has(> main > .perdida:first-child) {
 .casa .sims li {
   padding-bottom: 1.25rem;
 }
+
+/* Ejercicios sobre el fondo de la página, sin recuadro */
+.casa [data-ejercicio] {
+  padding: clamp(1.25rem, 2vw, 2rem) 0;
+  border-top: 2px solid;
+  border-radius: 0;
+  background: none;
+}
+.casa :is(.temas button, [data-ejercicio] ol button) {
+  border-radius: 0;
+}
+.casa [data-ejercicio] ol button:not(.bien, .mal) {
+  border-width: 0 0 1px;
+  padding-inline: 0;
+}
+.casa .metodos {
+  padding-top: clamp(4rem, 7vw, 7.5rem);
+}
+
+/* Perfil impreso: hoja blanca y proyectos en tres columnas */
+@media print {
+  body.casa:has(.perfil) {
+    background: #fff;
+  }
+  .casa .lista-p.lista-p {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    padding: 0;
+  }
+  .casa .lista-p .g {
+    display: block;
+    margin: 0;
+  }
+  .casa .lista-p.lista-p a {
+    display: block;
+    min-height: 0;
+    padding: 0.375rem 0;
+  }
+  .casa .lista-p.lista-p b {
+    display: block;
+    font-size: 1.125rem;
+  }
+  .casa .lista-p.lista-p :is(h2, h3) {
+    font-size: 1rem;
+  }
+  .casa .lista-p span {
+    text-align: left;
+  }
+  .casa .lista-p.lista-p img,
+  .casa .perfil :is(.pf-fotos, .todo) {
+    display: none;
+  }
+  .casa .pf-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    gap: 0.375rem 2rem;
+    padding: 0 0 1rem;
+    background: none;
+  }
+  .casa .pf-hero :is(h1, .rol, .grande) {
+    grid-column: 1;
+    max-width: none;
+  }
+  .casa .pf-hero h1 {
+    font-size: 2.75rem;
+    letter-spacing: -0.03em;
+  }
+  .casa .pf-hero .rol {
+    font-size: 1.375rem;
+  }
+  .casa .pf-hero > img {
+    grid-area: 1 / 2 / 4 / 3;
+    width: 100%;
+  }
+}
