@@ -397,7 +397,7 @@ body.casa:has(> main > .cabeza:first-child) {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  object-position: 56% 50%;
+  object-position: 50% 20%;
 }
 @media (max-width: 47.5em) {
   .casa .vj-retrato {
