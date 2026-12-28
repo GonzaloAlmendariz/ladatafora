@@ -425,7 +425,19 @@
   }
   body {
     --m: 0;
+    display: flex;
+    flex-direction: column;
     background: #fff;
+  }
+  /* El contacto va debajo del nombre, como en una hoja de vida */
+  main.perfil {
+    display: contents;
+  }
+  .pf-hero {
+    order: -2;
+  }
+  footer {
+    order: -1;
   }
   .perfil * {
     animation: none !important;
@@ -470,6 +482,15 @@
     gap: 0.5rem;
     padding: 0 2rem 0 0;
   }
+  .pf-premio .txt {
+    padding: 0;
+  }
+  .pf-hero .txt p {
+    max-width: none;
+  }
+  .pf-recon p {
+    max-width: none;
+  }
   .pf-hero h1 {
     font-size: 2.75rem;
   }
@@ -504,17 +525,18 @@
     margin-top: 0;
   }
   .perfil .cursos h3 {
-    margin: 0 0 0.375rem;
+    margin: 0.25rem 0 0.5rem;
   }
   .cursos > div {
     break-inside: avoid;
   }
   .cursos li p:not(.org) {
     margin-top: -0.125rem;
-    font-size: 0.8125rem;
-    line-height: 1.3;
+    font-size: 0.875rem;
+    line-height: 1.35;
   }
   .cursos li,
+  .pf-recon li,
   .pf-dos li {
     padding: 0.4375rem 0;
     break-inside: avoid;
@@ -557,10 +579,12 @@
   }
   footer .b {
     display: grid;
-    grid-template-columns: auto auto;
-    gap: 1.5rem;
-    align-items: start;
-    padding: 1.25rem 0 0;
+    grid-template-columns: 2fr 3fr;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    margin-top: 0.875rem;
+    padding: 0.625rem 0;
+    border-block: 1px solid var(--linea);
   }
   footer .b > :is(div, nav) {
     grid-area: auto;
@@ -572,11 +596,12 @@
     margin: 0;
     padding: 0;
     color: inherit;
-    font-size: 1.25rem;
+    font: 600 1rem/1.4 var(--sans);
     letter-spacing: normal;
+    text-decoration: none;
   }
   footer nav {
-    display: block;
+    display: contents;
   }
   footer nav a {
     display: block;
@@ -584,7 +609,7 @@
     text-decoration: none;
   }
   footer nav a::after {
-    content: ": " attr(href);
+    content: ": " attr(data-corto);
   }
   footer p {
     display: none;
