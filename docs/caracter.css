@@ -64,70 +64,48 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .pf-premio {
   align-items: start;
 }
-/* Tres fotografías completas, de la misma altura */
+.casa .pf-fotos {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.casa .pf-fotos .todo {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--m));
+}
+.casa .pf-fotos .todo > div {
+  border-radius: 0;
+}
+.casa .pf-fotos .todo img {
+  height: auto;
+  aspect-ratio: 2.1;
+  object-position: 50% 70%;
+}
+.casa .pf-fotos .todo figcaption {
+  padding-inline: var(--m);
+}
+.casa .pf-fotos figure:nth-child(2) {
+  grid-column: span 4;
+}
+.casa .pf-fotos figure:nth-child(3) {
+  grid-column: span 3;
+}
+.casa .pf-fotos figure:nth-child(4) {
+  grid-column: span 5;
+}
 @media (min-width: 47.5625em) {
-  .casa .pf-fotos {
-    grid-template-columns: 19fr 9fr;
-    gap: 1.5rem;
+  .casa .pf-fotos figure:not(.todo) img {
+    height: 28vw;
   }
-  .casa .pf-fotos figure:nth-child(n) {
-    grid-column: auto;
-  }
-  .casa .pf-fotos figure:nth-child(n) img {
-    height: auto;
-    aspect-ratio: 19 / 10;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-  .casa .pf-fotos figure:nth-child(2) img {
-    aspect-ratio: 9 / 10;
-    object-position: 50% 0;
-  }
+}
+.casa .pf-fotos figure:nth-child(2) img {
+  object-position: 100% 75%;
+}
+.casa .pf-fotos figure:nth-child(3) img {
+  object-position: 60% 50%;
 }
 .casa .pf-metodos {
   padding-block: 0 var(--hueco);
   background: none;
-}
-/* Métodos: una línea por etapa, con los programas uno tras otro */
-@media screen {
-  .casa .pf-metodos dl {
-    display: block;
-  }
-  .casa .pf-metodos dl > div {
-    display: flex;
-    flex-flow: row wrap;
-    align-items: center;
-    gap: 0.25rem 1.75rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--raya);
-  }
-  .casa .pf-metodos dt {
-    width: calc(25% - 1.75rem);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font: 600 var(--t-grupo)/1.2 var(--serif);
-  }
-  .casa .pf-metodos dd {
-    margin: 0;
-    font: 400 var(--t-guia)/1.4 var(--serif);
-  }
-  .casa .pf-metodos .enlace-ej {
-    margin: 0 0 0 auto;
-    padding: 0;
-  }
-}
-@media screen and (max-width: 47.5em) {
-  .casa .pf-metodos dl > div {
-    gap: 0.125rem 1.25rem;
-  }
-  .casa .pf-metodos dt,
-  .casa .pf-metodos .enlace-ej {
-    width: 100%;
-  }
-  .casa .pf-metodos .enlace-ej {
-    margin-top: 0.75rem;
-  }
 }
 .casa .lista-p.en-perfil {
   padding: 0;
@@ -256,21 +234,8 @@ body.casa:has(> main > .cabeza:first-child) {
     padding: 0;
     overflow: visible;
   }
-  .casa .pf-fotos {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 0.75rem;
-  }
   .casa .pf-fotos figure:nth-child(n) {
     grid-column: 1 / -1;
-  }
-  .casa .pf-fotos figure:nth-child(2) img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: 50% 0;
   }
   .casa .pf-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -522,7 +487,7 @@ body.casa:has(> main > .perdida:first-child) {
   border-radius: 0;
 }
 /* Lo que sí tiene un borde propio (botones, código, capturas y fotografías con margen) lleva una esquina leve */
-.casa :is(.sims img, .sims video, .pf-fotos figure > div, .foto:not(.todo) > div, .simul .pelicula) {
+.casa :is(.sims img, .sims video, .pf-fotos figure:not(.todo) > div, .foto:not(.todo) > div, .simul .pelicula) {
   border-radius: 9px;
 }
 .casa [data-ejercicio] ol button:not(.bien, .mal) {
@@ -650,7 +615,7 @@ body.casa:has(> main > .perdida:first-child) {
     text-align: left;
   }
   .casa .lista-p.lista-p img,
-  .casa .perfil .pf-fotos {
+  .casa .perfil :is(.pf-fotos, .todo) {
     display: none;
   }
   .casa .pf-hero {
