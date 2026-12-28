@@ -153,7 +153,7 @@
         <div class="presenta">
           <h1>Proyectos</h1>
           <p class="grande">
-            Trabajo en investigación social con encuestas y enseño estadística, y varios de estos proyectos unen ambas actividades. En el libro explico los conceptos con gráficos interactivos. En Prosecnur los aplico a los estudios por encuesta, y en IncoreR, a los datos de las regiones del Perú. También desarrollé ArtTracker, para gestionar proyectos, y FlowTracker, para las finanzas personales.
+            Desarrollo aplicaciones para realizar estudios por encuesta, gestionar proyectos de investigación y organizar las finanzas personales. En esta página también están mi libro de estadística con R, que incluye gráficos interactivos, e IncoreR, para consultar y analizar la competitividad de las regiones del Perú. R es un programa gratuito de análisis de datos.
           </p>
         </div>
         <nav class="lista-p" aria-label="Proyectos por categoría">
@@ -181,8 +181,7 @@
         ><a href="#libro"><img class="logo tapa" width="96" height="137" src="img/logo/libro.webp" alt="" />R para el análisis de datos</a
         ><a href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />Datáfora Interactiva</a
         ><a href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</a
-        ><a href="#conceptos">Del libro a las aplicaciones</a>
-      </nav>
+      ></nav>
       <section class="vj" id="prosecnur" data-viaje style="--base: #00205b; --letra: #fff">
         <div class="vj-cab">
           <p class="grupo">Aplicaciones</p>
@@ -745,103 +744,6 @@
             </div>
           </dl>
         </div>
-      </section>
-      <section class="comun" id="conceptos">
-        <div class="comun-cab">
-          <h2>Del libro a las aplicaciones</h2>
-          <div>
-            <p class="grande">
-              Aprendí estadística en gran parte por mi cuenta, y mi libro nació de los materiales que preparé para dictar clases. En él explico cada concepto con ejemplos de las ciencias sociales. Los gráficos interactivos son parte de esa explicación: están en los mismos capítulos y muestran cómo varía un resultado según la muestra, el nivel de confianza o los datos.
-            </p>
-            <p>
-              Con esos conceptos trabajo en los estudios por encuesta, y son los que incorporé en Prosecnur. En IncoreR los uso para analizar los datos de las regiones del Perú. Estos cuatro muestran cómo explico un concepto en el libro y qué hace una aplicación con él.
-            </p>
-          </div>
-        </div>
-        <section class="comun-f">
-          <div class="comun-t">
-            <h3>Muestreo</h3>
-            <p>Selección de una parte de la población para estimar las características del conjunto.</p>
-          </div>
-          <div class="comun-l">
-            <h4>En el capítulo 1 del libro</h4>
-            <p>Explico los métodos de muestreo y en qué situaciones conviene cada uno. En el gráfico interactivo se extraen muestras de un distrito ficticio con cinco métodos y se compara cuánto se aleja cada una del valor real. Así se comprueba que una muestra más grande no corrige una mala selección.</p>
-            <div class="comun-i">
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#fig-muestreo-conglomerados"><img width="960" height="600" src="img/relacion/libro-muestreo.webp" alt="Seis distritos, tres de ellos seleccionados con todos sus habitantes" loading="lazy" /><span>Explicación del muestreo por conglomerados</span></a>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#datafora-muestreo"><img width="960" height="600" src="img/relacion/sim-muestreo.webp" alt="Seis barrios con las manzanas elegidas resaltadas" loading="lazy" /><span>Gráfico interactivo de los métodos de muestreo</span></a>
-            </div>
-          </div>
-          <div class="comun-a">
-            <h4>En Prosecnur</h4>
-            <p>En una encuesta de hogares no suele haber una lista de todas las personas, pero sí de las manzanas. Prosecnur las selecciona al azar, con más probabilidad para las que tienen más viviendas, y traza el recorrido de cada encuestador.</p>
-            <div class="comun-i">
-              <a href="#prosecnur"><img width="960" height="600" src="img/relacion/pro-muestreo.webp" alt="Mapa con una manzana seleccionada y el sentido de su recorrido" loading="lazy" /><span>Manzana seleccionada y su recorrido</span></a>
-            </div>
-          </div>
-        </section>
-        <section class="comun-f">
-          <div class="comun-t">
-            <h3>Margen de error</h3>
-            <p>Diferencia máxima que se espera entre el resultado de una encuesta y el de toda la población, para un nivel de confianza.</p>
-          </div>
-          <div class="comun-l">
-            <h4>En el capítulo 6 del libro</h4>
-            <p>Explico cómo se estima un dato de la población a partir de una muestra, y por qué hay que cuadruplicar el número de personas para reducir el margen a la mitad. El gráfico interactivo simula cien encuestas a una misma población y señala cuáles no contienen el valor real.</p>
-            <div class="comun-i">
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#fig-ancho-intervalo"><img width="960" height="600" src="img/relacion/libro-margen.webp" alt="Intervalos para muestras de 25, 100 y 400 personas" loading="lazy" /><span>Explicación del tamaño de la muestra</span></a>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#datafora-intervalos-confianza"><img width="960" height="600" src="img/relacion/sim-margen.webp" alt="Cien intervalos de confianza alrededor de una proporción de 40 %" loading="lazy" /><span>Gráfico interactivo de los intervalos de confianza</span></a>
-            </div>
-          </div>
-          <div class="comun-a">
-            <h4>En Prosecnur</h4>
-            <p>Con el margen que requiere el estudio, Prosecnur calcula cuántas encuestas se necesitan. También hace el cálculo inverso. En ambos casos considera el tamaño de cada grupo, porque uno pequeño requiere encuestar a una proporción mayor de sus integrantes.</p>
-            <div class="comun-i">
-              <a href="#prosecnur"><img width="960" height="600" src="img/relacion/pro-margen.webp" alt="Tabla con la población, la meta de encuestas y el margen de error de tres grupos" loading="lazy" /><span>Encuestas y margen de error de cada grupo</span></a>
-            </div>
-          </div>
-        </section>
-        <section class="comun-f">
-          <div class="comun-t">
-            <h3>Comparación entre grupos</h3>
-            <p>Diferencia en una misma respuesta, por ejemplo entre hombres y mujeres. También se llama cruce de variables.</p>
-          </div>
-          <div class="comun-l">
-            <h4>En el capítulo 7 del libro</h4>
-            <p>Explico cómo evaluar si una diferencia puede deberse al azar, con un ejemplo sobre nivel educativo y tipo de empleo. En el gráfico interactivo se puede reducir la muestra de 500 a 200 personas sin cambiar los porcentajes, y la diferencia deja de ser significativa.</p>
-            <div class="comun-i">
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#fig-aporte-chi"><img width="960" height="600" src="img/relacion/libro-cruce.webp" alt="Personas observadas y esperadas según su nivel educativo y su tipo de empleo" loading="lazy" /><span>Explicación de la prueba chi-cuadrado</span></a>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#datafora-chi-cuadrado"><img width="960" height="600" src="img/relacion/sim-cruce.webp" alt="Barras con el empleo informal por nivel educativo y su diferencia con el total" loading="lazy" /><span>Gráfico interactivo de la misma prueba</span></a>
-            </div>
-          </div>
-          <div class="comun-a">
-            <h4>En Prosecnur</h4>
-            <p>Prosecnur compara las respuestas de los grupos y señala las que se diferencian, según la prueba o la diferencia mínima definida para el estudio. Si un grupo tiene muy pocos casos, lo marca y no lo compara.</p>
-            <div class="comun-i">
-              <a href="#prosecnur"><img width="960" height="600" src="img/detalle/pro-cruce.webp" alt="Diferencias de una provincia respecto del total de la muestra" loading="lazy" /><span>Diferencias de un grupo respecto del total</span></a>
-            </div>
-          </div>
-        </section>
-        <section class="comun-f">
-          <div class="comun-t">
-            <h3>Correlación</h3>
-            <p>Medida de la relación lineal entre dos variables. Es positiva si ambas aumentan juntas y negativa si una aumenta cuando la otra disminuye.</p>
-          </div>
-          <div class="comun-l">
-            <h4>En el capítulo 4 del libro</h4>
-            <p>Explico cómo se interpreta el coeficiente y por qué hay que mirar el gráfico antes de reportarlo. En el gráfico interactivo se puede agregar un caso atípico a los 60 iniciales. Ese único caso puede bajar la correlación de 0.70 a 0.53.</p>
-            <div class="comun-i">
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#fig-niveles-correlacion"><img width="960" height="600" src="img/relacion/libro-correlacion.webp" alt="Siete nubes de puntos con distinta correlación" loading="lazy" /><span>Explicación del coeficiente de correlación</span></a>
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#datafora-correlacion"><img width="960" height="600" src="img/relacion/sim-correlacion.webp" alt="Nube de puntos con una correlación de 0.70" loading="lazy" /><span>Gráfico interactivo de la correlación</span></a>
-            </div>
-          </div>
-          <div class="comun-a">
-            <h4>En IncoreR Web</h4>
-            <p>IncoreR Web muestra la relación entre dos indicadores de competitividad. Cada punto lleva el nombre de su región, por lo que se distinguen las que se apartan de la tendencia, como Moquegua en este gráfico.</p>
-            <div class="comun-i">
-              <a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/relacion/inc-correlacion.webp" alt="Regiones del Perú según uso de internet y formalidad laboral" loading="lazy" /><span>Uso de internet y empleo formal por región</span></a>
-            </div>
-          </div>
-        </section>
       </section>
     </main>
     <footer>
