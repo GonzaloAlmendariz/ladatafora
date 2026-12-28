@@ -1,0 +1,178 @@
+/* Menú: el encabezado queda fijo y, junto al nombre, muestra la sección que se está leyendo. Al pulsarla se abre el índice de la página */
+.con-menu {
+  --barra: 4rem;
+}
+.con-menu body > .cab.cab {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+.con-menu .vj {
+  --barra: 4rem;
+}
+.con-menu .cab .nom {
+  flex: none;
+  white-space: nowrap;
+}
+.con-menu .barra-p,
+.con-menu .indice-libro,
+.con-menu .pf-ir {
+  display: none;
+}
+.menu-s {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  min-height: 4rem;
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 var(--t-item)/1.2 var(--serif);
+  text-align: left;
+  cursor: pointer;
+}
+.menu-s::before {
+  content: "";
+  width: 1px;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: currentColor;
+  opacity: 0.4;
+}
+.menu-s span {
+  padding-block: 0.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-s svg {
+  flex: none;
+  width: 0.75rem;
+  transition: rotate var(--d-2) var(--sale);
+}
+.menu-s[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.menu-s[hidden] {
+  display: none;
+}
+.indice-p {
+  position: fixed;
+  inset: 4rem 0 auto;
+  width: 100%;
+  max-height: calc(100dvh - 4rem);
+  margin: 0;
+  padding: 1.5rem var(--m) 2.5rem;
+  overflow: auto;
+  border: 0;
+  border-bottom: 2px solid var(--tinta);
+  background: var(--papel);
+  color: var(--tinta);
+}
+.indice-p ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--calle);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indice-p a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.75rem;
+  border-bottom: 1px solid var(--raya);
+  font: 600 var(--t-grupo)/1.15 var(--serif);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.indice-p .logo {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.indice-p .logo.tapa {
+  width: auto;
+  border-radius: 0;
+}
+.indice-p a[aria-current] {
+  color: var(--magenta);
+}
+@media (hover: hover) {
+  .menu-s:hover,
+  .indice-p a:hover {
+    color: var(--magenta);
+  }
+}
+.indice-p .paginas {
+  display: none;
+}
+@starting-style {
+  .indice-p:popover-open {
+    translate: 0 -0.75rem;
+    opacity: 0;
+  }
+}
+.indice-p {
+  transition:
+    translate var(--d-2) var(--sale),
+    opacity var(--d-2);
+}
+
+@media (max-width: 47.5em) {
+  /* En el teléfono queda fija una sola fila: el nombre al inicio y, después, la sección */
+  .con-menu,
+  .con-menu .vj {
+    --barra: 3rem;
+  }
+  .con-menu body > .cab.cab {
+    top: 0;
+    min-height: 3rem;
+  }
+  .con-menu.en-seccion .cab > :is(.nom, nav) {
+    display: none;
+  }
+  .con-menu.en-seccion .cab.cab {
+    margin-bottom: 2.625rem;
+  }
+  .menu-s {
+    width: 100%;
+    min-height: 3rem;
+    justify-content: space-between;
+  }
+  .menu-s::before {
+    content: none;
+  }
+  .indice-p {
+    inset: 3rem 0 auto;
+    max-height: calc(100dvh - 3rem);
+    padding-top: 0.5rem;
+  }
+  .indice-p ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .indice-p a {
+    min-height: 3.25rem;
+  }
+  .indice-p .paginas {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid;
+  }
+  .indice-p .paginas a {
+    min-height: 3rem;
+    border: 0;
+    font: 500 var(--t-base)/1 var(--sans);
+    letter-spacing: 0;
+  }
+}
+@media print {
+  .menu-s,
+  .indice-p {
+    display: none !important;
+  }
+}

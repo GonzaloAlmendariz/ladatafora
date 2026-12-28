@@ -1,0 +1,62 @@
+/* Páginas de Prosecnur con el carácter de la web: un solo fondo, letra del libro y sin recuadros. Va después de comun.css */
+.casa.pg {
+  --r: 0;
+  --r-1: 0;
+  --r-2: 0;
+}
+.casa.pg .pg-hero {
+  background: linear-gradient(var(--mod-h) calc(100% - 9vw), var(--papel) 0);
+}
+.casa.pg .pg-portada {
+  background: var(--mod-h);
+}
+.casa :is(.pg-que dl, .pg-barra, .pg-indice h2, .pg-tabla, .pg figcaption, .pg-mapa h2, .it-panel, .it-caja, .pg-abrir, .pg-ejercicio summary, .pg-sigue span) {
+  font-family: var(--sans);
+}
+.casa.pg figcaption {
+  font-family: var(--sans);
+}
+/* El nombre de la sección ya está en el menú: la lista del inicio repite lo mismo */
+.con-menu .pg-indice {
+  display: none;
+}
+.casa :is(.pg-sec, .pg-modulos) > h2 {
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid;
+}
+.casa .pg-sec {
+  scroll-margin-top: 5rem;
+}
+.casa .it {
+  margin-inline: 0;
+  padding: 0;
+  background: none;
+}
+.casa .it + .it {
+  margin-top: clamp(2.5rem, 5vw, 5.5rem);
+}
+.casa main > .it {
+  margin-inline: var(--m);
+}
+.casa .it > header {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--mod);
+}
+.casa :is(.pg-modulos a, .pg-ejercicio, .pg-mapa button, .pg [data-pelicula] video) {
+  border-radius: 9px;
+}
+.casa.pg [data-pelicula] video {
+  border-radius: 9px;
+}
+.casa .it-gente li:not(.va) {
+  background: color-mix(in srgb, #fff 45%, transparent);
+}
+.casa .it-gente em,
+.casa .it-lista em {
+  border-radius: 0.25rem;
+}
+@media (min-width: 62.5625em) {
+  .casa :is(.pg-txt, .it-codigos .it-panel) {
+    top: 6rem;
+  }
+}
