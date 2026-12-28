@@ -1321,3 +1321,14 @@ main {
 :is(.cap, .casos a, .simulaciones a, .indice-libro a, .capas code button, .temas button, .cine button, [data-ejercicio] ol button):active {
   transform: scale(0.98);
 }
+
+/* Contraste alto de Windows: los dibujos conservan sus colores sobre blanco */
+@media (forced-colors: active) {
+  :is(.metodos, .personas, .casos) svg {
+    background: #fff;
+    forced-color-adjust: none;
+  }
+  .casos svg {
+    padding: 8px;
+  }
+}
