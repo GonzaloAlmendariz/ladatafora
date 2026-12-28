@@ -638,6 +638,25 @@ main:has(> .aviso) + footer {
     object-position: 50% 100%;
   }
 }
+/* Tableta: el nombre a la izquierda y la presentación a la derecha */
+@media (min-width: 47.5625em) and (max-width: 62.5em) and (min-height: 31.3125em) {
+  .hero .txt {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--calle);
+    padding-block: 2.5rem;
+  }
+  .hero h1 {
+    grid-row: 1 / 3;
+    font-size: 7.4vw;
+  }
+  .hero .txt p {
+    grid-column: 2;
+    max-width: none;
+  }
+  .encuesta {
+    min-height: 72vw;
+  }
+}
 /* Teléfono apaisado: el nombre y la foto van lado a lado */
 @media (min-width: 37.5em) and (max-width: 62.5em) and (max-height: 31.25em) {
   .hero {
