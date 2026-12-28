@@ -58,12 +58,23 @@ body.pg:has(> main > .pg-hero) {
   grid-column: 1 / -1;
   margin-top: clamp(1rem, 2.5vw, 3rem);
 }
+.pg [data-pelicula] {
+  display: grid;
+}
+/* El video va sobre su imagen fija, que se ve mientras carga */
+.pg [data-pelicula] > * {
+  display: block;
+  grid-area: 1 / 1;
+}
 .pg [data-pelicula] video {
+  position: relative;
+  background: none;
+}
+.pg [data-pelicula] :is(img, video) {
   width: 100%;
   height: auto;
   aspect-ratio: 1.6;
   border-radius: var(--r);
-  background: var(--mod-s);
   object-fit: cover;
 }
 
@@ -707,7 +718,7 @@ main > .it {
   }
 }
 @media (max-width: 47.5em) {
-  .pg [data-pelicula] video {
+  .pg [data-pelicula] :is(img, video) {
     aspect-ratio: 0.8;
   }
   .pg-que dl {
