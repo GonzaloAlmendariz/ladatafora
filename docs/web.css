@@ -155,6 +155,8 @@ h1 {
 }
 h2 {
   font-size: var(--t-seccion);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 h3 {
   font-size: var(--t-ficha);
