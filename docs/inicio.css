@@ -101,12 +101,17 @@
 .franja .logo {
   transition: transform var(--d-3) var(--sale);
 }
-.franja a:hover .logo {
-  transform: translateY(-0.25rem);
+@media (hover: hover) {
+  .franja a:hover .logo {
+    transform: translateY(-0.25rem);
+  }
+  .franja a:hover b {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
 }
-.franja a:hover b {
-  text-decoration: underline 2px;
-  text-underline-offset: 0.2em;
+.franja a:active .logo {
+  transform: scale(0.92);
 }
 .lib {
   background: var(--magenta);

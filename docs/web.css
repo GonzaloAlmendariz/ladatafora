@@ -83,6 +83,7 @@
   min-width: 0;
 }
 html {
+  -webkit-tap-highlight-color: transparent;
   font-size: clamp(100%, 66.25% + 0.375vw, 175%);
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
@@ -169,8 +170,10 @@ a {
   text-underline-offset: 0.25em;
   transition: text-decoration-thickness var(--d-1);
 }
-a:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 /* Una línea clara sobre un borde oscuro: el foco se distingue sobre cualquier fondo */
 :focus-visible {
@@ -246,20 +249,29 @@ h3.sec {
     color var(--d-1),
     transform var(--d-1);
 }
-.boton:hover {
-  background: transparent;
-  color: var(--f, var(--tinta));
+@media (hover: hover) {
+  .boton:hover {
+    background: transparent;
+    color: var(--f, var(--tinta));
+  }
 }
 .boton.borde {
   background: transparent;
   color: var(--f, var(--tinta));
 }
-.boton.borde:hover {
-  background: var(--f, var(--tinta));
-  color: var(--c, #fff);
+@media (hover: hover) {
+  .boton.borde:hover {
+    background: var(--f, var(--tinta));
+    color: var(--c, #fff);
+  }
 }
-.boton:active {
+:is(.boton, .copiar, .tabs button):active {
   transform: scale(0.97);
+}
+/* Al tocar una tarjeta se hunde un poco: en el teléfono no hay cursor que la señale */
+:is(.indice, .muestrario) a:active:active {
+  transform: scale(0.98);
+  transition-duration: var(--d-1);
 }
 .mas {
   display: inline-flex;
@@ -269,8 +281,10 @@ h3.sec {
   color: var(--enlace);
   text-underline-offset: 4px;
 }
-.mas:hover {
-  color: var(--magenta);
+@media (hover: hover) {
+  .mas:hover {
+    color: var(--magenta);
+  }
 }
 
 .cab {
@@ -354,8 +368,10 @@ body:has(> main > .perdida:first-child) {
   font-weight: 500;
   text-decoration: none;
 }
-.cab nav a:hover {
-  color: var(--marca);
+@media (hover: hover) {
+  .cab nav a:hover {
+    color: var(--marca);
+  }
 }
 .cab nav a[aria-current] {
   font-weight: 600;
@@ -583,12 +599,14 @@ body:has(> main > .perdida:first-child) {
   height: auto;
   transition: transform var(--d-4) var(--sale);
 }
-.muestrario a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.muestrario a:hover img {
-  transform: scale(1.05);
+@media (hover: hover) {
+  .muestrario a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .muestrario a:hover img {
+    transform: scale(1.05);
+  }
 }
 .tomo .txt {
   display: grid;
@@ -748,8 +766,10 @@ dd {
   text-decoration: none;
   transition: transform var(--d-2) var(--sale);
 }
-.indice a:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .indice a:hover {
+    transform: translateY(-4px);
+  }
 }
 .indice b {
   font: 600 var(--t-ficha)/1.15 var(--serif);
@@ -769,8 +789,10 @@ dd {
   border-radius: var(--r-2);
   transition: transform var(--d-3) var(--sale);
 }
-.indice a:hover img {
-  transform: scale(1.02);
+@media (hover: hover) {
+  .indice a:hover img {
+    transform: scale(1.02);
+  }
 }
 .indice .dat {
   color: var(--tinta);
@@ -878,8 +900,10 @@ dd {
     color var(--d-2),
     background-color var(--d-1);
 }
-.tabs button:hover {
-  background: color-mix(in srgb, currentColor 14%, transparent);
+@media (hover: hover) {
+  .tabs button:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
 }
 .tabs button[aria-selected="true"] {
   color: var(--c);
@@ -1027,8 +1051,10 @@ footer .copiar {
   font: 500 var(--t-apoyo)/1 var(--sans);
   cursor: pointer;
 }
-.copiar:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+@media (hover: hover) {
+  .copiar:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
 }
 footer nav {
   display: flex;
@@ -1888,8 +1914,10 @@ pre .ot {
   margin: 0;
   border-radius: var(--r-1);
 }
-.indice a:hover .logo {
-  transform: none;
+@media (hover: hover) {
+  .indice a:hover .logo {
+    transform: none;
+  }
 }
 .indice b .logo.arco {
   padding: 0.25rem;
