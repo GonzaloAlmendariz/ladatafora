@@ -480,6 +480,12 @@ main:has(> .aviso) + footer {
     width: 2.275rem;
   }
 }
+/* La muestra interactiva ya cita su fuente. Con el video, la cita va junto al texto */
+@media screen and (min-width: 79.4375em) {
+  .banda:has(> .muestra) .fuente {
+    display: none;
+  }
+}
 /* La muestra interactiva necesita unos 750 px de ancho. Con menos se ve el video */
 @media (max-width: 79.375em) {
   .banda .muestra {
