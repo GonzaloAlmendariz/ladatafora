@@ -727,3 +727,14 @@ body.casa:has(> main > .perdida:first-child) {
     white-space: nowrap;
   }
 }
+
+/* La opción elegida se marca sin que su texto cambie de lugar */
+.casa [data-ejercicio] ol :is(.bien, .mal) {
+  width: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  padding: calc(0.5rem - 1px) calc(0.75rem - 1px) 0.5rem;
+  border-radius: 9px;
+}
+.casa [data-ejercicio] details p {
+  margin-block: 0.875rem 0.5rem;
+}

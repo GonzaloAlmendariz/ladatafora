@@ -511,9 +511,10 @@ main {
 }
 [data-ejercicio] ol button {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 1rem;
-  align-items: center;
-  gap: 0.625rem;
+  grid-template-columns: 1.4em minmax(0, 1fr) 1rem;
+  align-content: center;
+  align-items: baseline;
+  gap: 0.5rem;
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.875rem;
