@@ -297,7 +297,7 @@
 .etapas b {
   font: 600 var(--t-ficha)/1.2 var(--serif);
   letter-spacing: -0.01em;
-  transition: color 0.2s;
+  transition: color var(--d-2);
 }
 .etapas :is([aria-current], button:hover) b {
   color: var(--magenta);
@@ -558,7 +558,7 @@ main:has(> .aviso) + footer {
     inset: auto 0 0;
     height: 4.5rem;
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity var(--d-2);
   }
   .etapas [aria-current] span {
     opacity: 1;
@@ -609,6 +609,10 @@ main:has(> .aviso) + footer {
     font-size: 1.5rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
+  }
+  /* La descripción usa todo el ancho, debajo del año y el título */
+  .estudios li > :is(p, a) {
+    grid-column: 1 / -1;
   }
   /* El teléfono se ve entero, separado del borde */
   .mitades .banda {

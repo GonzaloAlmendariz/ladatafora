@@ -39,7 +39,7 @@
   --t-grupo: clamp(1.5rem, 2vw, 2.25rem);
   --t-seccion: clamp(2.25rem, 4vw, 5rem);
   --t-obra: clamp(2.5rem, 4.8vw, 6rem);
-  --corte: 64;
+  --opsz: 64;
   --t-portada: clamp(3.25rem, 5.9vw, 9rem);
   /* Espacios */
   --m: clamp(1.25rem, 3.4vw, 6rem);
@@ -121,26 +121,27 @@ h3 {
   text-wrap: balance;
 }
 /* Corte fino para los títulos grandes. Chrome lo elige solo según el tamaño, pero no todos los navegadores lo hacen */
-:where(
-  h1,
-  h2,
-  h3.con-logo,
-  .tomo h3,
-  .correo,
-  .anio h3,
-  .cursos h3,
-  .estudios span,
-  .vj-idea,
-  .vj-paso h3,
-  .vj-paso .c b,
-  .vj-mas h3,
-  .niveles > li > b,
-  .general-p strong
-) {
-  font-variation-settings: "opsz" var(--corte);
+html body
+  :is(
+    h1,
+    h2,
+    h3.con-logo,
+    .tomo h3,
+    .correo,
+    .anio h3,
+    .cursos h3,
+    .estudios span,
+    .vj-idea,
+    .vj-paso h3,
+    .vj-paso .c b,
+    .vj-mas h3,
+    .niveles b,
+    .general-p strong
+  ) {
+  font-variation-settings: "opsz" var(--opsz);
 }
-:where(h2.grupo, .franja h2, .grupos h2, footer h2) {
-  font-variation-settings: "opsz" 24;
+:is(h2.grupo, .franja h2, .grupos h2, footer h2) {
+  --opsz: 24;
 }
 h1 {
   font-size: var(--t-obra);
@@ -233,9 +234,9 @@ h3.sec {
   white-space: nowrap;
   justify-self: start;
   transition:
-    background-color 0.12s,
-    color 0.12s,
-    transform 0.12s;
+    background-color var(--d-1),
+    color var(--d-1),
+    transform var(--d-1);
 }
 .boton:hover {
   background: transparent;
@@ -504,7 +505,7 @@ body:has(> main > .perdida:first-child) {
   position: relative;
   transform-style: preserve-3d;
   transform: rotateY(calc(-24deg + var(--gx, 0) * 9deg)) rotateX(calc(3deg + var(--gy, 0) * -5deg));
-  transition: transform 0.5s var(--sale);
+  transition: transform var(--d-3) var(--sale);
   animation: gira 1.5s var(--sale) backwards;
 }
 @keyframes gira {
@@ -567,7 +568,7 @@ body:has(> main > .perdida:first-child) {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.6s var(--sale);
+  transition: transform var(--d-4) var(--sale);
 }
 .muestrario a:hover {
   text-decoration: underline;
@@ -712,7 +713,7 @@ dd {
 }
 @media (max-width: 47.5em) {
   :root {
-    --corte: 40;
+    --opsz: 40;
   }
   .cabeza .presenta {
     grid-template-columns: minmax(0, 1fr);
@@ -732,7 +733,7 @@ dd {
   padding: 1.25rem;
   border-radius: var(--r);
   text-decoration: none;
-  transition: transform 0.3s var(--sale);
+  transition: transform var(--d-2) var(--sale);
 }
 .indice a:hover {
   transform: translateY(-4px);
@@ -753,7 +754,7 @@ dd {
   object-fit: cover;
   margin-top: 1rem;
   border-radius: var(--r-2);
-  transition: transform 0.5s var(--sale);
+  transition: transform var(--d-3) var(--sale);
 }
 .indice a:hover img {
   transform: scale(1.02);
@@ -861,8 +862,8 @@ dd {
   font: 600 1rem var(--sans);
   cursor: pointer;
   transition:
-    color 0.2s,
-    background-color 0.12s;
+    color var(--d-2),
+    background-color var(--d-1);
 }
 .tabs button:hover {
   background: color-mix(in srgb, currentColor 14%, transparent);
@@ -882,8 +883,8 @@ dd {
   border-radius: var(--r-1);
   background: var(--f);
   transition:
-    transform 0.42s var(--resorte),
-    width 0.42s var(--resorte);
+    transform var(--d-3) var(--resorte),
+    width var(--d-3) var(--resorte);
 }
 .visor figure img {
   width: 100%;
@@ -1934,5 +1935,11 @@ pre .ot {
   }
   main .vj-paso .c b {
     font-size: min(3rem, 13vw);
+  }
+}
+/* Teléfono echado: el encabezado se va con la página y deja libre la altura */
+@media (max-height: 30em) and (min-width: 30em) {
+  .cab {
+    position: static;
   }
 }
