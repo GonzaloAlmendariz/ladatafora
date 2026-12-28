@@ -863,3 +863,23 @@ main:has(> .aviso) + footer {
     break-inside: avoid;
   }
 }
+
+/* Sin JavaScript: no quedan figuras vacías y las cuatro etapas se leen completas */
+@media (scripting: none) {
+  .encuesta,
+  .conceptos canvas {
+    display: none;
+  }
+  .arena > .txt {
+    grid-column: 1 / -1;
+  }
+  .etapas {
+    display: block;
+    padding-bottom: 0;
+  }
+  .etapas span {
+    position: static;
+    height: auto;
+    opacity: 1;
+  }
+}

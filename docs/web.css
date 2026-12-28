@@ -2000,3 +2000,10 @@ pre .ot {
     forced-color-adjust: none;
   }
 }
+
+/* Sin JavaScript: cada video muestra su imagen fija */
+@media (scripting: none) {
+  .pelicula video {
+    display: none;
+  }
+}
