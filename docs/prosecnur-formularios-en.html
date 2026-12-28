@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Questionnaires, Prosecnur, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Lets you write the questionnaire, define the rules that order its questions, and test it before fieldwork." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Questionnaires, Prosecnur, Gonzalo Almendariz" />
+    <meta property="og:description" content="Lets you write the questionnaire, define the rules that order its questions, and test it before fieldwork." />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios-en.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios-en.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="ampliar.css" />
+    <link rel="stylesheet" href="prosecnur-guia.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="prosecnur-casa.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+  </head>
+  <body class="pg casa" style="--mod: #6466bd">
+    <header class="cab"><a class="nom" href="index-en.html">Gonzalo Almendariz</a><nav aria-label="Main"><a href="index-en.html">Home</a><a href="proyectos-en.html" aria-current="page">Projects</a><a href="libro-en.html">Book</a><a href="cv-en.html">Profile</a></nav>
+      <!-- idioma --><a class="idioma" href="prosecnur-formularios.html" hreflang="es" lang="es" aria-label="ES EN, ver en español"><span>ES</span> <span class="si">EN</span></a><!-- /idioma --></header>
+    <main>
+<nav class="pg-barra" aria-label="Prosecnur modules"><a class="pg-inicio" href="guia-prosecnur-en.html"><img src="img/logo/prosecnur.webp" width="24" height="24" alt="" />Prosecnur</a><a href="prosecnur-muestra-en.html" style="--punto: #7260ae">Sample size calculation</a><a href="prosecnur-formularios-en.html" style="--punto: #6466bd" aria-current=page>Questionnaires</a><a href="prosecnur-hojas-de-ruta-en.html" style="--punto: #ac563b">Interview routes</a><a href="prosecnur-material-de-campo-en.html" style="--punto: #4f752c">Field materials</a><a href="prosecnur-monitoreo-en.html" style="--punto: #a0464e">Monitoring</a><a href="prosecnur-procesamiento-en.html" style="--punto: #0f766e">Processing</a><a href="prosecnur-presentaciones-en.html" style="--punto: #4467ae">Presentations</a></nav>
+<section class="pg-hero">
+<div class="pg-tit"><p>Module 2 of 7</p><h1>Questionnaires</h1></div>
+<div class="pg-que"><p class="grande">Lets you write the questionnaire, define the rules that order its questions, and test it before fieldwork.</p><dl><div><dt>Input</dt><dd>New questions, an XLSForm, or a SurveyMonkey survey</dd></div><div><dt>Output</dt><dd>Digital form, printed version, and codebook</dd></div></dl></div>
+<div class="pg-cine"><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-formularios.webp" aria-label="Questionnaires module of Prosecnur, with fictional data"><source src="video/pro-formularios-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-formularios.mp4" type="video/mp4" /></video></div></div>
+</section>
+<nav class="pg-indice" aria-label="Sections of Questionnaires"><h2>Sections</h2><ol><li><a href="#formulario-nuevo">New form</a></li><li><a href="#constructor">Builder</a></li><li><a href="#tipos-de-pregunta">Question types</a></li><li><a href="#secciones">Sections and automatic fields</a></li><li><a href="#editor-xlsform">XLSForm editor</a></li><li><a href="#listas-de-opciones">Lists of options</a></li><li><a href="#logica">Skips and conditions</a></li><li><a href="#filtros-de-opciones">Option filters</a></li><li><a href="#restricciones">Constraints</a></li><li><a href="#calculos">Calculations</a></li><li><a href="#experimentos">Experiments</a></li><li><a href="#probar-y-exportar">Review and export</a></li></ol></nav>
+<div class="pg-intro"><div class="pg-fila"><div class="pg-txt"><p>The module lets you create a form from scratch, import an existing one, or convert a SurveyMonkey survey. It works with XLSForm, the format used by KoboToolbox and ODK.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Group</th><th scope="col">Tabs</th></tr></thead><tbody><tr><td data-col="Group">Editing</td><td data-col="Tabs">Builder, XLSForm editor, Lists of options, and Questionnaire view</td></tr><tr><td data-col="Group">Rules</td><td data-col="Tabs">Logic map, Constraints, Calculations, Option filters, and Experiments</td></tr><tr><td data-col="Group">Review</td><td data-col="Tabs">Test form, Summary, and Printed version</td></tr></tbody></table></div></div></div>
+</div>
+<section class="pg-sec" id="formulario-nuevo" data-seccion="New form">
+<h2>New form</h2>
+<div class="pg-fila"><div class="pg-txt"><p>A project can have several forms, for example one for each group. "Nuevo formulario" (new form) offers three ways to start.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Option</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-col="Option">Start from scratch</td><td data-col="Use">Questionnaire that does not yet exist in digital format</td></tr><tr><td data-col="Option">Import XLSForm</td><td data-col="Use">Excel file prepared earlier or by someone else</td></tr><tr><td data-col="Option">Convert from SurveyMonkey</td><td data-col="Use">Survey published on that platform. Before the draft is created, you see which questions and skips cannot be converted</td></tr></tbody></table></div></div></div>
+
+</section>
+<section class="pg-sec" id="constructor" data-seccion="Builder">
+<h2>Builder</h2>
+<div class="pg-fila"><div class="pg-txt"><p>This is the tab for writing the questionnaire. On the left is the structure, with the sections and questions in order. On the right you edit the selected question: its text, the help for respondents, its options, and its code, which is the name of the column in the dataset.</p><p>The icons next to each question show whether it is required, whether it appears only in certain cases, and whether it accepts a range of values.</p></div><div class="pg-med"><figure><img src="img/guia/constructor.webp" width="1920" height="1200" alt="Builder with the structure of the questionnaire and the route safety question being edited" loading="lazy" decoding="async" /><figcaption>Single-choice question with a five-option scale</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="tipos-de-pregunta" data-seccion="Question types">
+<h2>Question types</h2>
+<div class="pg-fila"><div class="pg-txt"><p>The type determines how a question is answered and what analysis will be possible later. Closed options are counted directly. Free text requires an additional stage, coding.</p><p>There are also ready-made blocks with several questions, such as the selection of department, province, and district with INEI codes, or the list of people in a household. The latter is a repeat section: its questions are answered once for each person.</p></div><div class="pg-med"><figure><img src="img/guia/tipos.webp" width="1920" height="1200" alt="Window for adding items to the form, with the question types in groups" loading="lazy" decoding="async" /><figcaption>Question types and blocks available</figcaption></figure><div class="pg-tabla"><table><thead><tr><th scope="col">Type</th><th scope="col">Use</th><th scope="col">Example</th></tr></thead><tbody><tr><td data-col="Type">Single choice</td><td data-col="Use">One answer from a list</td><td data-col="Example">Type of bicycle used</td></tr><tr><td data-col="Type">Multiple choice</td><td data-col="Use">Several answers from a list</td><td data-col="Example">Reasons for travel</td></tr><tr><td data-col="Type">Likert scale</td><td data-col="Use">Degree of agreement or satisfaction</td><td data-col="Example">Route safety, from very poor to very good</td></tr><tr><td data-col="Type">Ranking</td><td data-col="Use">Options in order of preference</td><td data-col="Example">Three most urgent improvements</td></tr><tr><td data-col="Type">Short text</td><td data-col="Use">Free written answer</td><td data-col="Example">Improvement they would make to their route</td></tr><tr><td data-col="Type">Whole or decimal number</td><td data-col="Use">Quantity or measurement</td><td data-col="Example">Kilometers per week</td></tr><tr><td data-col="Type">Date and time</td><td data-col="Use">When something happened</td><td data-col="Example">Date of the interview</td></tr><tr><td data-col="Type">GPS point</td><td data-col="Use">Location recorded by the device</td><td data-col="Example">Place of the interview</td></tr><tr><td data-col="Type">Photo, audio, or video</td><td data-col="Use">File captured during the interview</td><td data-col="Example">Photo of the parking area</td></tr></tbody></table></div></div></div>
+
+</section>
+<section class="pg-sec" id="secciones" data-seccion="Sections and automatic fields">
+<h2>Sections and automatic fields</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Sections group the questions on one topic and can depend on a condition. The most common case is informed consent: if the person does not agree to participate, the other sections do not open.</p><p>The form also records data that are not asked. They should be added at the beginning, because they cannot be recovered after fieldwork.</p><p>A question can be optional, required, or required under a condition. If it is required, you also write the message that appears when someone leaves it blank.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Fieldwork</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-col="Fieldwork">Start and end of the interview</td><td data-col="Use">Measure length and detect interviews that are too short</td></tr><tr><td data-col="Fieldwork">Personal code</td><td data-col="Use">Know who responded when each person receives their own link</td></tr><tr><td data-col="Fieldwork">Group from the link</td><td data-col="Use">Show each group its questions and separate its results</td></tr><tr><td data-col="Fieldwork">Fixed value</td><td data-col="Use">Record the same data in all responses, such as the number of the survey wave</td></tr><tr><td data-col="Fieldwork">Unit identifier</td><td data-col="Use">Link the response to its case, classroom, or home in the sampling frame</td></tr></tbody></table></div></div></div>
+
+</section>
+<section class="pg-sec" id="editor-xlsform" data-seccion="XLSForm editor">
+<h2>XLSForm editor</h2>
+<div class="pg-fila"><div class="pg-txt"><p>People who know the format can work directly in its sheets. Each row of the questionnaire sheet is a question, a section, or an automatic field, and each column is one of its properties: type, code, text, help, required status, and condition. A range copied from Excel or Google Sheets can be pasted. When you select a cell with a rule, the top bar explains how to read it.</p></div><div class="pg-med"><figure><img src="img/guia/hojas.webp" width="1920" height="1200" alt="XLSForm editor with columns for type, code, visible text, help, required status, and condition" loading="lazy" decoding="async" /><figcaption>Questionnaire sheet of a form with 29 rows</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="listas-de-opciones" data-seccion="Lists of options">
+<h2>Lists of options</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Possible answers are stored in lists. Two questions can use the same list, as with scales, and a change in the list appears in both. If two lists have the same options in the same order, the tab suggests merging them, which avoids processing questions with the same scale separately. The list bank contains the most common ones, including yes or no, scales, and the departments of Peru.</p></div><div class="pg-med"><figure><img src="img/guia/opciones.webp" width="1920" height="1200" alt="Lists of options tab with nine lists in use and the scale from very poor to very good" loading="lazy" decoding="async" /><figcaption>Five-option scale used by two questions</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="logica" data-seccion="Skips and conditions">
+<h2>Skips and conditions</h2>
+<div class="pg-fila"><div class="pg-txt"><p>In the example, "Otro tipo de bicicleta" (other type of bicycle) is shown if the answer to "Tipo de bicicleta" (type of bicycle) was "Otra" (other). The logic map shows all the conditions and the relationships between sections. It can also be used to create them: you drag a line from the source question to the question or section that depends on it and choose the criterion.</p><p>A question can depend on several conditions, combined with AND or with OR.</p></div><div class="pg-med"><figure><img src="img/guia/logica.webp" width="1920" height="1200" alt="Logic map with the Identification and Infrastructure sections joined by an arrow" loading="lazy" decoding="async" /><figcaption>Conditions of the form and relationship between its two sections</figcaption></figure><div class="pg-tabla"><table><thead><tr><th scope="col">Source question</th><th scope="col">Criteria</th></tr></thead><tbody><tr><td data-col="Source question">Any</td><td data-col="Criteria">Has a value, is empty, is equal to, is different from</td></tr><tr><td data-col="Source question">Number</td><td data-col="Criteria">Also, is greater than, is less than, is between</td></tr><tr><td data-col="Source question">Multiple choice</td><td data-col="Criteria">Includes or does not include an option</td></tr></tbody></table></div></div></div>
+
+</section>
+<section class="pg-sec" id="filtros-de-opciones" data-seccion="Option filters">
+<h2>Option filters</h2>
+<div class="pg-fila sola"><div class="pg-txt"><p>A condition decides whether an entire question appears. A filter decides which of its options are shown, depending on a previous answer. It is used mainly for geographic lists: when a province is chosen, the next question shows only its districts. It can also be used to ask for the preferred means of transport only among those the person selected earlier.</p><p>"Nuevo filtro" (new filter) guides the setup in three steps: the question, the form of the filter, and its details. The tab warns you if an option will never be shown or if an answer leaves the list empty.</p></div></div>
+
+</section>
+<section class="pg-sec" id="restricciones" data-seccion="Constraints">
+<h2>Constraints</h2>
+<div class="pg-fila"><div class="pg-txt"><p>A constraint defines which values a question accepts. If age must be between 18 and 80, the form asks for any other figure to be corrected during the interview. The tab tests the rule with values close to the limits and shows the message the interviewer will see.</p><p>Besides numerical ranges, you can limit dates, the number of options selected in a multiple-choice question, and the format of a text, such as an email address or a phone number. The options "Ninguno" (none) and "No sabe" (don't know) are defined as exclusive so that they are not selected together with others.</p></div><div class="pg-med"><figure><img src="img/guia/restricciones.webp" width="1920" height="1200" alt="Age rule from 18 to 80, table of accepted and rejected values, and view on a phone" loading="lazy" decoding="async" /><figcaption>Age constraint and result with five test values</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="calculos" data-seccion="Calculations">
+<h2>Calculations</h2>
+<div class="pg-fila"><div class="pg-txt"><p>A calculation obtains a variable from other answers, without asking for it. The most common ones are included as examples that can be inserted and adjusted: age group, average of several scales, number of options selected, or length of the interview.</p></div><div class="pg-med"><figure><img src="img/guia/calculos.webp" width="1920" height="1200" alt="Calculations tab with six examples, including age group, average index, and length" loading="lazy" decoding="async" /><figcaption>Examples of calculations with their expressions</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="experimentos" data-seccion="Experiments">
+<h2>Experiments</h2>
+<div class="pg-fila"><div class="pg-txt"><p>The module includes eight designs for survey experiments. Random assignment is defined in the form, and each design shows an example before it is inserted.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Design</th><th scope="col">Procedure</th></tr></thead><tbody><tr><td data-col="Design">Paired choice</td><td data-col="Procedure">The person chooses between two profiles with randomly assigned characteristics</td></tr><tr><td data-col="Design">Vignettes</td><td data-col="Procedure">Rates a case described to them, in which some details change at random</td></tr><tr><td data-col="Design">Random versions</td><td data-col="Procedure">Answers one of several wordings of the same question</td></tr><tr><td data-col="Design">List experiment</td><td data-col="Procedure">Says how many statements are true, without saying which ones. One group receives an additional statement on a sensitive topic</td></tr><tr><td data-col="Design">Endorsement</td><td data-col="Procedure">Evaluates a proposal, with or without the support of an actor</td></tr><tr><td data-col="Design">Random order</td><td data-col="Procedure">Receives the questions or options in a different order</td></tr><tr><td data-col="Design">Treatment and control</td><td data-col="Procedure">One group receives a piece of information and the other does not</td></tr><tr><td data-col="Design">MaxDiff</td><td data-col="Procedure">On each screen, selects the most important and the least important item</td></tr></tbody></table></div><figure><img src="img/guia/experimentos.webp" width="1920" height="1200" alt="Experiments tab with eight designs and the setup of a paired choice" loading="lazy" decoding="async" /><figcaption>Paired choice design with a preview</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="probar-y-exportar" data-seccion="Review and export">
+<h2>Review and export</h2>
+<div class="pg-fila"><div class="pg-txt"><p>The questionnaire view shows the entire form so it can be read from start to finish. The test tab lets you answer it as a participant would and follow the skips. Test answers are not saved. The summary shows the number of questions, the estimated length, and what is pending before publication.</p></div><div class="pg-med"><figure><img src="img/guia/cuestionario.webp" width="1920" height="1200" alt="Questionnaire view tab with the sections on the left and the first questions" loading="lazy" decoding="async" /><figcaption>Reading the entire form</figcaption></figure><figure><img src="img/guia/probar.webp" width="1920" height="1200" alt="Test form tab with the first questions of the Identification section" loading="lazy" decoding="async" /><figcaption>Testing the form by sections</figcaption></figure><figure><img src="img/guia/resumen.webp" width="1920" height="1200" alt="Summary tab with the number of questions, sections, and conditions, and the length of each section" loading="lazy" decoding="async" /><figcaption>Summary of a form with 23 questions and an estimated length of 9 to 10 minutes</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The printed version is used for paper surveys and for the client to review the questionnaire. You choose the number of columns and how to write the skips, which on paper are instructions for the interviewer. Consecutive questions that use the same scale can be combined in a table.</p></div><div class="pg-med"><figure><img src="img/guia/impreso.webp" width="1920" height="1200" alt="Printed version tab with the cover and column options, and a preview of the first page" loading="lazy" decoding="async" /><figcaption>Two-column printed version</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The "Exportar" (export) button generates the following files.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">File</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-col="File">XLSForm for Kobo or ODK</td><td data-col="Use">Uploaded to the platform that will collect the responses</td></tr><tr><td data-col="File">XLSForm for Prosecnur</td><td data-col="Use">Also keeps the diagnostics and the settings of the printed version</td></tr><tr><td data-col="File">Printed version in PDF or Word</td><td data-col="Use">Paper surveys or review with the client</td></tr><tr><td data-col="File">Codebook in Excel or Word</td><td data-col="Use">List of variables with their options</td></tr></tbody></table></div></div></div>
+
+<div class="pg-ejemplo"><h3>Guided example: a question that depends on another</h3><ol><li>In Constructor (builder), add a single-choice question: "Did you use a bicycle in the last week?", with the options "Yes" and "No".</li><li>Below it, add a whole-number question: "How many days did you use it?".</li><li>In the second one, define the condition: it appears if the answer to the first is "Yes".</li><li>Add a constraint from 1 to 7.</li><li>In Probar formulario (test form), answer "No" and check that the second question does not appear.</li></ol></div></section>
+
+<nav class="pg-sigue" aria-label="Other modules"><a href="prosecnur-muestra-en.html" style="--mod: #7260ae"><span>Previous module</span><b>Sample size calculation</b></a><a class="pg-todos" href="guia-prosecnur-en.html#modulos"><span>Prosecnur</span><b>All modules</b></a><a href="prosecnur-hojas-de-ruta-en.html" style="--mod: #ac563b"><span>Next module</span><b>Interview routes</b></a></nav>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contact</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Links">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Peru. Book illustrations by Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web-en.js"></script>
+    <script type="module" src="prosecnur-guia-en.js"></script>
+    <script type="module" src="prosecnur-figuras-en.js"></script>
+    <script type="module" src="menu-en.js"></script>
+  </body>
+</html>

@@ -29,7 +29,7 @@
   transition: opacity var(--d-2);
 }
 .idioma .si {
-  background: color-mix(in srgb, currentColor 20%, transparent);
+  background: color-mix(in srgb, currentColor 13%, transparent);
   opacity: 1;
   view-transition-name: idioma;
 }
