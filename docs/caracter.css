@@ -276,12 +276,15 @@ body.casa:has(> main > .cabeza:first-child) {
   border-radius: 0;
   background: none;
 }
-.casa :is(.sims li, .comun-f a, .comun-f img) {
+.casa .sims li {
   border-radius: 0;
 }
-.casa :is(.sims li, .comun-f a) {
+.casa .sims li {
   border-bottom: 2px solid;
   background: none;
+}
+.casa .comun-f {
+  border-top: 2px solid;
 }
 .casa .sims :is(h3, p) {
   padding-inline: 0;
@@ -320,7 +323,7 @@ body.casa:has(> main > .perdida:first-child) {
     grid-area: auto;
   }
 }
-.casa :is(.caps-p :is(small, h3, p), .comun-f :is(b, span), .sims li small) {
+.casa :is(.caps-p :is(small, h3, p), .sims li small) {
   padding-inline: 0;
 }
 .casa .caps-p a,
