@@ -16,6 +16,19 @@
   min-height: min(38rem, calc(100svh - 14rem));
 }
 
+/* La foto llena la portada aunque el texto sea más alto que ella */
+@media (min-width: 62.5625em) {
+  .hero .foto > div {
+    position: relative;
+    min-height: min(38rem, calc(100svh - 14rem));
+  }
+  .hero .foto img {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+}
+
 /* Página de error: 404.html usa esta hoja y la misma lista de proyectos */
 .perdida {
   display: grid;
@@ -731,9 +744,8 @@ main:has(> .aviso) + footer {
     max-width: 42ch;
     font-size: var(--t-item);
   }
-  .hero .foto img {
-    height: calc(100svh - 18.5rem);
-    min-height: 23rem;
+  .hero .foto > div {
+    min-height: max(23rem, calc(100svh - 18.5rem));
   }
   .franja h2 {
     padding-block: 0.75rem 0.5rem;
