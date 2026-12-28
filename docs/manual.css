@@ -292,6 +292,10 @@ main > .doc {
   }
 }
 @media screen and (max-width: 74.9375em) {
+  /* Lugar de la barra mientras se arma */
+  body > main > .doc {
+    margin-top: 3rem;
+  }
   /* La barra del índice queda en lugar del encabezado */
   html {
     scroll-padding-top: 0;

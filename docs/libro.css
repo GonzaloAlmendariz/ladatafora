@@ -1138,6 +1138,10 @@ main {
 .origen blockquote p {
   margin: 0 0 0.75rem;
 }
+.origen .fuente a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
 .origen .fuente {
   margin: 0;
   font-size: 0.9375rem;
@@ -1168,5 +1172,15 @@ main {
   }
   .citas .origen {
     margin: 0;
+  }
+}
+
+/* Letra del navegador muy ampliada en el teléfono: una sola columna */
+@media (max-width: 17em) {
+  .portada dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portada dd {
+    overflow-wrap: anywhere;
   }
 }

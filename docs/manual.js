@@ -332,16 +332,20 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
   const lista = indice.querySelector("ul");
   const simple = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const bloques = [];
-  let titulo = null;
-  document.querySelectorAll(".doc :is(h2, h3, h4, h5, p, li, td, pre, figcaption, caption)").forEach((e) => {
-    if (e.closest(".galeria, .diagrama-nota")) return;
-    if (/^H[2-4]$/.test(e.tagName)) titulo = e;
-    if (!titulo || (e.tagName === "LI" && e.querySelector("p"))) return;
-    const texto = e.textContent.replace(/\s+/g, " ").trim();
-    // Con la misma longitud, la posición hallada en el texto simple vale para el original
-    const llano = [...texto].map((l) => simple(l)[0] ?? " ").join("");
-    if (texto) bloques.push({ e, titulo, texto, llano });
-  });
+  // El texto se prepara al empezar a buscar, para no demorar la apertura de la página
+  const preparar = () => {
+    if (bloques.length) return;
+    let titulo = null;
+    document.querySelectorAll(".doc :is(h2, h3, h4, h5, p, li, td, pre, figcaption, caption)").forEach((e) => {
+      if (e.closest(".galeria, .diagrama-nota")) return;
+      if (/^H[2-4]$/.test(e.tagName)) titulo = e;
+      if (!titulo || (e.tagName === "LI" && e.querySelector("p"))) return;
+      const texto = e.textContent.replace(/\s+/g, " ").trim();
+      // Con la misma longitud, la posición hallada en el texto simple vale para el original
+      const llano = [...texto].map((l) => simple(l)[0] ?? " ").join("");
+      if (texto) bloques.push({ e, titulo, texto, llano });
+    });
+  };
 
   const caja = document.createElement("div");
   caja.className = "buscador";
@@ -356,6 +360,7 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
     salida.replaceChildren();
     estado.textContent = "";
     if (!activo) return;
+    preparar();
     const secciones = new Map();
     bloques.forEach((b) => {
       const en = b.llano.indexOf(termino);

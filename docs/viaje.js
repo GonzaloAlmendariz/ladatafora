@@ -159,12 +159,18 @@ function mostrarFila(vj, fila, margen) {
     sola = true;
   const lugar = (i) => Math.min(tarjetas[i].offsetLeft - margen(), fila.scrollWidth - fila.clientWidth);
 
+  // Las flechas sin destino siguen recibiendo el foco, para no perder el lugar con el teclado
+  const marcarFlechas = () => {
+    antes.setAttribute("aria-disabled", t === 0);
+    despues.setAttribute("aria-disabled", t === tarjetas.length - 1);
+  };
+  marcarFlechas();
+
   function activar(i) {
     if (i !== t) videos[t].pause();
     t = i;
     tarjetas.forEach((q, k) => q.classList.toggle("activo", k === i));
-    antes.disabled = i === 0;
-    despues.disabled = i === tarjetas.length - 1;
+    marcarFlechas();
     if (!visible) return;
     cargar(videos[i]);
     cargar(videos[i + 1]);
@@ -177,11 +183,11 @@ function mostrarFila(vj, fila, margen) {
   };
   antes.addEventListener("click", () => {
     sola = false;
-    ir(t - 1);
+    if (t) ir(t - 1);
   });
   despues.addEventListener("click", () => {
     sola = false;
-    ir(t + 1);
+    if (t < tarjetas.length - 1) ir(t + 1);
   });
   videos.forEach((v) =>
     v.addEventListener("ended", () => {
