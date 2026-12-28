@@ -14,7 +14,7 @@
   font-family: var(--sans);
 }
 .pag-inc :is(.boton, .copiar, pre, .pelicula, .pelicula video) {
-  border-radius: 0;
+  border-radius: 9px;
 }
 .pag-inc h2.sec,
 .pag-inc main h3 {
@@ -145,7 +145,7 @@
   height: 2.75rem;
   padding: 0 0.75rem;
   border: 1px solid var(--tinta-2);
-  border-radius: 0;
+  border-radius: 9px;
   background: #fff;
   color: inherit;
   font: 500 var(--t-base) var(--sans);
