@@ -967,7 +967,7 @@ body:has(> main > .man.inc:first-child) {
   border-top: 2px solid;
 }
 .man.inc :is(.grande, dd),
-.man.inc ~ :is(.doc, :has(.doc)) :is(p, li, dd):not(.galeria *) {
+.man.inc ~ :is(.doc, :has(.doc)) :is(p, li, dd):not(.galeria *, .doc-toc *) {
   font-family: var(--serif);
 }
 .man.inc ~ :is(.doc, :has(.doc)) :is(pre, blockquote, .mas, .captura img, .galeria img, .doc-toc a, input),
@@ -975,6 +975,8 @@ body:has(> main > .man.inc:first-child) {
   border-radius: 0;
 }
 .man.inc ~ :is(.doc, :has(.doc)) :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
   padding-inline: 0.25em;
   border-radius: 0;
   background: color-mix(in srgb, var(--tinta) 7%, transparent);
