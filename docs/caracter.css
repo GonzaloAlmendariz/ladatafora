@@ -563,13 +563,6 @@ body.casa:has(> main > .perdida:first-child) {
 
 /* Teléfono con la letra del sistema ampliada: nada pasa del ancho de la pantalla */
 @media (max-width: 47.5em) {
-  .casa .pg-sigue b {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .casa .pg-tit h1 {
-    font-size: min(3.5rem, 12.4vw);
-  }
   .casa .inc-breve .pelicula {
     width: min(100% - 2 * var(--m), 17.5rem);
     margin-inline: auto;
