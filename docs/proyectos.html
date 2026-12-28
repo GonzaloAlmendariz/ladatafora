@@ -704,7 +704,7 @@
           </li>
         </ul>
       </section>
-      <section class="vj" id="incorer" data-viaje style="--base: #cfd6fc; --letra: #2b1420">
+      <section class="vj inc-breve" id="incorer" style="--base: var(--papel); --letra: var(--tinta)">
         <div class="vj-cab">
           <p class="grupo">Paquete de R</p>
           <h2 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h2>
@@ -713,42 +713,17 @@
             <div class="botones"><a class="boton" href="incorer-web.html">Abrir IncoreR Web</a><a class="boton borde" href="incorer.html">Ver el paquete de R</a></div>
           </div>
         </div>
-        <p class="vj-idea">El INCORE resume los indicadores de cada región, como la anemia infantil o el acceso a internet, en un puntaje de 0 a 10. IncoreR permite ver el puntaje y el valor original de cada indicador, compararlos entre regiones y años, y descargarlos. La página web no requiere programar.</p>
-        <div class="vj-pasos">
-          <div class="vj-escena">
-            <div class="vj-paso" style="--fondo: #c3ccfa">
-              <div class="txt">
-                <h3>Evolución de las regiones</h3>
-                <p class="t">Muestra en el mapa el puntaje de cada región, año por año, de 2016 a 2025.</p>
-                <p class="c"><b>4.21</b>puntaje de Puno en 2025. En 2016 era 3.39</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-mapa" aria-label="Mapa del Perú con el puntaje de cada región de 2016 a 2025"></video><noscript><img width="1920" height="1200" src="video/inc-mapa.webp" alt="Mapa del Perú con el puntaje de cada región de 2016 a 2025" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #f3d5e2">
-              <div class="txt">
-                <h3>Diferencia entre regiones</h3>
-                <p class="t">Compara cada año el puntaje de las cinco regiones más altas y el de las cinco más bajas. Es un cálculo propio, no un dato del IPE.</p>
-                <p class="c"><b>2.86</b>puntos de diferencia en 2025. En 2016 eran 3.08</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-brechas" aria-label="Diferencia de puntaje entre las cinco regiones más altas y las cinco más bajas de 2016 a 2025"></video><noscript><img width="1920" height="1200" src="video/inc-brechas.webp" alt="Diferencia de puntaje entre las cinco regiones más altas y las cinco más bajas de 2016 a 2025" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #d5e5cf">
-              <div class="txt">
-                <h3>Relación entre dos indicadores</h3>
-                <p class="t">Ubica las regiones según dos indicadores, como el uso de internet y el empleo formal, y calcula su correlación.</p>
-                <p class="c"><b>0.60</b>en una escala de -1 a 1. Las regiones donde más personas usan internet suelen tener más empleo formal</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-relacion" aria-label="Regiones según su uso de internet y su empleo formal, con el valor de la relación"></video><noscript><img width="1920" height="1200" src="video/inc-relacion.webp" alt="Regiones según su uso de internet y su empleo formal, con el valor de la relación" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #cfe3ee">
-              <div class="txt">
-                <h3>Simulación del puntaje</h3>
-                <p class="t">Calcula el puntaje y el puesto que tendría una región si cambiara uno de sus indicadores. Es un cálculo propio, no un dato del IPE ni una predicción.</p>
-                <p class="c"><b>20</b>puesto que tendría Puno, hoy en el 23, si el acceso a agua clorada subiera de 15 % a cerca de 70 %</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-cambio" aria-label="Puntaje y puesto de Puno al aumentar el acceso a agua clorada"></video><noscript><img width="1920" height="1200" src="video/inc-cambio.webp" alt="Puntaje y puesto de Puno al aumentar el acceso a agua clorada" loading="lazy" /></noscript></div>
-            </div>
-          </div>
+        <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
+          <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
+          >
+          <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+          <source src="video/incorer.mp4" type="video/mp4" />
+          </video>
         </div>
         <div class="vj-fin">
           <dl>

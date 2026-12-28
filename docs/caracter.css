@@ -155,11 +155,6 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa #capitulos {
   padding-bottom: 0;
 }
-.casa .simulaciones a {
-  border: 1px solid var(--raya);
-  border-radius: 9px;
-  background: none;
-}
 .casa :is(.anio, .cursos, .pf-dos ul, .pf-recon) > :first-child:is(li),
 .casa #experiencia > .anio:nth-of-type(1) {
   border-top: 0;
@@ -288,6 +283,44 @@ body.casa:has(> main > .cabeza:first-child) {
 }
 .casa .sims :is(h3, p) {
   padding-inline: 0;
+}
+
+/* Cada aplicación conserva un solo color, el suyo, en todas sus funciones */
+.casa .vj-paso {
+  --fondo: var(--base) !important;
+}
+.casa .vj-escena {
+  background-color: var(--base) !important;
+}
+.casa .inc-breve .vj-cab {
+  margin-bottom: clamp(2rem, 3vw, 3.5rem);
+}
+.casa .inc-breve .pelicula {
+  margin: 0 var(--m) var(--hueco);
+}
+
+/* Gráficos por capítulo: enlaces en columnas, como un índice */
+.casa .simulaciones ul {
+  display: block;
+  columns: 3 14rem;
+  column-gap: var(--calle);
+}
+.casa .simulaciones li {
+  break-inside: avoid;
+}
+.casa .simulaciones a {
+  display: block;
+  min-height: 0;
+  padding: 0.3125rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+@media (pointer: coarse) {
+  .casa .simulaciones a {
+    padding-block: 0.625rem;
+  }
 }
 
 /* Página de error */

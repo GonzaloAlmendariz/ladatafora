@@ -23,6 +23,7 @@
     <link rel="apple-touch-icon" href="icono-telefono.png" />
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="portada.css" />
     <link rel="stylesheet" href="comun.css" />
     <link rel="stylesheet" href="casa.css" />
     <link rel="stylesheet" href="menu.css" />
@@ -64,22 +65,30 @@
       </nav>
     </header>
     <main>
-      <section class="aula">
-        <img
-          src="img/clase-pizarra.webp"
-          srcset="img/clase-pizarra-s.webp 1100w, img/clase-pizarra.webp 2200w, img/clase-pizarra-g.webp 2960w"
-          sizes="(max-width: 47.5em) 90svh, 100vw"
-          width="2200"
-          height="1408"
-          alt="Gonzalo escribe en una pizarra los tipos de variables, con dos personas dibujadas y sus datos de edad, género y medio de comunicación"
-          fetchpriority="high"
-        />
-        <h1><span>Hola,</span> <span>soy Gonzalo</span></h1>
-        <p class="pie-foto">Clase sobre tipos de variables, 2024</p>
-      </section>
-      <section class="yo">
-        <p>Estudié Ciencia Política y me dedico a la investigación social con encuestas. Participo en todo el proceso de un estudio, desde el planteamiento de la metodología hasta la presentación de resultados. También enseño estadística y desarrollo aplicaciones.</p>
-        <p>Escribí un libro de estadística con R, de acceso libre, para quienes quieren incorporar el análisis cuantitativo en sus investigaciones sin tener una formación matemática avanzada.</p>
+      <section class="hero">
+        <div class="txt">
+          <h1><span>Hola,</span> <span>soy Gonzalo</span></h1>
+          <p>
+            Estudié Ciencia Política y me dedico a la investigación social con encuestas. Participo en todo el proceso de un estudio, desde el planteamiento de la metodología hasta la presentación de resultados. También enseño estadística y desarrollo aplicaciones.
+          </p>
+          <p>
+            Escribí un libro de estadística con R, de acceso libre, para quienes quieren incorporar el análisis cuantitativo en sus investigaciones sin tener una formación matemática avanzada.
+          </p>
+        </div>
+        <figure class="foto">
+          <div>
+            <img
+              src="img/sesion-histogramas.webp"
+              srcset="img/sesion-histogramas-s.webp 1280w, img/sesion-histogramas.webp 2048w"
+              sizes="(max-width: 47.5em) 100vw, (max-width: 62.5em) max(100vw, 66svh), 60vw"
+              width="2048"
+              height="1366"
+              alt="Gonzalo señala un histograma en la pantalla frente a los estudiantes de un aula"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>Sesión de datos y visualización, Universidad del Pacífico, 2025</figcaption>
+        </figure>
       </section>
       <nav class="lista-p" aria-label="Proyectos por categoría">
         <div class="g g3">
