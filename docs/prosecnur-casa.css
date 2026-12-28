@@ -42,10 +42,10 @@
   padding-top: 1.25rem;
   border-top: 2px solid var(--mod);
 }
-.casa :is(.pg-modulos a, .pg-ejercicio, .pg-mapa button, .pg [data-pelicula] video) {
+.casa :is(.pg-modulos a, .pg-ejercicio, .pg-mapa button, .pg [data-pelicula] :is(img, video)) {
   border-radius: 9px;
 }
-.casa.pg [data-pelicula] video {
+.casa.pg [data-pelicula] :is(img, video) {
   border-radius: 9px;
 }
 .casa .it-gente li:not(.va) {
@@ -59,4 +59,20 @@
   .casa :is(.pg-txt, .it-codigos .it-panel) {
     top: 6rem;
   }
+}
+
+/* Teléfono con la letra del sistema ampliada: nada pasa del ancho de la pantalla */
+@media (max-width: 47.5em) {
+  .casa .pg-tit h1 {
+    font-size: min(3.5rem, 12.4vw);
+  }
+  .casa .pg-sigue b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Sobre el fondo de la web, las secciones necesitan un relleno propio para verse como botones */
+.casa .pg-indice a {
+  background: #fff;
 }

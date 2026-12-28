@@ -365,7 +365,7 @@ main {
   }
 }
 
-.paginas {
+section.paginas {
   --hoja: clamp(13rem, 19vw, 26rem);
   --paso: 1.25rem;
   padding: clamp(2.5rem, 4.5vw, 5rem) 0;
@@ -1108,7 +1108,7 @@ main {
     width: min(100%, 17.5rem);
     aspect-ratio: 1 / 2;
     border: 0.4375rem solid #17151a;
-    border-radius: 2.125rem;
+    border-radius: 1.75rem;
   }
   /* Cada capítulo abre su lista de simulaciones */
   .simulaciones > details {

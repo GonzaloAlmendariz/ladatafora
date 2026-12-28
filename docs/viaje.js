@@ -7,10 +7,10 @@ const lim = (x) => Math.max(0, Math.min(1, x));
 const suave = (x) => x * x * (3 - 2 * x);
 const entre = (u, a, b) => suave(lim((u - a) / (b - a)));
 
-// Pantallas de avance: la ventana crece hasta 0.55, pasa a la derecha entre 0.7 e INICIO, y cada función dura DURA
-const INICIO = 1.4,
-  DURA = 0.88,
-  CAMBIO = 0.36;
+// Pantallas de avance: la ventana crece hasta 0.45, pasa a la derecha entre 0.55 e INICIO, y cada función dura DURA
+const INICIO = 1.15,
+  DURA = 0.56,
+  CAMBIO = 0.3;
 
 // Se descarga el video que se ve y el siguiente, y solo se reproduce el que se ve
 const archivo = (v) => `video/${v.dataset.nombre}${telefono.matches ? "-movil" : ""}`;
@@ -44,7 +44,36 @@ function presentar(vj) {
     escena = vj.querySelector(".vj-escena"),
     idea = vj.querySelector(".vj-idea"),
     fila = vj.querySelector(".vj-fila");
-  vj.style.setProperty("--largo", INICIO + pasos.length * DURA + 0.9);
+  vj.style.setProperty("--largo", INICIO + pasos.length * DURA + 0.75);
+
+  // En computadora los nombres forman una lista: se abre la función que muestra la ventana
+  const nombres = pasos.map((p) => p.querySelector("h3")),
+    textos = nombres.map((n) => n.textContent.trim());
+  pasos.forEach((p) => {
+    const cuerpo = document.createElement("div"),
+      dentro = document.createElement("div");
+    cuerpo.className = "vj-cuerpo";
+    dentro.append(...p.querySelectorAll(".t, .e, .c"));
+    cuerpo.append(dentro);
+    p.querySelector(".txt").append(cuerpo);
+  });
+  function ir(i) {
+    const alto = scrollY + tramo.getBoundingClientRect().top - (innerHeight - H);
+    scrollTo({ top: alto + (INICIO + (i + 0.3) * DURA) * H, behavior: Math.abs(i - actual) > 1 ? "instant" : "smooth" });
+  }
+  function ponerBotones() {
+    nombres.forEach((n, i) => {
+      if (ancha.matches === !!n.firstElementChild) return;
+      n.textContent = "";
+      if (!ancha.matches) return n.append(textos[i]);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = textos[i];
+      b.setAttribute("aria-expanded", i === Math.max(actual, 0));
+      b.addEventListener("click", () => ir(i));
+      n.append(b);
+    });
+  }
 
   // Cada palabra de la explicación se aclara a su turno
   const frase = idea.textContent.trim().replace(/\s+/g, " ");
@@ -59,11 +88,12 @@ function presentar(vj) {
 
   function medir() {
     m = parseFloat(getComputedStyle(vj.querySelector(".vj-cab")).paddingLeft);
+    ponerBotones();
     if (ancha.matches) {
       W = escena.clientWidth;
       H = escena.clientHeight;
       Wv = Math.min(W - 2 * m, (H - 40) * 1.6); // ventana completa
-      Wd = Math.min((W - 2 * m) * 0.735, Wv); // ventana junto al texto
+      Wd = Math.min((W - 2 * m) * 0.71, Wv); // ventana junto al texto
       vj.style.setProperty("--ancho-v", `${Wv}px`);
       vj.style.setProperty("--ancho-t", `${W - 2 * m - Wd - m * 0.75}px`);
     } else
@@ -77,27 +107,25 @@ function presentar(vj) {
 
   function moverVentana(alto) {
     const u = -(tramo.getBoundingClientRect().top - (alto - H)) / H;
-    const crece = entre(u, -0.75, 0.55),
-      lado = entre(u, 0.7, INICIO);
+    const crece = entre(u, -0.75, 0.45),
+      lado = entre(u, 0.55, INICIO);
     const s = (0.62 + 0.38 * crece) * (1 - lado) + (Wd / Wv) * lado;
     const vx = ((W - Wd) / 2 - m) * lado;
+    const lista = entre(u, INICIO - 0.3, INICIO);
+    escena.style.setProperty("--o", lista);
+    escena.style.setProperty("--y", `${(1 - lista) * 40}px`);
+    escena.style.setProperty("--v", lista > 0.5 ? "visible" : "hidden");
     pasos.forEach((q, i) => {
       const a = INICIO + i * DURA; // empieza esta función
       const entra = i ? entre(u, a - CAMBIO, a) : 1;
       const sale = i < pasos.length - 1 ? entre(u, a + DURA - CAMBIO, a + DURA) : 0;
-      const med = q.querySelector(".med").style,
-        txt = q.querySelector(".txt").style;
+      const med = q.querySelector(".med").style;
       med.setProperty("--n", i);
       med.setProperty("--s", s - 0.04 * sale);
       med.setProperty("--vx", `${vx}px`);
       med.setProperty("--corte", `${(1 - entra) * 100}%`);
       med.setProperty("--pv", `${(1 - entra) * 22}%`);
       med.setProperty("--vm", entra > 0 && sale < 1 ? "visible" : "hidden");
-      const o = i ? lim((entra - 0.5) * 2) : entre(u, INICIO - 0.1, INICIO + 0.15),
-        f = lim(sale * 2);
-      txt.setProperty("--o", o * (1 - f));
-      txt.setProperty("--y", `${(1 - o) * 70 - f * 70}px`);
-      txt.setProperty("--v", o * (1 - f) > 0 ? "auto" : "none");
     });
     const cerca = u > -1.2 && u < INICIO + pasos.length * DURA + 1;
     const i = cerca ? Math.max(0, Math.min(pasos.length - 1, Math.floor((u - INICIO + CAMBIO / 2) / DURA))) : -1;
@@ -139,11 +167,16 @@ function presentar(vj) {
     if (videos[actual]) videos[actual].pause();
     actual = i;
     if (i < 0) return;
+    pasos.forEach((p, k) => {
+      p.classList.toggle("abierto", k === i);
+      nombres[k].firstElementChild?.setAttribute("aria-expanded", k === i);
+    });
     cargar(videos[i]);
     cargar(videos[i + 1]);
     videos[i].currentTime = 0;
     reproducir(videos[i]);
   }
+  pasos[0].classList.add("abierto");
 
   if (fila) mostrarFila(vj, fila, () => m);
   return { medir, mover, tocar: () => actual >= 0 && reproducir(videos[actual]) };

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gonzalo Almendariz Villanueva</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Survey-based social research, statistics teaching, and application development. Includes an open-access book and interactive charts."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Gonzalo Almendariz Villanueva" />
+    <meta
+      property="og:description"
+      content="I work with surveys, teach statistics, and develop applications. Here are my projects and an open-access book."
+    />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/index-en.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
+    <meta property="og:image:alt" content="Gonzalo Almendariz explaining a histogram in class" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/index-en.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="portada.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="casa.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <script>
+      try {
+        if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
+        sessionStorage.setItem("visto", "1");
+      } catch {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gonzalo Almendariz Villanueva",
+        "url": "https://gonzaloalmendariz.github.io/ladatafora/",
+        "image": "https://gonzaloalmendariz.github.io/ladatafora/img/retrato-campus.webp",
+        "jobTitle": "Quantitative analyst",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Pulso PUCP"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Nacional Mayor de San Marcos"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/",
+          "https://github.com/GonzaloAlmendariz"
+        ]
+      }
+    </script>
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/index-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+  </head>
+  <body class="casa">
+    <header class="cab">
+      <a class="nom" href="index-en.html">Gonzalo Almendariz</a>
+      <nav aria-label="Main">
+        <a href="index-en.html" aria-current="page">Home</a><a href="proyectos-en.html">Projects</a
+        ><a href="libro-en.html">Book</a><a href="cv-en.html">Profile</a>
+      </nav>
+      <!-- idioma --><a class="idioma" href="index.html" hreflang="es" lang="es" aria-label="ES EN, ver en español"><span>ES</span> <span class="si">EN</span></a><!-- /idioma -->
+    </header>
+    <main>
+      <section class="hero">
+        <div class="txt">
+          <h1><span>Hi,</span> <span>I'm Gonzalo</span></h1>
+          <p>
+            I studied Political Science and work in survey-based social research. I take part in every stage of a study, from planning the methodology to presenting the results. I also teach statistics and develop applications.
+          </p>
+          <p>
+            I wrote an open-access book on statistics with R, in Spanish, for people who want to bring quantitative analysis into their research without advanced mathematical training.
+          </p>
+        </div>
+        <figure class="foto">
+          <div>
+            <img
+              src="img/sesion-histogramas.webp"
+              srcset="img/sesion-histogramas-s.webp 1280w, img/sesion-histogramas.webp 2048w"
+              sizes="(max-width: 47.5em) 100vw, (max-width: 62.5em) max(100vw, 66svh), 60vw"
+              width="2048"
+              height="1366"
+              alt="Gonzalo points to a histogram on the screen in front of students in a classroom"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>Session on data and visualization, Universidad del Pacífico, 2025</figcaption>
+        </figure>
+      </section>
+      <nav class="lista-p" aria-label="Projects by category">
+        <div class="g g3">
+          <h2>Applications</h2>
+          <a class="pro" href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Survey studies</span></a>
+          <a class="art" href="#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" /><b>ArtTracker</b><span>Project management</span></a>
+          <a class="flow" href="#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" /><b>FlowTracker</b><span>Personal finance</span></a>
+        </div>
+        <div class="g g2">
+          <h2>Resources for learning data analysis</h2>
+          <a class="lib" href="#libro"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" /><b>R para el análisis de datos</b><span>Open-access book</span></a>
+          <a class="dat" href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Interactive statistics charts</span></a>
+        </div>
+        <div class="g g1">
+          <h2>R package</h2>
+          <a class="inc" href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Regional competitiveness</span></a>
+        </div>
+      </nav>
+      <section class="encuestas" id="experiencia" data-seccion="Survey work">
+        <div class="txt">
+          <h2>Survey work</h2>
+          <p>I coordinate the quantitative component of studies at Pulso PUCP, a social research institute of the Pontificia Universidad Católica del Perú. I also help plan the methodology and review the questionnaires.</p>
+          <ol class="etapas">
+            <li>
+              <button type="button" data-etapa>
+                <b>Sample</b>
+                <span>I design the sample for each study and calculate its size and margin of error.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Fieldwork</b>
+                <span>I train and supervise the interviewers and check data quality during fieldwork.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Processing</b>
+                <span>I clean the data, check their consistency, and analyze them in R.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-etapa>
+                <b>Results</b>
+                <span>I present the results in reports, dashboards, or interactive presentations, depending on the study.</span>
+              </button>
+            </li>
+          </ol>
+          <a class="boton borde" href="cv-en.html">View my experience</a>
+        </div>
+        <div class="encuesta" data-encuesta>
+          <canvas
+            role="img"
+            aria-label="Example with simulated data: 120 people are selected from 1,200 in four areas, their surveys are completed, the data are checked, and their answers form a bar chart. Frequency of bicycle use: every day, 15%; once a week, 25%; once a month, 30%; hardly ever, 20%; never, 10%"
+          ></canvas>
+        </div>
+        </section>
+      <section class="otros" data-seccion="Other studies" id="otros-estudios">
+        <h2>Other studies</h2>
+        <ul class="estudios">
+          <li>
+            <span>2026</span>
+            <h3>Online political discussion in Peru's general elections</h3>
+            <p>
+              I analyzed toxic communication, hate speech, and disinformation in online discussion during the first round. I also designed the dashboard presented in the Situation Room for Electoral Information Integrity, which the United Nations Development Programme (UNDP) set up to monitor disinformation.
+            </p>
+            <a class="accion" href="https://www.undp.org/es/node/578506">UNDP article</a>
+          </li>
+          <li>
+            <span>2024</span>
+            <h3>Voces para el Futuro, regional consultation</h3>
+            <p>
+              A consultation by UNDP and CAF, the development bank of Latin America and the Caribbean, on public management, security, and participation. I processed and analyzed in R the responses of 995 participants, and used text analysis to identify the main topics in the open-ended questions.
+            </p>
+            <a class="accion" href="https://rpubs.com/Gonzalo_Almendariz/1362876">Results report</a>
+          </li>
+          <li>
+            <span>2023</span>
+            <h3>Benford's law in the 2021 elections</h3>
+            <p>
+              I compared the first digits of the election results with Benford's distribution, which is used to detect possible anomalies in data, and assessed its assumptions.
+            </p>
+            <a class="accion" href="https://rpubs.com/Gonzalo_Almendariz/1154285">Report on Benford's law</a>
+          </li>
+        </ul>
+      </section>
+      <div class="apps">
+        <h2>Applications</h2>
+      <section class="app a-pro" id="prosecnur" data-seccion="Prosecnur">
+        <div class="txt">
+          <h3 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
+          <p>
+            Desktop application for people who do survey research. It covers the different stages of a study: designing the questionnaire and the sample, monitoring fieldwork, processing the data, and presenting the results in charts, reports, and web pages.
+          </p>
+          <a class="boton" href="proyectos-en.html#prosecnur">About Prosecnur</a>
+        </div>
+        <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Prosecnur in use: study on bicycle use in Lima, with fictional data"
+              >
+                <source src="video/prosecnur-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/prosecnur.mp4" type="video/mp4" />
+              </video>
+            </div>
+      </section>
+      
+        <section class="app a-art" id="arttracker" data-seccion="ArtTracker and FlowTracker">
+          <div class="txt">
+            <h3 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
+            <p>
+              Application for managing and organizing projects. It brings together a team's activities and lets you view and assign them in different views, such as the list, the timeline, and the calendar. It also has smart notes that update assignees and deadlines.
+            </p>
+            <a class="boton" href="proyectos-en.html#arttracker">About ArtTracker</a>
+          </div>
+          <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="ArtTracker in use: a note about sampling a river changes the dates of the plan and completes an activity, with fictional data"
+              >
+                <source src="video/arttracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/arttracker.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </section>
+        <section class="app a-flow" id="flowtracker">
+          <div class="txt">
+            <h3 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h3>
+            <p>
+              Personal finance application. It helps keep better track of income and expenses, simulate available funds, create accounts shared with other people, and split household expenses.
+            </p>
+            <a class="boton" href="proyectos-en.html#flowtracker">About FlowTracker</a>
+          </div>
+          <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="FlowTracker in use: simulation of a card purchase, change of purchase date and number of installments, and monthly analysis, with fictional data"
+              >
+                <source src="video/flowtracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/flowtracker.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </section>
+      </div>
+      <section class="obra" id="libro" data-seccion="R para el análisis de datos">
+        <h2>Resources for learning data analysis</h2>
+        <div class="volumen">
+          <div class="libro">
+            <img
+              width="760"
+              height="1081"
+              src="img/portada.webp"
+              srcset="img/portada.webp 760w, img/portada-grande.webp 1200w"
+              sizes="(max-width: 1000px) 60vw, 28vw"
+              alt="Cover of the book R para el análisis de datos"
+              loading="lazy"
+              style="view-transition-name: portada"
+            /><i class="hojas"></i><i class="dorso"></i>
+          </div>
+        </div>
+        <div class="txt">
+          <h3>R para el análisis de datos</h3>
+          <p>
+            I wrote this book on statistics applied to the social sciences for students and researchers. I started it in 2024, as a teaching assistant for the course on statistics with R at the Universidad Nacional Mayor de San Marcos. The full text can be read online, and it is open access because I believe knowledge should be accessible.
+          </p>
+          <div class="botones">
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Read the book online</a
+            ><a class="boton borde" href="libro-en.html">About the book</a>
+          </div>
+        </div>
+      </section>
+      <nav class="friso" aria-label="Chapters of the book">
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
+              ><img width="900" height="900" src="img/cap-1.webp" alt="" loading="lazy" /><span>Foundations of statistics</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
+              ><img width="900" height="900" src="img/cap-2.webp" alt="" loading="lazy" /><span>Foundations of&nbsp;R</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
+              ><img width="900" height="900" src="img/cap-3.webp" alt="" loading="lazy" /><span>Integration with tidyverse</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
+              ><img width="900" height="900" src="img/cap-4.webp" alt="" loading="lazy" /><span>Descriptive statistics</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
+              ><img width="900" height="900" src="img/cap-5.webp" alt="" loading="lazy" /><span>Probability</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
+              ><img width="900" height="900" src="img/cap-6.webp" alt="" loading="lazy" /><span>Statistical inference</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
+              ><img width="900" height="900" src="img/cap-7.webp" alt="" loading="lazy" /><span>Group comparison</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
+              ><img width="900" height="900" src="img/cap-8.webp" alt="" loading="lazy" /><span>Regression</span></a
+            >
+          </nav>
+      <section class="dato" id="datafora" data-seccion="La Datáfora Interactiva">
+        <div class="pelicula v-datafora" data-pelicula>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Interactive chart of the central limit theorem in use"
+          >
+            <source src="video/df-limite-central-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+            <source src="video/df-limite-central.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="txt">
+          <h3 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h3>
+          <p>
+            These are the interactive charts from my book. They appear in the chapters, next to the explanation of each concept, and can also be opened separately. They show, for example, how much a correlation changes because of a single outlier. They cover sampling, correlation, probability, confidence intervals, hypothesis testing, group comparison, and regression.
+          </p>
+          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Open the interactive charts</a>
+        </div>
+      </section>
+
+      <section class="conceptos" aria-labelledby="t-conceptos">
+        <h3 id="t-conceptos">Four concepts from the book</h3>
+        <ul>
+          <li>
+            <canvas data-concepto="muestreo" role="img" aria-label="Eight people chosen at random from 32, several times"></canvas>
+            <label class="control"><span>Sample size</span><input type="range" min="1" max="32" step="1" value="8" /></label>
+            <h4>Simple random sampling</h4>
+            <p>Everyone in the population has the same probability of being selected. If the selection is repeated, the sample changes.</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#tipos-de-muestreo">Chapter 1<span class="solo-lector"> of the book: Simple random sampling</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Interactive chart<span class="solo-lector">: Simple random sampling</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="correlacion" role="img" aria-label="Scatterplot with different values of the correlation coefficient"></canvas>
+            <label class="control"><span>Correlation coefficient</span><input type="range" min="-1" max="1" step="0.05" value="0" /></label>
+            <h4>Correlation</h4>
+            <p>Measures the direction and strength of the linear relationship between two variables, with a value between −1 and 1. Values close to 0 indicate a weak linear relationship or none.</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Chapter 4<span class="solo-lector"> of the book: Correlation</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Interactive chart<span class="solo-lector">: Correlation</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="numeros" role="img" aria-label="Proportion of threes in five series of 300 rolls of a die"></canvas>
+            <label class="control"><span>Number of rolls</span><input type="range" min="1" max="300" step="1" value="1" /></label>
+            <h4>Law of large numbers</h4>
+            <p>As a die is rolled more times, the proportion of threes approaches its probability, which is 1 in 6.</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#la-probabilidad-como-frecuencia-relativa-a-largo-plazo">Chapter 5<span class="solo-lector"> of the book: Law of large numbers</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Interactive chart<span class="solo-lector">: Law of large numbers</span></a></p>
+          </li>
+          <li>
+            <canvas data-concepto="intervalos" role="img" aria-label="95% confidence intervals from fifty samples, and the population mean"></canvas>
+            <label class="control"><span>Confidence level</span><input type="range" min="0" max="3" step="1" value="2" /></label>
+            <h4>Confidence interval</h4>
+            <p>Range of values that estimates a population figure. At a 95% confidence level, about 95 of every 100 intervals contain the true value.</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#construcción-del-intervalo-de-confianza">Chapter 6<span class="solo-lector"> of the book: Confidence interval</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Interactive chart<span class="solo-lector">: Confidence interval</span></a></p>
+          </li>
+        </ul>
+        <div class="pie-conceptos">
+          <p class="fuente">Simulated data.</p>
+          <div class="botones">
+            <a class="boton borde" href="libro-en.html#metodos">Choose a method for your question</a
+            ><a class="boton" href="libro-en.html#ejercicios">Try exercises from the book</a>
+          </div>
+        </div>
+      </section>
+      <section class="regiones" id="incorer" data-seccion="IncoreR">
+        <h2>R package</h2>
+        <div class="txt">
+          <h3 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h3>
+          <p>
+            The Regional Competitiveness Index (INCORE), produced by the Instituto Peruano de Economía (IPE), compares the 25 regions of Peru on 42 indicators grouped into six pillars: economic environment, labor, infrastructure, health, education, and institutions. Using its data from 2016 to 2025, I developed a package to analyze them in R and a web page to explore them.
+          </p>
+          <p>
+            IncoreR shows the results on maps, compares regions, relates indicators, and calculates how a region's score would change if one indicator improved.
+          </p>
+          <div class="botones">
+            <a class="boton" href="incorer-web.html">Open IncoreR Web</a
+            ><a class="boton borde" href="proyectos-en.html#incorer">About IncoreR</a>
+          </div>
+          <p class="fuente">Source: INCORE 2025, Instituto Peruano de Economía (IPE).</p>
+        </div>
+            <div class="muestra">
+              <iframe
+                src="incorer-web.html#/muestra"
+                title="IncoreR Web, interactive map of regions"
+                loading="lazy"
+              ></iframe>
+            </div>
+        <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="IncoreR Web in use: map and ranking of the regions, data for Puno, and simulation of its score with more access to chlorinated water"
+              >
+                <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/incorer.mp4" type="video/mp4" />
+              </video>
+            </div>
+      </section>
+      <section class="salon" id="docencia" data-seccion="Classes on R and statistics">
+        <div class="mosaico">
+          <img
+            src="img/sesion-cerca.webp"
+            srcset="img/sesion-cerca-s.webp 1100w, img/sesion-cerca.webp 2205w"
+            sizes="(max-width: 47.5em) 100vw, 58vw"
+            width="2205"
+            height="1320"
+            alt="Gonzalo explains a box plot projected on the wall"
+            loading="lazy"
+          />
+          <img
+            src="img/clase-r.webp"
+            srcset="img/clase-r-s.webp 900w, img/clase-r.webp 1800w"
+            sizes="(max-width: 47.5em) 50vw, 42vw"
+            width="1800"
+            height="1800"
+            alt="Gonzalo points to the board, next to a screen with R code and a histogram"
+            loading="lazy"
+          />
+          <img
+            src="img/clase-laboratorio.webp"
+            srcset="img/clase-laboratorio-s.webp 700w, img/clase-laboratorio.webp 1279w"
+            sizes="(max-width: 47.5em) 50vw, 21vw"
+            width="1279"
+            height="1206"
+            alt="Gonzalo writes on the board of a computer lab"
+            loading="lazy"
+          />
+          <img
+            src="img/clase-salon.webp"
+            srcset="img/clase-salon-s.webp 1200w, img/clase-salon.webp 2400w"
+            sizes="(max-width: 47.5em) 50vw, 21vw"
+            width="2400"
+            height="1351"
+            alt="Classroom seen from the back, with the students facing away"
+            loading="lazy"
+          />
+        </div>
+        <div class="txt">
+          <h2>Classes on R and statistics</h2>
+          <p>I enjoy teaching. I have taught classes and workshops on data analysis to students and professionals from different fields.</p>
+          <ul>
+            <li>
+              <span>2026</span>
+              <div>
+                <h3>Descriptive statistics and inference in R</h3>
+                <p>Lab Datos Perú</p>
+              </div>
+            </li>
+            <li>
+              <span>2025</span>
+              <div>
+                <h3>Quantitative Data Analysis with R for the Social Sciences</h3>
+                <p>Centro Cultural San Marcos, UNMSM</p>
+              </div>
+            </li>
+            <li>
+              <span>2025</span>
+              <div>
+                <h3>R at basic, intermediate, and advanced levels</h3>
+                <p>Skill</p>
+              </div>
+            </li>
+            <li>
+              <span>2024</span>
+              <div>
+                <h3>Dominio R and Statistical Analysis with R</h3>
+                <p>Métrica 23</p>
+              </div>
+            </li>
+          </ul>
+          <a class="boton" href="cv-en.html#docencia">View all courses</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contact</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Links">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Peru. Book illustrations by Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web-en.js"></script>
+    <script type="module" src="menu-en.js"></script>
+    <script type="module" src="encuesta-en.js"></script>
+    <script type="module" src="conceptos-en.js"></script>
+  </body>
+</html>

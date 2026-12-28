@@ -6,17 +6,18 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre. Incluye gráficos interactivos, una guía de métodos según la pregunta, ejercicios resueltos y descarga en PDF y EPUB."
+      content="Estadística aplicada a las ciencias sociales, en español y de acceso libre. Con gráficos interactivos, ejercicios resueltos y descarga en PDF y EPUB."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="R para el análisis de datos, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="Libro de estadística aplicada a las ciencias sociales con R, en español y de acceso libre. Incluye gráficos interactivos, una guía de métodos según la pregunta, ejercicios resueltos y descarga en PDF y EPUB."
+      content="Estadística para las ciencias sociales, explicada con gráficos y ejemplos. En español y de acceso libre."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.jpg" />
+    <meta property="og:image:alt" content="Portada del libro R para el análisis de datos" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -24,6 +25,8 @@
     <link rel="icon" href="icono.png" />
     <link rel="apple-touch-icon" href="icono-telefono.png" />
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/arte-curvas-s.webp" as="image" media="(max-width: 47.5em)" fetchpriority="high" />
+    <link rel="preload" href="img/arte-curvas.webp" as="image" media="(min-width: 47.51em)" />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="libro.css" />
     <link rel="stylesheet" href="comun.css" />
@@ -57,6 +60,16 @@
         "image": "https://gonzaloalmendariz.github.io/ladatafora/img/portada-grande.webp"
       }
     </script>
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/libro-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script>
+      try {
+        if (localStorage.getItem("idioma") === "en") location.replace("libro-en.html" + location.hash);
+      } catch {}
+    </script>
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="casa">
     <header class="cab">
@@ -65,6 +78,7 @@
         <a href="index.html">Inicio</a><a href="proyectos.html">Proyectos</a
         ><a href="libro.html" aria-current="page">Libro</a><a href="cv.html">Perfil</a>
       </nav>
+      <!-- idioma --><a class="idioma" href="libro-en.html" hreflang="en" lang="en" aria-label="ES EN, view in English"><span class="si">ES</span> <span>EN</span></a><!-- /idioma -->
     </header>
     <main>
       <section class="portada">
@@ -310,7 +324,7 @@
         <div class="cab-pag">
           <h2 id="t-paginas">Páginas interiores</h2>
           <div class="botones">
-            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.pdf">Descargar PDF, 22 MB</a
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.pdf">Descargar PDF, 23 MB</a
             ><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.epub">Descargar EPUB, 34 MB</a>
           </div>
         </div>
@@ -463,10 +477,7 @@
               <summary><h4>Fundamentos de la estadística</h4></summary>
               <ul>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-variables">Tipos de variables</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#medicion">Medición confiable y válida</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Métodos de muestreo</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#no-respuesta">No respuesta y ponderadores</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#asignacion-azar">Asignación al azar y causalidad</a></li>
               </ul>
             </details>
             <details open>
@@ -492,22 +503,18 @@
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#division-n-1">División entre n − 1</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#centro-dispersion">Media, mediana y desviación estándar</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#percentiles">Percentiles y diagrama de caja</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#desigualdad">Curva de Lorenz y coeficiente de Gini</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#forma-distribucion">Asimetría y curtosis</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#histograma">Histograma y diagrama de caja</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#barras-dos-variables">Barras con dos variables</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#graficos-escalas">Gráficos y escalas</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Correlación</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tablas-contingencia">Tablas de contingencia</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#cambio-porcentual">Puntos porcentuales y cambio relativo</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grupos-personas">Relaciones entre grupos y entre personas</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Probabilidad</h4></summary>
               <ul>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Ley de los grandes números</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#probabilidad-condicional">Probabilidad condicional</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribuciones">Distribuciones de probabilidad</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normal">Distribución normal</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#funciones-probabilidad">Funciones de probabilidad en R</a></li>
@@ -523,7 +530,6 @@
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-proporcion">Intervalo de confianza de una proporción</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-p">Valor p</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-prueba">Intervalo de confianza y prueba t</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#revision-repetida">Revisión repetida de los resultados</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-error">Tipos de error</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tamano-muestra">Tamaño de la muestra</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normalidad">Supuesto de normalidad</a></li>
@@ -534,7 +540,6 @@
               <ul>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Comparación de dos medias</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-proporciones">Comparación de dos proporciones</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-media">Regresión a la media</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestras-relacionadas">Muestras relacionadas</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">ANOVA</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparaciones-multiples">Comparaciones múltiples</a></li>
@@ -563,7 +568,6 @@
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prediccion">Predicción de casos nuevos</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#interaccion">Interacción entre variables</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#observaciones-agrupadas">Observaciones agrupadas</a></li>
-                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grafico-coeficientes">Gráfico de coeficientes</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-logistica">Regresión logística</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-polinomica">Regresión polinómica y sobreajuste</a></li>
                 <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-poisson">Regresión de Poisson</a></li>

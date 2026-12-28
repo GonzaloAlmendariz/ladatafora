@@ -8,7 +8,7 @@ if (lugares) {
   if (destino) location.replace(destino);
 }
 
-ampliar(".pg-sec figure img");
+ampliar(".pg-sec figure img", "[data-pelicula]");
 
 // El módulo actual queda a la vista en la barra, también en el teléfono
 const barra = document.querySelector(".pg-barra"),

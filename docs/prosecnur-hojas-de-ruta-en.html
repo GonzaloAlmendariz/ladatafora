@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Interview routes, Prosecnur, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Selects at random the city blocks where interviews will take place and distributes the interviews and their quotas among them." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Interview routes, Prosecnur, Gonzalo Almendariz" />
+    <meta property="og:description" content="Selects at random the city blocks where interviews will take place and distributes the interviews and their quotas among them." />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-hojas-de-ruta-en.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta property="og:image:alt" content="Prosecnur showing the map of a sample of Lima and Callao" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-hojas-de-ruta-en.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="ampliar.css" />
+    <link rel="stylesheet" href="prosecnur-guia.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="prosecnur-casa.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-hojas-de-ruta.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-hojas-de-ruta-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-hojas-de-ruta.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+  </head>
+  <body class="pg casa" style="--mod: #ac563b">
+    <header class="cab"><a class="nom" href="index-en.html">Gonzalo Almendariz</a><nav aria-label="Main"><a href="index-en.html">Home</a><a href="proyectos-en.html" aria-current="page">Projects</a><a href="libro-en.html">Book</a><a href="cv-en.html">Profile</a></nav>
+      <!-- idioma --><a class="idioma" href="prosecnur-hojas-de-ruta.html" hreflang="es" lang="es" aria-label="ES EN, ver en español"><span>ES</span> <span class="si">EN</span></a><!-- /idioma --></header>
+    <main>
+<nav class="pg-barra" aria-label="Prosecnur modules"><a class="pg-inicio" href="guia-prosecnur-en.html"><img src="img/logo/prosecnur.webp" width="24" height="24" alt="" />Prosecnur</a><a href="prosecnur-muestra-en.html" style="--punto: #7260ae">Sample size calculation</a><a href="prosecnur-formularios-en.html" style="--punto: #6466bd">Questionnaires</a><a href="prosecnur-hojas-de-ruta-en.html" style="--punto: #ac563b" aria-current=page>Interview routes</a><a href="prosecnur-material-de-campo-en.html" style="--punto: #4f752c">Field materials</a><a href="prosecnur-monitoreo-en.html" style="--punto: #a0464e">Monitoring</a><a href="prosecnur-procesamiento-en.html" style="--punto: #0f766e">Processing</a><a href="prosecnur-presentaciones-en.html" style="--punto: #4467ae">Presentations</a></nav>
+<section class="pg-hero">
+<div class="pg-tit"><p>Module 3 of 7</p><h1>Interview routes</h1></div>
+<div class="pg-que"><p class="grande">Selects at random the city blocks where interviews will take place and distributes the interviews and their quotas among them.</p><dl><div><dt>Input</dt><dd>Area, target population, and number of interviews</dd></div><div><dt>Output</dt><dd>Main blocks, replacements, and quotas</dd></div></dl></div>
+<div class="pg-cine"><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-rutas-movil.webp" /><img src="video/pro-rutas.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="A district is added to the study, and one of its selected blocks opens with the nearby streets. Fictional data."><source src="video/pro-rutas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-rutas.mp4" type="video/mp4" /></video></div></div>
+</section>
+<nav class="pg-indice" aria-label="Sections of Interview routes"><h2>Sections</h2><ol><li><a href="#territorio">Area and population</a></li><li><a href="#reparto">Size and allocation</a></li><li><a href="#seleccion-de-manzanas">Selection of city blocks</a></li><li><a href="#revision-de-rutas">Route review</a></li></ol></nav>
+<div class="pg-intro"><div class="pg-fila sola"><div class="pg-txt"><p>The module is used in household surveys and works on the map. Selection takes five steps: area, population, sample, blocks, and review. The images show a survey of 800 interviews on bicycle use in eight districts of Lima.</p></div></div>
+</div>
+<section class="pg-sec" id="territorio" data-seccion="Area and population">
+<h2>Area and population</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Districts are chosen on the map or from the list, which show the population, homes, and blocks they contain. The next step is to define whom the survey represents. The example study covers people aged 18 and over and divides them into six groups by age and sex, with figures from the 2017 census.</p></div><div class="pg-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/guia/z-territorio-m.webp" width="948" height="769" /><img src="img/guia/z-territorio.webp" width="1938" height="1292" alt="Map of Lima and Callao with eight colored districts and their number of inhabitants" data-ampliada="img/guia/territorio.webp" loading="lazy" decoding="async" /></picture><figcaption>Eight districts chosen from the 50 in Lima and Callao</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="reparto" data-seccion="Size and allocation">
+<h2>Size and allocation</h2>
+<div class="pg-fila"><div class="pg-txt"><p>The study conducts eight interviews in each block, so it needs 100 blocks, allocated according to the population of each district.</p><p>The margin of error is 4.2 points overall and reaches 24.5 in Miraflores, where 24 interviews will take place. The sample can describe the eight districts as a whole. Presenting results for each district with the planned margin would require at least 1,184 interviews, as the warning indicates.</p></div><div class="pg-med"><div class="pg-par"><figure><picture><img src="img/guia/z-muestra-0.webp" width="574" height="1258" alt="Allocation of 800 interviews among eight districts" data-ampliada="img/guia/muestra.webp" loading="lazy" decoding="async" /></picture><figcaption>Interviews, blocks, and margin of each district</figcaption></figure><figure><picture><img src="img/guia/z-muestra-1.webp" width="678" height="1278" alt="Panel with 800 interviews, a margin of 4.2 points, and two warnings" data-ampliada="img/guia/muestra.webp" loading="lazy" decoding="async" /></picture><figcaption>Size, overall margin, and warnings about the district margins</figcaption></figure></div></div></div>
+
+</section>
+<section class="pg-sec" id="seleccion-de-manzanas" data-seccion="Selection of city blocks">
+<h2>Selection of city blocks</h2>
+<div class="pg-fila sola gran"><div class="pg-txt"><p>Blocks are selected with probability proportional to the number of homes. With a fixed number of interviews per block, the final probabilities of the homes are similar.</p><p>Each selected block is a primary sampling unit, which the application abbreviates as UMP. The main blocks are visited first, and each one has a replacement for when the interviews cannot be completed there.</p></div><div class="pg-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/guia/z-manzanas-m.webp" width="1229" height="1187" /><img src="img/guia/z-manzanas.webp" width="2514" height="1301" alt="Map with the selected blocks and table of socioeconomic levels" data-ampliada="img/guia/manzanas.webp" loading="lazy" decoding="async" /></picture><figcaption>One hundred main blocks, and comparison of the socioeconomic level of the sample with the expected one</figcaption></figure></div></div>
+<div class="it it-manzanas" data-it="manzanas"><header><h3>Selection with probability proportional to size</h3><p>Systematic selection of eight blocks. The number shows how many homes each one has. When the selection is repeated 500 times, the percentage for each block approaches its inclusion probability.</p></header><div class="it-caja" hidden><div class="it-panel"><dl class="it-cifras"><div><dt>Block with the most homes</dt><dd data-d="g"></dd></div><div><dt>Block with the fewest homes</dt><dd data-d="c"></dd></div></dl><p class="it-lee"></p></div><div class="it-manz"></div><p class="it-nota">Fictional area of 40 blocks, with eight to be selected.</p></div></div><div class="it it-recorrido" data-it="recorrido"><header><h3>Route within a block</h3><p>From a random starting point, the interviewer visits homes at a fixed interval and in a single direction. The interval determines how much of the block the interviews cover.</p></header><div class="it-caja" hidden><div class="it-panel"><p class="it-c">Interval between homes <output for="r-k"></output><input id="r-k" type="range" min="2" max="6" step="1" value="5" hidden /></p><p class="it-lee"></p></div><svg class="it-grafico" viewBox="0 0 640 440" role="img" aria-label="Block with 44 homes and the eight that are visited"></svg><p class="it-nota">Fictional block with 44 homes and eight interviews.</p></div></div>
+</section>
+<section class="pg-sec" id="revision-de-rutas" data-seccion="Route review">
+<h2>Route review</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Before fieldwork, the module checks that each block has enough homes and flags those of unusual size. In the example, UMP 27 has more than ten times the usual number of homes in its district, and it is worth deciding where the route will begin.</p></div><div class="pg-med"><div class="pg-par"><figure><picture><img src="img/guia/z-seleccion-0.webp" width="574" height="1214" alt="List of main blocks" data-ampliada="img/guia/seleccion.webp" loading="lazy" decoding="async" /></picture><figcaption>Routes in each district, with their homes and their replacement</figcaption></figure><figure><picture><img src="img/guia/z-seleccion-1.webp" width="678" height="1278" alt="Two blocks of unusual size and check for enough homes" data-ampliada="img/guia/seleccion.webp" loading="lazy" decoding="async" /></picture><figcaption>Warnings about the selection</figcaption></figure></div></div></div>
+
+</section>
+
+<nav class="pg-sigue" aria-label="Other modules"><a href="prosecnur-formularios-en.html" style="--mod: #6466bd"><span>Previous module</span><b>Questionnaires</b></a><a class="pg-todos" href="guia-prosecnur-en.html#modulos"><span>Prosecnur</span><b>All modules</b></a><a href="prosecnur-material-de-campo-en.html" style="--mod: #4f752c"><span>Next module</span><b>Field materials</b></a></nav>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contact</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Links">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Peru. Book illustrations by Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web-en.js"></script>
+    <script type="module" src="prosecnur-guia-en.js"></script>
+    <script type="module" src="prosecnur-figuras-en.js"></script>
+    <script type="module" src="menu-en.js"></script>
+  </body>
+</html>

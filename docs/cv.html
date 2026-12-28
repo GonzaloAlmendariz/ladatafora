@@ -6,17 +6,18 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Experiencia, docencia y formación de Gonzalo Almendariz Villanueva, analista cuantitativo y desarrollador de aplicaciones."
+      content="Experiencia en diseño muestral, trabajo de campo y análisis de encuestas en R. Cursos dictados, formación, reconocimientos y métodos de trabajo."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="Perfil, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="Experiencia, docencia y formación de Gonzalo Almendariz Villanueva, analista cuantitativo y desarrollador de aplicaciones."
+      content="Experiencia en diseño muestral, trabajo de campo y análisis de encuestas en R, cursos dictados y formación."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/cv.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-perfil.jpg" />
+    <meta property="og:image:alt" content="Retrato de Gonzalo Almendariz Villanueva" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/cv.html" />
     <link rel="icon" href="icono.png" />
@@ -52,6 +53,16 @@
         }
       }
     </script>
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/cv.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/cv-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/cv.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script>
+      try {
+        if (localStorage.getItem("idioma") === "en") location.replace("cv-en.html" + location.hash);
+      } catch {}
+    </script>
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="casa">
     <header class="cab">
@@ -60,6 +71,7 @@
         <a href="index.html">Inicio</a><a href="proyectos.html">Proyectos</a><a href="libro.html">Libro</a
         ><a href="cv.html" aria-current="page">Perfil</a>
       </nav>
+      <!-- idioma --><a class="idioma" href="cv-en.html" hreflang="en" lang="en" aria-label="ES EN, view in English"><span class="si">ES</span> <span>EN</span></a><!-- /idioma -->
     </header>
     <main class="perfil">
       <section class="pf-hero">
@@ -79,7 +91,7 @@
         </div>
         <img
           src="img/retrato-campus.webp"
-          srcset="img/retrato-campus-s.webp 800w, img/retrato-campus.webp 1500w"
+          srcset="img/retrato-campus-s.webp 800w, img/retrato-campus-m.webp 1170w, img/retrato-campus.webp 1500w"
           sizes="(max-width: 47.5em) 100vw, 42vw"
           width="1500"
           height="1726"
@@ -147,7 +159,7 @@
                 <p class="org">PNUD y CAF</p>
               </div>
               <p>
-                Procesé y analicé en R las respuestas de 995 participantes sobre gestión pública, seguridad y participación. Con análisis de texto identifiqué los temas principales de las preguntas abiertas. Los hallazgos se presentaron en la 79.ª Asamblea General de la ONU.
+                Procesé y analicé en R las respuestas de 995 participantes sobre gestión pública, seguridad y participación. Con análisis de texto identifiqué los temas principales de las preguntas abiertas.
                 <a class="accion" href="https://rpubs.com/Gonzalo_Almendariz/1362876">Ver&nbsp;el&nbsp;reporte</a>
               </p>
             </li>
@@ -215,6 +227,8 @@
             <div>
               <img
                 src="img/sesion-cerca.webp"
+                srcset="img/sesion-cerca-s.webp 1100w, img/sesion-cerca.webp 2205w"
+                sizes="(max-width: 47.5em) 125vw, 100vw"
                 width="2205"
                 height="1320"
                 alt="Gonzalo explica un gráfico de cajas proyectado en una pantalla"
@@ -227,6 +241,8 @@
             <div>
               <img
                 src="img/clase-r.webp"
+                srcset="img/clase-r-s.webp 900w, img/clase-r.webp 1800w"
+                sizes="(max-width: 47.5em) 92vw, 32vw"
                 width="1200"
                 height="1200"
                 alt="Gonzalo explica código de R frente a una pizarra"
@@ -239,6 +255,8 @@
             <div>
               <img
                 src="img/clase-laboratorio.webp"
+                srcset="img/clase-laboratorio-s.webp 700w, img/clase-laboratorio.webp 1279w"
+                sizes="(max-width: 47.5em) 92vw, 30vw"
                 width="1279"
                 height="1206"
                 alt="Gonzalo escribe en la pizarra de un laboratorio de computadoras"
@@ -251,6 +269,8 @@
             <div>
               <img
                 src="img/clase-salon.webp"
+                srcset="img/clase-salon-s.webp 1200w, img/clase-salon.webp 2400w"
+                sizes="(max-width: 47.5em) 92vw, 50vw"
                 width="2400"
                 height="1351"
                 alt="Salón de clases visto desde el fondo, con los estudiantes de espaldas y Gonzalo junto a la pizarra"

@@ -494,7 +494,11 @@
   .casa .apps .pelicula,
   .casa .regiones .pelicula,
   .casa .dato .pelicula {
-    margin-right: 0;
+    margin-inline: auto;
+    justify-self: center;
+  }
+  .casa .regiones .pelicula {
+    margin-inline: 0 var(--m);
   }
   .a-pro {
     margin-right: 0;
@@ -623,5 +627,12 @@
   }
   .encuestas > .txt {
     grid-column: 1 / -1;
+  }
+}
+
+/* Teléfono con la letra del sistema ampliada: los espacios entre columnas no pasan del ancho de la pantalla */
+@media (max-width: 47.5em) {
+  .casa .apps {
+    column-gap: 0;
   }
 }
