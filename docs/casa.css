@@ -636,3 +636,30 @@
     column-gap: 0;
   }
 }
+
+/* Teléfono: los cuatro conceptos en una fila que se desliza hacia el costado, y el siguiente se asoma */
+@media screen and (max-width: 47.5em) {
+  .conceptos ul {
+    grid-template-rows: repeat(5, auto);
+    grid-template-columns: none;
+    grid-auto-columns: 84%;
+    grid-auto-flow: column;
+    gap: 0 1.25rem;
+    position: relative;
+    margin: 0 calc(-1 * var(--m));
+    padding: 1.5rem var(--m) 1.25rem;
+    overflow-x: auto;
+    scroll-padding: 0 var(--m);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .conceptos ul::-webkit-scrollbar {
+    display: none;
+  }
+  .conceptos li {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
