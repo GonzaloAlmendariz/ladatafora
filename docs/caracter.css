@@ -376,28 +376,14 @@ body.casa:has(> main > .cabeza:first-child) {
   margin: 0 var(--m) var(--hueco);
 }
 
-/* Gráficos por capítulo: enlaces en columnas, como un índice */
+/* Gráficos por capítulo: un botón por gráfico */
 .casa .simulaciones ul {
-  display: block;
-  columns: 3 14rem;
-  column-gap: var(--calle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
-.casa .simulaciones li {
-  break-inside: avoid;
-}
-.casa .simulaciones a {
-  display: block;
-  min-height: 0;
-  padding: 0.3125rem 0;
-  border: 0;
-  background: none;
-  text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent);
-  text-underline-offset: 0.25em;
-}
-@media (pointer: coarse) {
-  .casa .simulaciones a {
-    padding-block: 0.625rem;
-  }
+.casa [data-ejercicio] > .accion.accion.accion {
+  margin-top: 0.75rem;
 }
 
 /* Página de error */
