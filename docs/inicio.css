@@ -441,7 +441,7 @@
 }
 .clases li {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-columns: max(5.5rem, var(--t-grupo) * 3.1) minmax(0, 1fr);
   align-items: baseline;
   padding: 1rem 0;
   border-top: 1px solid var(--raya);
