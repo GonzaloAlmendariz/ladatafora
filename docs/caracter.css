@@ -67,6 +67,9 @@ body.casa:has(> main > .cabeza:first-child) {
   grid-column: 1 / -1;
   margin-inline: calc(-1 * var(--m));
 }
+.casa .pf-fotos .todo > div {
+  border-radius: 0;
+}
 .casa .pf-fotos .todo img {
   height: auto;
   aspect-ratio: 2.1;
@@ -269,7 +272,7 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .obra :is(img) {
   border-radius: 0;
 }
-.casa :is(.caps-p, .simul, .sims, .comun) {
+.casa :is(.caps-p, .simul, .sims) {
   background: none;
 }
 .casa .caps-p img {
@@ -286,9 +289,6 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .sims li {
   border-bottom: 2px solid;
   background: none;
-}
-.casa .comun-f {
-  border-top: 2px solid;
 }
 .casa .sims :is(h3, p) {
   padding-inline: 0;
@@ -387,7 +387,7 @@ body.casa:has(> main > .perdida:first-child) {
   border-radius: 0;
 }
 /* Lo que sí tiene un borde propio (botones, código, capturas y fotografías con margen) lleva una esquina leve */
-.casa :is(.sims img, .sims video, .comun-i img, .pf-fotos figure:not(.todo) > div, .pf-hero > img, .foto > div, .simul .pelicula) {
+.casa :is(.sims img, .sims video, .pf-fotos figure:not(.todo) > div, .pf-hero > img, .foto:not(.todo) > div, .simul .pelicula) {
   border-radius: 9px;
 }
 .casa [data-ejercicio] ol button:not(.bien, .mal) {
