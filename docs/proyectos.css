@@ -440,7 +440,7 @@ html {
   .caps-p ul {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 48%;
+    grid-auto-columns: 54%;
     gap: 0.75rem;
     margin-inline: calc(var(--m) * -1);
     padding-inline: var(--m);
