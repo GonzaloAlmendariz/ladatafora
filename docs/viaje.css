@@ -386,6 +386,10 @@
   .vj-fila li {
     width: 48%;
     min-width: 0;
+    opacity: 1;
+  }
+  .vj-fila video {
+    opacity: 1 !important;
   }
   .vj-flechas {
     display: none;
@@ -395,6 +399,22 @@
   .vj-paso,
   .vj-fila li {
     break-inside: avoid;
+  }
+  /* Tres funciones por hoja, con el texto junto a la pantalla */
+  .vj .vj-paso {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.25rem var(--m);
+    border-radius: 0;
+  }
+  .vj .vj-paso .c {
+    display: block;
+  }
+  .vj .vj-paso video {
+    width: 100%;
+    height: auto;
   }
 }
 
