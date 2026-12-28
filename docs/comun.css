@@ -227,7 +227,7 @@
 }
 
 /* Índice de las filas que se deslizan en el teléfono: todos los nombres quedan a la vista */
-.fila-indice {
+.casa .fila-indice.fila-indice {
   display: none;
 }
 @media screen and (max-width: 47.5em) and (orientation: portrait), screen and (max-width: 29.99em) {
