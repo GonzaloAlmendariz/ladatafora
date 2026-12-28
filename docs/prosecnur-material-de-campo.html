@@ -22,9 +22,20 @@
     <link rel="stylesheet" href="comun.css" />
     <link rel="stylesheet" href="prosecnur-casa.css" />
     <link rel="stylesheet" href="menu.css" />
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-material-de-campo.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-material-de-campo-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-material-de-campo.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script>
+      try {
+        if (localStorage.getItem("idioma") === "en") location.replace("prosecnur-material-de-campo-en.html" + location.hash);
+      } catch {}
+    </script>
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="pg casa" style="--mod: #4f752c">
-    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
+    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav>
+      <!-- idioma --><a class="idioma" href="prosecnur-material-de-campo-en.html" hreflang="en" lang="en" aria-label="ES EN, view in English"><span class="si">ES</span> <span>EN</span></a><!-- /idioma --></header>
     <main>
 <nav class="pg-barra" aria-label="Módulos de Prosecnur"><a class="pg-inicio" href="guia-prosecnur.html"><img src="img/logo/prosecnur.webp" width="24" height="24" alt="" />Prosecnur</a><a href="prosecnur-muestra.html" style="--punto: #7260ae">Cálculo de muestra</a><a href="prosecnur-formularios.html" style="--punto: #6466bd">Formularios</a><a href="prosecnur-hojas-de-ruta.html" style="--punto: #ac563b">Hojas de ruta</a><a href="prosecnur-material-de-campo.html" style="--punto: #4f752c" aria-current=page>Material de campo</a><a href="prosecnur-monitoreo.html" style="--punto: #a0464e">Monitoreo</a><a href="prosecnur-procesamiento.html" style="--punto: #0f766e">Procesamiento</a><a href="prosecnur-presentaciones.html" style="--punto: #4467ae">Presentaciones</a></nav>
 <section class="pg-hero">
