@@ -345,6 +345,19 @@ body:has(> main > .perdida:first-child) {
     animation-range: exit 82% exit 96%;
   }
 }
+/* Firefox aún no liga una animación al desplazamiento: web.js avisa cuando la portada queda atrás */
+@supports not ((animation-timeline: view()) and (timeline-scope: --portada)) {
+  @media (scripting: enabled) {
+    .cab {
+      transition: background-color var(--d-2), color var(--d-2);
+    }
+    body:not(.tras-portada) .cab {
+      background: var(--cab-f, var(--papel));
+      color: var(--cab-t, var(--tinta));
+      --marca: var(--cab-m, var(--magenta));
+    }
+  }
+}
 @keyframes encabezado {
   from {
     background: var(--cab-f, var(--papel));
