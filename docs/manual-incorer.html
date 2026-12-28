@@ -5,7 +5,8 @@
 
 
 
-<p>El Índice de Competitividad Regional (INCORE) es elaborado por el Instituto Peruano de Economía (IPE). Reúne 42 indicadores en seis pilares y asigna a cada una de las 25 regiones del Perú un puntaje de 0 a 10. El paquete incorer lee la base abierta del índice y genera tablas y gráficos a partir de ella. Es un proyecto independiente del IPE.</p>
+<p>El Instituto Peruano de Economía (IPE) elabora cada año el Índice de Competitividad Regional (INCORE) y publica su base de datos. El índice reúne 42 indicadores en seis pilares y asigna a cada una de las 25 regiones del Perú un puntaje de 0 a 10.</p>
+<p>El paquete incorer permite usar esa base en R: genera tablas, mapas, series y un informe por región. Es un proyecto independiente del IPE.</p>
 <div class="fuente-datos">
 <p><strong>Fuente de los datos.</strong> Instituto Peruano de Economía. (2025). Índice de Competitividad Regional (INCORE) 2025 [Base de datos]. <a href="https://incoreperu.pe" class="uri">https://incoreperu.pe</a></p>
 <p>En todo trabajo que use estos datos corresponde citar esta fuente. <code>citar_incore()</code> devuelve la cita.</p>
@@ -211,37 +212,37 @@
 </table></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1211" loading="lazy" aria-label="Pantalla de inicio de IncoreR Web" src="img/manual-incorer/01.webp" class="img-fluid figure-img" alt="Pantalla de inicio de IncoreR Web"></p>
+<p><img loading="lazy" aria-label="Pantalla de inicio de IncoreR Web" src="img/manual-incorer/01.webp" class="img-fluid figure-img" alt="Pantalla de inicio de IncoreR Web"></p>
 <figcaption>Pantalla de inicio de IncoreR Web</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1166" loading="lazy" aria-label="Pantalla Panorama de IncoreR Web, con la anemia infantil" src="img/manual-incorer/02.webp" class="img-fluid figure-img" alt="Pantalla Panorama de IncoreR Web, con la anemia infantil"></p>
+<p><img loading="lazy" aria-label="Pantalla Panorama de IncoreR Web, con la anemia infantil" src="img/manual-incorer/02.webp" class="img-fluid figure-img" alt="Pantalla Panorama de IncoreR Web, con la anemia infantil"></p>
 <figcaption>Pantalla Panorama de IncoreR Web, con la anemia infantil</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1111" loading="lazy" aria-label="Pantalla Comparación de IncoreR Web" src="img/manual-incorer/03.webp" class="img-fluid figure-img" alt="Pantalla Comparación de IncoreR Web"></p>
+<p><img loading="lazy" aria-label="Pantalla Comparación de IncoreR Web" src="img/manual-incorer/03.webp" class="img-fluid figure-img" alt="Pantalla Comparación de IncoreR Web"></p>
 <figcaption>Pantalla Comparación de IncoreR Web</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1255" loading="lazy" aria-label="Pantalla Brechas de IncoreR Web" src="img/manual-incorer/04.webp" class="img-fluid figure-img" alt="Pantalla Brechas de IncoreR Web"></p>
+<p><img loading="lazy" aria-label="Pantalla Brechas de IncoreR Web" src="img/manual-incorer/04.webp" class="img-fluid figure-img" alt="Pantalla Brechas de IncoreR Web"></p>
 <figcaption>Pantalla Brechas de IncoreR Web</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1000" loading="lazy" aria-label="Pantalla Simulador de IncoreR Web" src="img/manual-incorer/05.webp" class="img-fluid figure-img" alt="Pantalla Simulador de IncoreR Web"></p>
+<p><img loading="lazy" aria-label="Pantalla Simulador de IncoreR Web" src="img/manual-incorer/05.webp" class="img-fluid figure-img" alt="Pantalla Simulador de IncoreR Web"></p>
 <figcaption>Pantalla Simulador de IncoreR Web</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1122" loading="lazy" aria-label="Pantalla Ponderación de IncoreR Web" src="img/manual-incorer/06.webp" class="img-fluid figure-img" alt="Pantalla Ponderación de IncoreR Web"></p>
+<p><img loading="lazy" aria-label="Pantalla Ponderación de IncoreR Web" src="img/manual-incorer/06.webp" class="img-fluid figure-img" alt="Pantalla Ponderación de IncoreR Web"></p>
 <figcaption>Pantalla Ponderación de IncoreR Web</figcaption>
 </figure>
 </div>
@@ -696,6 +697,7 @@
 </div>
 </div>
 <p>Los límites se mantienen entre ediciones, por lo que los puntajes de distintos años se pueden comparar. La excepción es el logro en lectura (EDU2) de las ediciones 2017 y 2025, que tiene otra escala en la base. <code>verificar_base()</code> identifica estos casos.</p>
+<p>En la edición 2025, el puntaje de Educación que publica la base usa esa otra escala y el puntaje general usa la habitual. Por eso el promedio de los seis pilares difiere del puntaje general publicado, hasta en 0.05 puntos en Loreto. Las funciones que reparten el puntaje entre los pilares usan la escala del puntaje general.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">verificar_base</span>() <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(edicion, nivel, codigo, <span class="at">name =</span> <span class="st">&quot;regiones&quot;</span>)</span></code></pre></div></div>
@@ -828,25 +830,25 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="wstzeikotn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="oqhadqggks" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="7" class="gt_heading gt_title gt_font_normal" style="color: #2B1420; font-family: Literata, Georgia, serif; font-weight: 600">Índice de Competitividad Regional</td>
+<td colspan="7" class="gt_heading gt_title gt_font_normal" style="color: #13201F; font-weight: 700">Índice de Competitividad Regional</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #5E4651">Puntaje por pilar (0 a 10), INCORE 2025</td>
+<td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #41514F">Puntaje por pilar (0 a 10), INCORE 2025</td>
 </tr>
 <tr class="gt_col_headings header">
-<th id="region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Región</th>
-<th id="Entorno-económico" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Entorno económico</th>
-<th id="Laboral" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Laboral</th>
-<th id="Infraestructura" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Infraestructura</th>
-<th id="Salud" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Salud</th>
-<th id="Educación" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Educación</th>
-<th id="Instituciones" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #5E4651" scope="col">Instituciones</th>
+<th id="region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Región</th>
+<th id="Entorno-económico" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Entorno económico</th>
+<th id="Laboral" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Laboral</th>
+<th id="Infraestructura" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Infraestructura</th>
+<th id="Salud" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Salud</th>
+<th id="Educación" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Educación</th>
+<th id="Instituciones" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="color: #41514F" scope="col">Instituciones</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
@@ -924,7 +926,7 @@
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
-<td colspan="7" class="gt_sourcenote" style="color: #745F69">Fuente: INCORE 2025, Instituto Peruano de Economía (IPE).</td>
+<td colspan="7" class="gt_sourcenote" style="color: #586866">Fuente: INCORE 2025, Instituto Peruano de Economía (IPE).</td>
 </tr>
 </tfoot>
 
@@ -942,7 +944,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje general por región, INCORE 2025" src="img/manual-incorer/07.webp" class="img-fluid figure-img" alt="Puntaje general por región, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje general por región, INCORE 2025" src="img/manual-incorer/07.webp" class="img-fluid figure-img" alt="Puntaje general por región, INCORE 2025"></p>
 <figcaption>Puntaje general por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -953,7 +955,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="704" loading="lazy" aria-label="Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025" src="img/manual-incorer/08.webp" class="img-fluid figure-img" alt="Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025" src="img/manual-incorer/08.webp" class="img-fluid figure-img" alt="Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025"></p>
 <figcaption>Puntaje del pilar Salud en las regiones de la sierra, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -968,7 +970,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="672" loading="lazy" aria-label="Regiones del sur frente al promedio de las 25 regiones, INCORE 2025" src="img/manual-incorer/09.webp" class="img-fluid figure-img" alt="Regiones del sur frente al promedio de las 25 regiones, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Regiones del sur frente al promedio de las 25 regiones, INCORE 2025" src="img/manual-incorer/09.webp" class="img-fluid figure-img" alt="Regiones del sur frente al promedio de las 25 regiones, INCORE 2025"></p>
 <figcaption>Regiones del sur frente al promedio de las 25 regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -980,7 +982,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Anemia infantil y promedio de las regiones, INCORE 2025" src="img/manual-incorer/10.webp" class="img-fluid figure-img" alt="Anemia infantil y promedio de las regiones, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Anemia infantil y promedio de las regiones, INCORE 2025" src="img/manual-incorer/10.webp" class="img-fluid figure-img" alt="Anemia infantil y promedio de las regiones, INCORE 2025"></p>
 <figcaption>Anemia infantil y promedio de las regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -994,7 +996,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Puntaje general por región, INCORE 2025" src="img/manual-incorer/11.webp" class="img-fluid figure-img" alt="Puntaje general por región, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje general por región, INCORE 2025" src="img/manual-incorer/11.webp" class="img-fluid figure-img" alt="Puntaje general por región, INCORE 2025"></p>
 <figcaption>Puntaje general por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1008,7 +1010,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1024" loading="lazy" aria-label="Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025" src="img/manual-incorer/12.webp" class="img-fluid figure-img" alt="Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025" src="img/manual-incorer/12.webp" class="img-fluid figure-img" alt="Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025"></p>
 <figcaption>Puntaje del pilar Infraestructura en las regiones del sur, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1023,7 +1025,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje general, ediciones 2016 a 2025" src="img/manual-incorer/13.webp" class="img-fluid figure-img" alt="Puntaje general, ediciones 2016 a 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje general, ediciones 2016 a 2025" src="img/manual-incorer/13.webp" class="img-fluid figure-img" alt="Puntaje general, ediciones 2016 a 2025"></p>
 <figcaption>Puntaje general, ediciones 2016 a 2025</figcaption>
 </figure>
 </div>
@@ -1034,7 +1036,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025" src="img/manual-incorer/14.webp" class="img-fluid figure-img" alt="Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025" src="img/manual-incorer/14.webp" class="img-fluid figure-img" alt="Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025"></p>
 <figcaption>Puntaje por pilar en Arequipa y Cusco, ediciones 2020 a 2025</figcaption>
 </figure>
 </div>
@@ -1050,7 +1052,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1088" loading="lazy" aria-label="Puesto de las regiones en el puntaje general, ediciones 2016 a 2025" src="img/manual-incorer/15.webp" class="img-fluid figure-img" alt="Puesto de las regiones en el puntaje general, ediciones 2016 a 2025"></p>
+<p><img loading="lazy" aria-label="Puesto de las regiones en el puntaje general, ediciones 2016 a 2025" src="img/manual-incorer/15.webp" class="img-fluid figure-img" alt="Puesto de las regiones en el puntaje general, ediciones 2016 a 2025"></p>
 <figcaption>Puesto de las regiones en el puntaje general, ediciones 2016 a 2025</figcaption>
 </figure>
 </div>
@@ -1064,7 +1066,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1024" loading="lazy" aria-label="Cambio del puntaje general entre las ediciones 2021 y 2025" src="img/manual-incorer/16.webp" class="img-fluid figure-img" alt="Cambio del puntaje general entre las ediciones 2021 y 2025"></p>
+<p><img loading="lazy" aria-label="Cambio del puntaje general entre las ediciones 2021 y 2025" src="img/manual-incorer/16.webp" class="img-fluid figure-img" alt="Cambio del puntaje general entre las ediciones 2021 y 2025"></p>
 <figcaption>Cambio del puntaje general entre las ediciones 2021 y 2025</figcaption>
 </figure>
 </div>
@@ -1078,7 +1080,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1056" loading="lazy" aria-label="Puntaje general por región y edición" src="img/manual-incorer/17.webp" class="img-fluid figure-img" alt="Puntaje general por región y edición"></p>
+<p><img loading="lazy" aria-label="Puntaje general por región y edición" src="img/manual-incorer/17.webp" class="img-fluid figure-img" alt="Puntaje general por región y edición"></p>
 <figcaption>Puntaje general por región y edición</figcaption>
 </figure>
 </div>
@@ -1093,7 +1095,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1024" loading="lazy" aria-label="Puntaje por pilar en tres regiones, INCORE 2025" src="img/manual-incorer/18.webp" class="img-fluid figure-img" alt="Puntaje por pilar en tres regiones, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje por pilar en tres regiones, INCORE 2025" src="img/manual-incorer/18.webp" class="img-fluid figure-img" alt="Puntaje por pilar en tres regiones, INCORE 2025"></p>
 <figcaption>Puntaje por pilar en tres regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1108,7 +1110,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje de las regiones en cada pilar, INCORE 2025" src="img/manual-incorer/19.webp" class="img-fluid figure-img" alt="Puntaje de las regiones en cada pilar, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de las regiones en cada pilar, INCORE 2025" src="img/manual-incorer/19.webp" class="img-fluid figure-img" alt="Puntaje de las regiones en cada pilar, INCORE 2025"></p>
 <figcaption>Puntaje de las regiones en cada pilar, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1122,7 +1124,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Distribución del puntaje de las regiones en cada pilar, INCORE 2025" src="img/manual-incorer/20.webp" class="img-fluid figure-img" alt="Distribución del puntaje de las regiones en cada pilar, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Distribución del puntaje de las regiones en cada pilar, INCORE 2025" src="img/manual-incorer/20.webp" class="img-fluid figure-img" alt="Distribución del puntaje de las regiones en cada pilar, INCORE 2025"></p>
 <figcaption>Distribución del puntaje de las regiones en cada pilar, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1178,7 +1180,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje de acceso a saneamiento, INCORE 2025" src="img/manual-incorer/21.webp" class="img-fluid figure-img" alt="Puntaje de acceso a saneamiento, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de acceso a saneamiento, INCORE 2025" src="img/manual-incorer/21.webp" class="img-fluid figure-img" alt="Puntaje de acceso a saneamiento, INCORE 2025"></p>
 <figcaption>Puntaje de acceso a saneamiento, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1189,7 +1191,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje de acceso a saneamiento frente al promedio, INCORE 2025" src="img/manual-incorer/22.webp" class="img-fluid figure-img" alt="Puntaje de acceso a saneamiento frente al promedio, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de acceso a saneamiento frente al promedio, INCORE 2025" src="img/manual-incorer/22.webp" class="img-fluid figure-img" alt="Puntaje de acceso a saneamiento frente al promedio, INCORE 2025"></p>
 <figcaption>Puntaje de acceso a saneamiento frente al promedio, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1203,7 +1205,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Puntaje de uso de internet, INCORE 2025" src="img/manual-incorer/23.webp" class="img-fluid figure-img" alt="Puntaje de uso de internet, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de uso de internet, INCORE 2025" src="img/manual-incorer/23.webp" class="img-fluid figure-img" alt="Puntaje de uso de internet, INCORE 2025"></p>
 <figcaption>Puntaje de uso de internet, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1217,7 +1219,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" src="img/manual-incorer/24.webp" class="img-fluid figure-img" alt="Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" src="img/manual-incorer/24.webp" class="img-fluid figure-img" alt="Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025"></p>
 <figcaption>Puntaje de los indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025</figcaption>
 </figure>
 </div>
@@ -1232,7 +1234,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1056" loading="lazy" aria-label="Puntaje de los indicadores de Educación, INCORE 2025" src="img/manual-incorer/25.webp" class="img-fluid figure-img" alt="Puntaje de los indicadores de Educación, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de los indicadores de Educación, INCORE 2025" src="img/manual-incorer/25.webp" class="img-fluid figure-img" alt="Puntaje de los indicadores de Educación, INCORE 2025"></p>
 <figcaption>Puntaje de los indicadores de Educación, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1243,7 +1245,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1056" loading="lazy" aria-label="Puntaje de vacunación por edición" src="img/manual-incorer/26.webp" class="img-fluid figure-img" alt="Puntaje de vacunación por edición"></p>
+<p><img loading="lazy" aria-label="Puntaje de vacunación por edición" src="img/manual-incorer/26.webp" class="img-fluid figure-img" alt="Puntaje de vacunación por edición"></p>
 <figcaption>Puntaje de vacunación por edición</figcaption>
 </figure>
 </div>
@@ -1257,7 +1259,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1024" loading="lazy" aria-label="Puntaje de los indicadores laborales en tres regiones, INCORE 2025" src="img/manual-incorer/27.webp" class="img-fluid figure-img" alt="Puntaje de los indicadores laborales en tres regiones, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de los indicadores laborales en tres regiones, INCORE 2025" src="img/manual-incorer/27.webp" class="img-fluid figure-img" alt="Puntaje de los indicadores laborales en tres regiones, INCORE 2025"></p>
 <figcaption>Puntaje de los indicadores laborales en tres regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1271,7 +1273,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Puntaje de las regiones en los indicadores de Salud, INCORE 2025" src="img/manual-incorer/28.webp" class="img-fluid figure-img" alt="Puntaje de las regiones en los indicadores de Salud, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Puntaje de las regiones en los indicadores de Salud, INCORE 2025" src="img/manual-incorer/28.webp" class="img-fluid figure-img" alt="Puntaje de las regiones en los indicadores de Salud, INCORE 2025"></p>
 <figcaption>Puntaje de las regiones en los indicadores de Salud, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1282,7 +1284,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Distribución del puntaje en los indicadores de Salud, INCORE 2025" src="img/manual-incorer/29.webp" class="img-fluid figure-img" alt="Distribución del puntaje en los indicadores de Salud, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Distribución del puntaje en los indicadores de Salud, INCORE 2025" src="img/manual-incorer/29.webp" class="img-fluid figure-img" alt="Distribución del puntaje en los indicadores de Salud, INCORE 2025"></p>
 <figcaption>Distribución del puntaje en los indicadores de Salud, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1339,7 +1341,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Porcentaje de niños con anemia por región, INCORE 2025" src="img/manual-incorer/30.webp" class="img-fluid figure-img" alt="Porcentaje de niños con anemia por región, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Porcentaje de niños con anemia por región, INCORE 2025" src="img/manual-incorer/30.webp" class="img-fluid figure-img" alt="Porcentaje de niños con anemia por región, INCORE 2025"></p>
 <figcaption>Porcentaje de niños con anemia por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1353,7 +1355,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Porcentaje de niños con anemia por región, INCORE 2025" src="img/manual-incorer/31.webp" class="img-fluid figure-img" alt="Porcentaje de niños con anemia por región, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Porcentaje de niños con anemia por región, INCORE 2025" src="img/manual-incorer/31.webp" class="img-fluid figure-img" alt="Porcentaje de niños con anemia por región, INCORE 2025"></p>
 <figcaption>Porcentaje de niños con anemia por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1367,7 +1369,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" src="img/manual-incorer/32.webp" class="img-fluid figure-img" alt="Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025"></p>
+<p><img loading="lazy" aria-label="Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025" src="img/manual-incorer/32.webp" class="img-fluid figure-img" alt="Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025"></p>
 <figcaption>Indicadores de Educación en Arequipa y Cusco, ediciones 2020 a 2025</figcaption>
 </figure>
 </div>
@@ -1382,7 +1384,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1024" loading="lazy" aria-label="Cambio de la anemia infantil entre las ediciones 2021 y 2025" src="img/manual-incorer/33.webp" class="img-fluid figure-img" alt="Cambio de la anemia infantil entre las ediciones 2021 y 2025"></p>
+<p><img loading="lazy" aria-label="Cambio de la anemia infantil entre las ediciones 2021 y 2025" src="img/manual-incorer/33.webp" class="img-fluid figure-img" alt="Cambio de la anemia infantil entre las ediciones 2021 y 2025"></p>
 <figcaption>Cambio de la anemia infantil entre las ediciones 2021 y 2025</figcaption>
 </figure>
 </div>
@@ -1396,7 +1398,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Valor de los indicadores de Educación en las regiones, INCORE 2025" src="img/manual-incorer/34.webp" class="img-fluid figure-img" alt="Valor de los indicadores de Educación en las regiones, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Valor de los indicadores de Educación en las regiones, INCORE 2025" src="img/manual-incorer/34.webp" class="img-fluid figure-img" alt="Valor de los indicadores de Educación en las regiones, INCORE 2025"></p>
 <figcaption>Valor de los indicadores de Educación en las regiones, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1407,7 +1409,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="576" loading="lazy" aria-label="Distribución de dos indicadores laborales, INCORE 2025" src="img/manual-incorer/35.webp" class="img-fluid figure-img" alt="Distribución de dos indicadores laborales, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Distribución de dos indicadores laborales, INCORE 2025" src="img/manual-incorer/35.webp" class="img-fluid figure-img" alt="Distribución de dos indicadores laborales, INCORE 2025"></p>
 <figcaption>Distribución de dos indicadores laborales, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1419,7 +1421,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Distribución regional del logro en lectura por edición" src="img/manual-incorer/36.webp" class="img-fluid figure-img" alt="Distribución regional del logro en lectura por edición"></p>
+<p><img loading="lazy" aria-label="Distribución regional del logro en lectura por edición" src="img/manual-incorer/36.webp" class="img-fluid figure-img" alt="Distribución regional del logro en lectura por edición"></p>
 <figcaption>Distribución regional del logro en lectura por edición</figcaption>
 </figure>
 </div>
@@ -1437,7 +1439,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Uso de internet y formalidad laboral por región, INCORE 2025" src="img/manual-incorer/37.webp" class="img-fluid figure-img" alt="Uso de internet y formalidad laboral por región, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Uso de internet y formalidad laboral por región, INCORE 2025" src="img/manual-incorer/37.webp" class="img-fluid figure-img" alt="Uso de internet y formalidad laboral por región, INCORE 2025"></p>
 <figcaption>Uso de internet y formalidad laboral por región, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1448,7 +1450,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Regiones de la selva en la relación entre uso de internet y formalidad laboral" src="img/manual-incorer/38.webp" class="img-fluid figure-img" alt="Regiones de la selva en la relación entre uso de internet y formalidad laboral"></p>
+<p><img loading="lazy" aria-label="Regiones de la selva en la relación entre uso de internet y formalidad laboral" src="img/manual-incorer/38.webp" class="img-fluid figure-img" alt="Regiones de la selva en la relación entre uso de internet y formalidad laboral"></p>
 <figcaption>Regiones de la selva en la relación entre uso de internet y formalidad laboral</figcaption>
 </figure>
 </div>
@@ -1462,7 +1464,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1024" loading="lazy" aria-label="Correlación de Spearman entre cuatro indicadores, INCORE 2025" src="img/manual-incorer/39.webp" class="img-fluid figure-img" alt="Correlación de Spearman entre cuatro indicadores, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Correlación de Spearman entre cuatro indicadores, INCORE 2025" src="img/manual-incorer/39.webp" class="img-fluid figure-img" alt="Correlación de Spearman entre cuatro indicadores, INCORE 2025"></p>
 <figcaption>Correlación de Spearman entre cuatro indicadores, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1478,7 +1480,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="928" loading="lazy" aria-label="Tenencia de cuentas y billeteras digitales, promedio de las regiones" src="img/manual-incorer/40.webp" class="img-fluid figure-img" alt="Tenencia de cuentas y billeteras digitales, promedio de las regiones"></p>
+<p><img loading="lazy" aria-label="Tenencia de cuentas y billeteras digitales, promedio de las regiones" src="img/manual-incorer/40.webp" class="img-fluid figure-img" alt="Tenencia de cuentas y billeteras digitales, promedio de las regiones"></p>
 <figcaption>Tenencia de cuentas y billeteras digitales, promedio de las regiones</figcaption>
 </figure>
 </div>
@@ -1497,7 +1499,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1600" height="1376" loading="lazy" aria-label="Ficha de Cusco, INCORE 2025" src="img/manual-incorer/41.webp" class="img-fluid figure-img" alt="Ficha de Cusco, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Ficha de Cusco, INCORE 2025" src="img/manual-incorer/41.webp" class="img-fluid figure-img" alt="Ficha de Cusco, INCORE 2025"></p>
 <figcaption>Ficha de Cusco, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1541,7 +1543,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="576" loading="lazy" aria-label="Aporte de cada pilar a la diferencia entre Moquegua y Puno, INCORE 2025" src="img/manual-incorer/42.webp" class="img-fluid figure-img" alt="Aporte de cada pilar a la diferencia entre Moquegua y Puno, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Aporte de cada pilar a la diferencia entre Moquegua y Puno, INCORE 2025" src="img/manual-incorer/42.webp" class="img-fluid figure-img" alt="Aporte de cada pilar a la diferencia entre Moquegua y Puno, INCORE 2025"></p>
 <figcaption>Aporte de cada pilar a la diferencia entre Moquegua y Puno, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1553,7 +1555,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="704" loading="lazy" aria-label="Aporte de los indicadores de Instituciones a la diferencia entre Moquegua y Puno, INCORE 2025" src="img/manual-incorer/43.webp" class="img-fluid figure-img" alt="Aporte de los indicadores de Instituciones a la diferencia entre Moquegua y Puno, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Aporte de los indicadores de Instituciones a la diferencia entre Moquegua y Puno, INCORE 2025" src="img/manual-incorer/43.webp" class="img-fluid figure-img" alt="Aporte de los indicadores de Instituciones a la diferencia entre Moquegua y Puno, INCORE 2025"></p>
 <figcaption>Aporte de los indicadores de Instituciones a la diferencia entre Moquegua y Puno, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1586,7 +1588,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="576" loading="lazy" aria-label="Aporte de cada pilar al cambio de Puno entre las ediciones 2024 y 2025" src="img/manual-incorer/44.webp" class="img-fluid figure-img" alt="Aporte de cada pilar al cambio de Puno entre las ediciones 2024 y 2025"></p>
+<p><img loading="lazy" aria-label="Aporte de cada pilar al cambio de Puno entre las ediciones 2024 y 2025" src="img/manual-incorer/44.webp" class="img-fluid figure-img" alt="Aporte de cada pilar al cambio de Puno entre las ediciones 2024 y 2025"></p>
 <figcaption>Aporte de cada pilar al cambio de Puno entre las ediciones 2024 y 2025</figcaption>
 </figure>
 </div>
@@ -1598,7 +1600,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="704" loading="lazy" aria-label="Aporte de los indicadores de Salud al cambio de Puno entre las ediciones 2024 y 2025" src="img/manual-incorer/45.webp" class="img-fluid figure-img" alt="Aporte de los indicadores de Salud al cambio de Puno entre las ediciones 2024 y 2025"></p>
+<p><img loading="lazy" aria-label="Aporte de los indicadores de Salud al cambio de Puno entre las ediciones 2024 y 2025" src="img/manual-incorer/45.webp" class="img-fluid figure-img" alt="Aporte de los indicadores de Salud al cambio de Puno entre las ediciones 2024 y 2025"></p>
 <figcaption>Aporte de los indicadores de Salud al cambio de Puno entre las ediciones 2024 y 2025</figcaption>
 </figure>
 </div>
@@ -1697,7 +1699,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="992" loading="lazy" aria-label="Brecha entre regiones por pilar, INCORE 2016 a 2025" src="img/manual-incorer/46.webp" class="img-fluid figure-img" alt="Brecha entre regiones por pilar, INCORE 2016 a 2025"></p>
+<p><img loading="lazy" aria-label="Brecha entre regiones por pilar, INCORE 2016 a 2025" src="img/manual-incorer/46.webp" class="img-fluid figure-img" alt="Brecha entre regiones por pilar, INCORE 2016 a 2025"></p>
 <figcaption>Brecha entre regiones por pilar, INCORE 2016 a 2025</figcaption>
 </figure>
 </div>
@@ -1709,7 +1711,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="992" loading="lazy" aria-label="Puno y la brecha entre regiones por pilar, INCORE 2016 a 2025" src="img/manual-incorer/47.webp" class="img-fluid figure-img" alt="Puno y la brecha entre regiones por pilar, INCORE 2016 a 2025"></p>
+<p><img loading="lazy" aria-label="Puno y la brecha entre regiones por pilar, INCORE 2016 a 2025" src="img/manual-incorer/47.webp" class="img-fluid figure-img" alt="Puno y la brecha entre regiones por pilar, INCORE 2016 a 2025"></p>
 <figcaption>Puno y la brecha entre regiones por pilar, INCORE 2016 a 2025</figcaption>
 </figure>
 </div>
@@ -1721,7 +1723,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Brecha entre regiones en los indicadores de Salud, INCORE 2018 a 2025" src="img/manual-incorer/48.webp" class="img-fluid figure-img" alt="Brecha entre regiones en los indicadores de Salud, INCORE 2018 a 2025"></p>
+<p><img loading="lazy" aria-label="Brecha entre regiones en los indicadores de Salud, INCORE 2018 a 2025" src="img/manual-incorer/48.webp" class="img-fluid figure-img" alt="Brecha entre regiones en los indicadores de Salud, INCORE 2018 a 2025"></p>
 <figcaption>Brecha entre regiones en los indicadores de Salud, INCORE 2018 a 2025</figcaption>
 </figure>
 </div>
@@ -1757,7 +1759,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1088" loading="lazy" aria-label="Rango de puestos según el peso de los pilares, INCORE 2025" src="img/manual-incorer/49.webp" class="img-fluid figure-img" alt="Rango de puestos según el peso de los pilares, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Rango de puestos según el peso de los pilares, INCORE 2025" src="img/manual-incorer/49.webp" class="img-fluid figure-img" alt="Rango de puestos según el peso de los pilares, INCORE 2025"></p>
 <figcaption>Rango de puestos según el peso de los pilares, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1848,7 +1850,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1088" loading="lazy" aria-label="Rango de puestos según el método de cálculo, INCORE 2025" src="img/manual-incorer/50.webp" class="img-fluid figure-img" alt="Rango de puestos según el método de cálculo, INCORE 2025"></p>
+<p><img loading="lazy" aria-label="Rango de puestos según el método de cálculo, INCORE 2025" src="img/manual-incorer/50.webp" class="img-fluid figure-img" alt="Rango de puestos según el método de cálculo, INCORE 2025"></p>
 <figcaption>Rango de puestos según el método de cálculo, INCORE 2025</figcaption>
 </figure>
 </div>
@@ -1902,7 +1904,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="1120" loading="lazy" aria-label="Mapa con la paleta viridis" src="img/manual-incorer/51.webp" class="img-fluid figure-img" alt="Mapa con la paleta viridis"></p>
+<p><img loading="lazy" aria-label="Mapa con la paleta viridis" src="img/manual-incorer/51.webp" class="img-fluid figure-img" alt="Mapa con la paleta viridis"></p>
 <figcaption>Mapa con la paleta viridis</figcaption>
 </figure>
 </div>
@@ -1921,7 +1923,7 @@
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img width="1344" height="704" loading="lazy" aria-label="Gráfico con título propio" src="img/manual-incorer/52.webp" class="img-fluid figure-img" alt="Gráfico con título propio"></p>
+<p><img loading="lazy" aria-label="Gráfico con título propio" src="img/manual-incorer/52.webp" class="img-fluid figure-img" alt="Gráfico con título propio"></p>
 <figcaption>Gráfico con título propio</figcaption>
 </figure>
 </div>
@@ -1930,7 +1932,7 @@
 </section>
 <section id="letras" class="level3">
 <h4 class="anchored" data-anchor-id="letras">Letras</h4>
-<p>Los gráficos usan la letra del sistema. <code>letras_incore()</code> activa hasta cerrar la sesión las letras de este manual, Inter y Literata, que vienen con el paquete.</p>
+<p>Los gráficos usan la letra del sistema. <code>letras_incore()</code> activa hasta cerrar la sesión la letra Archivo, que viene con el paquete.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb109"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">letras_incore</span>()</span></code></pre></div></div>
 <p>Se necesitan los paquetes ragg y systemfonts. En RStudio hay que elegir AGG en las opciones globales, en “General”, “Graphics”. En un documento de Quarto o R Markdown se indica <code>dev: ragg_png</code>. Para usar una letra instalada en el equipo está <code>options(incorer.letra = &quot;Georgia&quot;)</code>.</p>
 </section>
