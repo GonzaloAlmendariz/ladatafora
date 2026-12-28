@@ -1,38 +1,47 @@
 # La Datáfora
 
-Web de Gonzalo Almendariz Villanueva: https://gonzaloalmendariz.github.io/ladatafora/
+Este repositorio contiene la [web de Gonzalo Almendariz](https://gonzaloalmendariz.github.io/ladatafora/). La web reúne sus proyectos y su perfil profesional:
 
-GitHub Pages publica la carpeta `docs/` de la rama `main`. Son páginas HTML que se editan directamente, sin compilación.
+- **Prosecnur**, una aplicación para trabajar con encuestas, con una guía de sus módulos.
+- **ArtTracker**, una aplicación para gestionar proyectos de investigación.
+- **FlowTracker**, una aplicación de finanzas personales.
+- **R para el análisis de datos**, un libro gratuito con gráficos interactivos. Su texto está en el repositorio [rparaelanalisisdedatos](https://github.com/GonzaloAlmendariz/rparaelanalisisdedatos).
+- **IncoreR**, un paquete de R y una página para consultar el Índice de Competitividad Regional del Instituto Peruano de Economía. Su código está en el repositorio [incorer](https://github.com/GonzaloAlmendariz/incorer).
 
-| Archivo | Contenido |
-| --- | --- |
-| `docs/index.html` | Inicio |
-| `docs/proyectos.html` | Prosecnur, ArtTracker, FlowTracker, IncoreR y la Datáfora Interactiva |
-| `docs/proyectos.css`, `docs/proyectos.js` y `docs/img/relacion` | Barra de proyectos, libro y conceptos en común de esa página |
-| `docs/libro.html` | Presentación del libro, que se publica desde su propio repositorio, `rparaelanalisisdedatos` |
-| `docs/cv.html` y `docs/perfil.css` | Perfil y sus estilos propios |
-| `docs/incorer.html` y `docs/manual-incorer.html` | Paquete IncoreR y su manual |
-| `docs/paquete.css` | Estilos propios de la página del paquete |
-| `docs/incorer-web.html` | IncoreR Web, una página con los datos incluidos que genera `incorer::explorar_incore()` |
-| `docs/guia-prosecnur.html` | Guía de la aplicación Prosecnur, con sus estilos en `guia.css` y sus capturas en `img/guia/` |
-| `docs/prosecnur.html` | Dirección anterior, que lleva a `proyectos.html#prosecnur` |
-| `docs/web.css` y `docs/web.js` | Estilos, videos, pestañas y recorrido por los módulos |
-| `docs/escenas.js` | Escenas animadas de los módulos de Prosecnur |
-| `docs/manual.css` y `docs/manual.js` | Texto e índice de los manuales |
-| `docs/img` y `docs/video` | Fotos, ilustraciones de Flor (Rafaela Prado), capturas y videos |
-| `docs/letras` | Tipografías Literata, Inter y JetBrains Mono, con sus licencias |
+El código de las tres aplicaciones no forma parte de este repositorio.
 
-El encabezado y el pie de página se repiten en cada archivo HTML. Un cambio en el menú se hace en todos.
+## Vista previa en la computadora
 
-Para ver la web en la computadora:
+La web está hecha con HTML, CSS y JavaScript, y no necesita instalación ni compilación. Con Python instalado:
 
 ```bash
-cd docs
+git clone https://github.com/GonzaloAlmendariz/ladatafora.git
+cd ladatafora/docs
 python3 -m http.server 8765
 ```
 
-Luego se abre http://localhost:8765/
+La web se abre en http://localhost:8765/
 
-Los colores están al inicio de `docs/web.css` y son los de la segunda edición del libro.
+## Archivos
 
-El repositorio es público. No se deben subir bases con datos personales. Las capturas y los videos de Prosecnur, ArtTracker y FlowTracker usan datos ficticios. IncoreR usa la base abierta del INCORE, del Instituto Peruano de Economía, que no admite usos comerciales sin autorización.
+GitHub Pages publica la carpeta `docs/` de la rama `main`.
+
+| Archivos | Contenido |
+| --- | --- |
+| `index.html`, `cv.html`, `libro.html`, `proyectos.html` | Inicio, Perfil, Libro y Proyectos |
+| `guia-prosecnur.html` y `prosecnur-*.html` | Guía de Prosecnur y una página por módulo |
+| `incorer.html`, `manual-incorer.html` | Presentación y manual de IncoreR |
+| `incorer-web.html` | IncoreR Web, generada con `incorer::explorar_incore()` |
+| `web.css`, `comun.css`, `menu.css` | Estilos compartidos. Los colores están al inicio de `web.css` |
+| `web.js`, `menu.js` | Comportamiento compartido y menú |
+| `img`, `video`, `letras` | Imágenes, videos y tipografías con sus licencias |
+
+Las demás hojas de estilo y los demás scripts corresponden a una sola página o a un grupo de páginas. El menú y el pie se repiten en cada archivo HTML, por lo que un cambio en ellos se hace en todos.
+
+## Datos y créditos
+
+Las capturas y los videos de Prosecnur, ArtTracker y FlowTracker usan datos ficticios. El repositorio es público y no debe incluir bases con datos personales.
+
+IncoreR Web contiene datos del INCORE, elaborado por el Instituto Peruano de Economía, que no admite usos comerciales sin autorización.
+
+Las ilustraciones de Flor son de Rafaela Prado.
