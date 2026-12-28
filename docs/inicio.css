@@ -610,6 +610,10 @@ main:has(> .aviso) + footer {
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
+  /* El teléfono se ve entero, separado del borde */
+  .mitades .banda {
+    padding-bottom: clamp(3rem, 5.5vw, 6.5rem);
+  }
   .clases {
     grid-template-columns: minmax(0, 1fr);
   }

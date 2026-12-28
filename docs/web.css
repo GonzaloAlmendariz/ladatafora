@@ -935,19 +935,32 @@ footer {
 footer .b {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 2.25rem;
-  align-items: end;
-  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+  gap: 1.25rem var(--calle);
+  align-items: center;
+  padding-block: var(--hueco) 1.75rem;
 }
+footer .b > div {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(2.5rem, 5vw, 5.5rem);
+  border-bottom: 1px solid var(--raya);
+}
+footer h2 {
+  font-size: var(--t-grupo);
+}
+/* El correo cierra cada página con el tamaño de un título */
 .correo {
   display: inline-block;
-  margin: 0.75rem 1rem 0 0;
-  padding: 0.5rem 0;
-  font: 500 clamp(1.25rem, 2.6vw, 2rem)/1.5 var(--serif);
+  margin: 0.75rem clamp(1rem, 2.4vw, 2.5rem) 0 0;
+  padding: 0.25rem 0;
+  font: 600 clamp(1.375rem, 4.7vw, 7rem)/1.25 var(--serif);
+  letter-spacing: -0.022em;
   color: var(--arena);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.5rem;
+  text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
+}
+footer .copiar {
+  vertical-align: 0.6em;
 }
 .copiar {
   min-height: 2.75rem;
@@ -973,12 +986,13 @@ footer nav a {
   text-underline-offset: 5px;
 }
 footer p {
-  grid-column: 1 / -1;
+  grid-area: 2 / 1;
   max-width: none;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--raya);
   font-size: var(--t-nota);
   color: #e3d5db;
+}
+footer nav {
+  grid-area: 2 / 2;
 }
 
 /* Movimiento: ubica cada cosa */
@@ -1306,6 +1320,16 @@ pre .ot {
 @media (max-width: 47.5em) {
   .botones {
     gap: 0.625rem;
+  }
+  footer .b > :is(nav, p) {
+    grid-area: auto;
+  }
+  footer .b > div {
+    padding-bottom: 1.75rem;
+  }
+  footer .copiar {
+    margin-top: 1rem;
+    vertical-align: baseline;
   }
   .botones .boton {
     flex: 1 1 auto;
