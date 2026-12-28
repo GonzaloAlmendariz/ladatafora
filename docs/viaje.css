@@ -346,7 +346,7 @@
 .vj-fin .botones {
   margin-top: 2rem;
 }
-@media (max-width: 47.5em) {
+@media (max-width: 47.5em) and (orientation: portrait) {
   .vj-fila {
     gap: 0.75rem;
   }

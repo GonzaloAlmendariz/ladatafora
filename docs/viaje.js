@@ -1,7 +1,7 @@
 // Presentación de cada aplicación: el avance de la página mueve la ventana y los textos
 const ancha = matchMedia("(min-width: 62.5625em) and (min-height: 33em)");
 // Con el teléfono echado también se usa el video vertical, que conserva las letras legibles
-const telefono = matchMedia("(max-width: 47.5em), (max-width: 62.5em) and (max-height: 32.99em)");
+const telefono = matchMedia("(max-width: 47.5em) and (orientation: portrait), (max-width: 62.5em) and (max-height: 32.99em)");
 const vertical = matchMedia("(max-width: 47.5em) and (orientation: portrait)");
 const lim = (x) => Math.max(0, Math.min(1, x));
 const suave = (x) => x * x * (3 - 2 * x);
