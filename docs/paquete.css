@@ -69,7 +69,7 @@
 @media screen {
   .con-mapa path {
     animation: region 0.5s var(--sale) backwards;
-    animation-delay: calc(var(--n) * 45ms);
+    animation-delay: calc(var(--n) * 28ms);
   }
 }
 @keyframes region {
