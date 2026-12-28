@@ -26,6 +26,7 @@
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="viaje.css" />
+    <link rel="stylesheet" href="figuras-apps.css" />
     <link rel="stylesheet" href="proyectos.css" />
     <script type="application/ld+json">
       {
@@ -187,7 +188,44 @@
             <p>Aplicación de escritorio para estudios por encuesta. Acompaña las distintas etapas de un estudio: permite diseñar el cuestionario y la muestra, dar seguimiento al trabajo de campo, procesar los datos y presentar los resultados en gráficos, informes y páginas web.</p>
           </div>
         </div>
-        <p class="vj-idea">El cuestionario, la muestra, los datos y los gráficos de una encuesta suelen trabajarse en programas distintos, y cada cambio se copia a mano de uno a otro. Prosecnur guarda el estudio completo en un archivo, y lo definido en una etapa se usa en las siguientes.</p>
+        <div class="fig fig-pro" data-figura="prosecnur">
+          <div class="fig-guia">
+            <h3>Una decisión y sus efectos en el estudio</h3>
+            <p>Las etapas de una encuesta dependen unas de otras. Prosecnur guarda el estudio completo en un archivo, y lo definido en una etapa se usa en las siguientes.</p>
+          </div>
+          <div class="fig-uso" hidden>
+            <div class="fig-control">
+              <label for="pro-n">Entrevistas del estudio <output for="pro-n" data-dato="n">800</output></label>
+              <input id="pro-n" type="range" min="600" max="1200" step="40" value="800" />
+            </div>
+            <fieldset class="fig-control fig-seg">
+              <legend>Entrevistas por manzana</legend>
+              <label><input type="radio" name="pro-b" value="4" /><span>4</span></label>
+              <label><input type="radio" name="pro-b" value="8" checked /><span>8</span></label>
+              <label><input type="radio" name="pro-b" value="10" /><span>10</span></label>
+            </fieldset>
+            <dl class="fig-cifras">
+              <div>
+                <dt>Tamaño de la muestra</dt>
+                <dd><b data-dato="margen">4.2</b> <span data-texto="margen">puntos de margen de error</span></dd>
+              </div>
+              <div>
+                <dt>Selección de manzanas</dt>
+                <dd><b data-dato="manzanas">100</b> <span data-texto="manzanas">manzanas seleccionadas</span></dd>
+              </div>
+              <div>
+                <dt>Trabajo de campo</dt>
+                <dd><b data-dato="dias">13</b> <span data-texto="dias">días, a 62 entrevistas por día</span></dd>
+              </div>
+              <div>
+                <dt>Seguimiento</dt>
+                <dd><b data-dato="avance">62 %</b> <span data-texto="avance">de avance, con 498 entrevistas realizadas</span></dd>
+              </div>
+            </dl>
+            <canvas aria-hidden="true"></canvas>
+            <p class="fig-nota"><span class="fig-clave fig-hecha"></span>Entrevista realizada <span class="fig-clave"></span>Entrevista pendiente. Cada grupo es una manzana. Estudio ficticio. El margen es para un nivel de confianza del 95 % y considera que los vecinos de una manzana suelen parecerse entre sí, por lo que aumenta cuando se hacen más entrevistas en cada una.</p>
+          </div>
+        </div>
         <div class="vj-pasos">
           <div class="vj-escena">
             <div class="vj-paso" style="--fondo: #123a6b">
@@ -314,7 +352,32 @@
             <p>Aplicación para la gestión y organización de proyectos. Reúne las actividades de un equipo y permite verlas y distribuirlas en distintas vistas, como la lista, el cronograma y el calendario. También reúne los documentos en revisión y los acuerdos de cada reunión.</p>
           </div>
         </div>
-        <p class="vj-idea">Las fechas de un proyecto suelen cambiar en reuniones y mensajes, y el plan escrito queda desactualizado. Las notas inteligentes de ArtTracker reconocen lo acordado, muestran qué responsables y plazos cambian, y actualizan el plan en el mismo paso.</p>
+        <div class="fig fig-art" data-figura="arttracker">
+          <div class="fig-guia">
+            <h3>Una nota y los cambios en el plan</h3>
+            <p>En una reunión se cambia una fecha o una actividad pasa a otra persona, y el plan escrito queda desactualizado. En ArtTracker ese acuerdo se anota, y la nota modifica el plan.</p>
+          </div>
+          <div class="fig-uso" hidden>
+            <fieldset class="fig-notas">
+              <legend>Notas de la reunión</legend>
+              <label><input type="radio" name="art-nota" value="lluvias" /><span>Por las lluvias, el muestreo del río termina el 5 de febrero.</span></label>
+              <label><input type="radio" name="art-nota" value="informe" /><span>Samuel se encargará de redactar el informe.</span></label>
+              <label><input type="radio" name="art-nota" value="laboratorio" /><span>El laboratorio entregará los resultados el 5 de febrero.</span></label>
+              <label><input type="radio" name="art-nota" value="" checked /><span>Plan inicial, sin notas</span></label>
+            </fieldset>
+            <div class="fig-plan">
+              <div class="fig-meses" aria-hidden="true"><span style="--x: 0">Enero</span><span style="--x: 28">Febrero</span></div>
+              <ul>
+                <li data-actividad="protocolo"><b>Protocolo de muestreo</b><span class="fig-persona">Irene</span><span class="fig-fechas"></span><i aria-hidden="true"><s></s><u></u></i></li>
+                <li data-actividad="muestreo"><b>Muestreo del río</b><span class="fig-persona">Mateo</span><span class="fig-fechas"></span><i aria-hidden="true"><s></s><u></u></i></li>
+                <li data-actividad="laboratorio"><b>Análisis de laboratorio</b><span class="fig-persona">Samuel</span><span class="fig-fechas"></span><i aria-hidden="true"><s></s><u></u></i></li>
+                <li data-actividad="informe"><b>Redacción del informe</b><span class="fig-persona">Mateo</span><span class="fig-fechas"></span><i aria-hidden="true"><s></s><u></u></i></li>
+              </ul>
+              <p class="fig-cambio" role="status"></p>
+            </div>
+            <p class="fig-nota">Proyecto ficticio de un equipo de estudios ambientales.</p>
+          </div>
+        </div>
         <div class="vj-pasos">
           <div class="vj-escena">
             <div class="vj-paso" style="--fondo: #0f403b">
@@ -375,7 +438,39 @@
             <p>Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar. También registra tarjetas, préstamos y metas de ahorro.</p>
           </div>
         </div>
-        <p class="vj-idea">El saldo que muestra un banco no descuenta lo que todavía falta pagar, como el alquiler o las cuotas de una compra. FlowTracker sí lo descuenta, y permite simular una compra antes de hacerla para ver cómo quedarían los meses siguientes.</p>
+        <div class="fig fig-flow" data-figura="flowtracker">
+          <div class="fig-guia">
+            <h3>El saldo y los fondos disponibles</h3>
+            <p>El saldo de una cuenta incluye dinero que ya está comprometido, como el alquiler, los servicios o las cuotas de la tarjeta. FlowTracker descuenta esos pagos y calcula los fondos disponibles, también para los próximos meses.</p>
+          </div>
+          <div class="fig-uso" hidden>
+            <dl class="fig-cuenta">
+              <div><dt>Saldo de la cuenta</dt><dd>S/ 4,200</dd></div>
+              <div><dt>Alquiler</dt><dd>- S/ 1,300</dd></div>
+              <div><dt>Servicios</dt><dd>- S/ 240</dd></div>
+              <div><dt>Cuota de la tarjeta</dt><dd>- S/ 310</dd></div>
+              <div><dt>Disponible en enero</dt><dd>S/ 2,350</dd></div>
+            </dl>
+            <div class="fig-compra">
+              <div class="fig-control">
+                <label for="flow-c">Monto de la compra <output for="flow-c" data-dato="compra">S/ 1,800</output></label>
+                <input id="flow-c" type="range" min="0" max="3000" step="60" value="1800" />
+              </div>
+              <fieldset class="fig-control fig-seg">
+                <legend>Forma de pago</legend>
+                <label><input type="radio" name="flow-p" value="1" checked /><span>Al contado</span></label>
+                <label><input type="radio" name="flow-p" value="6" /><span>Seis cuotas</span></label>
+              </fieldset>
+              <ul class="fig-meses-flow" aria-label="Fondos disponibles después de la compra">
+                <li><b></b><i aria-hidden="true"><s></s><u></u></i><span>Enero</span></li>
+                <li><b></b><i aria-hidden="true"><s></s><u></u></i><span>Febrero</span></li>
+                <li><b></b><i aria-hidden="true"><s></s><u></u></i><span>Marzo</span></li>
+                <li><b></b><i aria-hidden="true"><s></s><u></u></i><span>Abril</span></li>
+              </ul>
+            </div>
+            <p class="fig-nota">Caso ficticio. Cada mes ingresa un sueldo de S/ 3,800 y se pagan S/ 1,850 de gastos fijos y S/ 1,400 de gastos variables, así que se suman S/ 550. Las cuotas son sin intereses. La línea punteada es el monto sin la compra.</p>
+          </div>
+        </div>
         <div class="vj-pasos">
           <div class="vj-escena">
             <div class="vj-paso" style="--fondo: #d3dbc6">
@@ -766,6 +861,7 @@
     </footer>
     <script type="module" src="web.js"></script>
     <script type="module" src="viaje.js"></script>
+    <script type="module" src="figuras-apps.js"></script>
     <script type="module" src="proyectos.js"></script>
   </body>
 </html>

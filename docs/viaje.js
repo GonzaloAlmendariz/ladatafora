@@ -46,13 +46,16 @@ function presentar(vj) {
     fila = vj.querySelector(".vj-fila");
   vj.style.setProperty("--largo", INICIO + pasos.length * DURA + 0.9);
 
-  // Cada palabra de la explicación se aclara a su turno
-  const frase = idea.textContent.trim().replace(/\s+/g, " ");
-  idea.innerHTML = `<span class="vj-leida">${frase}</span><span aria-hidden="true">${frase
-    .split(" ")
-    .map((p) => `<span>${p}</span>`)
-    .join(" ")}</span>`;
-  const palabras = [...idea.lastElementChild.children];
+  // Cada palabra de la explicación se aclara a su turno. Las aplicaciones con figura propia no la llevan
+  let palabras = [];
+  if (idea) {
+    const frase = idea.textContent.trim().replace(/\s+/g, " ");
+    idea.innerHTML = `<span class="vj-leida">${frase}</span><span aria-hidden="true">${frase
+      .split(" ")
+      .map((p) => `<span>${p}</span>`)
+      .join(" ")}</span>`;
+    palabras = [...idea.lastElementChild.children];
+  }
 
   let W, H, Wv, Wd, m;
   let actual = -1;
@@ -124,9 +127,11 @@ function presentar(vj) {
     // Lejos de la vista no se calcula nada
     if (caja.bottom < -alto || caja.top > alto * 2) return elegir(-1);
     if (caja.top < alto * 0.9) cargar(videos[0]);
-    const ri = idea.getBoundingClientRect();
-    const p = lim((alto * 0.82 - ri.top) / (ri.height + alto * 0.22)) * (palabras.length + 6);
-    palabras.forEach((s, i) => (s.style.opacity = 0.56 + 0.44 * lim((p - i) / 6)));
+    if (idea) {
+      const ri = idea.getBoundingClientRect();
+      const p = lim((alto * 0.82 - ri.top) / (ri.height + alto * 0.22)) * (palabras.length + 6);
+      palabras.forEach((s, i) => (s.style.opacity = 0.56 + 0.44 * lim((p - i) / 6)));
+    }
     if (ancha.matches) moverVentana(alto);
     else moverTarjetas(alto);
   }
