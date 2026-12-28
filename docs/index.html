@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="comun.css" />
     <link rel="stylesheet" href="casa.css" />
+    <link rel="stylesheet" href="menu.css" />
     <script>
       try {
         if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
@@ -97,7 +98,7 @@
           <a class="inc" href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Competitividad regional</span></a>
         </div>
       </nav>
-      <section class="encuestas" id="experiencia">
+      <section class="encuestas" id="experiencia" data-seccion="Trabajo con encuestas">
         <div class="txt">
           <h2>Trabajo con encuestas</h2>
           <p>Coordino el componente cuantitativo de los estudios en Pulso PUCP, un instituto de investigación social de la Pontificia Universidad Católica del Perú. También participo en el planteamiento de la metodología y en la revisión de los cuestionarios.</p>
@@ -136,7 +137,7 @@
           ></canvas>
         </div>
         </section>
-      <section class="otros">
+      <section class="otros" data-seccion="Otros estudios" id="otros-estudios">
         <h2>Otros estudios</h2>
         <ul class="estudios">
           <li>
@@ -167,7 +168,7 @@
       </section>
       <div class="apps">
         <h2>Aplicaciones</h2>
-      <section class="app a-pro" id="prosecnur">
+      <section class="app a-pro" id="prosecnur" data-seccion="Prosecnur">
         <div class="txt">
           <h3 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
           <p>
@@ -189,7 +190,7 @@
             </div>
       </section>
       
-        <section class="app a-art" id="arttracker">
+        <section class="app a-art" id="arttracker" data-seccion="ArtTracker y FlowTracker">
           <div class="txt">
             <h3 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
             <p>
@@ -232,7 +233,7 @@
             </div>
         </section>
       </div>
-      <section class="obra" id="libro">
+      <section class="obra" id="libro" data-seccion="R para el análisis de datos">
         <h2>Recursos para aprender a analizar datos</h2>
         <div class="volumen">
           <div class="libro">
@@ -285,7 +286,7 @@
               ><img width="900" height="900" src="img/cap-8.webp" alt="" loading="lazy" /><span>Regresión</span></a
             >
           </nav>
-      <section class="dato" id="datafora">
+      <section class="dato" id="datafora" data-seccion="La Datáfora Interactiva">
         <div class="pelicula v-datafora" data-pelicula>
           <video
             muted
@@ -347,7 +348,7 @@
           </div>
         </div>
       </section>
-      <section class="regiones" id="incorer">
+      <section class="regiones" id="incorer" data-seccion="IncoreR">
         <h2>Paquete de R</h2>
         <div class="txt">
           <h3 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h3>
@@ -383,7 +384,7 @@
               </video>
             </div>
       </section>
-      <section class="salon" id="docencia">
+      <section class="salon" id="docencia" data-seccion="Clases de R y estadística">
         <img
           src="img/clase-salon.webp"
           width="2400"
@@ -442,6 +443,7 @@
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="menu.js"></script>
     <script type="module" src="encuesta.js"></script>
     <script type="module" src="conceptos.js"></script>
   </body>
