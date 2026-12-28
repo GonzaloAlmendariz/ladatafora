@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="portada.css" />
     <link rel="stylesheet" href="comun.css" />
     <link rel="stylesheet" href="casa.css" />
+    <link rel="stylesheet" href="laminas.css" />
     <link rel="stylesheet" href="menu.css" />
     <script>
       try {
@@ -153,76 +154,48 @@
         </ul>
         <a class="boton borde" href="cv-en.html#experiencia">View my experience</a>
       </section>
-      <div class="apps">
+      <section class="tres" id="aplicaciones" data-seccion="Applications">
         <h2>Applications</h2>
-      <section class="app a-pro" id="prosecnur" data-seccion="Prosecnur">
-        <div class="txt">
-          <h3 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
-          <p>
-            A desktop application for people who do survey research, from questionnaire and sample design to charts and the final report.
-          </p>
-          <a class="boton" href="proyectos-en.html#prosecnur">About Prosecnur</a>
-        </div>
-        <div class="pelicula v-prosecnur" data-pelicula style="view-transition-name: escena-prosecnur">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Prosecnur in use: progress of a survey on the map, route of the interviews in one block, and creation of a slide with a chart, with fictional data"
-              >
+        <ul>
+          <li id="prosecnur">
+            <h3><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
+            <div class="pelicula v-prosecnur" data-pelicula>
+              <video muted loop playsinline preload="none" aria-label="Prosecnur in use: progress of a survey on the map, route of the interviews in one block, and creation of a slide with a chart, with fictional data">
                 <source src="video/prosecnur-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/prosecnur.mp4" type="video/mp4" />
               </video>
             </div>
-      </section>
-      
-        <section class="app a-art" id="arttracker" data-seccion="ArtTracker and FlowTracker">
-          <div class="txt">
-            <h3 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
-            <p>
-            An application for managing team projects, with the plan as a list, timeline, or calendar, and notes that update assignees and deadlines.
-          </p>
-            <a class="boton" href="proyectos-en.html#arttracker">About ArtTracker</a>
-          </div>
-          <div class="pelicula v-arttracker" data-pelicula style="view-transition-name: escena-arttracker">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="ArtTracker in use: a note about sampling a river changes the dates of the plan and completes an activity, with fictional data"
-              >
+            <p>For survey research, from the questionnaire and the sample to the report.</p>
+            <a class="boton" href="proyectos-en.html#prosecnur">About Prosecnur</a>
+          </li>
+          <li id="arttracker">
+            <h3><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
+            <div class="pelicula v-arttracker" data-pelicula>
+              <video muted loop playsinline preload="none" aria-label="ArtTracker in use: a note about sampling a river changes the dates of the plan and completes an activity, with fictional data">
                 <source src="video/arttracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/arttracker.mp4" type="video/mp4" />
               </video>
             </div>
-        </section>
-        <section class="app a-flow" id="flowtracker">
-          <div class="txt">
-            <h3 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h3>
-            <p>
-            A personal finance application for keeping track of income and expenses and simulating available funds.
-          </p>
-            <a class="boton" href="proyectos-en.html#flowtracker">About FlowTracker</a>
-          </div>
-          <div class="pelicula v-flowtracker" data-pelicula style="view-transition-name: escena-flowtracker">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="FlowTracker in use: simulation of a card purchase in six installments, its entry, and the payment schedule, with fictional data"
-              >
+            <p>For managing team projects, with the plan and the notes in one place.</p>
+            <a class="boton" href="proyectos-en.html#arttracker">About ArtTracker</a>
+          </li>
+          <li id="flowtracker">
+            <h3><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h3>
+            <div class="pelicula v-flowtracker" data-pelicula>
+              <video muted loop playsinline preload="none" aria-label="FlowTracker in use: simulation of a card purchase in six installments, its entry, and the payment schedule, with fictional data">
                 <source src="video/flowtracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
                 <source src="video/flowtracker.mp4" type="video/mp4" />
               </video>
             </div>
-        </section>
-      </div>
-      <section class="obra" id="libro" data-seccion="R para el análisis de datos">
-        <h2>Resources for learning data analysis</h2>
-        <div class="volumen">
+            <p>For tracking personal income and expenses, and simulating available funds.</p>
+            <a class="boton" href="proyectos-en.html#flowtracker">About FlowTracker</a>
+          </li>
+        </ul>
+      </section>
+      <section class="laminas" id="recursos" data-seccion="R para el análisis de datos" aria-label="R para el análisis de datos">
+        <div class="carril" tabindex="0" role="group" aria-label="Book and chapters">
+          <article class="lamina l-libro" id="libro" data-lamina="Book"><div>
+            <div class="volumen">
           <div class="libro">
             <img
               width="760"
@@ -236,18 +209,15 @@
             /><i class="hojas"></i><i class="dorso"></i>
           </div>
         </div>
-        <div class="txt">
-          <h3>R para el análisis de datos</h3>
-          <p>
-            I started this book in 2024, as a teaching assistant for the statistics with R course at Universidad Nacional Mayor de San Marcos. The full book can be read online and is open access, because I believe knowledge should be accessible.
-          </p>
-          <div class="botones">
-            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Read the book online</a
-            ><a class="boton borde" href="libro-en.html">About the book</a>
-          </div>
-        </div>
-      </section>
-      <nav class="friso" aria-label="Chapters of the book">
+            <div class="txt">
+              <h2>R para el análisis de datos</h2>
+              <p>It explains basic statistics concepts and how to apply them in R, with interactive charts and exercises. I started it in 2024, as a teaching assistant at Universidad Nacional Mayor de San Marcos, and it is open access.</p>
+              <div class="botones"><a class="boton" href="libro-en.html">About the book</a><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Read the book online</a></div>
+            </div>
+          </div></article>
+          <article class="lamina l-capitulos" id="capitulos" data-lamina="Chapters"><div>
+            <h2>Chapters of the book</h2>
+            <nav class="capitulos" aria-label="Chapters of the book">
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
               ><img width="900" height="900" src="img/cap-1.webp" alt="" loading="lazy" /><span>Foundations of statistics</span></a
             >
@@ -273,44 +243,8 @@
               ><img width="900" height="900" src="img/cap-8.webp" alt="" loading="lazy" /><span>Regression</span></a
             >
           </nav>
-      <section class="conceptos" id="datafora" data-seccion="La Datáfora Interactiva">
-        <div class="txt">
-          <h3 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h3>
-          <p>
-            These are the interactive charts from my book. They appear in the chapters, next to the explanation of each concept, and can also be opened separately. Here are four examples with simulated data.
-          </p>
-          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Open the interactive charts</a>
+          </div></article>
         </div>
-        <ul>
-          <li>
-            <canvas data-concepto="muestreo" role="img" aria-label="Eight people chosen at random from 32, several times"></canvas>
-            <label class="control"><span>Sample size</span><input type="range" min="1" max="32" step="1" value="8" /></label>
-            <h4>Simple random sampling</h4>
-            <p>Everyone in the population has the same probability of being selected. If the selection is repeated, the sample changes.</p>
-            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Interactive chart<span class="solo-lector">: Simple random sampling</span></a></p>
-          </li>
-          <li>
-            <canvas data-concepto="correlacion" role="img" aria-label="Scatterplot with different values of the correlation coefficient"></canvas>
-            <label class="control"><span>Correlation coefficient</span><input type="range" min="-1" max="1" step="0.05" value="0" /></label>
-            <h4>Correlation</h4>
-            <p>Measures the direction and strength of the linear relationship between two variables, with a value between −1 and 1. Values close to 0 indicate a weak linear relationship or none.</p>
-            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Interactive chart<span class="solo-lector">: Correlation</span></a></p>
-          </li>
-          <li>
-            <canvas data-concepto="numeros" role="img" aria-label="Proportion of threes in five series of 300 rolls of a die"></canvas>
-            <label class="control"><span>Number of rolls</span><input type="range" min="1" max="300" step="1" value="1" /></label>
-            <h4>Law of large numbers</h4>
-            <p>As a die is rolled more times, the proportion of threes approaches its probability, which is 1 in 6.</p>
-            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Interactive chart<span class="solo-lector">: Law of large numbers</span></a></p>
-          </li>
-          <li>
-            <canvas data-concepto="intervalos" role="img" aria-label="95% confidence intervals from fifty samples, and the population mean"></canvas>
-            <label class="control"><span>Confidence level</span><input type="range" min="0" max="3" step="1" value="2" /></label>
-            <h4>Confidence interval</h4>
-            <p>Range of values that estimates a population figure. At a 95% confidence level, about 95 of every 100 intervals contain the true value.</p>
-            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Interactive chart<span class="solo-lector">: Confidence interval</span></a></p>
-          </li>
-        </ul>
       </section>
       <section class="regiones" id="incorer" data-seccion="IncoreR">
         <h2>R package</h2>
@@ -320,8 +254,7 @@
             An R package and website for analyzing the Regional Competitiveness Index (INCORE), produced by the Instituto Peruano de Economía (IPE). It compares Peru's 25 regions with data from 2016 to 2025.
           </p>
           <div class="botones">
-            <a class="boton" href="incorer-web.html">Open IncoreR Web</a
-            ><a class="boton borde" href="proyectos-en.html#incorer">About IncoreR</a>
+            <a class="boton" href="proyectos-en.html#incorer">About IncoreR</a><a class="boton borde" href="incorer-web.html">Open IncoreR Web</a>
           </div>
           <p class="fuente">Source: INCORE 2025, Instituto Peruano de Economía (IPE).</p>
         </div>
@@ -407,6 +340,6 @@
     <script type="module" src="web-en.js"></script>
     <script type="module" src="menu-en.js"></script>
     <script type="module" src="encuesta-en.js"></script>
-    <script type="module" src="conceptos-en.js"></script>
+    <script type="module" src="laminas.js"></script>
   </body>
 </html>
