@@ -264,7 +264,7 @@ body.casa:has(> main > .cabeza:first-child) {
   .casa .pf-fotos {
     grid-auto-flow: row;
     grid-auto-columns: auto;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem 0.75rem;
   }
   .casa .pf-fotos figure:nth-child(n) {
@@ -272,7 +272,7 @@ body.casa:has(> main > .cabeza:first-child) {
   }
   .casa .pf-fotos figure:nth-child(2),
   .casa .pf-fotos figure:nth-child(3) {
-    grid-column: span 6;
+    grid-column: auto;
   }
   .casa .pf-fotos figure:nth-child(2) img,
   .casa .pf-fotos figure:nth-child(3) img {
@@ -563,6 +563,21 @@ body.casa:has(> main > .perdida:first-child) {
   .casa .vj-fin dd {
     font-size: 1rem;
     text-wrap: pretty;
+  }
+}
+
+/* Teléfono con la letra del sistema ampliada: nada pasa del ancho de la pantalla */
+@media (max-width: 47.5em) {
+  .casa .pg-sigue b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .casa .pg-tit h1 {
+    font-size: min(3.5rem, 12.4vw);
+  }
+  .casa .inc-breve .pelicula {
+    width: min(100% - 2 * var(--m), 17.5rem);
+    margin-inline: auto;
   }
 }
 
