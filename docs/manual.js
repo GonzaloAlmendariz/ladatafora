@@ -7,7 +7,9 @@ import { copiar } from "./copiar.js";
   const titulos = [...doc.querySelectorAll(":scope > section > h2, :scope > section > section > h3, :scope > section > section > section > h4")];
   const indice = document.createElement("details");
   indice.className = "doc-toc";
-  indice.innerHTML = "<summary>Contenido</summary><ul></ul>";
+  // Con menos de 75em el índice es una barra fija que dice en qué sección se está y abre un panel
+  indice.innerHTML = '<summary><b>Contenido</b><span></span></summary><div class="panel-toc"><ul></ul></div>';
+  const lugar = indice.querySelector("summary span");
   const lista = indice.querySelector("ul");
   const enlaces = new Map();
   let seccion;
@@ -31,6 +33,15 @@ import { copiar } from "./copiar.js";
     if (!ancha.matches) indice.open = false;
   });
 
+  document.addEventListener("pointerdown", (e) => {
+    if (!ancha.matches && !indice.contains(e.target)) indice.open = false;
+  });
+  indice.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || ancha.matches || !indice.open || e.target.value) return;
+    indice.open = false;
+    indice.querySelector("summary").focus();
+  });
+
   const caja = document.createElement("div");
   caja.className = "doc-layout";
   doc.before(caja);
@@ -47,12 +58,18 @@ import { copiar } from "./copiar.js";
       a.classList.toggle("abierto", a === abierta && a !== activo);
       if (li.classList.contains("sub-2")) li.hidden = s !== abierta;
     });
-    if (lista.hidden) return;
-    // El índice se desplaza por su cuenta para que la sección actual quede a la vista
-    const r = activo.getBoundingClientRect();
-    const c = indice.getBoundingClientRect();
-    if (r.top < c.top + 60 || r.bottom > c.bottom - 60) indice.scrollTop += r.top - c.top - c.height / 3;
+    lugar.textContent = t.getBoundingClientRect().top < innerHeight * 0.3 ? activo.textContent : "";
+    seguir();
   };
+  // El índice se desplaza por su cuenta para que la sección actual quede a la vista
+  const seguir = () => {
+    if (lista.hidden || !indice.open) return;
+    const marco = ancha.matches ? indice : lista.parentElement;
+    const r = enlaces.get(actual).a.getBoundingClientRect();
+    const c = marco.getBoundingClientRect();
+    if (r.top < c.top + 60 || r.bottom > c.bottom - 60) marco.scrollTop += r.top - c.top - c.height / 3;
+  };
+  indice.addEventListener("toggle", seguir);
   let pendiente;
   addEventListener(
     "scroll",
