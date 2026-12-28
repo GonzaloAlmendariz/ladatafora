@@ -890,3 +890,18 @@ main > .doc {
     max-width: 100%;
   }
 }
+
+/* En el teléfono, el código pasa a la línea siguiente en lugar de salir por el costado. Los resultados se desplazan, para no romper sus columnas */
+@media screen and (max-width: 47.5em) {
+  .doc pre.sourceCode {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .doc pre.sourceCode > code > span {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: 4ch;
+    text-indent: -4ch;
+  }
+}
