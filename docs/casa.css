@@ -235,7 +235,7 @@
 .obra h2 {
   position: absolute;
   inset: 0 0 auto;
-  padding: 0 var(--m) 1.25rem;
+  padding: clamp(2.5rem, 4vw, 4.5rem) var(--m) 1.25rem;
   background: var(--ciruela, #2b1420);
 }
 .obra .txt {
