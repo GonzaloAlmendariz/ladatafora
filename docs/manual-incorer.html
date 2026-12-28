@@ -828,7 +828,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="xzfdwrhwuf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="utowqgwssj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
@@ -1875,6 +1875,7 @@
 <section id="cambios-con-ggplot2" class="level3">
 <h4 class="anchored" data-anchor-id="cambios-con-ggplot2">Cambios con ggplot2</h4>
 <p>Los gráficos son objetos de ggplot2 y se modifican con sus funciones. <code>tema_incore()</code> aplica el estilo del paquete a otros gráficos.</p>
+<p>Cada gráfico lleva un texto alternativo con su tipo, su título y las regiones con el dato más alto y más bajo. Quarto y R Markdown lo incluyen en las páginas web, para los lectores de pantalla. Se reemplaza con <code>labs(alt = &quot;...&quot;)</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a></span>
