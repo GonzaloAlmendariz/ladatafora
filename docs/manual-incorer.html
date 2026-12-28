@@ -169,7 +169,7 @@
 </tr>
 <tr class="even">
 <td>Panorama</td>
-<td>Mapa, puestos, región elegida y evolución de un pilar o indicador, con la definición del indicador</td>
+<td>Mapa, puestos, región elegida y evolución de un pilar o indicador, definición del indicador e indicadores que explican el cambio del promedio</td>
 </tr>
 <tr class="odd">
 <td>Región</td>
@@ -389,7 +389,7 @@
 <p>La base inicial es la del INCORE 2025, con las ediciones de 2016 a 2025. <code>incore_base()</code> permite usar un archivo descargado del <a href="https://incoreperu.pe/recursos/banco-datos">banco de datos del IPE</a>, como el de la edición 2026. Los nombres de los indicadores se toman de su edición más reciente. El cambio se aplica a todas las funciones hasta cerrar la sesión.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;datos/INCORE_2026.xlsx&quot;</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;inicial&quot;</span>)   <span class="co"># vuelve a la base inicial</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_actualizar</span>()      <span class="co"># borra la copia guardada</span></span></code></pre></div></div>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_actualizar</span>()      <span class="co"># descarga la base otra vez</span></span></code></pre></div></div>
 <p>Para usar siempre el mismo archivo se escribe su ruta en el archivo <code>.Rprofile</code>, con <code>options(incorer.base = &quot;C:/datos/INCORE_2026.xlsx&quot;)</code>.</p>
 </section>
 </section>
@@ -828,7 +828,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="qsfykalidl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="gwkgubvmrg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
@@ -1492,7 +1492,7 @@
 <p><code>informe_region()</code> genera un documento con las cifras y los gráficos de la ficha, el detalle de los 42 indicadores y las regiones con un perfil similar. La extensión del archivo define el formato.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="st">&quot;cusco.html&quot;</span>)</span>
 <span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>, <span class="st">&quot;cusco.docx&quot;</span>)</span></code></pre></div></div>
-<p><code>informe_edicion()</code> hace un documento similar con las 25 regiones: mapa, puestos, puntaje por pilar, cambio desde la edición anterior, brecha entre regiones y puestos con otras ponderaciones.</p>
+<p><code>informe_edicion()</code> hace un documento similar con las 25 regiones: mapa, puestos, puntaje por pilar, cambio desde la edición anterior con los indicadores que lo explican, brecha entre regiones y puestos con otras ponderaciones.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_edicion</span>(<span class="dv">2025</span>, <span class="st">&quot;incore-2025.html&quot;</span>)</span></code></pre></div></div>
 </section>
 <section id="regiones-con-un-perfil-similar" class="level2" data-number="4.3">
@@ -1916,13 +1916,17 @@
 </section>
 <section id="exportación" class="level2" data-number="8.2">
 <h3 data-number="8.2" class="anchored" data-anchor-id="exportación"><span class="header-section-number">8.2</span> Exportación</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">letras_incore</span>()</span>
-<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>grafico <span class="ot">&lt;-</span> <span class="fu">general_barras</span>(<span class="dv">2025</span>)</span>
-<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;ranking.png&quot;</span>, grafico, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
-<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;cusco.png&quot;</span>, <span class="fu">ficha_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>), <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="fl">8.6</span>)</span>
-<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb107-6"><a href="#cb107-6" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb107-7"><a href="#cb107-7" aria-hidden="true" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(tabla, <span class="st">&quot;ranking.docx&quot;</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a><span class="fu">letras_incore</span>()</span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>grafico <span class="ot">&lt;-</span> <span class="fu">general_barras</span>(<span class="dv">2025</span>)</span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;ranking.png&quot;</span>, grafico, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb107-6"><a href="#cb107-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;cusco.png&quot;</span>, <span class="fu">ficha_region</span>(<span class="st">&quot;Cusco&quot;</span>, <span class="dv">2025</span>), <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="fl">8.6</span>)</span>
+<span id="cb107-7"><a href="#cb107-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb107-8"><a href="#cb107-8" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">general_tabla</span>(<span class="dv">2023</span><span class="sc">:</span><span class="dv">2025</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb107-9"><a href="#cb107-9" aria-hidden="true" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(tabla, <span class="st">&quot;ranking.docx&quot;</span>)</span></code></pre></div></div>
+<p>Una tabla sin formato se guarda en Excel con el paquete writexl:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(<span class="fu">valor_tabla</span>(<span class="dv">2025</span>, <span class="st">&quot;SAL&quot;</span>), <span class="st">&quot;salud.xlsx&quot;</span>)</span></code></pre></div></div>
 <p>Los textos de cada gráfico se ajustan al tamaño del archivo o del panel de RStudio. El título y la fuente se reparten en renglones, y los nombres de las regiones se reducen si no hay espacio. Con las 25 regiones conviene un alto de 6 pulgadas o más. La ficha está diseñada para 10 × 8.6 pulgadas y en un espacio menor se reduce completa.</p>
 </section>
 </section>
@@ -2251,12 +2255,12 @@
 <p>El INCORE es elaborado por el Instituto Peruano de Economía. Los <a href="https://incoreperu.pe/terminos-y-politica-de-privacidad">términos de su sitio</a> admiten el uso con fines informativos y educativos, y prohíben la reproducción, modificación o distribución con fines comerciales sin autorización.</p>
 <p>En los trabajos que usen estos datos corresponde citar al IPE y la edición. <code>citar_incore()</code> devuelve la referencia:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">strwrap</span>(<span class="fu">citar_incore</span>(<span class="dv">2025</span>), <span class="dv">80</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">strwrap</span>(<span class="fu">citar_incore</span>(<span class="dv">2025</span>), <span class="dv">80</span>))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code>Instituto Peruano de Economía. (2025). Índice de Competitividad Regional
 (INCORE) 2025 [Base de datos]. https://incoreperu.pe</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">citar_incore</span>(<span class="dv">2025</span>, <span class="at">formato =</span> <span class="st">&quot;bibtex&quot;</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">citar_incore</span>(<span class="dv">2025</span>, <span class="at">formato =</span> <span class="st">&quot;bibtex&quot;</span>))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre tabindex="0"><code>@misc{incore2025,
   author = {{Instituto Peruano de Economía}},
