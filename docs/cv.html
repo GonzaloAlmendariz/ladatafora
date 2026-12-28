@@ -24,6 +24,8 @@
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="perfil.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="caracter.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -50,7 +52,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="casa">
     <header class="cab">
       <a class="nom" href="index.html">Gonzalo Almendariz</a>
       <nav aria-label="Principal">
@@ -223,6 +225,18 @@
       <section class="b" id="docencia">
         <h2 class="sec">Docencia</h2>
         <div class="pf-fotos" role="group" aria-label="Fotos de clases" tabindex="0">
+          <figure class="foto todo">
+            <div>
+              <img
+                src="img/clase-salon.webp"
+                width="2400"
+                height="1351"
+                alt="Salón de clases visto desde el fondo, con los estudiantes de espaldas y Gonzalo junto a la pizarra"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>Clase de estadística, 2024</figcaption>
+          </figure>
           <figure class="foto">
             <div>
               <img
@@ -327,14 +341,23 @@
       </section>
       <section class="b obras" id="proyectos">
         <h2 class="sec">Proyectos</h2>
-        <nav class="indice" aria-label="Proyectos">
-          <a class="pro" href="proyectos.html#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" loading="lazy" /></a>
-          <a class="art" href="proyectos.html#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" loading="lazy" /></a>
-          <a class="flow" href="proyectos.html#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" loading="lazy" /></a>
-          <a class="lib" href="libro.html"><b class="con-logo"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" />R para el análisis de datos</b><span>Libro de acceso libre</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" loading="lazy" /></a>
-          <a class="dat" href="proyectos.html#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Gráficos interactivos de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" loading="lazy" /></a>
-          <a class="inc" href="proyectos.html#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" loading="lazy" /></a>
-        </nav>
+        <nav class="lista-p en-perfil" aria-label="Proyectos por categoría">
+        <div class="g g3">
+          <h3>Aplicaciones</h3>
+          <a class="pro" href="proyectos.html#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Estudios por encuesta</span></a>
+          <a class="art" href="proyectos.html#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" /><b>ArtTracker</b><span>Gestión de proyectos</span></a>
+          <a class="flow" href="proyectos.html#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" /><b>FlowTracker</b><span>Finanzas personales</span></a>
+        </div>
+        <div class="g g2">
+          <h3>Recursos para aprender a analizar datos</h3>
+          <a class="lib" href="libro.html"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de acceso libre</span></a>
+          <a class="dat" href="proyectos.html#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Gráficos interactivos de estadística</span></a>
+        </div>
+        <div class="g g1">
+          <h3>Paquete de R</h3>
+          <a class="inc" href="proyectos.html#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Competitividad regional</span></a>
+        </div>
+      </nav>
       </section>
       <section class="pf-metodos" id="metodos">
         <h2 class="sec">Métodos y programas</h2>

@@ -23,7 +23,8 @@
     <link rel="apple-touch-icon" href="icono-telefono.png" />
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
-    <link rel="stylesheet" href="inicio.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="casa.css" />
     <script>
       try {
         if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
@@ -53,7 +54,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="casa">
     <header class="cab">
       <a class="nom" href="index.html">Gonzalo Almendariz</a>
       <nav aria-label="Principal">
@@ -62,32 +63,24 @@
       </nav>
     </header>
     <main>
-      <section class="hero">
-        <div class="txt">
-          <h1><span>Hola,</span> <span>soy Gonzalo</span></h1>
-          <p>
-            Estudié Ciencia Política y trabajo en investigación social con encuestas. Participo en las distintas etapas de un estudio, desde la metodología y el diseño de la muestra hasta el trabajo de campo, el análisis de los datos y la presentación de resultados. También enseño estadística y desarrollo aplicaciones.
-          </p>
-          <p>
-            En la Datáfora publico recursos de acceso libre para aprender a analizar datos: un libro de estadística con R y gráficos interactivos de sus conceptos.
-          </p>
-        </div>
-        <figure class="foto">
-          <div>
-            <img
-              src="img/sesion-histogramas.webp"
-              srcset="img/sesion-histogramas-s.webp 1280w, img/sesion-histogramas.webp 2048w"
-              sizes="(max-width: 47.5em) 100vw, (max-width: 62.5em) max(100vw, 66svh), 60vw"
-              width="2048"
-              height="1366"
-              alt="Gonzalo señala un histograma en la pantalla frente a los estudiantes de un aula"
-              fetchpriority="high"
-            />
-          </div>
-          <figcaption>Sesión de datos y visualización, Universidad del Pacífico, 2025</figcaption>
-        </figure>
+      <section class="aula">
+        <img
+          src="img/clase-pizarra.webp"
+          srcset="img/clase-pizarra-s.webp 1100w, img/clase-pizarra.webp 2200w, img/clase-pizarra-g.webp 2960w"
+          sizes="(max-width: 47.5em) 90svh, 100vw"
+          width="2200"
+          height="1408"
+          alt="Gonzalo escribe en una pizarra los tipos de variables, con dos personas dibujadas y sus datos de edad, género y medio de comunicación"
+          fetchpriority="high"
+        />
+        <h1><span>Hola,</span> <span>soy Gonzalo</span></h1>
+        <p class="pie-foto">Clase sobre tipos de variables, 2024</p>
       </section>
-      <nav class="franja" aria-label="Proyectos por categoría">
+      <section class="yo">
+        <p>Estudié Ciencia Política y trabajo en investigación social con encuestas. Participo en las distintas etapas de un estudio, desde la metodología y el diseño de la muestra hasta el trabajo de campo, el análisis de los datos y la presentación de resultados. También enseño estadística y desarrollo aplicaciones.</p>
+        <p>En la Datáfora publico recursos de acceso libre para aprender a analizar datos: un libro de estadística con R y gráficos interactivos de sus conceptos.</p>
+      </section>
+      <nav class="lista-p" aria-label="Proyectos por categoría">
         <div class="g g3">
           <h2>Aplicaciones</h2>
           <a class="pro" href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Estudios por encuesta</span></a>
@@ -104,7 +97,7 @@
           <a class="inc" href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Competitividad regional</span></a>
         </div>
       </nav>
-      <section class="banda arena" id="experiencia">
+      <section class="encuestas" id="experiencia">
         <div class="txt">
           <h2>Trabajo con encuestas</h2>
           <p>Trabajo en Pulso PUCP, un instituto de investigación social de la Pontificia Universidad Católica del Perú. Participo en todas las etapas de un estudio, desde el planteamiento de la metodología y la revisión de los cuestionarios.</p>
@@ -142,11 +135,13 @@
             aria-label="Ejemplo con datos simulados: de 1200 personas en cuatro zonas se seleccionan 120, se completan sus encuestas, se revisa la base y sus respuestas forman un gráfico de barras. Frecuencia de uso de la bicicleta: todos los días, 15 %; una vez por semana, 25 %; una vez al mes, 30 %; casi nunca, 20 %; nunca, 10 %"
           ></canvas>
         </div>
-        <h3 class="tambien">Otros estudios en los que participé</h3>
+        </section>
+      <section class="otros">
+        <h2>Otros estudios en los que participé</h2>
         <ul class="estudios">
           <li>
             <span>2026</span>
-            <h3 aria-level="4">Conversación política digital en las Elecciones Generales</h3>
+            <h3>Conversación política digital en las Elecciones Generales</h3>
             <p>
               Analicé los discursos de odio y la desinformación en la conversación digital durante la primera vuelta. También diseñé el tablero que se presentó en la Sala Situacional por la Integridad de la Información Electoral. El Programa de las Naciones Unidas para el Desarrollo (PNUD) creó esa sala para monitorear la desinformación.
             </p>
@@ -154,7 +149,7 @@
           </li>
           <li>
             <span>2024</span>
-            <h3 aria-level="4">Voces para el Futuro, consulta regional</h3>
+            <h3>Voces para el Futuro, consulta regional</h3>
             <p>
               Consulta del PNUD y CAF, el banco de desarrollo de América Latina y el Caribe, sobre gestión pública, seguridad y participación. Analicé en R las respuestas de 995 participantes, con análisis de texto y un modelo de temas en las preguntas abiertas.
             </p>
@@ -162,7 +157,7 @@
           </li>
           <li>
             <span>2023</span>
-            <h3 aria-level="4">Ley de Benford en las elecciones de 2021</h3>
+            <h3>Ley de Benford en las elecciones de 2021</h3>
             <p>
               Comparé los primeros dígitos de los resultados electorales con la distribución de Benford, que se usa para detectar posibles anomalías en los datos, y evalué sus supuestos.
             </p>
@@ -170,8 +165,9 @@
           </li>
         </ul>
       </section>
-      <section class="banda pro ancha" id="prosecnur">
-        <h2 class="grupo">Aplicaciones</h2>
+      <div class="apps">
+        <h2>Aplicaciones</h2>
+      <section class="app a-pro" id="prosecnur">
         <div class="txt">
           <h3 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
           <p>
@@ -192,8 +188,8 @@
               </video>
             </div>
       </section>
-      <div class="mitades">
-        <section class="banda art" id="arttracker">
+      
+        <section class="app a-art" id="arttracker">
           <div class="txt">
             <h3 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
             <p>
@@ -214,7 +210,7 @@
               </video>
             </div>
         </section>
-        <section class="banda flow" id="flowtracker">
+        <section class="app a-flow" id="flowtracker">
           <div class="txt">
             <h3 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h3>
             <p>
@@ -236,8 +232,8 @@
             </div>
         </section>
       </div>
-      <section class="tomo" id="libro">
-        <h2 class="grupo">Recursos para aprender a analizar datos</h2>
+      <section class="obra" id="libro">
+        <h2>Recursos para aprender a analizar datos</h2>
         <div class="volumen">
           <div class="libro">
             <img
@@ -261,35 +257,35 @@
             <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a
             ><a class="boton borde" href="libro.html">Conocer el libro</a>
           </div>
-          <nav class="muestrario" aria-label="Capítulos del libro">
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
-              ><span class="c-arena"><img width="440" height="440" src="img/cap-1-s.webp" alt="" loading="lazy" /></span>Fundamentos de la estadística</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
-              ><span class="c-azul"><img width="440" height="440" src="img/cap-2-s.webp" alt="" loading="lazy" /></span>Fundamentos de&nbsp;R</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
-              ><span class="c-rosa"><img width="440" height="440" src="img/cap-3-s.webp" alt="" loading="lazy" /></span>Integración con tidyverse</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
-              ><span class="c-arena"><img width="440" height="440" src="img/cap-4-s.webp" alt="" loading="lazy" /></span>Estadística descriptiva</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
-              ><span class="c-verde"><img width="440" height="440" src="img/cap-5-s.webp" alt="" loading="lazy" /></span>Probabilidad</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
-              ><span class="c-azul"><img width="440" height="440" src="img/cap-6-s.webp" alt="" loading="lazy" /></span>Estadística inferencial</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
-              ><span class="c-arena"><img width="440" height="440" src="img/cap-7-s.webp" alt="" loading="lazy" /></span>Comparación de grupos</a
-            >
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
-              ><span class="c-rosa"><img width="440" height="440" src="img/cap-8-s.webp" alt="" loading="lazy" /></span>Regresión</a
-            >
-          </nav>
         </div>
       </section>
-      <section class="banda dat" id="datafora">
+      <nav class="friso" aria-label="Capítulos del libro">
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
+              ><img width="900" height="900" src="img/cap-1.webp" alt="" loading="lazy" /><span>Fundamentos de la estadística</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
+              ><img width="900" height="900" src="img/cap-2.webp" alt="" loading="lazy" /><span>Fundamentos de&nbsp;R</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
+              ><img width="900" height="900" src="img/cap-3.webp" alt="" loading="lazy" /><span>Integración con tidyverse</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
+              ><img width="900" height="900" src="img/cap-4.webp" alt="" loading="lazy" /><span>Estadística descriptiva</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
+              ><img width="900" height="900" src="img/cap-5.webp" alt="" loading="lazy" /><span>Probabilidad</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
+              ><img width="900" height="900" src="img/cap-6.webp" alt="" loading="lazy" /><span>Estadística inferencial</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
+              ><img width="900" height="900" src="img/cap-7.webp" alt="" loading="lazy" /><span>Comparación de grupos</span></a
+            >
+            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
+              ><img width="900" height="900" src="img/cap-8.webp" alt="" loading="lazy" /><span>Regresión</span></a
+            >
+          </nav>
+      <section class="dato" id="datafora">
         <div class="pelicula v-datafora" data-pelicula>
           <video
             muted
@@ -311,7 +307,7 @@
         </div>
       </section>
 
-      <section class="conceptos dat" aria-labelledby="t-conceptos">
+      <section class="conceptos" aria-labelledby="t-conceptos">
         <h3 id="t-conceptos">Conceptos de estadística</h3>
         <ul>
           <li>
@@ -351,8 +347,8 @@
           </div>
         </div>
       </section>
-      <section class="banda inc" id="incorer">
-        <h2 class="grupo">Paquete de R</h2>
+      <section class="regiones" id="incorer">
+        <h2>Paquete de R</h2>
         <div class="txt">
           <h3 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h3>
           <p>
@@ -387,12 +383,12 @@
               </video>
             </div>
       </section>
-      <section class="clases" id="docencia">
+      <section class="salon" id="docencia">
         <img
-          src="img/clase-r.webp"
-          width="1200"
-          height="1200"
-          alt="Gonzalo explica código de R proyectado sobre una pizarra con anotaciones"
+          src="img/clase-salon.webp"
+          width="2400"
+          height="1351"
+          alt="Salón de clases visto desde el fondo, con los estudiantes de espaldas y Gonzalo junto a la pizarra"
           loading="lazy"
         />
         <div class="txt">

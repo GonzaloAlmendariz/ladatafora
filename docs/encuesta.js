@@ -11,7 +11,8 @@ const DURA = [5.2, 5.4, 5.6, 6.8],
 const TINTA = "#2b1420",
   MAGENTA = "#a0134f",
   AZUL = "#5263c9",
-  APAGADO = "#c39b58";
+  CELDA = "#f3cf8c",
+  APAGADO = "#b7b0c4";
 const ZONAS = [
   { n: "Norte", N: 420, desde: 3 },
   { n: "Centro", N: 300, desde: 7 },
@@ -265,7 +266,7 @@ function dibujar(t) {
       esquina = enBase ? entre(r, r * 0.28, m) : entre(r * 0.28, r * 0.2, m),
       duda = enBase && p.dudosa !== undefined ? tramo(u, 1.4, 1.7) * (1 - tramo(listas, p.dudosa + 0.7, p.dudosa + 1)) : 0;
     c.globalAlpha = sale;
-    c.fillStyle = duda ? mezcla("#ffffff", AZUL, duda) : mezcla(MAGENTA, "#ffffff", claro);
+    c.fillStyle = duda ? mezcla(CELDA, AZUL, duda) : mezcla(MAGENTA, CELDA, claro);
     c.beginPath();
     c.roundRect(x - r, y - r, r * 2, r * 2, esquina);
     c.fill();
