@@ -166,6 +166,19 @@
   }
 }
 
+/* En dos columnas, el propósito va debajo del nombre */
+@media (min-width: 62.5625em) {
+  .lista-p:not(.todo) a {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .lista-p:not(.todo) .logo {
+    grid-row: 1 / 3;
+  }
+  .lista-p:not(.todo) span {
+    grid-column: 2;
+    text-align: left;
+  }
+}
 @media (max-width: 62.5em) {
   .lista-p {
     grid-template-columns: minmax(0, 1fr);
