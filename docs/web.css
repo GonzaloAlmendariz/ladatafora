@@ -822,9 +822,15 @@ dd {
 /* Proyectos agrupados por categoría */
 .indice.grupos {
   /* Las seis fichas miden lo mismo, sin contar las separaciones dentro de cada categoría */
-  --ficha: calc((100% - 6.25rem) / 6);
+  --sep: 2rem;
+  --ficha: calc((100% - 2.25rem - 2 * var(--sep)) / 6);
   grid-template-columns: calc(3 * var(--ficha) + 1.5rem) calc(2 * var(--ficha) + 0.75rem) var(--ficha);
-  gap: 2rem;
+  gap: var(--sep);
+}
+@media (min-width: 62.5625em) and (max-width: 87.5em) {
+  .indice.grupos {
+    --sep: 1.25rem;
+  }
 }
 .grupos .g {
   display: grid;
