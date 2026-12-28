@@ -1219,6 +1219,9 @@ main {
 
 /* Teléfonos angostos: un dato por fila, para que el ISBN no toque la columna siguiente */
 @media screen and (max-width: 24.25em) {
+  .cap h3 {
+    font-size: var(--t-lectura);
+  }
   .portada dl {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.625rem;

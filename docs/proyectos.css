@@ -432,8 +432,18 @@ html {
   background: #cfe0d2;
 }
 @media (min-width: 47.5625em) and (max-width: 81.25em) {
+  .caps-p h3 {
+    text-wrap: wrap;
+  }
   .caps-p ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* Ocho tarjetas angostas: letra menor, y sin el reparto equilibrado, que dejaba "de" solo en una línea */
+@media (min-width: 81.3125em) and (max-width: 96em) {
+  .caps-p h3 {
+    font-size: var(--t-lectura);
+    text-wrap: wrap;
   }
 }
 @media (max-width: 47.5em) {
