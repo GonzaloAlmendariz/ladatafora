@@ -354,7 +354,7 @@
 }
 .mosaico :nth-child(2) {
   grid-column: 2 / 4;
-  object-position: 50% 72%;
+  object-position: 50% 30%;
 }
 .mosaico :nth-child(3) {
   object-position: 60% 40%;
@@ -524,7 +524,7 @@
   }
   .mosaico :nth-child(2) {
     grid-column: auto;
-    object-position: 100% 75%;
+    object-position: 42% 50%;
   }
   .mosaico :nth-child(4) {
     display: none;

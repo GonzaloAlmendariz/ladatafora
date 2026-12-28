@@ -64,33 +64,25 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .pf-premio {
   align-items: start;
 }
-.casa .pf-fotos {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-.casa .pf-fotos figure:nth-child(1) {
-  grid-column: span 7;
-}
-.casa .pf-fotos figure:nth-child(2),
-.casa .pf-fotos figure:nth-child(3) {
-  grid-column: span 5;
-}
-.casa .pf-fotos figure:nth-child(4) {
-  grid-column: span 7;
-}
+/* Tres fotografías completas, de la misma altura */
 @media (min-width: 47.5625em) {
-  .casa .pf-fotos figure img {
-    height: 34vw;
+  .casa .pf-fotos {
+    grid-template-columns: 3fr 2fr 1.5fr;
+    gap: 1.5rem;
   }
-}
-.casa .pf-fotos figure:nth-child(1) img {
-  object-position: 50% 40%;
-}
-.casa .pf-fotos figure:nth-child(2) img {
-  object-position: 100% 70%;
-}
-.casa .pf-fotos figure:nth-child(3) img {
-  object-position: 60% 50%;
+  .casa .pf-fotos figure:nth-child(n) {
+    grid-column: auto;
+  }
+  .casa .pf-fotos figure:nth-child(n) img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .casa .pf-fotos figure:nth-child(2) img {
+    aspect-ratio: 1;
+  }
+  .casa .pf-fotos figure:nth-child(3) img {
+    aspect-ratio: 3 / 4;
+  }
 }
 .casa .pf-metodos {
   padding-block: 0 var(--hueco);
@@ -709,5 +701,29 @@ body.casa:has(> main > .perdida:first-child) {
   }
   html:has(.perfil) {
     font-size: 10.5px;
+  }
+}
+
+/* Perfil impreso: el rostro se distingue, el contacto va en una línea y cada documento conserva su enlace en el PDF */
+@media print {
+  .casa .pf-hero > img {
+    object-fit: cover;
+    object-view-box: inset(10% 24% 38% 24%);
+  }
+  .casa:has(.perfil) footer .b {
+    grid-template-columns: max-content max-content 1fr;
+    gap: 0.25rem 2rem;
+  }
+  .casa:has(.perfil) footer nav a.accion.accion.accion {
+    font-size: 0;
+  }
+  .casa:has(.perfil) footer nav a::after {
+    content: attr(data-corto);
+    font: 600 1rem/1.4 var(--sans);
+  }
+  .casa .perfil .accion.accion.accion {
+    color: var(--magenta);
+    font-weight: 600;
+    white-space: nowrap;
   }
 }
