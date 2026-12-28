@@ -519,3 +519,10 @@ html {
     background: Highlight;
   }
 }
+
+/* En la tableta la introducción toma más ancho que el título */
+@media (min-width: 47.51em) and (max-width: 62.5em) {
+  .cabeza .presenta {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
