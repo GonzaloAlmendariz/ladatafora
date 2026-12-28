@@ -494,7 +494,11 @@
   .casa .apps .pelicula,
   .casa .regiones .pelicula,
   .casa .dato .pelicula {
-    margin-right: 0;
+    margin-inline: auto;
+    justify-self: center;
+  }
+  .casa .regiones .pelicula {
+    margin-inline: 0 var(--m);
   }
   .a-pro {
     margin-right: 0;
