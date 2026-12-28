@@ -398,6 +398,16 @@ body.casa:has(> main > .perdida:first-child) {
   padding-top: clamp(4rem, 7vw, 7.5rem);
 }
 
+/* En el teléfono, el dibujo de la contracubierta en su tamaño menor */
+@media (max-width: 47.5em) {
+  .casa .portada::before {
+    background-image: url("img/arte-curvas-s.webp");
+  }
+  .casa .obra {
+    background-image: linear-gradient(#7d0f3da6, #7d0f3d 14rem), url("img/arte-curvas-s.webp");
+  }
+}
+
 /* Perfil impreso: hoja blanca y proyectos en tres columnas */
 @media print {
   body.casa:has(.perfil) {
