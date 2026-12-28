@@ -233,9 +233,9 @@ h3.sec {
   white-space: nowrap;
   justify-self: start;
   transition:
-    background-color 0.12s,
-    color 0.12s,
-    transform 0.12s;
+    background-color var(--d-1),
+    color var(--d-1),
+    transform var(--d-1);
 }
 .boton:hover {
   background: transparent;
@@ -504,7 +504,7 @@ body:has(> main > .perdida:first-child) {
   position: relative;
   transform-style: preserve-3d;
   transform: rotateY(calc(-24deg + var(--gx, 0) * 9deg)) rotateX(calc(3deg + var(--gy, 0) * -5deg));
-  transition: transform 0.5s var(--sale);
+  transition: transform var(--d-3) var(--sale);
   animation: gira 1.5s var(--sale) backwards;
 }
 @keyframes gira {
@@ -567,7 +567,7 @@ body:has(> main > .perdida:first-child) {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.6s var(--sale);
+  transition: transform var(--d-4) var(--sale);
 }
 .muestrario a:hover {
   text-decoration: underline;
@@ -732,7 +732,7 @@ dd {
   padding: 1.25rem;
   border-radius: var(--r);
   text-decoration: none;
-  transition: transform 0.3s var(--sale);
+  transition: transform var(--d-2) var(--sale);
 }
 .indice a:hover {
   transform: translateY(-4px);
@@ -753,7 +753,7 @@ dd {
   object-fit: cover;
   margin-top: 1rem;
   border-radius: var(--r-2);
-  transition: transform 0.5s var(--sale);
+  transition: transform var(--d-3) var(--sale);
 }
 .indice a:hover img {
   transform: scale(1.02);
@@ -861,8 +861,8 @@ dd {
   font: 600 1rem var(--sans);
   cursor: pointer;
   transition:
-    color 0.2s,
-    background-color 0.12s;
+    color var(--d-2),
+    background-color var(--d-1);
 }
 .tabs button:hover {
   background: color-mix(in srgb, currentColor 14%, transparent);
@@ -882,8 +882,8 @@ dd {
   border-radius: var(--r-1);
   background: var(--f);
   transition:
-    transform 0.42s var(--resorte),
-    width 0.42s var(--resorte);
+    transform var(--d-3) var(--resorte),
+    width var(--d-3) var(--resorte);
 }
 .visor figure img {
   width: 100%;
@@ -1934,5 +1934,11 @@ pre .ot {
   }
   main .vj-paso .c b {
     font-size: min(3rem, 13vw);
+  }
+}
+/* Teléfono echado: el encabezado se va con la página y deja libre la altura */
+@media (max-height: 30em) and (min-width: 30em) {
+  .cab {
+    position: static;
   }
 }
