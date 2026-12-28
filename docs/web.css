@@ -821,7 +821,9 @@ dd {
 }
 /* Proyectos agrupados por categoría */
 .indice.grupos {
-  grid-template-columns: 3fr 2fr 1fr;
+  /* Las seis fichas miden lo mismo, sin contar las separaciones dentro de cada categoría */
+  --ficha: calc((100% - 6.25rem) / 6);
+  grid-template-columns: calc(3 * var(--ficha) + 1.5rem) calc(2 * var(--ficha) + 0.75rem) var(--ficha);
   gap: 2rem;
 }
 .grupos .g {
