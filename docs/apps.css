@@ -273,9 +273,20 @@
   border: 1px solid var(--linea);
   border-radius: var(--r);
 }
-.ap [data-pelicula] video {
+.ap [data-pelicula] :is(img, video) {
   aspect-ratio: 1.6;
   object-fit: cover;
+}
+/* El video va sobre su imagen fija, que se ve mientras carga */
+.ap [data-pelicula] {
+  display: grid;
+}
+.ap [data-pelicula] > * {
+  display: block;
+  grid-area: 1 / 1;
+}
+.ap [data-pelicula] video {
+  position: relative;
 }
 .ap figcaption {
   margin-top: 0.75rem;
@@ -353,7 +364,7 @@
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-  .ap [data-pelicula] video {
+  .ap [data-pelicula] :is(img, video) {
     aspect-ratio: 0.8;
   }
   .ap-gantt a {
