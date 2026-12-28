@@ -64,13 +64,10 @@
             <div>
               <h1 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h1>
               <p class="grande">
-                Paquete de R para comparar las regiones del Perú en economía, empleo, infraestructura, salud, educación e
-                instituciones.
+                Paquete de R para consultar y analizar el Índice de Competitividad Regional (INCORE), que elabora el Instituto Peruano de Economía (IPE).
               </p>
               <p>
-                R es un programa gratuito de análisis de datos, y un paquete le agrega funciones. IncoreR descarga los datos del Índice
-                de Competitividad Regional (INCORE), que publica el Instituto Peruano de Economía (IPE), los ordena y produce con
-                ellos tablas, mapas y gráficos. Quien no usa R puede consultar los mismos datos en
+                R es un programa gratuito de análisis de datos, y un paquete le agrega funciones. IncoreR descarga los datos del índice y genera tablas, mapas y gráficos para comparar las regiones del Perú en economía, empleo, infraestructura, salud, educación e instituciones. Quien no usa R puede consultar los mismos datos en
                 IncoreR Web.
               </p>
               <div class="botones">
@@ -180,8 +177,7 @@
         <div class="muestras-cab">
           <h2>Funciones</h2>
           <p class="grande">
-            Una función es una instrucción escrita que se da a R. Con cada una de estas se obtiene una tabla o un gráfico con su título, su
-            unidad y la fuente de los datos. Las tarjetas llevan al ejemplo del manual.
+            Una función es una instrucción de R. Cada una genera una tabla o un gráfico con su título, su unidad y la fuente de los datos. Las tarjetas llevan al ejemplo del manual.
           </p>
         </div>
         <ul class="tarjetas-r">
@@ -205,7 +201,7 @@
             <a href="manual-incorer.html#valor-de-los-indicadores">
               <img width="800" height="666" src="img/funciones/r-valor_mapa.webp" alt="Mapa del Perú con el porcentaje de anemia infantil por región" loading="lazy" />
               <h3>Valor de los indicadores</h3>
-              <p>El dato original, como el porcentaje de niños con anemia.</p>
+              <p>Dato en su unidad original, como el porcentaje de niños con anemia.</p>
               <code>valor_mapa(2025, "SAL2")</code>
             </a>
           </li>
@@ -213,7 +209,7 @@
             <a href="manual-incorer.html#relación-entre-indicadores">
               <img width="800" height="610" src="img/funciones/34.webp" alt="Matriz de correlaciones entre saneamiento, internet, desnutrición y lectura" loading="lazy" />
               <h3>Relación entre indicadores</h3>
-              <p>Indicadores que aumentan o disminuyen juntos, por ejemplo internet y lectura.</p>
+              <p>Correlación entre indicadores, como el acceso a internet y el logro en lectura.</p>
               <code>bivalor_correlaciones(2025, ...)</code>
             </a>
           </li>
@@ -237,7 +233,7 @@
             <a href="manual-incorer.html#dispersión-y-distribución-1">
               <img width="800" height="552" src="img/funciones/31.webp" alt="Distribución del logro en lectura entre las regiones, de 2017 a 2025" loading="lazy" />
               <h3>Distribución</h3>
-              <p>Cuánto se parecen o se diferencian las regiones en un indicador.</p>
+              <p>Dispersión de las regiones en un indicador, por año.</p>
               <code>valor_ridgeline("EDU2", 2017:2025)</code>
             </a>
           </li>
@@ -256,7 +252,7 @@
           <li><a href="manual-incorer.html#simulación"><code>simular_puntaje()</code><span>Puntaje y puesto que tendría una región si cambiaran sus datos</span></a></li>
           <li><a href="manual-incorer.html#brechas"><code>brecha_regiones()</code><span>Diferencia entre las regiones con mayor puntaje y las de menor puntaje, y su cambio en el tiempo</span></a></li>
           <li><a href="manual-incorer.html#diferencia"><code>diferencia_regiones()</code><span>Pilares e indicadores en los que una región supera a otra, y puntos que aporta cada uno</span></a></li>
-          <li><a href="manual-incorer.html#ponderacion"><code>rango_puestos()</code><span>Puestos que ocuparía cada región si unos pilares contaran más que otros</span></a></li>
+          <li><a href="manual-incorer.html#ponderacion"><code>rango_puestos()</code><span>Puestos que ocuparía cada región con distintos pesos para los pilares</span></a></li>
           <li><a href="manual-incorer.html#incorer-web"><code>explorar_incore()</code><span>IncoreR Web, abierta desde R</span></a></li>
           <li><a href="manual-incorer.html#fuentes-y-condiciones-de-uso"><code>citar_incore()</code><span>Texto para citar los datos de cada edición</span></a></li>
           <li><a href="manual-incorer.html#fuentes-y-notas-de-los-indicadores"><code>fuentes_indicadores()</code><span>Institución que produjo cada indicador y año del dato</span></a></li>
@@ -341,7 +337,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
             <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación entre dos indicadores</h3><p>Gráfico de dispersión con un punto por región.</p></a></li>
             <li><a href="incorer-web.html#/simulador?r=CUS"><img width="960" height="600" src="img/detalle/inc-simulador.webp" alt="Cambio de un indicador y puntaje que resulta" loading="lazy" /><h3>Simulación del puntaje</h3><p>Puntaje y puesto que tendría una región si cambiara un indicador.</p></a></li>
             <li><a href="incorer-web.html#/brechas"><img width="960" height="600" src="img/detalle/inc-brechas.webp" alt="Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, de 2016 a 2025" loading="lazy" /><h3>Diferencia entre regiones</h3><p>Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, por año. Es un cálculo propio.</p></a></li>
-            <li><a href="incorer-web.html#/ponderacion?r=MDD"><img width="960" height="600" src="img/detalle/inc-ponderacion.webp" alt="Puestos que puede ocupar cada región según el peso de los pilares" loading="lazy" /><h3>Puesto según el peso de cada pilar</h3><p>En el índice, los seis pilares cuentan lo mismo. Esta pantalla muestra el puesto si alguno cuenta más. Es un cálculo propio.</p></a></li>
+            <li><a href="incorer-web.html#/ponderacion?r=MDD"><img width="960" height="600" src="img/detalle/inc-ponderacion.webp" alt="Puestos que puede ocupar cada región según el peso de los pilares" loading="lazy" /><h3>Puesto según el peso de cada pilar</h3><p>En el índice, los seis pilares tienen el mismo peso. Esta pantalla muestra el puesto de cada región con otros pesos. Es un cálculo propio.</p></a></li>
           </ul>
         </div>
       </section>
