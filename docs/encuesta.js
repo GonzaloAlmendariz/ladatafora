@@ -224,12 +224,12 @@ function dibujar(t) {
       c.lineWidth = Math.max(1.5, r * 0.16);
       c.strokeStyle = MAGENTA;
       c.beginPath();
-      c.arc(x, y, r - c.lineWidth / 2, 0, 7);
+      c.arc(x, y, Math.max(0, r - c.lineWidth / 2), 0, 7);
       c.stroke();
       if (lleno) {
         c.fillStyle = MAGENTA;
         c.beginPath();
-        c.arc(x, y, r * lleno, 0, 7);
+        c.arc(x, y, Math.max(0, r * lleno), 0, 7);
         c.fill();
       }
     }
