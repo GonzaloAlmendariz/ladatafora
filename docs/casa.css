@@ -323,6 +323,7 @@
   accent-color: var(--magenta);
 }
 .conceptos .ir {
+  margin-bottom: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
@@ -520,7 +521,7 @@
   .aula h1 {
     position: static;
     order: 1;
-    padding: 1.25rem var(--m) 0;
+    padding: 1.25rem var(--m) 0.12em;
     font-size: 15.5vw;
   }
   .pie-foto {
