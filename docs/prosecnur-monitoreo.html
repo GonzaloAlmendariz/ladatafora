@@ -33,33 +33,33 @@
 <div class="pg-intro"><div class="pg-fila"><div class="pg-txt"><p>Durante el trabajo de campo, Monitoreo lee las respuestas de Kobo o SurveyMonkey, las compara con las metas y señala las que conviene revisar. Los datos se actualizan cuando el usuario lo pide, y cada lectura se registra como un corte con su fecha y hora.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Sección</th><th scope="col">Contenido</th></tr></thead><tbody><tr><td data-col="Sección">Insumos</td><td data-col="Contenido">Conexiones con las plataformas y reglas para leer las respuestas</td></tr><tr><td data-col="Sección">Modelo</td><td data-col="Contenido">Metas y cuotas del estudio</td></tr><tr><td data-col="Sección">Control</td><td data-col="Contenido">Casos por revisar, calidad, equipo y correcciones</td></tr><tr><td data-col="Sección">Avance</td><td data-col="Contenido">Cumplimiento de la meta, celdas que faltan y reportes</td></tr></tbody></table></div></div></div>
 </div>
 
-<section class="pg-sec" id="conexiones">
+<section class="pg-sec" id="conexiones" data-seccion="Conexiones y reglas">
 <h2>Conexiones y reglas</h2>
 <div class="pg-fila"><div class="pg-txt"><p>En Insumos se conecta el formulario del estudio y se indica qué columna contiene cada dato: distrito, manzana, encuestador, ubicación o duración. También se define qué respuestas son efectivas, es decir, cuáles cuentan para la meta.</p><p>Los umbrales de calidad establecen cuándo una entrevista se revisa. En el ejemplo, se revisan las que duran menos de cinco minutos y las registradas a más de 300 metros de su manzana.</p></div><div class="pg-med"><figure><img src="img/guia/reglas.webp" width="1920" height="1200" alt="Tabla de roles del formulario con su columna y panel con los umbrales de duración y distancia" loading="lazy" decoding="async" /><figcaption>Reglas de lectura y umbrales de calidad</figcaption></figure></div></div>
 <div class="it it-umbrales " data-it="umbrales"><header><h3>Umbrales de duración y distancia</h3><p>Cada punto es una entrevista. Un umbral más estricto detecta más casos, pero también señala entrevistas correctas que el equipo tendrá que revisar.</p></header><div class="it-caja" hidden><div class="it-panel"><div class="it-c"><label for="u-t">Duración mínima <output for="u-t">5 minutos</output></label><input id="u-t" type="range" min="0" max="15" step="1" value="5" /></div><div class="it-c"><label for="u-d">Distancia máxima <output for="u-d">300 metros</output></label><input id="u-d" type="range" min="100" max="1000" step="50" value="300" /></div><dl class="it-cifras"><div><dt>Entrevistas por revisar</dt><dd data-d="r"></dd></div><div><dt>Del total</dt><dd data-d="p"></dd></div></dl><div class="it-barras"></div></div><canvas class="it-lienzo" role="img" aria-label="Entrevistas según su duración y su distancia de la manzana asignada"></canvas><p class="it-nota">Datos ficticios de 498 entrevistas. La distancia está en escala logarítmica.</p></div></div>
 </section>
-<section class="pg-sec" id="avance">
+<section class="pg-sec" id="avance" data-seccion="Avance">
 <h2>Avance</h2>
 <div class="pg-fila"><div class="pg-txt"><p>Resumen muestra cuántas respuestas cuentan para la meta, el ritmo diario y el avance de cada distrito.</p><p>En el ejemplo se recibieron 517 respuestas, 19 no cumplen las condiciones y 498 cuentan. A un ritmo de 62 por día, faltan cinco días para llegar a 800. El promedio oculta diferencias: Miraflores y Santiago de Surco están cerca del 30 %, mientras el conjunto está en 62 %.</p></div><div class="pg-med"><figure><img src="img/guia/avance.webp" width="1920" height="1200" alt="Resumen del avance con el total, el ritmo diario y la tabla por distrito" loading="lazy" decoding="async" /><figcaption>Avance al 16 de noviembre: 498 de 800 entrevistas</figcaption></figure></div></div>
 
 </section>
-<section class="pg-sec" id="casos-por-revisar">
+<section class="pg-sec" id="casos-por-revisar" data-seccion="Casos por revisar">
 <h2>Casos por revisar</h2>
 <div class="pg-fila"><div class="pg-txt"><p>Bandeja reúne las entrevistas que superan algún umbral, con su motivo. Cada caso se abre para decidir si se mantiene o se anula. La decisión queda registrada.</p></div><div class="pg-med"><figure><img src="img/guia/bandeja.webp" width="1920" height="1200" alt="Lista de casos con fecha, manzana, encuestador, motivo, distancia y duración" loading="lazy" decoding="async" /><figcaption>Cincuenta casos en observación, por distancia o por duración</figcaption></figure></div></div>
 <div class="pg-fila"><div class="pg-txt"><p>Un aviso no prueba que la entrevista sea falsa. La señal de GPS puede fallar, y una entrevista corta puede tener una explicación. El patrón ayuda a decidir: en Calidad se observa que las 29 entrevistas de menos de cinco minutos son de una misma persona, y que las 21 alejadas de su manzana corresponden a otras dos.</p></div><div class="pg-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-dudosas.webp" aria-label="Entrevistas por revisar por encuestador y por distrito, con datos ficticios"><source src="video/pro-dudosas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-dudosas.mp4" type="video/mp4" /></video></div><figcaption>Entrevistas por revisar, según su duración y su distancia</figcaption></figure></div></div>
 
 </section>
-<section class="pg-sec" id="gps">
+<section class="pg-sec" id="gps" data-seccion="GPS de la jornada">
 <h2>GPS de la jornada</h2>
 <div class="pg-fila"><div class="pg-txt"><p>El mapa muestra las entrevistas de un encuestador en un día, en orden de hora, sobre la manzana que le correspondía.</p></div><div class="pg-med"><figure><img src="img/guia/gps.webp" width="1920" height="1200" alt="Mapa de calles con siete puntos numerados dentro de una manzana y detalle de cada formulario" loading="lazy" decoding="async" /><figcaption>Siete entrevistas de una jornada dentro de la UMP 45</figcaption></figure></div></div>
 
 </section>
-<section class="pg-sec" id="ocurrencias">
+<section class="pg-sec" id="ocurrencias" data-seccion="Ocurrencias">
 <h2>Ocurrencias</h2>
 <div class="pg-fila"><div class="pg-txt"><p>Las ocurrencias registran las visitas que no terminaron en una entrevista y su motivo. Un distrito con muchos hogares ausentes puede requerir visitas en otro horario.</p></div><div class="pg-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-ausencias.webp" aria-label="Motivos por los que no se lograron las entrevistas, con datos ficticios"><source src="video/pro-ausencias-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-ausencias.mp4" type="video/mp4" /></video></div><figcaption>Intentos de entrevista por distrito y por día</figcaption></figure></div></div>
 
 </section>
-<section class="pg-sec" id="faltante">
+<section class="pg-sec" id="faltante" data-seccion="Cuotas pendientes y reportes">
 <h2>Cuotas pendientes y reportes</h2>
 <div class="pg-fila"><div class="pg-txt"><p>Faltante indica qué grupos de edad y sexo faltan en cada manzana, para dirigir las visitas siguientes. En Salidas se generan el PDF de avance para el cliente, las tablas del equipo y la base que pasa a Procesamiento.</p></div><div class="pg-med"><figure><img src="img/guia/faltante.webp" width="1920" height="1200" alt="Tabla de cuotas logradas por sexo y edad, y lista de manzanas con entrevistas pendientes" loading="lazy" decoding="async" /><figcaption>Entrevistas logradas frente a la cuota de cada distrito</figcaption></figure></div></div>
 
