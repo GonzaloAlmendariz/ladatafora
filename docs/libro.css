@@ -365,7 +365,7 @@ main {
   }
 }
 
-.paginas {
+section.paginas {
   --hoja: clamp(13rem, 19vw, 26rem);
   --paso: 1.25rem;
   padding: clamp(2.5rem, 4.5vw, 5rem) 0;
