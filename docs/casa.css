@@ -145,32 +145,6 @@
     border-radius: 0 9px 9px 0;
   }
 }
-.a-pro {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 4fr 9fr;
-  align-items: end;
-  gap: 1.5rem var(--calle);
-  margin-right: calc(-1 * var(--m));
-}
-.a-art {
-  grid-column: 1 / 8;
-}
-.a-flow h3.con-logo {
-  font-size: var(--t-seccion);
-}
-.a-flow {
-  grid-column: 9 / -1;
-  align-self: end;
-}
-.a-art,
-.a-flow {
-  display: grid;
-  gap: 2rem;
-}
-.a-flow .pelicula {
-  order: 0;
-}
 
 /* Libro: el paisaje de la contracubierta, con el libro sobre la mesa */
 .obra {
@@ -216,74 +190,8 @@
 }
 
 /* Datáfora: cuatro gráficos en movimiento, directo sobre el fondo */
-.conceptos {
-  padding: var(--hueco) var(--m);
-}
-.conceptos .txt {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  align-items: start;
-  gap: 1.25rem var(--calle);
-}
-.conceptos .txt > :not(h3) {
-  grid-column: 2;
-  justify-self: start;
-}
-.conceptos .txt p {
-  max-width: 60ch;
-  font-size: var(--t-guia);
-}
-.conceptos h3.con-logo {
-  grid-row: 1 / 3;
-  font-size: var(--t-seccion);
-}
-.conceptos ul:not(.fila-indice) {
-  display: grid;
-  grid-template-rows: repeat(5, auto);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 clamp(1.5rem, 2.5vw, 3rem);
-  padding: 2.5rem 0 0;
-}
-.conceptos ul:not(.fila-indice) > li {
-  display: grid;
-  grid-row: 1 / -1;
-  grid-template-rows: subgrid;
-  align-items: start;
-}
-.conceptos canvas {
-  display: block;
-  width: 100%;
-  margin: 0.75rem 0;
-  aspect-ratio: 1;
-}
-.conceptos h4 {
-  order: -1;
-  margin: 0;
-  font: 600 var(--t-ficha)/1.15 var(--serif);
-  letter-spacing: -0.01em;
-}
-.conceptos .control {
-  display: grid;
-  font-size: var(--t-nota);
-}
-.conceptos .control input {
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  accent-color: var(--magenta);
-}
-.conceptos .ir {
-  margin-top: 0.875rem;
-}
 .fuente {
   font-size: var(--t-nota);
-}
-.solo-lector {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 /* IncoreR */
@@ -372,9 +280,7 @@
 }
 @media (max-width: 62.5em) {
   .encuestas,
-.a-pro,
 .obra,
-.conceptos .txt,
 .regiones,
 .salon .txt {
     grid-template-columns: minmax(0, 1fr);
@@ -382,10 +288,6 @@
   .obra .txt,
   .obra .volumen {
     grid-area: auto;
-  }
-  .a-art,
-  .a-flow {
-    grid-column: 1 / -1;
   }
   .encuestas .txt {
     display: contents;
@@ -417,7 +319,6 @@
     --ancho: 54vw;
     justify-self: start;
   }
-  .conceptos .txt > *,
   .salon .txt > * {
     grid-area: auto !important;
   }
@@ -433,12 +334,6 @@
   }
   .casa .regiones .pelicula {
     margin-inline: 0 var(--m);
-  }
-  .a-pro {
-    margin-right: 0;
-  }
-  .conceptos canvas {
-    aspect-ratio: 5 / 4;
   }
   .mosaico {
     grid-template-columns: 1fr 1fr;
@@ -502,13 +397,10 @@
   .copiar,
   .encuesta,
   .muestra,
-  .pelicula video,
-  .conceptos,
-  .friso {
+  .pelicula video {
     display: none !important;
   }
-  .encuestas,
-  .a-pro {
+  .encuestas {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
   .encuestas > .txt {
@@ -541,7 +433,6 @@
 /* Sin JavaScript no quedan figuras vacías */
 @media (scripting: none) {
   .encuesta,
-  .conceptos :is(canvas, .control),
   .regiones .pelicula {
     display: none;
   }
@@ -558,44 +449,3 @@
 }
 
 /* Hasta 62.5em de ancho, los conceptos y los capítulos van en una fila que se desliza hacia el costado, y el siguiente se asoma */
-@media screen and (max-width: 62.5em) {
-  .conceptos ul:not(.fila-indice),
-  .casa .friso {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    margin: 0;
-    overflow-x: auto;
-    scroll-padding: 0 var(--m);
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .conceptos ul:not(.fila-indice)::-webkit-scrollbar,
-  .casa .friso::-webkit-scrollbar {
-    display: none;
-  }
-  .conceptos ul:not(.fila-indice) {
-    position: relative;
-    grid-auto-columns: min(84%, 24rem);
-    gap: 0 1.25rem;
-    margin: 0 calc(-1 * var(--m));
-    padding: 1.75rem var(--m) 1.25rem;
-  }
-  .conceptos > .fila-indice.fila-indice {
-    padding-inline: 0;
-  }
-  .casa .friso {
-    grid-template-rows: 1fr auto;
-    grid-auto-columns: min(42%, 14rem);
-    gap: 0 1.25rem;
-    padding-block: 2rem;
-  }
-  .casa .friso a {
-    grid-row: 1 / -1;
-    grid-template-rows: subgrid;
-  }
-  .conceptos ul:not(.fila-indice) > li,
-  .casa .friso a {
-    scroll-snap-align: start;
-  }
-}
