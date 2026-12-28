@@ -562,12 +562,18 @@
     align-items: start;
     padding: 1.25rem 0 0;
   }
+  footer .b > :is(div, nav) {
+    grid-area: auto;
+    padding: 0;
+    border: 0;
+  }
   .correo {
     overflow-wrap: normal;
     margin: 0;
     padding: 0;
     color: inherit;
     font-size: 1.25rem;
+    letter-spacing: normal;
   }
   footer nav {
     display: block;
@@ -587,6 +593,17 @@
 
 @media (max-width: 22.4em) {
   .obras .indice:not(.grupos) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Con la letra ampliada, el apellido cabe entero */
+  .pf-hero h1 {
+    font-size: min(2.75rem, 11vw);
+  }
+}
+@media (max-width: 17em) {
+  .pf-recon li,
+  .pf-dos li,
+  .cursos > div {
     grid-template-columns: minmax(0, 1fr);
   }
 }

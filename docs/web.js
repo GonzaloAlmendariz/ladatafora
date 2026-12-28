@@ -120,3 +120,15 @@ document.addEventListener("focusin", ({ target: e }) => {
   if (left < 0 || right > document.documentElement.clientWidth)
     (e.closest("li") ?? e).scrollIntoView({ block: "nearest", inline: "center" });
 });
+
+// Al pasar de una página a otra solo se desplaza el título que está a la vista. Los demás cruzarían la pantalla
+const nombrados = $$('[style*="view-transition-name"]').map((e) => [e, e.style.viewTransitionName]);
+addEventListener("pageswap", () => {
+  nombrados.forEach(([e]) => {
+    const { top, bottom, width } = e.getBoundingClientRect();
+    if (!width || bottom < 0 || top > innerHeight) e.style.viewTransitionName = "none";
+  });
+});
+addEventListener("pageshow", ({ persisted }) => {
+  if (persisted) nombrados.forEach(([e, nombre]) => (e.style.viewTransitionName = nombre));
+});

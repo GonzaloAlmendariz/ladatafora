@@ -297,7 +297,7 @@
 .etapas b {
   font: 600 var(--t-ficha)/1.2 var(--serif);
   letter-spacing: -0.01em;
-  transition: color 0.2s;
+  transition: color var(--d-2);
 }
 .etapas :is([aria-current], button:hover) b {
   color: var(--magenta);
@@ -558,7 +558,7 @@ main:has(> .aviso) + footer {
     inset: auto 0 0;
     height: 4.5rem;
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity var(--d-2);
   }
   .etapas [aria-current] span {
     opacity: 1;
@@ -610,6 +610,14 @@ main:has(> .aviso) + footer {
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
+  /* La descripción usa todo el ancho, debajo del año y el título */
+  .estudios li > :is(p, a) {
+    grid-column: 1 / -1;
+  }
+  /* El teléfono se ve entero, separado del borde */
+  .mitades .banda {
+    padding-bottom: clamp(3rem, 5.5vw, 6.5rem);
+  }
   .clases {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -632,6 +640,25 @@ main:has(> .aviso) + footer {
   .dat .pelicula video {
     object-fit: cover;
     object-position: 50% 100%;
+  }
+}
+/* Tableta: el nombre a la izquierda y la presentación a la derecha */
+@media (min-width: 47.5625em) and (max-width: 62.5em) and (min-height: 31.3125em) {
+  .hero .txt {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--calle);
+    padding-block: 2.5rem;
+  }
+  .hero h1 {
+    grid-row: 1 / 3;
+    font-size: 7.4vw;
+  }
+  .hero .txt p {
+    grid-column: 2;
+    max-width: none;
+  }
+  .encuesta {
+    min-height: 72vw;
   }
 }
 /* Teléfono apaisado: el nombre y la foto van lado a lado */
@@ -709,6 +736,9 @@ main:has(> .aviso) + footer {
 }
 
 @media (max-width: 22.4em) {
+  .perdida h1 {
+    font-size: min(3.25rem, 11vw);
+  }
   .franja .g {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -721,11 +751,9 @@ main:has(> .aviso) + footer {
     hyphens: manual;
   }
 }
-@media (max-width: 14em) {
-  .estudios li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .estudios :is(span, div) {
-    grid-column: 1;
+@media (max-width: 17em) {
+  .estudios li,
+  .clases li {
+    display: block;
   }
 }

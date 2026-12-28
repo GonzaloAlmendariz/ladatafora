@@ -39,6 +39,7 @@
   --t-grupo: clamp(1.5rem, 2vw, 2.25rem);
   --t-seccion: clamp(2.25rem, 4vw, 5rem);
   --t-obra: clamp(2.5rem, 4.8vw, 6rem);
+  --opsz: 64;
   --t-portada: clamp(3.25rem, 5.9vw, 9rem);
   /* Espacios */
   --m: clamp(1.25rem, 3.4vw, 6rem);
@@ -119,6 +120,29 @@ h3 {
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
+/* Corte fino para los títulos grandes. Chrome lo elige solo según el tamaño, pero no todos los navegadores lo hacen */
+html body
+  :is(
+    h1,
+    h2,
+    h3.con-logo,
+    .tomo h3,
+    .correo,
+    .anio h3,
+    .cursos h3,
+    .estudios span,
+    .vj-idea,
+    .vj-paso h3,
+    .vj-paso .c b,
+    .vj-mas h3,
+    .niveles b,
+    .general-p strong
+  ) {
+  font-variation-settings: "opsz" var(--opsz);
+}
+:is(h2.grupo, .franja h2, .grupos h2, footer h2) {
+  --opsz: 24;
+}
 h1 {
   font-size: var(--t-obra);
   line-height: 1.02;
@@ -144,10 +168,23 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
+/* Una línea clara sobre un borde oscuro: el foco se distingue sobre cualquier fondo */
 :focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
   border-radius: 4px;
+  box-shadow: 0 0 0 6px var(--tinta);
+}
+.cab nav a:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.cab nav a:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem -0.625rem;
+  border: 2px solid;
+  border-radius: var(--r-1);
 }
 [hidden] {
   display: none !important;
@@ -197,9 +234,9 @@ h3.sec {
   white-space: nowrap;
   justify-self: start;
   transition:
-    background-color 0.12s,
-    color 0.12s,
-    transform 0.12s;
+    background-color var(--d-1),
+    color var(--d-1),
+    transform var(--d-1);
 }
 .boton:hover {
   background: transparent;
@@ -468,7 +505,7 @@ body:has(> main > .perdida:first-child) {
   position: relative;
   transform-style: preserve-3d;
   transform: rotateY(calc(-24deg + var(--gx, 0) * 9deg)) rotateX(calc(3deg + var(--gy, 0) * -5deg));
-  transition: transform 0.5s var(--sale);
+  transition: transform var(--d-3) var(--sale);
   animation: gira 1.5s var(--sale) backwards;
 }
 @keyframes gira {
@@ -491,6 +528,8 @@ body:has(> main > .perdida:first-child) {
   transform: translateX(-2px) rotateY(90deg);
 }
 .dorso {
+  /* Sin efecto 3D, el navegador lo pinta detrás de la portada */
+  z-index: -1;
   inset: 0;
   border-radius: 3px;
   background: #4d0b29;
@@ -529,7 +568,7 @@ body:has(> main > .perdida:first-child) {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.6s var(--sale);
+  transition: transform var(--d-4) var(--sale);
 }
 .muestrario a:hover {
   text-decoration: underline;
@@ -673,6 +712,9 @@ dd {
   max-width: 38em;
 }
 @media (max-width: 47.5em) {
+  :root {
+    --opsz: 40;
+  }
   .cabeza .presenta {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -691,7 +733,7 @@ dd {
   padding: 1.25rem;
   border-radius: var(--r);
   text-decoration: none;
-  transition: transform 0.3s var(--sale);
+  transition: transform var(--d-2) var(--sale);
 }
 .indice a:hover {
   transform: translateY(-4px);
@@ -712,7 +754,7 @@ dd {
   object-fit: cover;
   margin-top: 1rem;
   border-radius: var(--r-2);
-  transition: transform 0.5s var(--sale);
+  transition: transform var(--d-3) var(--sale);
 }
 .indice a:hover img {
   transform: scale(1.02);
@@ -820,8 +862,8 @@ dd {
   font: 600 1rem var(--sans);
   cursor: pointer;
   transition:
-    color 0.2s,
-    background-color 0.12s;
+    color var(--d-2),
+    background-color var(--d-1);
 }
 .tabs button:hover {
   background: color-mix(in srgb, currentColor 14%, transparent);
@@ -841,8 +883,8 @@ dd {
   border-radius: var(--r-1);
   background: var(--f);
   transition:
-    transform 0.42s var(--resorte),
-    width 0.42s var(--resorte);
+    transform var(--d-3) var(--resorte),
+    width var(--d-3) var(--resorte);
 }
 .visor figure img {
   width: 100%;
@@ -935,19 +977,32 @@ footer {
 footer .b {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 2.25rem;
-  align-items: end;
-  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+  gap: 1.25rem var(--calle);
+  align-items: center;
+  padding-block: var(--hueco) 1.75rem;
 }
+footer .b > div {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(2.5rem, 5vw, 5.5rem);
+  border-bottom: 1px solid var(--raya);
+}
+footer h2 {
+  font-size: var(--t-grupo);
+}
+/* El correo cierra cada página con el tamaño de un título */
 .correo {
   display: inline-block;
-  margin: 0.75rem 1rem 0 0;
-  padding: 0.5rem 0;
-  font: 500 clamp(1.25rem, 2.6vw, 2rem)/1.5 var(--serif);
+  margin: 0.75rem clamp(1rem, 2.4vw, 2.5rem) 0 0;
+  padding: 0.25rem 0;
+  font: 600 clamp(1.375rem, 4.7vw, 7rem)/1.25 var(--serif);
+  letter-spacing: -0.022em;
   color: var(--arena);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.5rem;
+  text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
+}
+footer .copiar {
+  vertical-align: 0.6em;
 }
 .copiar {
   min-height: 2.75rem;
@@ -973,12 +1028,13 @@ footer nav a {
   text-underline-offset: 5px;
 }
 footer p {
-  grid-column: 1 / -1;
+  grid-area: 2 / 1;
   max-width: none;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--raya);
   font-size: var(--t-nota);
   color: #e3d5db;
+}
+footer nav {
+  grid-area: 2 / 2;
 }
 
 /* Movimiento: ubica cada cosa */
@@ -1306,6 +1362,16 @@ pre .ot {
 @media (max-width: 47.5em) {
   .botones {
     gap: 0.625rem;
+  }
+  footer .b > :is(nav, p) {
+    grid-area: auto;
+  }
+  footer .b > div {
+    padding-bottom: 1.75rem;
+  }
+  footer .copiar {
+    margin-top: 1rem;
+    vertical-align: baseline;
   }
   .botones .boton {
     flex: 1 1 auto;
@@ -1846,6 +1912,7 @@ pre .ot {
   }
   h2,
   h3.sec,
+  .vj-paso h3,
   .con-logo {
     font-size: min(1.75rem, 8.5vw) !important;
   }
@@ -1859,5 +1926,20 @@ pre .ot {
   footer nav {
     flex-wrap: wrap;
     gap: 0 1.25rem;
+  }
+}
+/* Letra al doble en un teléfono: el menú ocuparía un quinto de la pantalla y se va con la página */
+@media (max-width: 17em) {
+  .cab {
+    position: static;
+  }
+  main .vj-paso .c b {
+    font-size: min(3rem, 13vw);
+  }
+}
+/* Teléfono echado: el encabezado se va con la página y deja libre la altura */
+@media (max-height: 30em) and (min-width: 30em) {
+  .cab {
+    position: static;
   }
 }
