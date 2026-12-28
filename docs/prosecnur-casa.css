@@ -71,3 +71,8 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Sobre el fondo de la web, las secciones necesitan un relleno propio para verse como botones */
+.casa .pg-indice a {
+  background: #fff;
+}
