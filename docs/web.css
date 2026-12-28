@@ -167,10 +167,23 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
+/* Una línea clara sobre un borde oscuro: el foco se distingue sobre cualquier fondo */
 :focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
   border-radius: 4px;
+  box-shadow: 0 0 0 6px var(--tinta);
+}
+.cab nav a:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.cab nav a:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem -0.625rem;
+  border: 2px solid;
+  border-radius: var(--r-1);
 }
 [hidden] {
   display: none !important;
@@ -1898,6 +1911,7 @@ pre .ot {
   }
   h2,
   h3.sec,
+  .vj-paso h3,
   .con-logo {
     font-size: min(1.75rem, 8.5vw) !important;
   }
@@ -1911,5 +1925,14 @@ pre .ot {
   footer nav {
     flex-wrap: wrap;
     gap: 0 1.25rem;
+  }
+}
+/* Letra al doble en un teléfono: el menú ocuparía un quinto de la pantalla y se va con la página */
+@media (max-width: 17em) {
+  .cab {
+    position: static;
+  }
+  main .vj-paso .c b {
+    font-size: min(3rem, 13vw);
   }
 }

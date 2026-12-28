@@ -595,4 +595,15 @@
   .obras .indice:not(.grupos) {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Con la letra ampliada, el apellido cabe entero */
+  .pf-hero h1 {
+    font-size: min(2.75rem, 11vw);
+  }
+}
+@media (max-width: 17em) {
+  .pf-recon li,
+  .pf-dos li,
+  .cursos > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
