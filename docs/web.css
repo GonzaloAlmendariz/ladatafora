@@ -31,9 +31,12 @@
   --rosa: #f8dfe8;
   /* Línea fina sobre cualquier fondo: toma el color de su texto */
   --raya: color-mix(in srgb, currentColor 24%, transparent);
-  /* Letra: ocho tamaños. Los cuatro mayores crecen con la pantalla */
+  /* Letra: once tamaños. Los cinco mayores y la guía crecen con la pantalla */
   --t-nota: 0.875rem;
   --t-apoyo: 0.9375rem;
+  --t-base: 1rem;
+  --t-lectura: 1.0625rem;
+  --t-item: 1.1875rem;
   --t-guia: clamp(1.125rem, 1.3vw, 1.375rem);
   --t-ficha: 1.3125rem;
   --t-grupo: clamp(1.5rem, 2vw, 2.25rem);
@@ -80,6 +83,7 @@
   min-width: 0;
 }
 html {
+  -webkit-tap-highlight-color: transparent;
   font-size: clamp(100%, 66.25% + 0.375vw, 175%);
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
@@ -88,7 +92,7 @@ body {
   margin: 0;
   background: var(--papel);
   color: var(--tinta);
-  font: 400 1.0625rem/1.6 var(--sans);
+  font: 400 var(--t-lectura)/1.6 var(--sans);
   overflow-x: clip;
 }
 img,
@@ -166,8 +170,10 @@ a {
   text-underline-offset: 0.25em;
   transition: text-decoration-thickness var(--d-1);
 }
-a:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 /* Una línea clara sobre un borde oscuro: el foco se distingue sobre cualquier fondo */
 :focus-visible {
@@ -233,7 +239,7 @@ h3.sec {
   border-radius: var(--r-1);
   background: var(--f, var(--tinta));
   color: var(--c, #fff);
-  font-size: 1rem;
+  font-size: var(--t-base);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -243,20 +249,29 @@ h3.sec {
     color var(--d-1),
     transform var(--d-1);
 }
-.boton:hover {
-  background: transparent;
-  color: var(--f, var(--tinta));
+@media (hover: hover) {
+  .boton:hover {
+    background: transparent;
+    color: var(--f, var(--tinta));
+  }
 }
 .boton.borde {
   background: transparent;
   color: var(--f, var(--tinta));
 }
-.boton.borde:hover {
-  background: var(--f, var(--tinta));
-  color: var(--c, #fff);
+@media (hover: hover) {
+  .boton.borde:hover {
+    background: var(--f, var(--tinta));
+    color: var(--c, #fff);
+  }
 }
-.boton:active {
+:is(.boton, .copiar, .tabs button):active {
   transform: scale(0.97);
+}
+/* Al tocar una tarjeta se hunde un poco: en el teléfono no hay cursor que la señale */
+:is(.indice, .muestrario) a:active:active {
+  transform: scale(0.98);
+  transition-duration: var(--d-1);
 }
 .mas {
   display: inline-flex;
@@ -266,8 +281,10 @@ h3.sec {
   color: var(--enlace);
   text-underline-offset: 4px;
 }
-.mas:hover {
-  color: var(--magenta);
+@media (hover: hover) {
+  .mas:hover {
+    color: var(--magenta);
+  }
 }
 
 .cab {
@@ -330,7 +347,7 @@ body:has(> main > .perdida:first-child) {
   }
 }
 .nom {
-  font: 600 1.1875rem/1 var(--serif);
+  font: 600 var(--t-item)/1 var(--serif);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -347,12 +364,14 @@ body:has(> main > .perdida:first-child) {
   justify-content: center;
   min-width: 2.75rem;
   min-height: 4rem;
-  font-size: 1rem;
+  font-size: var(--t-base);
   font-weight: 500;
   text-decoration: none;
 }
-.cab nav a:hover {
-  color: var(--marca);
+@media (hover: hover) {
+  .cab nav a:hover {
+    color: var(--marca);
+  }
 }
 .cab nav a[aria-current] {
   font-weight: 600;
@@ -580,12 +599,14 @@ body:has(> main > .perdida:first-child) {
   height: auto;
   transition: transform var(--d-4) var(--sale);
 }
-.muestrario a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.muestrario a:hover img {
-  transform: scale(1.05);
+@media (hover: hover) {
+  .muestrario a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .muestrario a:hover img {
+    transform: scale(1.05);
+  }
 }
 .tomo .txt {
   display: grid;
@@ -599,7 +620,7 @@ body:has(> main > .perdida:first-child) {
   margin-top: 0.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--raya);
-  font-size: 1rem;
+  font-size: var(--t-base);
 }
 dt {
   font-size: var(--t-nota);
@@ -699,7 +720,7 @@ dd {
   border-bottom: 0;
 }
 .filas.doble h3 {
-  font-size: 1.1875rem;
+  font-size: var(--t-item);
 }
 
 .cabeza {
@@ -745,8 +766,10 @@ dd {
   text-decoration: none;
   transition: transform var(--d-2) var(--sale);
 }
-.indice a:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .indice a:hover {
+    transform: translateY(-4px);
+  }
 }
 .indice b {
   font: 600 var(--t-ficha)/1.15 var(--serif);
@@ -766,8 +789,10 @@ dd {
   border-radius: var(--r-2);
   transition: transform var(--d-3) var(--sale);
 }
-.indice a:hover img {
-  transform: scale(1.02);
+@media (hover: hover) {
+  .indice a:hover img {
+    transform: scale(1.02);
+  }
 }
 .indice .dat {
   color: var(--tinta);
@@ -849,7 +874,7 @@ dd {
   gap: 0.75rem;
   padding: 0.75rem 0;
   border-top: 1px solid var(--raya);
-  font-size: 1rem;
+  font-size: var(--t-base);
 }
 .proy dt {
   line-height: 1.8;
@@ -869,14 +894,16 @@ dd {
   border-radius: var(--r-1);
   background: none;
   color: inherit;
-  font: 600 1rem var(--sans);
+  font: 600 var(--t-base) var(--sans);
   cursor: pointer;
   transition:
     color var(--d-2),
     background-color var(--d-1);
 }
-.tabs button:hover {
-  background: color-mix(in srgb, currentColor 14%, transparent);
+@media (hover: hover) {
+  .tabs button:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
 }
 .tabs button[aria-selected="true"] {
   color: var(--c);
@@ -962,7 +989,7 @@ dd {
   gap: 1.375rem;
   align-self: center;
   padding-block: clamp(2.75rem, 6vw, 5rem);
-  font-size: 1.1875rem;
+  font-size: var(--t-item);
 }
 .simul img {
   max-height: 27.5rem;
@@ -1021,11 +1048,13 @@ footer .copiar {
   border-radius: var(--r-1);
   background: none;
   color: inherit;
-  font: 500 0.9375rem/1 var(--sans);
+  font: 500 var(--t-apoyo)/1 var(--sans);
   cursor: pointer;
 }
-.copiar:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+@media (hover: hover) {
+  .copiar:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
 }
 footer nav {
   display: flex;
@@ -1394,7 +1423,7 @@ pre .ot {
     padding-top: 1.75rem;
   }
   .rol {
-    font-size: 1.1875rem;
+    font-size: var(--t-item);
   }
 
   /* Cada aplicación en su pantalla de teléfono */
@@ -1443,7 +1472,7 @@ pre .ot {
     margin-top: 0.75rem;
   }
   .indice b {
-    font-size: 1.1875rem;
+    font-size: var(--t-item);
   }
   .indice b.con-logo {
     flex-direction: column;
@@ -1531,7 +1560,7 @@ pre .ot {
 }
 .detalle p {
   margin-top: 0.25rem;
-  font-size: 1rem;
+  font-size: var(--t-base);
   line-height: 1.5;
 }
 @media (max-width: 81.25em) {
@@ -1885,8 +1914,10 @@ pre .ot {
   margin: 0;
   border-radius: var(--r-1);
 }
-.indice a:hover .logo {
-  transform: none;
+@media (hover: hover) {
+  .indice a:hover .logo {
+    transform: none;
+  }
 }
 .indice b .logo.arco {
   padding: 0.25rem;

@@ -57,7 +57,7 @@
 .franja h2 {
   grid-column: 1 / -1;
   padding: 1rem 1.25rem 0.75rem;
-  font: 600 1.25rem/1.2 var(--serif);
+  font: 600 var(--t-ficha)/1.2 var(--serif);
   letter-spacing: -0.01em;
 }
 .franja a {
@@ -88,7 +88,7 @@
 }
 .franja b {
   align-self: end;
-  font: 600 1.1875rem/1.2 var(--serif);
+  font: 600 var(--t-item)/1.2 var(--serif);
   letter-spacing: -0.01em;
 }
 .franja span {
@@ -101,12 +101,17 @@
 .franja .logo {
   transition: transform var(--d-3) var(--sale);
 }
-.franja a:hover .logo {
-  transform: translateY(-0.25rem);
+@media (hover: hover) {
+  .franja a:hover .logo {
+    transform: translateY(-0.25rem);
+  }
+  .franja a:hover b {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
 }
-.franja a:hover b {
-  text-decoration: underline 2px;
-  text-underline-offset: 0.2em;
+.franja a:active .logo {
+  transform: scale(0.92);
 }
 .lib {
   background: var(--magenta);
@@ -303,7 +308,7 @@
   color: var(--magenta);
 }
 .etapas span {
-  font-size: 1rem;
+  font-size: var(--t-base);
   line-height: 1.45;
 }
 .encuesta {
@@ -359,7 +364,7 @@
 }
 .estudios h3 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.375rem, 1.7vw, 1.875rem);
+  font-size: var(--t-grupo);
 }
 
 .mitades {
@@ -417,13 +422,13 @@
   border-top: 1px solid var(--raya);
 }
 .clases li span {
-  font: 600 1.5rem/1.2 var(--serif);
+  font: 600 var(--t-grupo)/1.2 var(--serif);
   letter-spacing: -0.02em;
   color: var(--magenta);
 }
 .clases li p {
   margin-top: 0.25rem;
-  font-size: 1rem;
+  font-size: var(--t-base);
 }
 .aviso {
   max-width: none;
@@ -490,7 +495,7 @@ main:has(> .aviso) + footer {
   }
   .arena .txt > p {
     margin-top: -1.25rem;
-    font-size: 1.125rem;
+    font-size: var(--t-item);
   }
   .encuesta {
     order: 1;
@@ -606,7 +611,7 @@ main:has(> .aviso) + footer {
     border-top: 1px solid var(--raya);
   }
   .estudios span {
-    font-size: 1.5rem;
+    font-size: var(--t-grupo);
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
@@ -675,7 +680,7 @@ main:has(> .aviso) + footer {
     font-size: 2.75rem;
   }
   .hero .txt p {
-    font-size: 1.0625rem;
+    font-size: var(--t-lectura);
   }
   .hero .foto {
     order: 0;
@@ -713,7 +718,7 @@ main:has(> .aviso) + footer {
   }
   .hero .txt p {
     max-width: 42ch;
-    font-size: 1.125rem;
+    font-size: var(--t-item);
   }
   .hero .foto img {
     height: calc(100svh - 18.5rem);
@@ -755,5 +760,76 @@ main:has(> .aviso) + footer {
   .estudios li,
   .clases li {
     display: block;
+  }
+}
+
+/* Impresión: cada proyecto entero, con sus colores y la imagen fija de su video */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html {
+    font-size: 11px;
+  }
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cab {
+    position: static;
+  }
+  .cab nav,
+  .boton,
+  .copiar,
+  .encuesta,
+  .muestra,
+  .pelicula video,
+  .conceptos {
+    display: none !important;
+  }
+  .hero .foto img {
+    min-height: 0;
+    max-height: 22rem;
+  }
+  .banda {
+    display: grid !important;
+    min-height: 0 !important;
+    padding: 2.5rem var(--m) !important;
+  }
+  .banda:has(> .pelicula) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+    gap: 1.5rem 2rem;
+    align-items: center;
+  }
+  .banda:has(> .pelicula) > :is(.txt, .pelicula) {
+    grid-area: auto;
+    order: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+  .banda > .pelicula {
+    display: block !important;
+    order: 1;
+  }
+  /* En pantallas anchas esta imagen no se descarga y saldría en blanco */
+  .banda.inc {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .banda.inc > .pelicula {
+    display: none !important;
+  }
+  .mitades {
+    display: block;
+  }
+  .banda,
+  .tomo,
+  .clases,
+  .franja,
+  .estudios li,
+  footer {
+    break-inside: avoid;
   }
 }
