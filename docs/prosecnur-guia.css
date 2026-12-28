@@ -819,3 +819,24 @@ main > .it {
 .pg p:has(> .boton) {
   margin-top: 1.5rem;
 }
+
+/* Archivos que produce la aplicación: dos columnas de la misma altura y el libro de códigos a todo el ancho */
+.pg-archivos {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 1.75rem clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: 2rem;
+}
+.pg-archivos > div {
+  display: grid;
+  gap: 1.75rem;
+  align-content: space-between;
+}
+.pg-archivos > figure {
+  grid-column: 1 / -1;
+}
+@media (max-width: 47.5em) {
+  .pg-archivos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
