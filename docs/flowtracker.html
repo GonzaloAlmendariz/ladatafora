@@ -19,9 +19,20 @@
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="ampliar.css" /><link rel="stylesheet" href="comun.css" /><link rel="stylesheet" href="menu.css" />
     <link rel="stylesheet" href="apps.css" />
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script>
+      try {
+        if (localStorage.getItem("idioma") === "en") location.replace("flowtracker-en.html" + location.hash);
+      } catch {}
+    </script>
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="ap ap-flow casa">
-    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
+    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav>
+      <!-- idioma --><a class="idioma" href="flowtracker-en.html" hreflang="en" lang="en" aria-label="ES EN, view in English"><span class="si">ES</span> <span>EN</span></a><!-- /idioma --></header>
     <main>
 <section class="ap-hero"><h1><img src="img/logo/flowtracker.svg" width="96" height="96" alt="" />FlowTracker</h1>
 <div><p class="grande">Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar.</p><dl><div><dt>Tipo</dt><dd>Aplicación web, para computadora y teléfono, y de escritorio para Mac</dd></div><div><dt>Ejemplo</dt><dd>Caso ficticio de una fisioterapeuta</dd></div></dl></div>
