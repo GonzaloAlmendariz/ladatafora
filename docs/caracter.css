@@ -214,6 +214,9 @@ body.casa:has(> main > .cabeza:first-child) {
     grid-area: auto;
     padding-inline: var(--m);
   }
+  .casa .portada dl {
+    margin-top: 1.75rem;
+  }
   .casa .portada .txt {
     padding-top: 1.75rem;
   }
@@ -618,6 +621,7 @@ body.casa:has(> main > .perdida:first-child) {
     text-align: left;
   }
   .casa .lista-p.lista-p img,
+  .casa main.perfil .accion.accion.accion.accion,
   .casa .perfil :is(.pf-fotos, .todo) {
     display: none;
   }
@@ -698,5 +702,57 @@ body.casa:has(> main > .perdida:first-child) {
     color: var(--magenta);
     font-weight: 600;
     white-space: nowrap;
+  }
+}
+
+/* La opción elegida se marca sin que su texto cambie de lugar */
+.casa [data-ejercicio] ol :is(.bien, .mal) {
+  width: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  padding: calc(0.5rem - 1px) calc(0.75rem - 1px) 0.5rem;
+  border-radius: 9px;
+}
+.casa [data-ejercicio] details p {
+  margin-block: 0.875rem 0.5rem;
+}
+
+/* Apertura de Capítulos: la línea del título basta */
+@media (min-width: 47.5625em) {
+  .casa .inicio-lectura > div {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+.casa .inicio-lectura > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.casa .inicio-lectura a.accion {
+  margin-top: 0.625rem;
+}
+/* Autor con su libro: la portada se ve completa */
+.casa .dos.inv .alta img {
+  aspect-ratio: 1;
+  object-position: 50% 88%;
+}
+
+/* Bajo un título con línea, el primer elemento no lleva la suya */
+.casa .simulaciones > details:first-child {
+  border-top: 0;
+}
+@media (max-width: 47.5em) {
+  .casa .pf-metodos dl > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+/* Ejercicios en el teléfono: la respuesta y el capítulo quedan al pie, a la misma altura en todas las tarjetas */
+@media (max-width: 37.5em) {
+  .casa [data-ejercicio] details {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  .casa [data-ejercicio] > a {
+    margin-top: 0.75rem;
   }
 }
