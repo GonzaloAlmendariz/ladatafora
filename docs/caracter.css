@@ -735,3 +735,23 @@ body.casa:has(> main > .perdida:first-child) {
 .casa [data-ejercicio] details p {
   margin-block: 0.875rem 0.5rem;
 }
+
+/* Apertura de Capítulos: la línea del título basta */
+@media (min-width: 47.5625em) {
+  .casa .inicio-lectura > div {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+.casa .inicio-lectura > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.casa .inicio-lectura a.accion {
+  margin-top: 0.625rem;
+}
+/* Autor con su libro: la portada se ve completa */
+.casa .dos.inv .alta img {
+  aspect-ratio: 1;
+  object-position: 50% 88%;
+}
