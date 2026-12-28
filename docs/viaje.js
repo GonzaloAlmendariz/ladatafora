@@ -1,6 +1,8 @@
 // Presentación de cada aplicación: el avance de la página mueve la ventana y los textos
 const ancha = matchMedia("(min-width: 62.5625em) and (min-height: 33em)");
-const telefono = matchMedia("(max-width: 47.5em)");
+// Con el teléfono echado también se usa el video vertical, que conserva las letras legibles
+const telefono = matchMedia("(max-width: 47.5em) and (orientation: portrait), (max-width: 62.5em) and (max-height: 32.99em)");
+const vertical = matchMedia("(max-width: 47.5em) and (orientation: portrait), (max-width: 29.99em)");
 const lim = (x) => Math.max(0, Math.min(1, x));
 const suave = (x) => x * x * (3 - 2 * x);
 const entre = (u, a, b) => suave(lim((u - a) / (b - a)));
@@ -21,6 +23,16 @@ function cargar(v) {
   v.src = `${archivo(v)}.mp4`;
   if (seguia) reproducir(v);
 }
+// La imagen de espera se pide cuando la función está por verse, y no al abrir la página
+const alAcercarse = new IntersectionObserver(
+  (vistos) =>
+    vistos.forEach(({ target: v, isIntersecting }) => {
+      if (!isIntersecting) return;
+      v.poster = `${archivo(v)}.webp`;
+      alAcercarse.unobserve(v);
+    }),
+  { rootMargin: "120% 100%" },
+);
 const reproducir = (v) => v.paused && v.play().catch(() => {});
 
 function presentar(vj) {
@@ -35,13 +47,12 @@ function presentar(vj) {
   vj.style.setProperty("--largo", INICIO + pasos.length * DURA + 0.9);
 
   // Cada palabra de la explicación se aclara a su turno
-  idea.setAttribute("aria-label", idea.textContent.trim().replace(/\s+/g, " "));
-  idea.innerHTML = idea.textContent
-    .trim()
-    .split(/\s+/)
-    .map((p) => `<span aria-hidden="true">${p}</span>`)
-    .join(" ");
-  const palabras = [...idea.children];
+  const frase = idea.textContent.trim().replace(/\s+/g, " ");
+  idea.innerHTML = `<span class="vj-leida">${frase}</span><span aria-hidden="true">${frase
+    .split(" ")
+    .map((p) => `<span>${p}</span>`)
+    .join(" ")}</span>`;
+  const palabras = [...idea.lastElementChild.children];
 
   let W, H, Wv, Wd, m;
   let actual = -1;
@@ -57,7 +68,7 @@ function presentar(vj) {
       vj.style.setProperty("--ancho-t", `${W - 2 * m - Wd - m * 0.75}px`);
     } else
       pasos.forEach((p) => {
-        const fin = p.querySelector(telefono.matches ? ".t" : ".c").getBoundingClientRect().bottom;
+        const fin = p.querySelector(vertical.matches ? ".t" : ".c").getBoundingClientRect().bottom;
         p.style.setProperty("--texto", `${fin - p.querySelector("h3").getBoundingClientRect().top}px`);
         p.style.setProperty("--alto", `${p.offsetHeight}px`);
       });
@@ -86,7 +97,7 @@ function presentar(vj) {
         f = lim(sale * 2);
       txt.setProperty("--o", o * (1 - f));
       txt.setProperty("--y", `${(1 - o) * 70 - f * 70}px`);
-      txt.setProperty("--v", o * (1 - f) > 0 ? "visible" : "hidden");
+      txt.setProperty("--v", o * (1 - f) > 0 ? "auto" : "none");
     });
     const cerca = u > -1.2 && u < INICIO + pasos.length * DURA + 1;
     const i = cerca ? Math.max(0, Math.min(pasos.length - 1, Math.floor((u - INICIO + CAMBIO / 2) / DURA))) : -1;
@@ -112,10 +123,10 @@ function presentar(vj) {
       caja = vj.getBoundingClientRect();
     // Lejos de la vista no se calcula nada
     if (caja.bottom < -alto || caja.top > alto * 2) return elegir(-1);
-    cargar(videos[0]);
+    if (caja.top < alto * 0.9) cargar(videos[0]);
     const ri = idea.getBoundingClientRect();
     const p = lim((alto * 0.82 - ri.top) / (ri.height + alto * 0.22)) * (palabras.length + 6);
-    palabras.forEach((s, i) => (s.style.opacity = 0.28 + 0.72 * lim((p - i) / 6)));
+    palabras.forEach((s, i) => (s.style.opacity = 0.56 + 0.44 * lim((p - i) / 6)));
     if (ancha.matches) moverVentana(alto);
     else moverTarjetas(alto);
   }
@@ -148,12 +159,18 @@ function mostrarFila(vj, fila, margen) {
     sola = true;
   const lugar = (i) => Math.min(tarjetas[i].offsetLeft - margen(), fila.scrollWidth - fila.clientWidth);
 
+  // Las flechas sin destino siguen recibiendo el foco, para no perder el lugar con el teclado
+  const marcarFlechas = () => {
+    antes.setAttribute("aria-disabled", t === 0);
+    despues.setAttribute("aria-disabled", t === tarjetas.length - 1);
+  };
+  marcarFlechas();
+
   function activar(i) {
     if (i !== t) videos[t].pause();
     t = i;
     tarjetas.forEach((q, k) => q.classList.toggle("activo", k === i));
-    antes.disabled = i === 0;
-    despues.disabled = i === tarjetas.length - 1;
+    marcarFlechas();
     if (!visible) return;
     cargar(videos[i]);
     cargar(videos[i + 1]);
@@ -166,11 +183,11 @@ function mostrarFila(vj, fila, margen) {
   };
   antes.addEventListener("click", () => {
     sola = false;
-    ir(t - 1);
+    if (t) ir(t - 1);
   });
   despues.addEventListener("click", () => {
     sola = false;
-    ir(t + 1);
+    if (t < tarjetas.length - 1) ir(t + 1);
   });
   videos.forEach((v) =>
     v.addEventListener("ended", () => {
@@ -226,12 +243,15 @@ document.fonts.ready.then(medir);
 function cambiar() {
   document.querySelectorAll("[data-viaje] video[data-nombre]").forEach((v) => {
     if (v.dataset.archivo) cargar(v);
-    else v.poster = `${archivo(v)}.webp`;
+    else if (v.poster) v.poster = `${archivo(v)}.webp`;
+    else alAcercarse.observe(v);
   });
   medir();
 }
 telefono.addEventListener("change", cambiar);
 cambiar();
+// Al imprimir se necesitan todas
+addEventListener("beforeprint", () => document.querySelectorAll("[data-viaje] video").forEach((v) => (v.poster = `${archivo(v)}.webp`)));
 
 // Si el navegador bloquea el arranque, se reintenta con el primer gesto
 addEventListener("pointerdown", () => secciones.forEach((s) => s.tocar()), { once: true });

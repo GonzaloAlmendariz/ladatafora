@@ -7,7 +7,9 @@ import { copiar } from "./copiar.js";
   const titulos = [...doc.querySelectorAll(":scope > section > h2, :scope > section > section > h3, :scope > section > section > section > h4")];
   const indice = document.createElement("details");
   indice.className = "doc-toc";
-  indice.innerHTML = "<summary>Contenido</summary><ul></ul>";
+  // Con menos de 75em el índice es una barra fija que dice en qué sección se está y abre un panel
+  indice.innerHTML = '<summary><b>Contenido</b><span></span></summary><div class="panel-toc"><ul></ul></div>';
+  const lugar = indice.querySelector("summary span");
   const lista = indice.querySelector("ul");
   const enlaces = new Map();
   let seccion;
@@ -31,6 +33,15 @@ import { copiar } from "./copiar.js";
     if (!ancha.matches) indice.open = false;
   });
 
+  document.addEventListener("pointerdown", (e) => {
+    if (!ancha.matches && !indice.contains(e.target)) indice.open = false;
+  });
+  indice.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || ancha.matches || !indice.open || e.target.value) return;
+    indice.open = false;
+    indice.querySelector("summary").focus();
+  });
+
   const caja = document.createElement("div");
   caja.className = "doc-layout";
   doc.before(caja);
@@ -47,12 +58,18 @@ import { copiar } from "./copiar.js";
       a.classList.toggle("abierto", a === abierta && a !== activo);
       if (li.classList.contains("sub-2")) li.hidden = s !== abierta;
     });
-    if (lista.hidden) return;
-    // El índice se desplaza por su cuenta para que la sección actual quede a la vista
-    const r = activo.getBoundingClientRect();
-    const c = indice.getBoundingClientRect();
-    if (r.top < c.top + 60 || r.bottom > c.bottom - 60) indice.scrollTop += r.top - c.top - c.height / 3;
+    lugar.textContent = t.getBoundingClientRect().top < innerHeight * 0.3 ? activo.textContent : "";
+    seguir();
   };
+  // El índice se desplaza por su cuenta para que la sección actual quede a la vista
+  const seguir = () => {
+    if (lista.hidden || !indice.open) return;
+    const marco = ancha.matches ? indice : lista.parentElement;
+    const r = enlaces.get(actual).a.getBoundingClientRect();
+    const c = marco.getBoundingClientRect();
+    if (r.top < c.top + 60 || r.bottom > c.bottom - 60) marco.scrollTop += r.top - c.top - c.height / 3;
+  };
+  indice.addEventListener("toggle", seguir);
   let pendiente;
   addEventListener(
     "scroll",
@@ -309,22 +326,76 @@ document.querySelectorAll(".doc .tabla > table").forEach((tabla) => {
 // Ampliación de los gráficos y capturas
 ampliar(".doc figure img, .doc .captura img", ".galeria");
 
-// Buscador: secciones que contienen el texto, sin distinguir tildes ni mayúsculas
+// Buscador: secciones que contienen el texto, sin distinguir tildes ni mayúsculas.
+// Si ninguna lo contiene tal cual, secciones que reúnen palabras de la misma familia
 (() => {
   const indice = document.querySelector(".doc-toc");
   const lista = indice.querySelector("ul");
   const simple = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const bloques = [];
-  let titulo = null;
-  document.querySelectorAll(".doc :is(h2, h3, h4, h5, p, li, td, pre, figcaption, caption)").forEach((e) => {
-    if (e.closest(".galeria, .diagrama-nota")) return;
-    if (/^H[2-4]$/.test(e.tagName)) titulo = e;
-    if (!titulo || (e.tagName === "LI" && e.querySelector("p"))) return;
-    const texto = e.textContent.replace(/\s+/g, " ").trim();
-    // Con la misma longitud, la posición hallada en el texto simple vale para el original
-    const llano = [...texto].map((l) => simple(l)[0] ?? " ").join("");
-    if (texto) bloques.push({ e, titulo, texto, llano });
-  });
+  // El texto se prepara al empezar a buscar, para no demorar la apertura de la página
+  const preparar = () => {
+    if (bloques.length) return;
+    let titulo = null;
+    document.querySelectorAll(".doc :is(h2, h3, h4, h5, p, li, td, pre, figcaption, caption)").forEach((e) => {
+      if (e.closest(".galeria, .diagrama-nota")) return;
+      if (/^H[2-4]$/.test(e.tagName)) titulo = e;
+      if (!titulo || (e.tagName === "LI" && e.querySelector("p"))) return;
+      const texto = e.textContent.replace(/\s+/g, " ").trim();
+      // Con la misma longitud, la posición hallada en el texto simple vale para el original
+      const llano = [...texto].map((l) => simple(l)[0] ?? " ").join("");
+      if (texto) bloques.push({ e, titulo, texto, llano });
+    });
+  };
+
+  const vacias = new Set("a al ante con cual como de del el en es la las lo los mi o para por que se sin su sus un una y".split(" "));
+  const parecidas = [
+    ["word", "docx"],
+    ["excel", "xlsx"],
+    ["guardar", "exportar", "descargar"],
+    ["imagen", "png", "figura", "grafico"],
+    ["web", "html"],
+  ];
+  // "Instalar", "instalado" e "instalación" comparten la raíz "instal"
+  const raiz = (p) => {
+    const r = p.replace(/(aciones|iciones|acion|icion|amiento|imiento|ando|iendo|ados|adas|idos|idas|ado|ada|ido|ida|ar|er|ir|es|s)$/, "");
+    return r.length < 3 ? p : r;
+  };
+  const patrones = (termino) =>
+    termino
+      .split(/[^\p{L}\p{N}_.]+/u)
+      .filter((p) => p && !vacias.has(p))
+      .map((p) => {
+        const formas = parecidas.find((g) => g.some((f) => raiz(f) === raiz(p))) ?? [p];
+        return new RegExp(`(?<![\\p{L}\\p{N}])(?:${formas.map((f) => raiz(f).replaceAll(".", "\\.")).join("|")})[\\p{L}\\p{N}]*`, "u");
+      });
+  const porTexto = (termino) => {
+    const secciones = new Map();
+    bloques.forEach((b) => {
+      const en = b.llano.indexOf(termino);
+      if (en >= 0 && !secciones.has(b.titulo)) secciones.set(b.titulo, { ...b, en, fin: en + termino.length });
+    });
+    return [...secciones.values()];
+  };
+  const porPalabras = (termino) => {
+    const buscadas = patrones(termino);
+    if (!buscadas.length) return [];
+    const secciones = new Map();
+    bloques.forEach((b) => {
+      const halladas = buscadas.map((r) => b.llano.match(r));
+      const cuantas = halladas.filter(Boolean).length;
+      if (!cuantas) return;
+      const previa = secciones.get(b.titulo) ?? { vistas: new Set(), cuantas: 0 };
+      halladas.forEach((h, i) => h && previa.vistas.add(i));
+      // El fragmento que se muestra es el que reúne más palabras
+      if (cuantas > previa.cuantas) {
+        const h = halladas.find(Boolean);
+        Object.assign(previa, b, { cuantas, en: h.index, fin: h.index + h[0].length });
+      }
+      secciones.set(b.titulo, previa);
+    });
+    return [...secciones.values()].filter((x) => x.vistas.size === buscadas.length).sort((a, b) => b.cuantas - a.cuantas);
+  };
 
   const caja = document.createElement("div");
   caja.className = "buscador";
@@ -339,18 +410,13 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
     salida.replaceChildren();
     estado.textContent = "";
     if (!activo) return;
-    const secciones = new Map();
-    bloques.forEach((b) => {
-      const en = b.llano.indexOf(termino);
-      if (en < 0) return;
-      const previo = secciones.get(b.titulo);
-      if (previo) previo.veces++;
-      else secciones.set(b.titulo, { ...b, en, veces: 1 });
-    });
+    preparar();
+    let halladas = porTexto(termino);
+    if (!halladas.length) halladas = porPalabras(termino);
     // Primero las secciones que llevan el término en el título
-    const orden = [...secciones.values()].sort((a, b) => (b.e === b.titulo) - (a.e === a.titulo));
+    const orden = halladas.sort((a, b) => (b.e === b.titulo) - (a.e === a.titulo));
     estado.textContent = orden.length ? `${orden.length} ${orden.length === 1 ? "sección" : "secciones"}` : "Sin resultados";
-    orden.forEach(({ e, titulo: t, texto, en }) => {
+    orden.forEach(({ e, titulo: t, texto, en, fin }) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + encodeURIComponent(t.parentElement.id);
@@ -360,7 +426,6 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
       if (e !== t) {
         // El fragmento empieza y termina en palabras completas
         const inicio = en < 32 ? 0 : Math.min(en, texto.indexOf(" ", en - 32) + 1);
-        const fin = en + termino.length;
         const corte = fin + 48 >= texto.length ? texto.length : Math.max(fin, texto.lastIndexOf(" ", fin + 48));
         const marca = document.createElement("mark");
         marca.textContent = texto.slice(en, fin);
@@ -395,6 +460,13 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
   });
 })();
 
+// En el teléfono, el código largo se corta después de un paréntesis y no a mitad de un nombre
+for (const codigo of document.querySelectorAll(".doc pre.sourceCode code")) {
+  const textos = document.createTreeWalker(codigo, NodeFilter.SHOW_TEXT);
+  const conParentesis = [];
+  while (textos.nextNode()) if (textos.currentNode.data.includes("(")) conParentesis.push(textos.currentNode);
+  for (const t of conParentesis) t.replaceWith(...t.data.split(/(?<=\()/).flatMap((x) => (x.endsWith("(") ? [x, document.createElement("wbr")] : [x])));
+}
 copiar(".doc pre.sourceCode");
 
 // Lo anterior cambia la altura de la página: volver al destino del enlace

@@ -2,8 +2,15 @@
 
 const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 
+// Safari en el teléfono solo aplica los estilos de :active si la página escucha los toques
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 // Videos: arrancan solos al verse y se repiten
 const videos = $$("[data-pelicula] video");
+// Las imágenes de los videos se piden cuando la portada ya cargó
+const lista = () => document.documentElement.classList.add("lista");
+if (document.readyState === "complete") lista();
+else addEventListener("load", lista, { once: true });
 // Al girar el teléfono o cambiar el ancho, cada video toma la versión que corresponde
 matchMedia("(max-width: 47.5em)").addEventListener("change", () =>
   videos.forEach((v) => {
@@ -16,7 +23,12 @@ matchMedia("(max-width: 47.5em)").addEventListener("change", () =>
 const alVerse = new IntersectionObserver(
   (vistos) =>
     vistos.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) v.play().catch(() => {});
+      if (isIntersecting) {
+        // Safari puede elegir la versión antes de conocer el ancho de la pantalla
+        const debida = $$("source", v).find((f) => !f.media || matchMedia(f.media).matches);
+        if (debida && v.currentSrc && v.currentSrc !== debida.src) v.load();
+        v.play().catch(() => {});
+      }
       else v.pause();
     }),
   { threshold: 0.25 },
@@ -32,6 +44,21 @@ addEventListener(
     }),
   { once: true },
 );
+
+// La barra del navegador en el teléfono, y el encabezado en Firefox, llevan el color de la portada y, después, blanco
+const portada = document.querySelector("main > :first-child");
+if (portada) {
+  const color = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
+  const barra = document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));
+  const resto = color("--papel") || "#fff";
+  new IntersectionObserver(
+    ([{ isIntersecting }]) => {
+      barra.content = (isIntersecting && color("--cab-f")) || resto;
+      document.body.classList.toggle("tras-portada", !isIntersecting);
+    },
+    { rootMargin: "-64px 0px 0px" },
+  ).observe(portada);
+}
 
 // Pestañas: flechas del teclado y una marca que se desplaza a la elegida
 function pestanas(botones, elegir) {
@@ -114,4 +141,16 @@ document.addEventListener("focusin", ({ target: e }) => {
   const { left, right } = e.getBoundingClientRect();
   if (left < 0 || right > document.documentElement.clientWidth)
     (e.closest("li") ?? e).scrollIntoView({ block: "nearest", inline: "center" });
+});
+
+// Al pasar de una página a otra solo se desplaza el título que está a la vista. Los demás cruzarían la pantalla
+const nombrados = $$('[style*="view-transition-name"]').map((e) => [e, e.style.viewTransitionName]);
+addEventListener("pageswap", () => {
+  nombrados.forEach(([e]) => {
+    const { top, bottom, width } = e.getBoundingClientRect();
+    if (!width || bottom < 0 || top > innerHeight) e.style.viewTransitionName = "none";
+  });
+});
+addEventListener("pageshow", ({ persisted }) => {
+  if (persisted) nombrados.forEach(([e, nombre]) => (e.style.viewTransitionName = nombre));
 });

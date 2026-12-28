@@ -1,5 +1,6 @@
 // Inicio: cuatro conceptos del libro con datos simulados.
-// Cada figura es una función del tiempo: el mismo segundo produce siempre la misma imagen.
+// Cada figura es una función del tiempo y devuelve el valor que muestra su control.
+// Cuando la persona mueve el control, la figura usa ese valor y deja de avanzar sola.
 const TINTA = "#2b1420",
   GRIS = "#675a62",
   LINEA = "#d9d2d6",
@@ -40,11 +41,11 @@ const MUESTRAS = Array.from({ length: 6 }, () => {
   const urna = Array.from({ length: 32 }, (_, i) => i);
   return Array.from({ length: 8 }, () => urna.splice(Math.floor(azar() * urna.length), 1)[0]);
 });
-function muestreo(c, w, h, t) {
+function muestreo(c, w, h, t, valor) {
   const k = Math.floor(t / 4) % MUESTRAS.length,
     u = t % 4,
-    elegidas = MUESTRAS[k].slice(0, Math.floor(u / 0.18) + 1);
-  rotulo(c, `Muestra ${k + 1}`, 0, 15, { peso: 600, tam: 15, color: TINTA });
+    elegidas = valor ? ORDEN.slice(0, valor) : MUESTRAS[k].slice(0, Math.floor(u / 0.18) + 1);
+  rotulo(c, valor ? "Muestra" : `Muestra ${k + 1}`, 0, 15, { peso: 600, tam: 15, color: TINTA });
   rotulo(c, `${elegidas.length} de 32 personas`, w, 15, { alinear: "right" });
   const pw = w / 8,
     ph = (h - 30) / 4,
@@ -58,6 +59,7 @@ function muestreo(c, w, h, t) {
     c.roundRect(x - r * 1.7, y + r * 1.35, r * 3.4, ph * 0.36, [r * 1.6, r * 1.6, r * 0.3, r * 0.3]);
     c.fill();
   }
+  return elegidas.length;
 }
 
 // Correlación: dos variables sin relación en la muestra, combinadas para obtener r exacto
@@ -73,10 +75,10 @@ const Z2 = (() => {
   return estandar(z.map((x, i) => x - r * Z1[i]));
 })();
 const VALORES = [0.9, 0.5, 0, -0.5, -0.9, 0];
-function correlacion(c, w, h, t) {
+function correlacion(c, w, h, t, elegido) {
   const k = Math.floor(t / 3) % VALORES.length,
     de = VALORES[(k + VALORES.length - 1) % VALORES.length],
-    r = de + (VALORES[k] - de) * suave(tramo(t % 3, 0, 1.2));
+    r = elegido ?? de + (VALORES[k] - de) * suave(tramo(t % 3, 0, 1.2));
   const valor = Math.abs(r) < 0.005 ? "0.00" : r.toFixed(2).replace("-", "−");
   rotulo(c, `r = ${valor}`, 0, 15, { peso: 600, tam: 15, color: TINTA });
   const y0 = h - 1,
@@ -87,6 +89,7 @@ function correlacion(c, w, h, t) {
   trazo(c, 0, y0 - 0.5, w, y0 - 0.5, LINEA);
   trazo(c, px(-2.8), py(-2.8 * r), px(2.8), py(2.8 * r), MAGENTA, 2);
   Z1.forEach((z, i) => punto(c, px(z), py(r * z + Math.sqrt(1 - r * r) * Z2[i]), 3.5, AZUL));
+  return r;
 }
 
 // Grandes números: proporción acumulada de veces que sale un 3, en cinco series de 300 lanzamientos
@@ -98,8 +101,8 @@ const SERIES = Array.from({ length: 5 }, () => {
     return tres / (i + 1);
   });
 });
-function numeros(c, w, h, t) {
-  const n = Math.max(1, Math.round(LANZA * tramo(t % 11, 0, 8) ** 1.6)),
+function numeros(c, w, h, t, valor) {
+  const n = valor ?? Math.max(1, Math.round(LANZA * tramo(t % 11, 0, 8) ** 1.6)),
     y0 = h - 20,
     py = (p) => y0 - (Math.min(p, 0.5) / 0.5) * (y0 - 32),
     px = (i) => (i / LANZA) * (w - 5);
@@ -124,22 +127,34 @@ function numeros(c, w, h, t) {
   rotulo(c, "Probabilidad: 16.7 %", w, py(0.32), { alinear: "right", color: MAGENTA, peso: 600 });
   rotulo(c, "0", 0, h - 3);
   rotulo(c, `${LANZA}`, w, h - 3, { alinear: "right" });
+  return n;
 }
 
-// Intervalos: 50 muestras de 40 alturas (media 170, desviación 10), con t = 2.023 para 39 grados de libertad
+// Intervalos: 50 muestras de 40 alturas (media 170, desviación 10), con el valor t de 39 grados de libertad
+const NIVELES = [
+  [80, 1.304],
+  [90, 1.685],
+  [95, 2.023],
+  [99, 2.708],
+];
 const INTERVALOS = Array.from({ length: 50 }, () => {
   const a = Array.from({ length: 40 }, () => 170 + 10 * normal()),
     m = media(a),
-    e = (2.023 * Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / 39)) / Math.sqrt(40);
-  return { m, e, contiene: Math.abs(m - 170) <= e };
+    error = Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / 39) / Math.sqrt(40);
+  return { m, error };
 });
-function intervalos(c, w, h, t) {
-  const n = Math.min(50, Math.floor((t % 11) / 0.16) + 1),
-    vistos = INTERVALOS.slice(0, n),
+function intervalos(c, w, h, t, valor) {
+  const n = valor === undefined ? Math.min(50, Math.floor((t % 11) / 0.16) + 1) : 50,
+    [nivel, critico] = NIVELES[valor ?? 2],
+    vistos = INTERVALOS.slice(0, n).map(({ m, error }) => ({
+      m,
+      e: critico * error,
+      contiene: Math.abs(m - 170) <= critico * error,
+    })),
     si = vistos.filter((v) => v.contiene).length,
-    py = (x) => 30 + (h - 32) / 2 - ((x - 170) / 10.5) * ((h - 32) / 2);
+    py = (x) => 30 + (h - 32) / 2 - ((x - 170) / 13) * ((h - 32) / 2);
   rotulo(c, `${si} de ${n}`, 0, 15, { peso: 600, tam: 15, color: TINTA });
-  rotulo(c, "contienen la media", w, 15, { alinear: "right" });
+  rotulo(c, `contienen la media, ${nivel} %`, w, 15, { alinear: "right" });
   vistos.forEach((v, i) => {
     const x = ((i + 0.5) / 50) * w,
       color = v.contiene ? AZUL : MAGENTA;
@@ -147,16 +162,28 @@ function intervalos(c, w, h, t) {
     punto(c, x, py(v.m), v.contiene ? 2.2 : 3, color);
   });
   trazo(c, 0, py(170), w, py(170), TINTA, 1.5);
+  return valor ?? 2;
 }
+
+// Orden de selección de las 32 personas para el tamaño que elija la persona
+const ORDEN = (() => {
+  const urna = Array.from({ length: 32 }, (_, i) => i);
+  return Array.from({ length: 32 }, () => urna.splice(Math.floor(azar() * urna.length), 1)[0]);
+})();
 
 const FIGURAS = { muestreo, correlacion, numeros, intervalos };
 document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
   const c = lienzo.getContext("2d"),
-    dibujar = FIGURAS[lienzo.dataset.concepto];
-  let w, h, cuadro, antes, t = 0;
+    dibujar = FIGURAS[lienzo.dataset.concepto],
+    control = lienzo.parentElement.querySelector("input");
+  let w, h, cuadro, antes, elegido, t = 0;
   const pintar = () => {
+    // Mientras la página se acomoda, el lienzo puede medir cero
+    if (!w || h < 40) return;
     c.clearRect(0, 0, w, h);
-    dibujar(c, w, h, t);
+    const valor = dibujar(c, w, h, t, elegido);
+    if (elegido === undefined) control.value = valor;
+    if (dibujar === intervalos) control.setAttribute("aria-valuetext", `${NIVELES[control.value][0]} %`);
   };
   const correr = (ahora) => {
     t += Math.max(0, Math.min(0.05, (ahora - antes) / 1000));
@@ -164,6 +191,11 @@ document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
     pintar();
     cuadro = requestAnimationFrame(correr);
   };
+  control.addEventListener("input", () => {
+    cancelAnimationFrame(cuadro);
+    elegido = Number(control.value);
+    pintar();
+  });
   new ResizeObserver(() => {
     const d = Math.min(3, devicePixelRatio || 1);
     [w, h] = [lienzo.clientWidth, lienzo.clientHeight];
@@ -174,7 +206,7 @@ document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
   new IntersectionObserver(
     ([v]) => {
       cancelAnimationFrame(cuadro);
-      if (!v.isIntersecting) return;
+      if (!v.isIntersecting || elegido !== undefined) return;
       antes = performance.now();
       cuadro = requestAnimationFrame(correr);
     },

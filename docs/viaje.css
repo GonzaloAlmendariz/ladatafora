@@ -15,12 +15,12 @@
   padding: clamp(2.5rem, 4.5vw, 5rem) var(--m) 0;
 }
 .vj-cab h2 {
-  font-size: clamp(2.75rem, 5.4vw, 6rem);
+  font-size: var(--t-obra);
   line-height: 1;
 }
 .vj-cab > div {
   max-width: 52ch;
-  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  font-size: var(--t-guia);
   line-height: 1.5;
 }
 
@@ -30,6 +30,14 @@
   padding: clamp(4.5rem, 10vw, 10rem) var(--m) clamp(3.5rem, 5vw, 5rem);
   font: 500 clamp(1.625rem, 3.3vw, 3.5rem) / 1.32 var(--serif);
   letter-spacing: -0.015em;
+}
+
+.vj-leida {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* Funciones principales */
@@ -42,17 +50,17 @@
 }
 .vj-paso .t {
   margin-top: 1rem;
-  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  font-size: var(--t-lectura);
   line-height: 1.5;
 }
 .vj-paso .c {
   margin-top: 1.5rem;
-  font-size: 1rem;
+  font-size: var(--t-base);
   line-height: 1.4;
 }
 .vj-paso .c b {
   display: block;
-  font: 600 clamp(2.75rem, 4.6vw, 5rem) / 1.05 var(--serif);
+  font: 600 var(--t-obra) / 1.05 var(--serif);
   letter-spacing: -0.03em;
 }
 .vj video {
@@ -70,7 +78,7 @@
 }
 .vj-paso .med {
   overflow: hidden;
-  border-radius: 0.875rem;
+  border-radius: var(--r);
 }
 @media (min-width: 62.5625em) {
   .vj:not(.viva) .vj-paso {
@@ -90,7 +98,7 @@
     height: var(--pantalla);
     overflow: hidden;
     background: var(--base);
-    transition: background-color 0.7s;
+    transition: background-color var(--d-4);
   }
   .viva .vj-paso {
     display: contents;
@@ -102,7 +110,9 @@
     width: var(--ancho-t);
     opacity: var(--o, 0);
     transform: translateY(calc(-50% + var(--y, 60px)));
-    visibility: var(--v, hidden);
+    /* Oculto solo a la vista: el lector de pantalla lee todas las funciones en orden */
+    pointer-events: var(--v, none);
+    user-select: var(--v, none);
   }
   .viva .vj-paso .med {
     position: absolute;
@@ -112,9 +122,9 @@
     width: var(--ancho-v);
     aspect-ratio: 1.6;
     overflow: hidden;
-    border-radius: 0.875rem;
+    border-radius: var(--r);
     transform: translate(calc(-50% + var(--vx, 0px)), calc(-50% + var(--vy, 0px))) scale(var(--s, 1));
-    clip-path: inset(var(--corte, 0%) 0 0 0 round 0.875rem);
+    clip-path: inset(var(--corte, 0%) 0 0 0 round var(--r));
     visibility: var(--vm, visible);
     will-change: transform, clip-path;
   }
@@ -151,19 +161,19 @@
   .vj-paso .med {
     justify-self: center;
     overflow: hidden;
-    border-radius: 0.875rem;
+    border-radius: var(--r);
     transform: translateY(var(--sube, 0px)) scale(var(--crece, 1));
   }
   /* El video cede altura para que el título y la función entera quepan en la pantalla */
   .vj-paso video {
-    height: clamp(17rem, 100svh - var(--barra) - var(--texto, 14rem) - 5rem, 62.5vw);
-    width: auto;
+    width: clamp(27rem, (100svh - var(--barra) - var(--texto, 14rem) - 5rem) * 1.6, 100vw - 2 * var(--m));
     max-width: 100%;
+    height: auto;
     aspect-ratio: 1.6;
     object-fit: cover;
   }
 }
-@media (max-width: 47.5em) {
+@media (max-width: 47.5em) and (orientation: portrait), (max-width: 29.99em) {
   .vj-paso .t {
     margin-top: 0.625rem;
   }
@@ -191,6 +201,29 @@
   }
   .vj-paso video {
     height: clamp(17rem, 100svh - var(--barra) - var(--texto, 14rem) - 3.75rem, 114vw);
+    width: auto;
+    aspect-ratio: 0.8;
+  }
+}
+/* Teléfono echado: el texto a la izquierda y el video vertical a la derecha.
+   Con menos de 30em la página está muy ampliada y sigue la composición del teléfono */
+@media screen and (min-width: 30em) and (max-width: 62.5em) and (max-height: 32.99em) and (orientation: landscape) {
+  .vj-paso {
+    top: var(--barra);
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 2rem;
+    min-height: calc(100svh - var(--barra));
+    padding: 1rem var(--m);
+  }
+  .vj-paso h3 {
+    font-size: 1.875rem;
+  }
+  .vj-paso .c b {
+    font-size: 2.5rem;
+  }
+  .vj-paso video {
+    width: auto;
+    height: calc(100svh - var(--barra) - 2rem);
     aspect-ratio: 0.8;
   }
 }
@@ -225,16 +258,18 @@
   cursor: pointer;
   place-items: center;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color var(--d-2),
+    color var(--d-2);
 }
 @media (hover: hover) {
-  .vj-flechas button:hover:enabled {
-    background: var(--letra);
-    color: var(--base);
+  @media (hover: hover) {
+    .vj-flechas button:hover:not([aria-disabled="true"]) {
+      background: var(--letra);
+      color: var(--base);
+    }
   }
 }
-.vj-flechas button:disabled {
+.vj-flechas button[aria-disabled="true"] {
   opacity: 0.4;
   cursor: default;
 }
@@ -270,22 +305,22 @@
   opacity: 0.5;
 }
 .vj-fila video {
-  transition: opacity 0.6s;
+  transition: opacity var(--d-4);
   aspect-ratio: 1.6;
-  border-radius: 0.875rem;
+  border-radius: var(--r);
   object-fit: cover;
 }
 .vj-mas h3 {
-  font-size: clamp(2.125rem, 4vw, 4.25rem);
+  font-size: var(--t-seccion);
   line-height: 1.05;
 }
 .vj-fila h4 {
   margin: 1.25rem 0 0.375rem;
-  font: 600 clamp(1.375rem, 1.7vw, 1.875rem) / 1.2 var(--serif);
+  font: 600 var(--t-grupo) / 1.2 var(--serif);
 }
 .vj-fila p {
   max-width: 58ch;
-  font-size: 1.0625rem;
+  font-size: var(--t-lectura);
   line-height: 1.5;
 }
 
@@ -302,10 +337,10 @@
   gap: 1.25rem 2rem;
   margin: 0;
   padding-top: 1.5rem;
-  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top: 1px solid var(--raya);
 }
 .vj-fin dt {
-  font-size: 0.9375rem;
+  font-size: var(--t-apoyo);
   opacity: 0.8;
 }
 .vj-fin dd {
@@ -316,7 +351,7 @@
 .vj-fin .botones {
   margin-top: 2rem;
 }
-@media (max-width: 47.5em) {
+@media (max-width: 47.5em) and (orientation: portrait), (max-width: 29.99em) {
   .vj-fila {
     gap: 0.75rem;
   }
@@ -331,6 +366,21 @@
     align-items: center;
   }
 }
+@media screen and (min-width: 30em) and (max-width: 62.5em) and (max-height: 32.99em) and (orientation: landscape) {
+  .vj-fila li {
+    display: grid;
+    grid-template: auto 1fr / max-content minmax(0, 1fr);
+    column-gap: 1.25rem;
+    width: 78vw;
+    min-width: 0;
+  }
+  .vj-fila video {
+    grid-row: 1 / 3;
+    width: auto;
+    height: calc(100svh - var(--barra) - 2rem);
+    aspect-ratio: 0.8;
+  }
+}
 @media print {
   .vj-idea span {
     opacity: 1 !important;
@@ -341,6 +391,10 @@
   .vj-fila li {
     width: 48%;
     min-width: 0;
+    opacity: 1;
+  }
+  .vj-fila video {
+    opacity: 1 !important;
   }
   .vj-flechas {
     display: none;
@@ -350,5 +404,35 @@
   .vj-paso,
   .vj-fila li {
     break-inside: avoid;
+  }
+  /* Tres funciones por hoja, con el texto junto a la pantalla */
+  .vj .vj-paso {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.25rem var(--m);
+    border-radius: 0;
+  }
+  .vj .vj-paso .c {
+    display: block;
+  }
+  .vj .vj-paso video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Letra del navegador muy ampliada en el teléfono: los títulos caben en su columna */
+@media screen and (max-width: 17em) {
+  .viva .vj-paso h3,
+  .vj-mas h3 {
+    font-size: min(2.125rem, 12vw);
+  }
+  .vj h2 {
+    font-size: min(2.75rem, 13vw);
+  }
+  .vj-cab > div {
+    overflow-wrap: anywhere;
   }
 }

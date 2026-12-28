@@ -17,14 +17,37 @@
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-incorer.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
     <link rel="icon" href="icono.png" />
-    <link rel="preload" href="letras/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="ampliar.css" />
     <link rel="stylesheet" href="copiar.css" />
     <link rel="stylesheet" href="paquete.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "IncoreR",
+        "description": "Paquete de R para comparar las regiones del Perú con los datos del Índice de Competitividad Regional del Instituto Peruano de Economía.",
+        "url": "https://gonzaloalmendariz.github.io/ladatafora/incorer.html",
+        "image": "https://gonzaloalmendariz.github.io/ladatafora/og-incorer.jpg",
+        "codeRepository": "https://github.com/GonzaloAlmendariz/incorer",
+        "programmingLanguage": "R",
+        "license": "https://opensource.org/license/mit",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Gonzalo Almendariz Villanueva",
+          "url": "https://gonzaloalmendariz.github.io/ladatafora/"
+        }
+      }
+    </script>
   </head>
   <body>
     <header class="cab">
@@ -59,7 +82,7 @@
             <dl>
               <div>
                 <dt>Versión</dt>
-                <dd>0.8.0</dd>
+                <dd>0.9.0</dd>
               </div>
               <div>
                 <dt>Programa necesario</dt>
@@ -308,14 +331,15 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
               <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
               <source src="video/incorer.mp4" type="video/mp4" />
             </video>
+            <noscript><img width="1920" height="1200" src="video/incorer.webp" alt="IncoreR Web: mapa y puesto de las regiones" loading="lazy" /></noscript>
           </div>
           <ul class="pantallas-w" aria-label="Pantallas de IncoreR Web">
             <li><a href="incorer-web.html#/panorama"><img width="960" height="600" src="img/detalle/inc-panorama.webp" alt="Mapa y puestos de las regiones" loading="lazy" /><h3>Puesto de cada región</h3><p>Mapa y lista de las 25 regiones según su puntaje, de 2016 a 2025.</p></a></li>
             <li><a href="incorer-web.html#/region?r=CUS"><img width="960" height="600" src="img/detalle/inc-region.webp" alt="Puntaje y puesto de una región" loading="lazy" /><h3>Datos de una región</h3><p>Puntaje y puesto de una región, y comparación con el promedio.</p></a></li>
             <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP,PUN"><img width="960" height="600" src="img/detalle/inc-comparacion.webp" alt="Evolución de tres regiones" loading="lazy" /><h3>Comparación entre regiones</h3><p>Resultados de hasta cinco regiones en un mismo gráfico.</p></a></li>
             <li><a href="incorer-web.html#/matriz"><img width="960" height="600" src="img/detalle/inc-matriz.webp" alt="Puntajes de siete regiones por pilar" loading="lazy" /><h3>Tabla de puntajes</h3><p>Puntajes de todas las regiones, con un color más oscuro para los más altos.</p></a></li>
-            <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación entre dos datos</h3><p>Dos indicadores en un gráfico, con un punto por región.</p></a></li>
-            <li><a href="incorer-web.html#/simulador?r=CUS"><img width="960" height="600" src="img/detalle/inc-simulador.webp" alt="Cambio de un indicador y puntaje que resulta" loading="lazy" /><h3>Efecto de cambiar un dato</h3><p>Puntaje y puesto que tendría una región si cambiara un dato.</p></a></li>
+            <li><a href="incorer-web.html#/relacion"><img width="960" height="600" src="img/detalle/inc-relacion.webp" alt="Dispersión de las regiones según dos indicadores" loading="lazy" /><h3>Relación entre dos indicadores</h3><p>Gráfico de dispersión con un punto por región.</p></a></li>
+            <li><a href="incorer-web.html#/simulador?r=CUS"><img width="960" height="600" src="img/detalle/inc-simulador.webp" alt="Cambio de un indicador y puntaje que resulta" loading="lazy" /><h3>Simulación del puntaje</h3><p>Puntaje y puesto que tendría una región si cambiara un indicador.</p></a></li>
             <li><a href="incorer-web.html#/brechas"><img width="960" height="600" src="img/detalle/inc-brechas.webp" alt="Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, de 2016 a 2025" loading="lazy" /><h3>Diferencia entre regiones</h3><p>Puntaje promedio de las cinco regiones más altas y de las cinco más bajas, por año. Es un cálculo propio.</p></a></li>
             <li><a href="incorer-web.html#/ponderacion?r=MDD"><img width="960" height="600" src="img/detalle/inc-ponderacion.webp" alt="Puestos que puede ocupar cada región según el peso de los pilares" loading="lazy" /><h3>Puesto según el peso de cada pilar</h3><p>En el índice, los seis pilares cuentan lo mismo. Esta pantalla muestra el puesto si alguno cuenta más. Es un cálculo propio.</p></a></li>
           </ul>
@@ -334,7 +358,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
         <div>
           <h3>Cita del paquete</h3>
           <p data-copia="Copiar cita" data-copiado="Cita copiada">
-            Almendariz Villanueva, G. (2026). <em>IncoreR</em> (versión 0.8.0) [Paquete de R].
+            Almendariz Villanueva, G. (2026). <em>IncoreR</em> (versión 0.9.0) [Paquete de R].
             https://github.com/<wbr />GonzaloAlmendariz/<wbr />incorer
           </p>
         </div>
@@ -342,7 +366,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
           <h3>Condiciones</h3>
           <p>
             El IPE elabora el INCORE y prohíbe su reproducción, modificación o distribución con fines comerciales sin
-            autorización. Los límites de las regiones en los mapas provienen de GADM, una base de mapas del mundo que permite el uso académico y no comercial. IncoreR es
+            autorización. Los límites de las regiones en los mapas provienen de Natural Earth, una base de mapas del mundo de dominio público. IncoreR es
             independiente del IPE.
           </p>
         </div>
@@ -356,8 +380,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
         </div>
         <nav aria-label="Enlaces">
           <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
-          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a
-          ><a href="https://rpubs.com/Gonzalo_Almendariz">RPubs</a>
+          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a>
         </nav>
         <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
       </div>

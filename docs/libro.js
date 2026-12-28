@@ -37,7 +37,7 @@ function elegir(i) {
   panel.setAttribute("aria-labelledby", b.id);
   video.poster = `${archivo}.webp`;
   video.src = `${archivo}.mp4`;
-  video.setAttribute("aria-label", `Uso de la simulación ${b.querySelector("b").textContent}`);
+  video.setAttribute("aria-label", `Uso del gráfico interactivo ${b.querySelector("b").textContent}`);
   reproducir();
 }
 // Pestañas: clic y flechas del teclado
@@ -71,6 +71,18 @@ new IntersectionObserver(
 // Si el navegador bloquea el arranque, se reintenta con el primer gesto
 addEventListener("pointerdown", reproducir, { once: true });
 elegir(0);
+
+// Simulaciones por capítulo: listas a la vista y, en el teléfono, una abierta y las demás por abrir
+const listas = [...document.querySelectorAll(".simulaciones details")];
+const plegar = () =>
+  listas.forEach((d, i) => {
+    d.open = !telefono.matches || !i;
+    d.firstElementChild.tabIndex = telefono.matches ? 0 : -1;
+  });
+listas.forEach((d) => d.firstElementChild.addEventListener("click", (e) => telefono.matches || e.preventDefault()));
+telefono.addEventListener("change", plegar);
+addEventListener("beforeprint", () => listas.forEach((d) => (d.open = true)));
+plegar();
 
 // Gráficos del estudio de Flor: qué marcas se mueven en cada capítulo y de qué manera
 const casos = document.querySelector(".casos"),

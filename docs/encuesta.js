@@ -63,9 +63,9 @@ revisar.forEach((p, i) => (p.dudosa = i));
 
 let ancho, alto, chico, letra, yBase;
 function medir() {
-  const dpr = Math.min(devicePixelRatio || 1, 2.5);
+  const dpr = Math.min(devicePixelRatio || 1, 3);
   ancho = caja.clientWidth;
-  alto = caja.clientHeight;
+  alto = lienzo.clientHeight;
   lienzo.width = ancho * dpr;
   lienzo.height = alto * dpr;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -74,6 +74,9 @@ function medir() {
   ubicar();
 }
 
+// El orden de la lista va y vuelve por las filas, como un recorrido de viviendas
+const col = (i, n) => (Math.floor(i / n) % 2 ? n - 1 - (i % n) : i % n);
+// Los anchos de zona evitan los múltiplos de diez: al elegir uno de cada diez se formarían líneas verticales
 function ubicar() {
   const arriba = letra * (chico ? 3.1 : 3.6);
   if (chico) {
@@ -84,8 +87,8 @@ function ubicar() {
       z.x = 0;
       z.y = y + letra;
       y += letra * 1.5;
-      const cols = z.N / 10;
-      poblacion.filter((p) => p.k === k).forEach((p) => (p.a = [(p.i % cols) * paso + paso / 2, y + Math.floor(p.i / cols) * paso + paso / 2, paso * 0.34]));
+      const cols = [42, 31, 28, 21][k];
+      poblacion.filter((p) => p.k === k).forEach((p) => (p.a = [col(p.i, cols) * paso + paso / 2, y + Math.floor(p.i / cols) * paso + paso / 2, paso * 0.34]));
       y += paso * 10 + letra * 0.9;
     });
     const p2 = Math.min(ancho / 14, (alto - arriba - letra * 10) / 10);
@@ -99,14 +102,12 @@ function ubicar() {
       y += filas * p2 + letra * 0.9;
     });
   } else {
-    const cols = [14, 10, 10, 7],
-      paso = Math.min(ancho / 47, (alto - arriba - letra * 2.4) / 30),
+    const cols = [14, 11, 11, 7],
+      paso = Math.min(ancho / 49, (alto - arriba - letra * 2.4) / 30),
       cols2 = [4, 3, 3, 2],
       p2 = Math.min(ancho / 15, (alto - arriba - letra * 2.4) / 11);
     let x = 0,
       x2 = 0;
-    // El orden de la lista va y vuelve por las filas, como un recorrido de viviendas
-    const col = (i, n) => (Math.floor(i / n) % 2 ? n - 1 - (i % n) : i % n);
     ZONAS.forEach((z, k) => {
       const y = arriba + letra * 2.4,
         y2 = arriba + letra * 2.4;
@@ -119,10 +120,10 @@ function ubicar() {
       x2 += (cols2[k] + 1) * p2;
     });
   }
-  // Base de datos: una celda por caso
-  const cols = chico ? 12 : 15,
-    filas = 120 / cols,
-    p3 = Math.min(ancho / cols, (alto - arriba - letra * 2.5) / filas),
+  // Base de datos: una celda por caso, con las columnas que mejor llenan la figura
+  const celda = (n) => Math.min(ancho / n, (alto - arriba - letra * 2.5) / (120 / n)),
+    cols = [8, 10, 12, 15].reduce((a, b) => (celda(b) > celda(a) ? b : a)),
+    p3 = celda(cols),
     x3 = (ancho - p3 * cols) / 2;
   muestra.forEach((p) => (p.c = [x3 + (p.caso % cols) * p3 + p3 / 2, arriba + letra + Math.floor(p.caso / cols) * p3 + p3 / 2, p3 * 0.43]));
   // Resultados: las mismas celdas forman las barras
@@ -224,12 +225,12 @@ function dibujar(t) {
       c.lineWidth = Math.max(1.5, r * 0.16);
       c.strokeStyle = MAGENTA;
       c.beginPath();
-      c.arc(x, y, r - c.lineWidth / 2, 0, 7);
+      c.arc(x, y, Math.max(0, r - c.lineWidth / 2), 0, 7);
       c.stroke();
       if (lleno) {
         c.fillStyle = MAGENTA;
         c.beginPath();
-        c.arc(x, y, r * lleno, 0, 7);
+        c.arc(x, y, Math.max(0, r * lleno), 0, 7);
         c.fill();
       }
     }
@@ -308,7 +309,7 @@ medir();
 new ResizeObserver(() => {
   medir();
   pintar();
-}).observe(caja);
+}).observe(lienzo);
 document.fonts.ready.then(pintar);
 new IntersectionObserver(
   ([v]) => {
