@@ -67,7 +67,7 @@ body.casa:has(> main > .cabeza:first-child) {
 /* Tres fotografías completas, de la misma altura */
 @media (min-width: 47.5625em) {
   .casa .pf-fotos {
-    grid-template-columns: 3fr 2fr 1.5fr;
+    grid-template-columns: 19fr 9fr;
     gap: 1.5rem;
   }
   .casa .pf-fotos figure:nth-child(n) {
@@ -75,13 +75,13 @@ body.casa:has(> main > .cabeza:first-child) {
   }
   .casa .pf-fotos figure:nth-child(n) img {
     height: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 19 / 10;
+    object-fit: cover;
+    object-position: 50% 30%;
   }
   .casa .pf-fotos figure:nth-child(2) img {
-    aspect-ratio: 1;
-  }
-  .casa .pf-fotos figure:nth-child(3) img {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 9 / 10;
+    object-position: 50% 0;
   }
 }
 .casa .pf-metodos {
@@ -262,15 +262,12 @@ body.casa:has(> main > .cabeza:first-child) {
   .casa .pf-fotos figure:nth-child(n) {
     grid-column: 1 / -1;
   }
-  .casa .pf-fotos figure:nth-child(2),
-  .casa .pf-fotos figure:nth-child(3) {
-    grid-column: auto;
-  }
-  .casa .pf-fotos figure:nth-child(2) img,
-  .casa .pf-fotos figure:nth-child(3) img {
+  .casa .pf-fotos figure:nth-child(2) img {
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 0;
   }
   .casa .pf-hero {
     grid-template-columns: minmax(0, 1fr);
