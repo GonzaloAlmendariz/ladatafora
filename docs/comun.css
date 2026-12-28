@@ -201,3 +201,14 @@
     font: inherit;
   }
 }
+
+/* Teléfono con la letra del sistema ampliada: los nombres de los proyectos no pasan del ancho de la pantalla */
+@media (max-width: 47.5em) {
+  .casa .lista-p b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .casa .lista-p .g3 b {
+    font-size: min(2.25rem, 9vw);
+  }
+}
