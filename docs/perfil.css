@@ -45,35 +45,33 @@
 .pf-hero > img {
   width: 100%;
   height: 100%;
-  max-height: calc(100svh - 7.5rem);
+  max-height: calc(100svh - 7.75rem);
   aspect-ratio: 5 / 6;
   object-fit: cover;
   object-position: 50% 20%;
 }
-/* Índice de la página, al pie de la portada */
+/* Índice de la página, con la misma forma que el de Libro */
 .pf-ir {
   grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
-  gap: 0 1.5rem;
-  padding: 0 var(--m);
+  gap: 0 1.75rem;
+  padding: 0.375rem var(--m);
   background: var(--tinta);
   color: #fff;
-  font-size: var(--t-apoyo);
-  font-weight: 600;
 }
 .pf-ir a {
   display: flex;
   align-items: center;
-  min-height: 3.5rem;
-  color: inherit;
-  text-decoration: underline transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
+  min-height: 3rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 @media (hover: hover) {
   .pf-ir a:hover {
-    text-decoration-color: currentColor;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 }
 .pf-hero + .b {
