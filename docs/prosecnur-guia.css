@@ -305,11 +305,12 @@ body.pg:has(> main > .pg-hero) {
 
 /* Módulo anterior y siguiente */
 .pg-sigue {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   margin-top: clamp(3.5rem, 7vw, 8rem);
 }
 .pg-sigue a {
+  flex: 1 1 30%;
   padding: clamp(1.75rem, 4vw, 4rem) var(--m);
   background: color-mix(in oklab, var(--mod) 78%, #001433);
   color: #fff;
@@ -741,12 +742,12 @@ main > .it {
   .it-grafico text {
     font-size: 26px;
   }
-  .pg-sigue {
-    grid-template-columns: 1fr 1fr;
+  .pg-sigue a {
+    flex-basis: 40%;
   }
   .pg-sigue .pg-todos {
-    grid-row: 1;
-    grid-column: 1 / -1;
+    flex-basis: 100%;
+    order: -1;
   }
   .pg-sigue b {
     font-size: var(--t-item);
