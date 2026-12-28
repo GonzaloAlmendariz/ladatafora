@@ -1170,3 +1170,13 @@ main {
     margin: 0;
   }
 }
+
+/* Letra del navegador muy ampliada en el teléfono: una sola columna */
+@media (max-width: 17em) {
+  .portada dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portada dd {
+    overflow-wrap: anywhere;
+  }
+}

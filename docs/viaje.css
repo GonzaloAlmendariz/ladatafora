@@ -259,12 +259,12 @@
     color var(--d-2);
 }
 @media (hover: hover) {
-  .vj-flechas button:hover:enabled {
+  .vj-flechas button:hover:not([aria-disabled="true"]) {
     background: var(--letra);
     color: var(--base);
   }
 }
-.vj-flechas button:disabled {
+.vj-flechas button[aria-disabled="true"] {
   opacity: 0.4;
   cursor: default;
 }
@@ -395,5 +395,19 @@
   .vj-paso,
   .vj-fila li {
     break-inside: avoid;
+  }
+}
+
+/* Letra del navegador muy ampliada en el teléfono: los títulos caben en su columna */
+@media screen and (max-width: 17em) {
+  .viva .vj-paso h3,
+  .vj-mas h3 {
+    font-size: min(2.125rem, 12vw);
+  }
+  .vj h2 {
+    font-size: min(2.75rem, 13vw);
+  }
+  .vj-cab > div {
+    overflow-wrap: anywhere;
   }
 }

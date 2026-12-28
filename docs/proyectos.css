@@ -66,8 +66,9 @@ html {
   scroll-padding-top: 4rem;
 }
 /* La barra de proyectos queda fija en lugar del encabezado */
-.cab {
+body > .cab {
   position: relative;
+  top: 0;
 }
 .barra-p {
   position: sticky;
