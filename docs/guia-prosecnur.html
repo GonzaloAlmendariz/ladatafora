@@ -1774,7 +1774,7 @@ Procesamiento</code></pre>
 <section id="qué-hojas-escribe-y-para-qué-sirven" class="level3" data-number="2.6.3">
 <h4 data-number="2.6.3" class="anchored" data-anchor-id="qué-hojas-escribe-y-para-qué-sirven"><span class="header-section-number">2.6.3</span> Qué hojas escribe y para qué sirven</h4>
 <p>La hoja <strong>Plan</strong> es la <strong>principal</strong>. Cada fila corresponde a <strong>una regla de limpieza</strong>, generada automáticamente a partir del formulario procesado. En esta hoja se integran <strong>todas las familias de reglas</strong> (saltos, consistencias, restricciones, cálculos, filtros jerárquicos, etc.) en una estructura editable.</p>
-<p>El usuario puede <strong>revisar, filtrar, comentar o ajustar</strong> los controles antes de aplicarlos en R. Su estructura es la misma que la explicada en la sección anterior (salida de <code>generar_plan_limpieza()</code>), pero en formato Excel, con estilos visuales que facilitan su lectura.</p>
+<p>En Excel se puede <strong>revisar, filtrar, comentar o ajustar</strong> cada regla antes de aplicarla en R. Las columnas son las mismas que devuelve <code>generar_plan_limpieza()</code>.</p>
 <p>Cada regla mantiene su identificador, descripción, variables implicadas y la expresión R que evalúa la inconsistencia.</p>
 <p>Además, el archivo aplica algunos recursos visuales para hacerlo más intuitivo:</p>
 <ul>
@@ -1783,11 +1783,11 @@ Procesamiento</code></pre>
 </ul>
 <p>Luego tenemos las hojas:</p>
 <ul>
-<li><p><strong>Resumen:</strong> un conteo simple de reglas por <strong>Categoría</strong> (vista rápida del mix del plan).</p></li>
+<li><p><strong>Resumen:</strong> cantidad de reglas por <strong>Categoría</strong>.</p></li>
 <li><p><strong>Secciones:</strong> nombre técnico, etiqueta y prefijo de cada sección del formulario (sirve para leer los prefijos de los IDs).</p></li>
 <li><p><strong>Diccionario:</strong> columnas básicas del <strong>survey</strong> (name, label, type, group_name, required, relevant, constraint, calculation, appearance, choice_filter). Útil para localizar una variable y su contexto.</p></li>
 <li><p><strong>Choices:</strong> list_name, name, label (resumen limpio de catálogos).</p></li>
-<li><p><strong>README:</strong> portada con Título, Versión, Autor, Fecha, Tabla de contenidos con <strong>hipervínculos</strong> a las hojas, explicación breve de <strong>convenciones</strong> (p.&nbsp;ej., “TRUE = inconsistencia”) y un resumen de secciones/prefijos.</p></li>
+<li><p><strong>README:</strong> portada con título, versión, autor, fecha, tabla de contenidos con <strong>enlaces</strong> a las hojas, explicación de las <strong>convenciones</strong> (p.&nbsp;ej., “TRUE = inconsistencia”) y un resumen de las secciones y sus prefijos.</p></li>
 <li><p><strong>Leyenda:</strong> tabla de <strong>colores</strong> usados en Plan por Sección × Categoría (útil si hay que reproducir o afinar la paleta).</p></li>
 </ul>
 <blockquote class="blockquote">
@@ -1797,12 +1797,12 @@ Procesamiento</code></pre>
 </section>
 <section id="cargar_plan_excel" class="level2" data-number="2.7">
 <h3 data-number="2.7" class="anchored" data-anchor-id="cargar_plan_excel"><span class="header-section-number">2.7</span> cargar_plan_excel()</h3>
-<p>cargar_plan_excel() lee desde un archivo Excel la hoja que contiene el <strong>Plan</strong> de limpieza (normalmente la hoja se llama “Plan”). Este paso es importante porque el plan <strong>puede haber sido editado a mano</strong> para afinar reglas, agregar objetivos más claros o definir agregaciones entre tablas; por eso, la función es tolerante con pequeños desajustes y deja el plan <strong>listo para evaluar</strong>.</p>
+<p>cargar_plan_excel() lee la hoja del archivo de Excel que contiene el <strong>plan</strong> de limpieza, normalmente llamada “Plan”. Como el plan <strong>puede haberse editado a mano</strong>, la función corrige pequeños errores de escritura y lo deja <strong>listo para evaluar</strong>.</p>
 <p>En concreto, la función:</p>
 <ul>
 <li><p>Localiza la hoja indicada y <strong>verifica</strong> que estén las columnas mínimas del plan (ID, Tabla, Sección, Categoría, Tipo, Nombre de regla, Objetivo, Variable 1/2/3 y sus etiquetas, Procesamiento).</p></li>
-<li><p><strong>Sanea</strong> el texto de Procesamiento para que se pueda evaluar en R sin sorpresas: normaliza comillas “tipográficas”, reemplaza espacios duros (no-break), convierte “=” suelto a “==” cuando corresponde y equilibra paréntesis si faltaban.</p></li>
-<li><p>No altera tus reglas ni su orden: solo <strong>estandariza encabezados</strong> y asegura que Procesamiento llegue limpio a la etapa de evaluación.</p></li>
+<li><p><strong>Corrige</strong> el texto de Procesamiento para que R pueda ejecutarlo: reemplaza las comillas tipográficas y los espacios especiales, cambia “=” por “==” cuando corresponde y completa los paréntesis que falten.</p></li>
+<li><p>No altera las reglas ni su orden. Solo <strong>unifica los encabezados</strong> y corrige la escritura de Procesamiento.</p></li>
 </ul>
 <section id="parámetros-de-entrada-6" class="level3" data-number="2.7.1">
 <h4 data-number="2.7.1" class="anchored" data-anchor-id="parámetros-de-entrada-6"><span class="header-section-number">2.7.1</span> Parámetros de entrada</h4>
@@ -1848,21 +1848,21 @@ Procesamiento</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">=</span> <span class="fu">cargar_plan_excel</span>(<span class="st">"plan_limpieza.xlsx"</span>, </span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">sheet =</span> <span class="st">"PLN"</span>)</span></code></pre></div></div>
 </div>
-<p><strong>El plan editado a mano se respeta todo</strong>: si hubo algún ajuste en el texto de <strong>Objetivo</strong>, se cambió el <strong>Procesamiento</strong> o se añadieron indicaciones de agregación (<strong>Agreg Var2/Var3</strong>), esos cambios pasan tal cual a la evaluación.</p>
+<p><strong>Los cambios hechos a mano se conservan</strong>. Si se modificó el <strong>Objetivo</strong> o el <strong>Procesamiento</strong>, o se añadieron indicaciones de agregación (<strong>Agreg Var2/Var3</strong>), la evaluación usa esos cambios.</p>
 <ul>
-<li><p><strong>Columnas mínimas.</strong> Si falta alguna de las columnas obligatorias, la función se detiene con un <strong>mensaje claro</strong> indicando cuáles faltan.</p></li>
-<li><p><strong>Texto del procesamiento.</strong> El saneo evita errores típicos (comillas “curvas”, espacios no-rompibles, “=” en vez de “==”, paréntesis desbalanceados). No modifica la lógica de la regla: solo la hace <strong>sintácticamente segura</strong> para R.</p></li>
-<li><p><strong>Un solo data frame (sin repeats).</strong> Si el proyecto trabaja con <strong>una sola hoja de datos</strong>, puede dejar <strong>Tabla</strong> como (principal) o vacía en el plan, luego evaluar_consistencia() aplicará las reglas sobre ese data frame sin mayor configuración.</p></li>
-<li><p><strong>Con repeats (varias hojas).</strong> Si más adelante el plan hace referencia a <strong>hojas hijas</strong> y defines agregaciones (p.&nbsp;ej., Agreg Var2 = “sum”), esas indicaciones serán usadas por evaluar_consistencia() para cruzar tablas de forma controlada.</p></li>
+<li><p><strong>Columnas mínimas.</strong> Si falta alguna de las columnas obligatorias, la función se detiene con un <strong>mensaje</strong> que indica cuáles faltan.</p></li>
+<li><p><strong>Texto del procesamiento.</strong> La corrección evita errores de escritura frecuentes, como comillas curvas, espacios especiales, “=” en vez de “==” o paréntesis sin cerrar. <strong>No modifica lo que comprueba la regla</strong>.</p></li>
+<li><p><strong>Una sola tabla de datos (sin repeats).</strong> Si el proyecto trabaja con <strong>una sola hoja de datos</strong>, la columna <strong>Tabla</strong> del plan puede quedar como (principal) o vacía. evaluar_consistencia() aplica las reglas sobre esa tabla.</p></li>
+<li><p><strong>Con repeats (varias hojas).</strong> Si el plan usa <strong>hojas hijas</strong> y define agregaciones (p.&nbsp;ej., Agreg Var2 = “sum”), evaluar_consistencia() sigue esas indicaciones para combinar las tablas.</p></li>
 </ul>
 </section>
 </section>
 <section id="evaluar_consistencia" class="level2" data-number="2.8">
 <h3 data-number="2.8" class="anchored" data-anchor-id="evaluar_consistencia"><span class="header-section-number">2.8</span> evaluar_consistencia()</h3>
 <p>La función <code>evaluar_consistencia()</code> aplica el <strong>plan de limpieza</strong> sobre una base de datos y genera un resumen de las inconsistencias detectadas.</p>
-<p>Es el paso central del flujo, donde las reglas que construimos en la hoja <strong>Plan</strong> se ejecutan directamente sobre los datos reales, comparando valores, verificando cruces y generando los indicadores que marcarán observaciones. La función puede trabajar tanto con un solo data.frame (el caso más común), como con una lista de tablas si el formulario tuviera grupos repetidos.</p>
-<p>Cuando el formulario sí contiene <strong>secciones repetidas</strong>, el flujo cambia ligeramente: los datos no deben leerse directamente desde Excel, sino mediante el <strong>lector de limpieza</strong> (<code>lector_limpieza()</code>), que se encarga de reconstruir la estructura jerárquica del formulario, identificar las relaciones padre–hijo y añadir los campos de vínculo necesarios (_parent_index, n_&lt;repeat&gt;, etc.).</p>
-<p>Siempre se usa el mismo principio: cada fila del plan representa una regla, y el resultado de esa regla es una nueva columna en la base, donde <strong>TRUE significa inconsistencia</strong>. La función recorre todas las reglas, interpreta sus expresiones escritas en la columna <strong>Procesamiento</strong> y las evalúa dentro de R, respetando las indicaciones del plan (tabla base, variables, agregaciones, etc.). Si el plan fue editado manualmente, esos cambios se respetan sin requerir ningún ajuste adicional.</p>
+<p>En este paso las reglas de la hoja <strong>Plan</strong> se aplican a los datos y se marcan los casos que no las cumplen. La función acepta una sola tabla (data.frame), que es el caso más común, o una lista de tablas si el formulario tiene secciones repetibles.</p>
+<p>Cuando el formulario contiene <strong>secciones repetibles</strong>, los datos se leen con el <strong>lector de limpieza</strong> (<code>lector_limpieza()</code>), que identifica las relaciones entre la hoja principal y las hijas, y añade los campos que las vinculan (_parent_index, n_&lt;repeat&gt;, etc.).</p>
+<p>Cada fila del plan es una regla y su resultado es una columna nueva en la base, donde <strong>TRUE significa inconsistencia</strong>. La función lee la expresión de la columna <strong>Procesamiento</strong> y la ejecuta en R, según lo indicado en el plan (tabla base, variables, agregaciones, etc.). Si el plan se editó a mano, usa esos cambios.</p>
 <section id="estructura-general-y-argumentos" class="level3" data-number="2.8.1">
 <h4 data-number="2.8.1" class="anchored" data-anchor-id="estructura-general-y-argumentos"><span class="header-section-number">2.8.1</span> Estructura general y argumentos</h4>
 <p>La función <code>evaluar_consistencia()</code> requiere dos insumos principales: los <strong>datos</strong> y el <strong>plan de limpieza</strong>.</p>
@@ -1920,8 +1920,8 @@ Procesamiento</code></pre>
 <h4 data-number="2.8.2" class="anchored" data-anchor-id="cómo-trabaja-la-función"><span class="header-section-number">2.8.2</span> Cómo trabaja la función</h4>
 <p>Al ejecutarse, <code>evaluar_consistencia()</code> hace lo siguiente:</p>
 <p>Primero identifica <strong>en qué tabla debe evaluarse cada regla</strong>. Si el plan indica una hoja base, se usa esa; de lo contrario, se evalúa sobre la principal.</p>
-<p>Luego, crea un entorno de evaluación que incluye todas las variables del conjunto de datos. Esto permite interpretar expresiones como edad &gt; 60, selected(servicios, ‘agua’), o eq_num_na(ingreso, ingreso_decl) sin necesidad de escribir nombres de tabla o prefijos adicionales.</p>
-<p>Las expresiones del plan pueden haberse copiado directamente desde ODK o KoBo. La función las traduce automáticamente a sintaxis de R, reconociendo tokens como selected(), count-selected(), regex() o today().</p>
+<p>Luego reúne todas las variables de los datos, de modo que se puedan escribir expresiones como edad &gt; 60, selected(servicios, ‘agua’) o eq_num_na(ingreso, ingreso_decl) sin indicar el nombre de la tabla.</p>
+<p>Las expresiones del plan pueden haberse copiado desde ODK o KoBo. La función las traduce a R y reconoce instrucciones como selected(), count-selected(), regex() o today().</p>
 <p>Por ejemplo, una regla escrita en ODK como:</p>
 <pre tabindex="0"><code>Procesamiento: flag_edad &lt;- edad &lt; 18</code></pre>
 <p>generará una nueva columna llamada flag_edad en la base, con TRUE en las filas que cumplan la condición y FALSE en el resto.</p>
@@ -1970,7 +1970,7 @@ Procesamiento</code></pre>
 </section>
 <section id="funciones-de-reporte-de-inconsistencias" class="level2" data-number="2.9">
 <h3 data-number="2.9" class="anchored" data-anchor-id="funciones-de-reporte-de-inconsistencias"><span class="header-section-number">2.9</span> Funciones de reporte de inconsistencias</h3>
-<p>Este bloque reúne las utilidades <strong>posteriores a la evaluación</strong>: a partir del objeto devuelto por evaluar_consistencia() se extraen casos, se calculan totales y se construyen reportes para auditoría rápida o presentación. En un flujo típico, primero se corre la evaluación, luego se <strong>arma un conjunto de “bloques”</strong> por regla y finalmente se muestran en una vista amigable. El <strong>plan de limpieza</strong> pudo haberse ajustado manualmente en Excel; estas funciones respetan esos ajustes porque operan sobre lo que evaluar_consistencia() efectivamente ejecutó.</p>
+<p>Estas funciones se usan <strong>después de la evaluación</strong>. A partir del objeto que devuelve evaluar_consistencia() se extraen los casos, se calculan los totales y se preparan reportes. Lo habitual es hacer la evaluación, <strong>agrupar los resultados por regla</strong> y mostrarlos en una tabla. Si el <strong>plan de limpieza</strong> se ajustó en Excel, los reportes incluyen esos ajustes.</p>
 <p><strong>Resumen de funciones</strong></p>
 <div class="cell">
 <div class="cell-output-display">
@@ -2029,7 +2029,7 @@ Procesamiento</code></pre>
 </div>
 <section id="observaciones_regla" class="level3" data-number="2.9.1">
 <h4 data-number="2.9.1" class="anchored" data-anchor-id="observaciones_regla"><span class="header-section-number">2.9.1</span> observaciones_regla()</h4>
-<p>Devuelve solo las filas <strong>marcadas por la regla</strong>. Resuelve automáticamente la <strong>tabla correcta</strong> (principal o hija) asociada a esa regla y ofrece una salida compacta con las variables relevantes y, cuando existen, sus columnas *_label. Es el <strong>extracto mínimo</strong> para revisar y, si se trabaja con un plan ajustado manualmente, refleja <strong>exactamente</strong> lo que se ejecutó.</p>
+<p>Devuelve solo las filas <strong>marcadas por la regla</strong>. Identifica la <strong>tabla correspondiente</strong> (principal o hija) y muestra las variables de la regla y, cuando existen, sus columnas *_label. Son los <strong>datos necesarios</strong> para revisar cada caso, según la regla que <strong>efectivamente</strong> se aplicó.</p>
 <p><strong>Ejemplo.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>casos_q1 <span class="ot">=</span> <span class="fu">observaciones_regla</span>(</span>
@@ -2053,7 +2053,7 @@ $ consent       &lt;chr&gt; "yes", "yes", "yes", "yes", "yes", "yes", "yes", "ye
 </section>
 <section id="total_inconsistencias" class="level3" data-number="2.9.2">
 <h4 data-number="2.9.2" class="anchored" data-anchor-id="total_inconsistencias"><span class="header-section-number">2.9.2</span> total_inconsistencias()</h4>
-<p>Ofrece un resumen cuantitativo: <strong>totales por regla</strong> y un <strong>total general</strong>. Útil para priorización y seguimiento de avances durante la limpieza.</p>
+<p>Calcula los <strong>totales por regla</strong> y el <strong>total general</strong>. Sirve para decidir qué revisar primero y seguir el avance de la limpieza.</p>
 <p><strong>Ejemplo.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>tot <span class="ot">=</span> <span class="fu">total_inconsistencias</span>(ev)</span>
@@ -2084,7 +2084,7 @@ $ consent       &lt;chr&gt; "yes", "yes", "yes", "yes", "yes", "yes", "yes", "ye
 </section>
 <section id="reporte_bloques" class="level3" data-number="2.9.3">
 <h4 data-number="2.9.3" class="anchored" data-anchor-id="reporte_bloques"><span class="header-section-number">2.9.3</span> reporte_bloques()</h4>
-<p>Arma una <strong>estructura por regla</strong> que consolida <strong>metadatos + resultados + casos</strong>. Incluye filtros por familias o por ids, y permite decidir si se conservan reglas sin casos. Diseñado para convertirse en reportes, auditorías y material de trabajo con equipos.</p>
+<p>Reúne, <strong>para cada regla</strong>, su <strong>descripción, sus resultados y sus casos</strong>. Se puede filtrar por familias o por ids, y elegir si se conservan las reglas sin casos. El resultado sirve para preparar reportes.</p>
 <p><strong>Ejemplo:</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>bloques_cf <span class="ot">=</span> <span class="fu">reporte_bloques</span>(</span>
@@ -2099,7 +2099,7 @@ $ consent       &lt;chr&gt; "yes", "yes", "yes", "yes", "yes", "yes", "yes", "ye
 </section>
 <section id="render_bloques_kable" class="level3" data-number="2.9.4">
 <h4 data-number="2.9.4" class="anchored" data-anchor-id="render_bloques_kable"><span class="header-section-number">2.9.4</span> render_bloques_kable()</h4>
-<p>Impresión <strong>amigable en HTML</strong> de cada bloque: un encabezado con id, objetivo y tipo; un resumen compacto (con scroll) y una tabla de <strong>casos</strong> (también con scroll).</p>
+<p>Muestra cada bloque <strong>en HTML</strong>, el formato de las páginas web: un encabezado con id, objetivo y tipo, un resumen y una tabla de <strong>casos</strong>. El resumen y la tabla se pueden desplazar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">render_bloques_kable</span>(</span>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">bloques =</span> bloques_cf,</span>
@@ -2113,7 +2113,7 @@ $ consent       &lt;chr&gt; "yes", "yes", "yes", "yes", "yes", "yes", "yes", "ye
 </section>
 <section id="flujo-de-auditoría" class="level3" data-number="2.9.5">
 <h4 data-number="2.9.5" class="anchored" data-anchor-id="flujo-de-auditoría"><span class="header-section-number">2.9.5</span> Flujo de auditoría</h4>
-<p>La función <code>auditar_regla()</code> genera una inspección focalizada de reglas específicas: muestra (en texto plano si verbose=TRUE) el <strong>ID</strong>, <strong>nombre</strong>, <strong>objetivo</strong>, la <strong>expresión R</strong> y un listado de <strong>casos</strong> que incumplen. Además, devuelve una <strong>lista estructurada</strong> para usar en reportes (resumen por regla, expresiones, objetivos y casos como tibble anidado).</p>
+<p>La función <code>auditar_regla()</code> revisa reglas específicas. Si verbose=TRUE, muestra el <strong>ID</strong>, el <strong>nombre</strong>, el <strong>objetivo</strong>, la <strong>expresión de R</strong> y la lista de <strong>casos</strong> que no la cumplen. También devuelve una <strong>lista</strong> con esa información para usarla en reportes.</p>
 <ul>
 <li><p>Qué imprime (si verbose=TRUE): un bloque por regla con encabezado (ID, nombre, objetivo), la expresión de procesamiento y los primeros casos inconsistentes.</p></li>
 <li><p>Qué devuelve (siempre):</p>
@@ -2153,7 +2153,7 @@ Casos con inconsistencias (12):
 12 uuid-5088 60088 &lt;NA&gt;            yes            no           </code></pre>
 </div>
 </div>
-<p>Para un informe general, <code>reporte_bloques()</code> puede construirse sin filtros; luego render_bloques_kable() produce una salida HTML con <strong>resumen por regla</strong> (id, variables, n, %) y <strong>tabla de casos</strong> (con scroll y límite configurable). Cuando una regla <strong>no tiene casos</strong>, es posible pedir <strong>muestras aleatorias</strong> de la base principal para mantener un “lienzo” visual homogéneo.</p>
+<p>Para un informe general, <code>reporte_bloques()</code> se usa sin filtros y render_bloques_kable() produce una página con el <strong>resumen por regla</strong> (id, variables, n, %) y la <strong>tabla de casos</strong>, con un límite configurable. Cuando una regla <strong>no tiene casos</strong>, se pueden mostrar <strong>filas al azar</strong> de la base principal para que todos los bloques tengan una tabla.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>bloques <span class="ot">&lt;-</span> <span class="fu">reporte_bloques</span>(</span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">evaluacion =</span> ev,</span>
@@ -3160,7 +3160,7 @@ select_one
 </div>
 <p>El Excel resultante pinta cada fila con un color suave según el tipo de pregunta y <strong>destaca con fondo y borde más marcado</strong> las columnas <code>text_col</code> y <code>other_dummy_col</code>:</p>
 <p><img width="3714" height="624" loading="lazy" alt="Plantilla de familias en Excel, con el tipo de pregunta, la variable principal y las columnas de texto asociadas" src="clipboard-407907067.webp" class="img-fluid"></p>
-<p>Al abrir <em>familias.xlsx</em> se observa un archivo estructurado en columnas, cada una con un propósito específico dentro del proceso de codificación. La plantilla se organiza en tres grupos principales:</p>
+<p>Las columnas de <em>familias.xlsx</em> se organizan en tres grupos:</p>
 <ul>
 <li><p><strong>Columnas de contexto:</strong> identifican la pregunta dentro del cuestionario. Incluyen:</p>
 <ul>
@@ -3180,7 +3180,7 @@ select_one
 </ul></li>
 <li><p><strong>Columnas de referencia:</strong> (*_cands) repiten las sugerencias detectadas automáticamente, de modo que quien codifica puede comparar o ajustar manualmente si encuentra un patrón distinto en los datos.</p></li>
 </ul>
-<p>Si alguna variable no existe en la base, la sugerencia correspondiente se deja vacía. Esto no es un error, sino una forma explícita de señalar que no se encontró coincidencia en los nombres originales y que el caso requiere revisión manual.</p>
+<p>Si una variable no existe en la base, la sugerencia queda vacía. Eso indica que no se encontró una coincidencia en los nombres originales y que el caso debe revisarse a mano.</p>
 <p>Además, el Excel resultante pinta cada fila con un color suave según el tipo de pregunta y <strong>destaca con fondo rosa y borde más marcado</strong> las columnas text_col y other_dummy_col.&nbsp;Estas dos columnas (text_col y other_dummy_col) son las más importantes durante la codificación, porque definen <em>cuándo</em> y <em>dónde</em> se debe leer y clasificar el texto.</p>
 <p>Básicamente:</p>
 <ul>
@@ -3189,7 +3189,7 @@ select_one
 <li><p><strong>other_dummy_col</strong> aparece solo en preguntas select_multiple.</p>
 <p>En este tipo de pregunta, el sistema de recolección genera una columna <em>dummy</em> por cada opción disponible, con valores 1 o 0 según la elección de la persona entrevistada. Entre ellas, una corresponde a la opción “Otros”; esa columna particular es la que se identifica como other_dummy_col.</p></li>
 </ul>
-<p>Este diseño facilita una lectura rápida y un control visual inmediato. Aunque la detección automática suele ser precisa, siempre se recomienda una <strong>revisión manual final</strong>, completando o ajustando las columnas cuando haya sufijos poco habituales o diferencias entre exportes.</p>
+<p>Aunque la detección automática suele ser precisa, siempre se recomienda una <strong>revisión manual final</strong> para completar o ajustar las columnas con nombres poco habituales o con diferencias entre exportaciones.</p>
 </section>
 <section id="escribir_plantilla_familias_repeat-versión-multitabla-para-grupos-repetidos" class="level3" data-number="3.3.5">
 <h4 data-number="3.3.5" class="anchored" data-anchor-id="escribir_plantilla_familias_repeat-versión-multitabla-para-grupos-repetidos"><span class="header-section-number">3.3.5</span> escribir_plantilla_familias_repeat(): versión multitabla para grupos repetidos</h4>
@@ -3313,9 +3313,9 @@ select_one
 <section id="consejos-prácticos" class="level3" data-number="3.3.11">
 <h4 data-number="3.3.11" class="anchored" data-anchor-id="consejos-prácticos"><span class="header-section-number">3.3.11</span> Consejos prácticos</h4>
 <ul>
-<li><p>La plantilla está pensada para <strong>ser editada</strong>. Se pueden desactivar filas (use = FALSE), ajustar manualmente text_col cuando el sufijo de texto sea poco común, o añadir notas auxiliares en nuevas columnas.</p></li>
-<li><p>Para documentación y trazabilidad, se recomienda <strong>mantener los nombres originales</strong>. Todas las sugerencias se entregan tal como aparecen en los datos exportados, evitando renombres prematuros.</p></li>
-<li><p>Si el formulario cambia durante la codificación, es preferible <strong>regenerar la plantilla</strong> antes que editar manualmente las filas afectadas: así se preserva consistencia y se minimizan errores de referencia.</p></li>
+<li><p>La plantilla <strong>se puede editar</strong>: desactivar filas (use = FALSE), corregir text_col cuando el nombre de la columna de texto sea poco común o añadir notas en columnas nuevas.</p></li>
+<li><p>Se recomienda <strong>mantener los nombres originales</strong>, tal como aparecen en los datos exportados, para poder rastrear cada variable.</p></li>
+<li><p>Si el formulario cambia durante la codificación, conviene <strong>volver a generar la plantilla</strong> en lugar de editar a mano las filas afectadas. Así se evitan referencias equivocadas.</p></li>
 </ul>
 </section>
 </section>
@@ -3569,7 +3569,7 @@ select_one
 </section>
 <section id="constructor-de-plantilla-de-codificación" class="level2" data-number="3.6">
 <h3 data-number="3.6" class="anchored" data-anchor-id="constructor-de-plantilla-de-codificación"><span class="header-section-number">3.6</span> Constructor de plantilla de codificación</h3>
-<p>El constructor genera un archivo de trabajo multi-hoja en Excel que integra el <strong>instrumento</strong> (XLSForm) y la <strong>base de datos</strong>. Su finalidad es organizar, en hojas separadas por variable, todo lo necesario para <strong>codificar respuestas abiertas</strong>, <strong>verificar consistencia</strong> y <strong>documentar recodificaciones</strong> sin alterar el instrumento original.</p>
+<p>El constructor genera un archivo de Excel con una hoja por variable, a partir del <strong>formulario</strong> (XLSForm) y la <strong>base de datos</strong>. En esas hojas se pueden <strong>codificar las respuestas abiertas</strong>, <strong>comprobar la consistencia</strong> y <strong>documentar las recodificaciones</strong> sin modificar el formulario original.</p>
 <section id="entradas-y-salidas" class="level3" data-number="3.6.1">
 <h4 data-number="3.6.1" class="anchored" data-anchor-id="entradas-y-salidas"><span class="header-section-number">3.6.1</span> Entradas y salidas</h4>
 <div class="cell">
@@ -3729,7 +3729,7 @@ select_one
 </section>
 <section id="formularios-con-grupos-repeat-versión-repeat-aware" class="level3" data-number="3.6.6">
 <h4 data-number="3.6.6" class="anchored" data-anchor-id="formularios-con-grupos-repeat-versión-repeat-aware"><span class="header-section-number">3.6.6</span> Formularios con grupos repeat (versión repeat-aware)</h4>
-<p>Cuando existen secciones repetidas, se trabaja con hojas de datos separadas (padre e hijas). En ese caso se recomienda el flujo repeat-aware, que identifica la <strong>hoja correcta de datos</strong> para cada familia y mantiene los vínculos jerárquicos sin normalizar el instrumento.</p>
+<p>Cuando existen secciones repetibles, los datos están en hojas separadas (padre e hijas). En ese caso se recomienda la versión repeat-aware, que identifica la <strong>hoja de datos</strong> de cada familia y conserva los vínculos entre niveles.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>inst <span class="ot">=</span> <span class="fu">leer_instrumento_xlsform</span>(<span class="st">"instrumento.xlsx"</span>)</span>
 <span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>tabs <span class="ot">=</span> <span class="fu">lector_codif_repeat</span>(<span class="st">"datos_codif.xlsx"</span>,</span>
@@ -3749,7 +3749,7 @@ select_one
 <p>La función <code>exportar_plantilla_codificacion_xlsx()</code> crea el <strong>Excel en el que se hace la codificación</strong>. Reúne lo preparado en los pasos anteriores: la lectura del formulario, las familias y la plantilla base.</p>
 <p>En ese <strong>Excel</strong> se revisan las respuestas, se decide su categoría y se anotan las recodificaciones, sin modificar directamente la base de datos.</p>
 <p>Los <strong>colores, las etiquetas y los enlaces</strong> ayudan a ubicar cada variable sin usar R. Además, <strong>cada decisión queda registrada</strong> en el archivo, y el paquete puede leerla después y aplicarla a los datos.</p>
-<p>La función <strong>toma un objeto plantilla ya construido</strong> (<code>construir_plantilla_desde_familias()</code> o su variante <em>repeat-aware</em>) y lo <strong>vuelca a un Excel multihoja</strong> con encabezados en dos filas, <strong>colores por tipo de variable</strong> y una hoja <strong>NAVEGACION</strong> con hipervínculos para moverse por cada hoja.</p>
+<p>La función <strong>recibe la plantilla ya construida</strong> (<code>construir_plantilla_desde_familias()</code> o su variante <em>repeat-aware</em>) y la <strong>guarda en un Excel de varias hojas</strong>, con encabezados en dos filas, <strong>colores por tipo de variable</strong> y una hoja <strong>NAVEGACION</strong> con enlaces a las demás.</p>
 <section id="parámetros-de-entrada-9" class="level3" data-number="3.7.1">
 <h4 data-number="3.7.1" class="anchored" data-anchor-id="parámetros-de-entrada-9"><span class="header-section-number">3.7.1</span> Parámetros de entrada</h4>
 <div class="cell">
@@ -3927,8 +3927,8 @@ select_one
 <section id="qué-contiene-el-archivo-y-cómo-se-navega" class="level3" data-number="3.7.5">
 <h4 data-number="3.7.5" class="anchored" data-anchor-id="qué-contiene-el-archivo-y-cómo-se-navega"><span class="header-section-number">3.7.5</span> Qué contiene el archivo y cómo se navega</h4>
 <p>El archivo generado por el paquete tiene varias hojas, cada una con una función clara.</p>
-<p>Al abrirlo, se encuentra primero una hoja llamada <strong>NAVEGACION</strong>, que actúa como <strong>índice general</strong> del archivo. Allí se listan todas las variables incluidas en la plantilla, junto con su tipo (<em>select_one</em>, <em>select_multiple</em>, <em>text</em> o <em>integer</em>) y la cantidad de observaciones que tiene cada una.</p>
-<p>Cada fila de la hoja <strong>NAVEGACION</strong> incluye un enlace directo: al hacer clic en el nombre de la variable, se abre automáticamente su hoja de trabajo correspondiente.</p>
+<p>La primera hoja, <strong>NAVEGACION</strong>, es el <strong>índice</strong> del archivo. Contiene todas las variables de la plantilla, con su tipo (<em>select_one</em>, <em>select_multiple</em>, <em>text</em> o <em>integer</em>) y su cantidad de observaciones.</p>
+<p>El nombre de cada variable de <strong>NAVEGACION</strong> es un enlace a su hoja de trabajo.</p>
 <p>Esto permite recorrer todo el archivo sin perderse ni tener que buscar manualmente entre las pestañas.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4212,7 +4212,7 @@ select_one
 </section>
 <section id="cómo-trabajar-la-plantilla-en-equipo" class="level3" data-number="3.7.10">
 <h4 data-number="3.7.10" class="anchored" data-anchor-id="cómo-trabajar-la-plantilla-en-equipo"><span class="header-section-number">3.7.10</span> Cómo trabajar la plantilla en equipo</h4>
-<p>En muchos casos, la codificación se realiza en equipo. La plantilla está pensada para que varias personas puedan trabajar en paralelo sin perder el control de los cambios, en Google Sheets por ejemplo.</p>
+<p>La codificación puede hacerse en equipo. Varias personas pueden trabajar en la plantilla al mismo tiempo, por ejemplo, en Google Sheets.</p>
 <p>Algunas recomendaciones:</p>
 <ol type="1">
 <li><p>Asignar a cada persona un conjunto de variables o secciones del formulario.</p></li>
