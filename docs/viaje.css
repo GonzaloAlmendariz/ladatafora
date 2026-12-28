@@ -302,6 +302,7 @@
     gap: 0.875rem;
     padding: 0 var(--m);
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-padding: 0 var(--m);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -416,6 +417,7 @@
   margin: clamp(1.75rem, 3vw, 3rem) 0 0;
   padding: 0 var(--m);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-padding: 0 var(--m);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;

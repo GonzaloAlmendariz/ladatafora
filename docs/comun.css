@@ -212,3 +212,49 @@
     font-size: min(2.25rem, 9vw);
   }
 }
+
+/* Índice de las filas que se deslizan en el teléfono: todos los nombres quedan a la vista */
+.fila-indice {
+  display: none;
+}
+@media screen and (max-width: 47.5em) and (orientation: portrait), screen and (max-width: 29.99em) {
+  .casa .fila-indice.fila-indice {
+    display: grid;
+    grid-template: none / repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 1.75rem var(--m) 0;
+    overflow: visible;
+    list-style: none;
+  }
+  .casa .fila-indice.fila-indice li {
+    display: grid;
+    grid-area: auto;
+    grid-template: none;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fila-indice button {
+    min-height: 3.25rem;
+    padding: 0.5rem 0 0.625rem;
+    border: 0;
+    border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+    background: none;
+    color: inherit;
+    font: 600 var(--t-apoyo) / 1.25 var(--sans);
+    text-align: left;
+    vertical-align: top;
+    cursor: pointer;
+    transition: border-color var(--d-3);
+    display: flex;
+  }
+  .fila-indice button[aria-current] {
+    border-color: currentColor;
+    border-top-width: 4px;
+    padding-top: calc(0.5rem - 2px);
+  }
+}
