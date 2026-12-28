@@ -259,9 +259,11 @@
     color var(--d-2);
 }
 @media (hover: hover) {
-  .vj-flechas button:hover:not([aria-disabled="true"]) {
-    background: var(--letra);
-    color: var(--base);
+  @media (hover: hover) {
+    .vj-flechas button:hover:not([aria-disabled="true"]) {
+      background: var(--letra);
+      color: var(--base);
+    }
   }
 }
 .vj-flechas button[aria-disabled="true"] {

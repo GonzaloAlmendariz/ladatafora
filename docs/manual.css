@@ -253,10 +253,16 @@ main > .doc {
   color: var(--tinta);
   font-weight: 600;
 }
-.doc-toc a:hover,
+.doc-toc a:active,
 .doc-toc a.activo {
   background: #dfe4fd;
   color: var(--tinta);
+}
+@media (hover: hover) {
+  .doc-toc a:hover {
+    background: #dfe4fd;
+    color: var(--tinta);
+  }
 }
 .doc-toc a.activo {
   font-weight: 600;
@@ -463,8 +469,10 @@ main > .doc {
   background: #fff;
   transition: transform 0.3s var(--sale);
 }
-.doc .galeria a:hover img {
-  transform: translateY(-3px);
+@media (hover: hover) {
+  .doc .galeria a:hover img {
+    transform: translateY(-3px);
+  }
 }
 .doc .galeria code {
   padding: 0;
@@ -499,8 +507,10 @@ main > .doc {
   font: 600 var(--t-apoyo)/1 var(--sans);
   cursor: pointer;
 }
-.doc .mas:hover {
-  background: #f6eef1;
+@media (hover: hover) {
+  .doc .mas:hover {
+    background: #f6eef1;
+  }
 }
 
 /* Diagramas con enlaces */
@@ -516,8 +526,10 @@ main > .doc {
   outline-offset: 2px;
   transition: box-shadow 0.2s;
 }
-.diagrama a:hover {
-  box-shadow: 0 0 0 3px var(--tinta);
+@media (hover: hover) {
+  .diagrama a:hover {
+    box-shadow: 0 0 0 3px var(--tinta);
+  }
 }
 .doc .diagrama-nota {
   margin-bottom: 0.75rem;
@@ -690,8 +702,10 @@ main > .doc {
   text-decoration: none;
   transition: border-color 0.15s;
 }
-.doc .etapas-g a:hover {
-  border-color: #002457;
+@media (hover: hover) {
+  .doc .etapas-g a:hover {
+    border-color: #002457;
+  }
 }
 .doc .etapas-g b {
   font: 600 var(--t-item)/1.25 var(--serif);
@@ -855,9 +869,11 @@ main > .doc {
 .doc td:first-child > a:has(> code) {
   text-decoration: none;
 }
-.doc td:first-child > a:hover code {
-  background: var(--tinta);
-  color: #fff;
+@media (hover: hover) {
+  .doc td:first-child > a:hover code {
+    background: var(--tinta);
+    color: #fff;
+  }
 }
 @media (min-width: 47.5625em) {
   .doc .indice-f td:first-child {
@@ -889,4 +905,25 @@ main > .doc {
   .doc .ampliable {
     max-width: 100%;
   }
+}
+
+/* En el teléfono, el código pasa a la línea siguiente en lugar de salir por el costado. Los resultados se desplazan, para no romper sus columnas */
+@media screen and (max-width: 47.5em) {
+  .doc pre.sourceCode {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .doc pre.sourceCode > code > span {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: 4ch;
+    text-indent: -4ch;
+  }
+}
+
+/* Respuesta al tocar */
+.doc .galeria a:active,
+.copiar-codigo:active {
+  transform: scale(0.98);
 }

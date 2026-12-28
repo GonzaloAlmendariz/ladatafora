@@ -2,6 +2,9 @@
 
 const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 
+// Safari en el teléfono solo aplica los estilos de :active si la página escucha los toques
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 // Videos: arrancan solos al verse y se repiten
 const videos = $$("[data-pelicula] video");
 // Al girar el teléfono o cambiar el ancho, cada video toma la versión que corresponde

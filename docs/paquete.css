@@ -200,8 +200,10 @@
   text-decoration: none;
   transition: transform var(--d-3) var(--sale);
 }
-.tarjetas-r a:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .tarjetas-r a:hover {
+    transform: translateY(-4px);
+  }
 }
 .tarjetas-r img {
   width: 100%;
@@ -246,8 +248,10 @@
   color: var(--enlace);
   font-weight: 600;
 }
-.otras-r a:hover code {
-  text-decoration: underline;
+@media (hover: hover) {
+  .otras-r a:hover code {
+    text-decoration: underline;
+  }
 }
 @media (max-width: 62.5em) {
   .indice-inc,
@@ -438,8 +442,10 @@
   text-decoration: none;
   transition: border-color var(--d-1);
 }
-.pantallas-w a:hover {
-  border-color: var(--tinta);
+@media (hover: hover) {
+  .pantallas-w a:hover {
+    border-color: var(--tinta);
+  }
 }
 .pantallas-w img {
   display: block;
@@ -639,4 +645,9 @@ main > section.b.fuentes {
   .indice-inc .niveles > li:first-child {
     grid-column: 1 / -1;
   }
+}
+
+/* Respuesta al tocar */
+:is(.tarjetas-r, .otras-r, .pantallas-w) a:active {
+  transform: scale(0.98);
 }
