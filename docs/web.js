@@ -7,6 +7,10 @@ document.addEventListener("touchstart", () => {}, { passive: true });
 
 // Videos: arrancan solos al verse y se repiten
 const videos = $$("[data-pelicula] video");
+// Las imágenes de los videos se piden cuando la portada ya cargó
+const lista = () => document.documentElement.classList.add("lista");
+if (document.readyState === "complete") lista();
+else addEventListener("load", lista, { once: true });
 // Al girar el teléfono o cambiar el ancho, cada video toma la versión que corresponde
 matchMedia("(max-width: 47.5em)").addEventListener("change", () =>
   videos.forEach((v) => {
@@ -40,6 +44,18 @@ addEventListener(
     }),
   { once: true },
 );
+
+// En el teléfono, la barra del navegador lleva el color del encabezado: el de la portada y, después, blanco
+const portada = document.querySelector("main > :first-child");
+if (portada && CSS.supports("(animation-timeline: view()) and (timeline-scope: --portada)")) {
+  const color = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
+  const barra = document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));
+  const resto = color("--papel") || "#fff";
+  new IntersectionObserver(
+    ([{ isIntersecting }]) => (barra.content = (isIntersecting && color("--cab-f")) || resto),
+    { rootMargin: "-64px 0px 0px" },
+  ).observe(portada);
+}
 
 // Pestañas: flechas del teclado y una marca que se desplaza a la elegida
 function pestanas(botones, elegir) {
