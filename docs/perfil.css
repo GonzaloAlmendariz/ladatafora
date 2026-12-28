@@ -87,6 +87,13 @@
     aspect-ratio: auto;
   }
 }
+/* En una ventana baja, el índice queda a la vista */
+@media screen and (min-width: 47.5625em) and (max-height: 47.5em) {
+  .pf-hero .txt {
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+}
 .pf-hero + .b {
   padding-top: var(--hueco);
 }
