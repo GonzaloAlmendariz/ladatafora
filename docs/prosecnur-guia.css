@@ -814,3 +814,8 @@ main > .it {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Separación de un botón que sigue a un texto o a una tabla */
+.pg p:has(> .boton) {
+  margin-top: 1.5rem;
+}
