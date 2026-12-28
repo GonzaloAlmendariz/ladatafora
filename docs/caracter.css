@@ -665,3 +665,27 @@ body.casa:has(> main > .perdida:first-child) {
     font-size: 10.5px;
   }
 }
+
+/* Perfil impreso: el rostro se distingue, el contacto va en una línea y cada documento conserva su enlace en el PDF */
+@media print {
+  .casa .pf-hero > img {
+    object-fit: cover;
+    object-view-box: inset(10% 24% 38% 24%);
+  }
+  .casa:has(.perfil) footer .b {
+    grid-template-columns: max-content max-content 1fr;
+    gap: 0.25rem 2rem;
+  }
+  .casa:has(.perfil) footer nav a.accion.accion.accion {
+    font-size: 0;
+  }
+  .casa:has(.perfil) footer nav a::after {
+    content: attr(data-corto);
+    font: 600 1rem/1.4 var(--sans);
+  }
+  .casa .perfil .accion.accion.accion {
+    color: var(--magenta);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
