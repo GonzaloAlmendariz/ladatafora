@@ -32,7 +32,7 @@ if (lista.length > 1) {
   panel.setAttribute("aria-label", "Secciones de esta página");
   const paginas = document.createElement("div");
   paginas.className = "paginas";
-  paginas.append(...[...cab.querySelectorAll("nav a")].map((a) => a.cloneNode(true)));
+  paginas.append(...[...cab.querySelectorAll("nav a, .idioma")].map((a) => a.cloneNode(true)));
   const ol = document.createElement("ol");
   const enlaces = lista.map(({ nombre, logo, destino }) => {
     const a = Object.assign(document.createElement("a"), { href: `#${destino.id}` });

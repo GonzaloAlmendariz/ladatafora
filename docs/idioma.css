@@ -1,0 +1,88 @@
+/* Cambio de idioma: un solo botón con los dos idiomas y el actual resaltado */
+.idioma {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 2rem;
+  padding: 0.125rem;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  color: inherit;
+  font: 600 0.75rem/1 var(--sans);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  position: relative;
+}
+/* Zona de toque de 44 px */
+.idioma::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem -0.25rem;
+}
+.idioma span {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 100%;
+  border-radius: 6px;
+  opacity: 0.72;
+  transition: opacity var(--d-2);
+}
+.idioma .si {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  opacity: 1;
+  view-transition-name: idioma;
+}
+@media (hover: hover) {
+  .idioma:hover span {
+    opacity: 1;
+  }
+}
+/* El menú y el idioma quedan juntos a la derecha */
+.cab > nav {
+  margin-left: auto;
+}
+.cab .menu-s:not([hidden]) + nav {
+  margin-left: 0;
+}
+::view-transition-group(idioma) {
+  animation-duration: 0.32s;
+}
+/* En el teléfono también está en el índice de la página */
+.indice-p .paginas .idioma {
+  align-self: center;
+  height: 2rem;
+  min-height: 0;
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  font: 600 0.75rem/1 var(--sans);
+  gap: 0;
+}
+.indice-p .idioma .si {
+  view-transition-name: none;
+}
+/* Entre idiomas solo se funde el texto, sin desplazamiento */
+.cambio-idioma::view-transition-old(root),
+.cambio-idioma::view-transition-new(root) {
+  animation-duration: 0.24s;
+  translate: none;
+}
+@media (max-width: 47.5em) {
+  .cab > .nom {
+    margin-right: auto;
+  }
+  .cab > .idioma {
+    order: 1;
+  }
+  .cab > nav {
+    order: 2;
+    margin-left: 0;
+  }
+  .con-menu.en-seccion .cab > .idioma {
+    display: none;
+  }
+}
+@media print {
+  .idioma {
+    display: none;
+  }
+}

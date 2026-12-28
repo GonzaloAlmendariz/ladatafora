@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>R para el análisis de datos, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Open-access book, in Spanish, on statistics applied to the social sciences with R. It includes interactive charts, a guide to choosing a method for each question, solved exercises, and PDF and EPUB downloads."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="R para el análisis de datos, Gonzalo Almendariz" />
+    <meta
+      property="og:description"
+      content="Open-access book, in Spanish, on statistics applied to the social sciences with R. It includes interactive charts, a guide to choosing a method for each question, solved exercises, and PDF and EPUB downloads."
+    />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/libro-en.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-libro.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/libro-en.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/arte-curvas-s.webp" as="image" media="(max-width: 47.5em)" fetchpriority="high" />
+    <link rel="preload" href="img/arte-curvas.webp" as="image" media="(min-width: 47.51em)" />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="libro.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="caracter.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <meta name="citation_title" content="R para el análisis de datos" />
+    <meta name="citation_author" content="Almendariz Villanueva, Gonzalo" />
+    <meta name="citation_publication_date" content="2025" />
+    <meta name="citation_isbn" content="978-612-03-0846-2" />
+    <meta name="citation_language" content="es" />
+    <meta name="citation_public_url" content="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": "R para el análisis de datos",
+        "author": {
+          "@type": "Person",
+          "name": "Gonzalo Almendariz Villanueva",
+          "url": "https://gonzaloalmendariz.github.io/ladatafora/"
+        },
+        "illustrator": {
+          "@type": "Person",
+          "name": "Rafaela Prado"
+        },
+        "isbn": "978-612-03-0846-2",
+        "datePublished": "2025",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "url": "https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/",
+        "image": "https://gonzaloalmendariz.github.io/ladatafora/img/portada-grande.webp"
+      }
+    </script>
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/libro-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/libro.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+  </head>
+  <body class="casa">
+    <header class="cab">
+      <a class="nom" href="index-en.html">Gonzalo Almendariz</a>
+      <nav aria-label="Main">
+        <a href="index-en.html">Home</a><a href="proyectos-en.html">Projects</a
+        ><a href="libro-en.html" aria-current="page">Book</a><a href="cv-en.html">Profile</a>
+      </nav>
+      <!-- idioma --><a class="idioma" href="libro.html" hreflang="es" lang="es" aria-label="ES EN, ver en español"><span>ES</span> <span class="si">EN</span></a><!-- /idioma -->
+    </header>
+    <main>
+      <section class="portada">
+        <div class="volumen">
+          <div class="libro">
+            <img
+              width="760"
+              height="1081"
+              src="img/portada.webp"
+              srcset="img/portada.webp 760w, img/portada-grande.webp 1200w"
+              sizes="(max-width: 760px) 62vw, 34vw"
+              alt="Cover of the book, with Flor in front of her computer"
+              style="view-transition-name: portada"
+            /><i class="hojas"></i><i class="dorso"></i>
+          </div>
+        </div>
+        <div class="txt">
+          <h1>R para el análisis de datos</h1>
+          <p>
+            Open-access book, in Spanish, on statistics applied to the social sciences with R. It develops each concept with charts and examples before applying it in R. It is written for students and researchers without advanced mathematical training.
+          </p>
+          <div class="botones">
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Read the book online</a
+            ><a class="boton borde" href="#datafora">View the interactive charts</a>
+          </div>
+        </div>
+        <dl>
+            <div>
+              <dt>Contents</dt>
+              <dd>9 chapters</dd>
+            </div>
+            <div>
+              <dt>Published</dt>
+              <dd>2025, open access</dd>
+            </div>
+            <div>
+              <dt>ISBN</dt>
+              <dd>978-612-03-0846-2</dd>
+            </div>
+            <div>
+              <dt>Illustrations</dt>
+              <dd>Rafaela Prado</dd>
+            </div>
+          </dl>
+      </section>
+      <nav class="indice-libro" aria-label="Sections of this page">
+        <a href="#capitulos">Chapters</a>
+        <a href="#metodos">Methods</a>
+        <a href="#codigo">Chart by layers</a>
+        <a href="#paginas">Pages and downloads</a>
+        <a href="#flor">Flor</a>
+        <a href="#datafora">Interactive charts</a>
+        <a href="#ejercicios">Exercises</a>
+        <a href="#presentacion">Launch</a>
+        <a href="#autor">Author and citation</a>
+      </nav>
+      <section class="b" id="capitulos">
+        <h2 class="sec">Chapters</h2>
+        <dl class="inicio-lectura" aria-label="Where to start, by experience">
+          <div>
+            <dt>No previous study of statistics</dt>
+            <dd><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">Chapter 1</a> Data, variables, and sampling, without code.</dd>
+          </div>
+          <div>
+            <dt>Basic statistics and no experience in&nbsp;R</dt>
+            <dd><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#instalación-de-r-y-de-rstudio-o-positron">Chapter 2</a> Installing R and first lines of code.</dd>
+          </div>
+          <div>
+            <dt>Experience in&nbsp;R</dt>
+            <dd><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">Chapter 4</a> Analysis of one variable and of the relationship between two.</dd>
+          </div>
+        </dl>
+        <div class="capitulos">
+          <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">
+            <img width="900" height="900" src="img/cap-1.webp" srcset="img/cap-1-s.webp 440w, img/cap-1.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor waves next to a desk with books and a computer" loading="lazy" />
+            <div>
+              <small>Chapter 1</small>
+              <h3>Foundations of statistics</h3>
+              <p>Definition of data, types of variables, variability, and sampling techniques.</p>
+            </div>
+          </a>
+          <a class="cap c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html">
+            <img width="900" height="900" src="img/cap-2.webp" srcset="img/cap-2-s.webp 440w, img/cap-2.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor walks among Greek letters in dark glasses and a long coat" loading="lazy" />
+            <div>
+              <small>Chapter 2</small>
+              <h3>Foundations of R</h3>
+              <p>Installation, working environment, objects, vectors, functions, and packages.</p>
+            </div>
+          </a>
+          <a class="cap c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html">
+            <img width="900" height="900" src="img/cap-3.webp" srcset="img/cap-3-s.webp 440w, img/cap-3.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor welds two panels together wearing a protective mask" loading="lazy" />
+            <div>
+              <small>Chapter 3</small>
+              <h3>Integration</h3>
+              <p>Data import, cleaning, and transformation, and charts with ggplot2.</p>
+            </div>
+          </a>
+          <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">
+            <img width="900" height="900" src="img/cap-4.webp" srcset="img/cap-4-s.webp 440w, img/cap-4.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="A machine turns tangled lines into curves while Flor meditates on top" loading="lazy" />
+            <div>
+              <small>Chapter 4</small>
+              <h3>Descriptive statistics</h3>
+              <p>Central tendency, dispersion, position, shape, and exploratory analysis.</p>
+            </div>
+          </a>
+          <a class="cap c-verde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html">
+            <img width="900" height="900" src="img/cap-5.webp" srcset="img/cap-5-s.webp 440w, img/cap-5.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor tosses a coin between two doors with probability 0.5" loading="lazy" />
+            <div>
+              <small>Chapter 5</small>
+              <h3>Probability</h3>
+              <p>Discrete and continuous distributions, z-scores, and the central limit theorem.</p>
+            </div>
+          </a>
+          <a class="cap c-azul" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html">
+            <img width="900" height="900" src="img/cap-6.webp" srcset="img/cap-6-s.webp 440w, img/cap-6.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor holds a flag at the critical value, between two distributions" loading="lazy" />
+            <div>
+              <small>Chapter 6</small>
+              <h3>Statistical inference</h3>
+              <p>Confidence intervals, hypothesis testing, p-values, and type I and type II errors.</p>
+            </div>
+          </a>
+          <a class="cap c-arena" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html">
+            <img width="900" height="900" src="img/cap-7.webp" srcset="img/cap-7-s.webp 440w, img/cap-7.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor thinks in front of a board with groups A, B, and C" loading="lazy" />
+            <div>
+              <small>Chapter 7</small>
+              <h3>Group comparison</h3>
+              <p>T-tests, ANOVA, chi-square, and nonparametric methods.</p>
+            </div>
+          </a>
+          <a class="cap c-rosa" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html">
+            <img width="900" height="900" src="img/cap-8.webp" srcset="img/cap-8-s.webp 440w, img/cap-8.webp 900w" sizes="(max-width: 760px) 36vw, 24vw" alt="Flor tries to fit pieces of different shapes into a round mold" loading="lazy" />
+            <div>
+              <small>Chapter 8</small>
+              <h3>Regression</h3>
+              <p>Simple and multiple linear regression, interaction, and generalized linear models.</p>
+            </div>
+          </a>
+          <a class="cap anexo" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/glosariofunciones.html">
+            <div>
+              <small>Chapter 9</small>
+              <h3>Glossary of functions</h3>
+            </div>
+          </a>
+          <a class="cap anexo sol" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/solucionario.html">
+            <div>
+              <small>Exercises</small>
+              <h3>Answer key</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="metodos" id="metodos" aria-labelledby="t-metodos">
+        <h2 id="t-metodos">Method by question</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="24" width="112" height="20" rx="3" fill="#c9c2c6"/><rect x="4" y="24" width="64" height="20" rx="3" fill="#5b6fe0"/><path d="M56 54L80 54" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M56 50L56 58" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M80 50L80 58" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="68.0" cy="54.0" r="3.2" fill="#a0134f"/></svg>
+            <h3>What percentage of the population shares an opinion?</h3>
+            <p>Confidence interval for a proportion</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#intervalo-de-confianza-para-una-proporción">Chapter 6<span class="solo-lector">: Confidence interval for a proportion</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Interactive chart<span class="solo-lector">: Confidence interval for a proportion</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><polyline points="4.0,61.6 6.8,61.2 9.6,60.6 12.4,59.6 15.2,58.0 18.0,55.8 20.8,52.6 23.6,48.6 26.4,43.6 29.2,37.9 32.0,32.0 34.8,26.2 37.6,21.2 40.4,17.7 43.2,16.1 46.0,16.5 48.8,19.0 51.6,23.2 54.4,28.6 57.2,34.5 60.0,40.4 62.8,45.8 65.6,50.4 68.4,54.1 71.2,56.8 74.0,58.8 76.8,60.1 79.6,60.9 82.4,61.4 85.2,61.7 88.0,61.9 90.8,61.9 93.6,62.0 96.4,62.0 99.2,62.0 102.0,62.0 104.8,62.0 107.6,62.0 110.4,62.0 113.2,62.0 116.0,62.0" fill="#5b6fe0" fill-opacity=".22" stroke="#5b6fe0" stroke-width="2"/><polyline points="4.0,62.0 6.8,62.0 9.6,62.0 12.4,62.0 15.2,62.0 18.0,62.0 20.8,62.0 23.6,62.0 26.4,61.9 29.2,61.9 32.0,61.8 34.8,61.5 37.6,61.1 40.4,60.4 43.2,59.2 46.0,57.5 48.8,55.0 51.6,51.6 54.4,47.2 57.2,42.0 60.0,36.2 62.8,30.3 65.6,24.7 68.4,20.1 71.2,17.1 74.0,16.0 76.8,17.1 79.6,20.1 82.4,24.7 85.2,30.3 88.0,36.2 90.8,42.0 93.6,47.2 96.4,51.6 99.2,55.0 102.0,57.5 104.8,59.2 107.6,60.4 110.4,61.1 113.2,61.5 116.0,61.8" fill="#a0134f" fill-opacity=".22" stroke="#a0134f" stroke-width="2"/><path d="M44 16L44 62" stroke="#5b6fe0" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M74 16L74 62" stroke="#a0134f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M4 62H116" stroke="#2b1420" stroke-width="1"/></svg>
+            <h3>Do two groups have different means?</h3>
+            <p>Independent-samples t-test</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-entre-dos-medias">Chapter 7<span class="solo-lector">: Independent-samples t-test</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Interactive chart<span class="solo-lector">: Independent-samples t-test</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M30 52L90 40" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 45L90 30" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 58L90 49" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 36L90 24" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 49L90 28" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 41L90 33" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><circle cx="30.0" cy="52.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="45.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="58.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="36.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="49.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="41.0" r="3.4" fill="#5b6fe0"/><circle cx="90.0" cy="40.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="30.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="49.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="24.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="28.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="33.0" r="3.4" fill="#a0134f"/></svg>
+            <h3>Did the mean of the same group change between two points in time?</h3>
+            <p>Paired-samples t-test</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparaciones-de-dos-grupos-relacionados">Chapter 7<span class="solo-lector">: Paired-samples t-test</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestras-relacionadas">Interactive chart<span class="solo-lector">: Paired-samples t-test</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="20.5" cy="49.1" r="2.6" fill="#5b6fe0"/><circle cx="15.4" cy="51.1" r="2.6" fill="#5b6fe0"/><circle cx="24.7" cy="42.6" r="2.6" fill="#5b6fe0"/><circle cx="24.1" cy="45.5" r="2.6" fill="#5b6fe0"/><circle cx="14.7" cy="41.9" r="2.6" fill="#5b6fe0"/><circle cx="15.8" cy="44.9" r="2.6" fill="#5b6fe0"/><circle cx="22.5" cy="45.4" r="2.6" fill="#5b6fe0"/><circle cx="18.5" cy="41.3" r="2.6" fill="#5b6fe0"/><circle cx="26.5" cy="51.5" r="2.6" fill="#5b6fe0"/><circle cx="21.9" cy="41.5" r="2.6" fill="#5b6fe0"/><circle cx="33.5" cy="55.4" r="2.6" fill="#5b6fe0"/><circle cx="19.8" cy="47.4" r="2.6" fill="#5b6fe0"/><path d="M10 44L38 44" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="52.9" cy="37.8" r="2.6" fill="#5b6fe0"/><circle cx="66.3" cy="37.5" r="2.6" fill="#5b6fe0"/><circle cx="53.6" cy="26.5" r="2.6" fill="#5b6fe0"/><circle cx="57.4" cy="29.8" r="2.6" fill="#5b6fe0"/><circle cx="61.0" cy="35.9" r="2.6" fill="#5b6fe0"/><circle cx="54.1" cy="34.8" r="2.6" fill="#5b6fe0"/><circle cx="63.6" cy="29.3" r="2.6" fill="#5b6fe0"/><circle cx="61.7" cy="36.3" r="2.6" fill="#5b6fe0"/><circle cx="59.1" cy="30.7" r="2.6" fill="#5b6fe0"/><circle cx="64.0" cy="44.2" r="2.6" fill="#5b6fe0"/><circle cx="54.9" cy="27.5" r="2.6" fill="#5b6fe0"/><circle cx="67.5" cy="30.7" r="2.6" fill="#5b6fe0"/><path d="M46 34L74 34" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="100.6" cy="16.0" r="2.6" fill="#5b6fe0"/><circle cx="88.4" cy="36.3" r="2.6" fill="#5b6fe0"/><circle cx="94.4" cy="20.2" r="2.6" fill="#5b6fe0"/><circle cx="95.8" cy="16.6" r="2.6" fill="#5b6fe0"/><circle cx="86.8" cy="15.0" r="2.6" fill="#5b6fe0"/><circle cx="97.5" cy="11.1" r="2.6" fill="#5b6fe0"/><circle cx="103.5" cy="16.4" r="2.6" fill="#5b6fe0"/><circle cx="97.9" cy="28.5" r="2.6" fill="#5b6fe0"/><circle cx="97.6" cy="8.9" r="2.6" fill="#5b6fe0"/><circle cx="104.9" cy="23.1" r="2.6" fill="#5b6fe0"/><circle cx="95.5" cy="18.9" r="2.6" fill="#5b6fe0"/><circle cx="100.0" cy="18.2" r="2.6" fill="#5b6fe0"/><path d="M82 20L110 20" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <h3>Do three or more groups have different means?</h3>
+            <p>ANOVA</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-de-múltiples-grupos">Chapter 7<span class="solo-lector">: ANOVA</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">Interactive chart<span class="solo-lector">: ANOVA</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="12" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="12" y="46.2" width="24" height="16.8" rx="2" fill="#5b6fe0"/><rect x="48" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="48" y="35.0" width="24" height="28.0" rx="2" fill="#5b6fe0"/><rect x="84" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="84" y="22.7" width="24" height="40.3" rx="2" fill="#5b6fe0"/></svg>
+            <h3>Are two categorical variables associated?</h3>
+            <p>Chi-square test</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#chi-cuadrado">Chapter 7<span class="solo-lector">: Chi-square test</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Interactive chart<span class="solo-lector">: Chi-square test</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="11.9" cy="59.3" r="2.6" fill="#5b6fe0"/><circle cx="15.9" cy="51.5" r="2.6" fill="#5b6fe0"/><circle cx="18.3" cy="45.0" r="2.6" fill="#5b6fe0"/><circle cx="19.7" cy="55.4" r="2.6" fill="#5b6fe0"/><circle cx="22.9" cy="57.2" r="2.6" fill="#5b6fe0"/><circle cx="26.7" cy="44.1" r="2.6" fill="#5b6fe0"/><circle cx="27.7" cy="38.1" r="2.6" fill="#5b6fe0"/><circle cx="31.9" cy="43.8" r="2.6" fill="#5b6fe0"/><circle cx="34.0" cy="42.8" r="2.6" fill="#5b6fe0"/><circle cx="36.8" cy="40.7" r="2.6" fill="#5b6fe0"/><circle cx="39.6" cy="49.8" r="2.6" fill="#5b6fe0"/><circle cx="44.6" cy="33.1" r="2.6" fill="#5b6fe0"/><circle cx="45.7" cy="46.4" r="2.6" fill="#5b6fe0"/><circle cx="49.0" cy="29.8" r="2.6" fill="#5b6fe0"/><circle cx="52.3" cy="31.3" r="2.6" fill="#5b6fe0"/><circle cx="56.7" cy="38.0" r="2.6" fill="#5b6fe0"/><circle cx="57.3" cy="40.7" r="2.6" fill="#5b6fe0"/><circle cx="61.3" cy="37.4" r="2.6" fill="#5b6fe0"/><circle cx="64.6" cy="33.0" r="2.6" fill="#5b6fe0"/><circle cx="68.5" cy="30.1" r="2.6" fill="#5b6fe0"/><circle cx="71.2" cy="29.0" r="2.6" fill="#5b6fe0"/><circle cx="74.3" cy="30.2" r="2.6" fill="#5b6fe0"/><circle cx="75.5" cy="25.2" r="2.6" fill="#5b6fe0"/><circle cx="78.9" cy="26.5" r="2.6" fill="#5b6fe0"/><circle cx="81.6" cy="27.1" r="2.6" fill="#5b6fe0"/><circle cx="86.1" cy="21.8" r="2.6" fill="#5b6fe0"/><circle cx="89.3" cy="25.1" r="2.6" fill="#5b6fe0"/><circle cx="89.9" cy="23.7" r="2.6" fill="#5b6fe0"/><circle cx="92.9" cy="31.1" r="2.6" fill="#5b6fe0"/><circle cx="96.0" cy="19.6" r="2.6" fill="#5b6fe0"/><circle cx="98.9" cy="13.9" r="2.6" fill="#5b6fe0"/><circle cx="102.6" cy="12.7" r="2.6" fill="#5b6fe0"/><circle cx="105.9" cy="13.5" r="2.6" fill="#5b6fe0"/><circle cx="107.8" cy="18.3" r="2.6" fill="#5b6fe0"/></svg>
+            <h3>Are two numerical variables related?</h3>
+            <p>Correlation</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Chapter 4<span class="solo-lector">: Correlation</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Interactive chart<span class="solo-lector">: Correlation</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="11.7" cy="54.5" r="2.6" fill="#5b6fe0"/><circle cx="15.1" cy="57.5" r="2.6" fill="#5b6fe0"/><circle cx="22.9" cy="53.5" r="2.6" fill="#5b6fe0"/><circle cx="28.2" cy="54.0" r="2.6" fill="#5b6fe0"/><circle cx="30.3" cy="38.7" r="2.6" fill="#5b6fe0"/><circle cx="34.9" cy="42.7" r="2.6" fill="#5b6fe0"/><circle cx="37.7" cy="41.5" r="2.6" fill="#5b6fe0"/><circle cx="42.3" cy="43.8" r="2.6" fill="#5b6fe0"/><circle cx="47.9" cy="43.3" r="2.6" fill="#5b6fe0"/><circle cx="52.1" cy="24.5" r="2.6" fill="#5b6fe0"/><circle cx="59.2" cy="38.2" r="2.6" fill="#5b6fe0"/><circle cx="60.7" cy="26.2" r="2.6" fill="#5b6fe0"/><circle cx="64.7" cy="34.0" r="2.6" fill="#5b6fe0"/><circle cx="73.4" cy="20.2" r="2.6" fill="#5b6fe0"/><circle cx="76.0" cy="26.6" r="2.6" fill="#5b6fe0"/><circle cx="78.8" cy="29.9" r="2.6" fill="#5b6fe0"/><circle cx="85.2" cy="21.0" r="2.6" fill="#5b6fe0"/><circle cx="87.4" cy="21.5" r="2.6" fill="#5b6fe0"/><circle cx="94.2" cy="21.2" r="2.6" fill="#5b6fe0"/><circle cx="100.8" cy="15.3" r="2.6" fill="#5b6fe0"/><circle cx="104.8" cy="12.4" r="2.6" fill="#5b6fe0"/><circle cx="108.6" cy="18.0" r="2.6" fill="#5b6fe0"/><path d="M8 56.4L112 9.6" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M52 36.6H80V24" fill="none" stroke="#2b1420" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+            <h3>How much does one variable change for each additional unit of another?</h3>
+            <p>Simple linear regression</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-lineal-simple">Chapter 8<span class="solo-lector">: Simple linear regression</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Interactive chart<span class="solo-lector">: Simple linear regression</span></a></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="20.6" cy="62.3" r="2.2" fill="#5b6fe0"/><circle cx="26.1" cy="63.2" r="2.2" fill="#5b6fe0"/><circle cx="42.6" cy="60.0" r="2.2" fill="#5b6fe0"/><circle cx="54.3" cy="51.6" r="2.2" fill="#5b6fe0"/><circle cx="65.1" cy="48.5" r="2.2" fill="#5b6fe0"/><circle cx="69.6" cy="51.1" r="2.2" fill="#5b6fe0"/><circle cx="79.1" cy="48.9" r="2.2" fill="#5b6fe0"/><circle cx="90.3" cy="45.3" r="2.2" fill="#5b6fe0"/><circle cx="101.1" cy="41.2" r="2.2" fill="#5b6fe0"/><path d="M8 64.2L112 41.4" stroke="#5b6fe0" stroke-width="2" stroke-linecap="round"/><circle cx="18.7" cy="41.8" r="2.2" fill="#a0134f"/><circle cx="29.4" cy="39.2" r="2.2" fill="#a0134f"/><circle cx="37.5" cy="44.8" r="2.2" fill="#a0134f"/><circle cx="45.3" cy="39.8" r="2.2" fill="#a0134f"/><circle cx="63.2" cy="34.8" r="2.2" fill="#a0134f"/><circle cx="69.3" cy="35.6" r="2.2" fill="#a0134f"/><circle cx="85.6" cy="32.1" r="2.2" fill="#a0134f"/><circle cx="98.6" cy="31.6" r="2.2" fill="#a0134f"/><circle cx="103.3" cy="25.0" r="2.2" fill="#a0134f"/><path d="M8 48.2L112 25.4" stroke="#a0134f" stroke-width="2" stroke-linecap="round"/><circle cx="11.6" cy="31.9" r="2.2" fill="#1f7a55"/><circle cx="30.3" cy="27.2" r="2.2" fill="#1f7a55"/><circle cx="43.1" cy="28.7" r="2.2" fill="#1f7a55"/><circle cx="50.6" cy="23.9" r="2.2" fill="#1f7a55"/><circle cx="58.3" cy="26.0" r="2.2" fill="#1f7a55"/><circle cx="71.7" cy="17.3" r="2.2" fill="#1f7a55"/><circle cx="78.1" cy="19.2" r="2.2" fill="#1f7a55"/><circle cx="87.9" cy="18.3" r="2.2" fill="#1f7a55"/><circle cx="109.7" cy="11.4" r="2.2" fill="#1f7a55"/><path d="M8 34.2L112 11.399999999999999" stroke="#1f7a55" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Does the relationship hold when controlling for other variables?</h3>
+            <p>Multiple regression</p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-múltiple">Chapter 8<span class="solo-lector">: Multiple regression</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Interactive chart<span class="solo-lector">: Multiple regression</span></a></p>
+          </li>
+        </ul>
+      </section>
+      <section class="capas" id="codigo" data-capas aria-labelledby="t-capas">
+        <div class="codigo">
+          <h2 id="t-capas">Chart by layers</h2>
+          <p>Code from chapter 3. Each line adds one part of the chart.</p>
+          <pre><code><button type="button" data-capa="1"><span style="--s: 0">ggplot(gapminder,</span
+            ><span style="--s: 7">       aes(x = gdpPercap, y = lifeExp,</span></button>
+<button type="button" data-capa="4"><span style="--s: 11">           color = continent)) +</span></button>
+<button type="button" data-capa="2"><span style="--s: 2">  geom_point() +</span></button>
+<button type="button" data-capa="3"><span style="--s: 2">  scale_x_log10() +</span></button>
+<button type="button" data-capa="5"><span style="--s: 2">  labs(title = "PIB per cápita y esperanza de vida",</span
+            ><span style="--s: 7">       x = "PIB per cápita (dólares, escala logarítmica)",</span
+            ><span style="--s: 7">       y = "Esperanza de vida (años)",</span
+            ><span style="--s: 7">       color = "Continente")</span></button></code></pre>
+          <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#fundamentos-de-ggplot2">Read chapter 3</a>
+        </div>
+        <figure>
+          <div class="hojas-capa">
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-aes-t.webp" /><img width="1400" height="784" src="img/capa-aes.webp" srcset="img/capa-aes-s.webp 760w, img/capa-aes.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Axes of GDP per capita and life expectancy, without points" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-geom-t.webp" /><img width="1400" height="784" src="img/capa-geom.webp" srcset="img/capa-geom-s.webp 760w, img/capa-geom.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="The points cluster on the left, at low values of GDP per capita" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-escala-t.webp" /><img width="1400" height="784" src="img/capa-escala.webp" srcset="img/capa-escala-s.webp 760w, img/capa-escala.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="On a logarithmic scale, the higher the GDP per capita, the higher the life expectancy" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-color-t.webp" /><img width="1400" height="784" src="img/capa-color.webp" srcset="img/capa-color-s.webp 760w, img/capa-color.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="The same points, with one color per continent" loading="lazy" /></picture>
+            <picture
+              ><source media="(max-width: 37.5em)" width="952" height="840" srcset="img/capa-labs-t.webp" /><img class="vista" width="1400" height="784" src="img/capa-labs.webp" srcset="img/capa-labs-s.webp 760w, img/capa-labs.webp 1400w" sizes="(max-width: 1000px) 92vw, 55vw" alt="Finished chart, with title, axes, and legend in Spanish" loading="lazy" /></picture>
+          </div>
+          <figcaption>
+              <p>aes() assigns GDP per capita to the horizontal axis and life expectancy to the vertical axis.</p>
+              <p>geom_point() draws one point for each country and year.</p>
+              <p>scale_x_log10() changes the horizontal axis to a logarithmic scale. The relationship between the two variables is easier to see.</p>
+              <p>color = continent gives a color to the points of each continent.</p>
+              <p class="vista">labs() adds the title and the names of the axes and the legend.</p>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="paginas" id="paginas" aria-labelledby="t-paginas">
+        <div class="cab-pag">
+          <h2 id="t-paginas">Inside pages</h2>
+          <div class="botones">
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.pdf">Download PDF, 22 MB</a
+            ><a class="boton borde" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/R-para-el-análisis-de-datos.epub">Download EPUB, 34 MB</a>
+          </div>
+        </div>
+        <div class="banda">
+          <div>
+            <img width="600" height="846" src="img/pag-15.webp" alt="Opening of chapter 1" loading="lazy" />
+            <img width="600" height="846" src="img/pag-25.webp" alt="Stratified and systematic sampling" loading="lazy" />
+            <img width="600" height="846" src="img/pag-60.webp" alt="Types of objects in R" loading="lazy" />
+            <img width="600" height="846" src="img/pag-120.webp" alt="Layers of a ggplot2 chart" loading="lazy" />
+            <img width="600" height="846" src="img/pag-158.webp" alt="Position of the mean and the median" loading="lazy" />
+            <img width="600" height="846" src="img/pag-260.webp" alt="From the population to the sampling distribution" loading="lazy" />
+            <img width="600" height="846" src="img/pag-289.webp" alt="Degrees of freedom and the t distribution" loading="lazy" />
+            <img width="600" height="846" src="img/pag-382.webp" alt="Observed and expected people in each combination" loading="lazy" />
+            <img width="600" height="846" src="img/pag-434.webp" alt="Intercept and slope of a line" loading="lazy" />
+            <img width="600" height="846" src="img/pag-467.webp" alt="Regression plane" loading="lazy" />
+          </div>
+          <div aria-hidden="true">
+            <img width="600" height="846" src="img/pag-15.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-25.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-60.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-120.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-158.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-260.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-289.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-382.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-434.webp" alt="" loading="lazy" />
+            <img width="600" height="846" src="img/pag-467.webp" alt="" loading="lazy" />
+          </div>
+        </div>
+      </section>
+      <section class="flor" id="flor">
+        <img
+          width="853"
+          height="1300"
+          src="img/flor-pinta.webp"
+          srcset="img/flor-pinta-s.webp 640w, img/flor-pinta.webp 853w"
+          sizes="(max-width: 760px) 80vw, 46vw"
+          alt="Flor paints box plots on an easel"
+          loading="lazy"
+        />
+        <div class="txt">
+          <h2>Flor</h2>
+          <p class="grande">
+            Flor is a social researcher at the start of her career. From chapter 1 to chapter 8 she works on a single study, about who trusts the Congress of Peru and which factors are associated with that trust. She uses the 1,200 interviews carried out in Peru by Latinobarómetro 2023, a public opinion survey of Latin America.
+          </p>
+          <figure class="personas">
+            <svg viewBox="0 0 600 200" role="img" aria-label="1,200 points, one for each person interviewed. 60 trust Congress, 1,134 do not, and 6 did not answer">
+              <defs>
+                <pattern id="p-si" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.1" fill="#a0134f" /></pattern>
+                <pattern id="p-no" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#c39b58" /></pattern>
+                <pattern id="p-nr" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.9" fill="none" stroke="#8a6a30" /></pattern>
+              </defs>
+              <rect width="600" height="190" fill="url(#p-no)" />
+              <rect class="confian" width="600" height="10" fill="url(#p-si)" />
+              <rect y="190" width="540" height="10" fill="url(#p-no)" />
+              <rect x="540" y="190" width="60" height="10" fill="url(#p-nr)" />
+            </svg>
+            <figcaption>
+              <b>60 of 1,194 people have some or a lot of trust in Congress (5.0%).</b> Another six did not answer.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="estudio" aria-label="Flor's study by chapter">
+        <ul class="casos">
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#flor-y-el-diseño-de-su-estudio"
+            ><small>Chapter 1</small><b>Study design</b><span>Five variables from the survey and their type</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="26" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">Trust in Congress</text><text x="300" y="26" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="38" x2="300" y2="38" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="61" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Satisfaction with democracy</text><text x="300" y="61" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="73" x2="300" y2="73" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="96" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Economic situation</text><text x="300" y="96" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Ordinal</text><line x1="0" y1="108" x2="300" y2="108" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="131" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Sex</text><text x="300" y="131" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Binary</text><line x1="0" y1="143" x2="300" y2="143" stroke="#dccfd5" stroke-width="1.5"/><text x="0" y="166" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Age</text><text x="300" y="166" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Numerical</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#flor-y-sus-primeros-cálculos-en-r"
+            ><small>Chapter 2</small><b>First calculations</b><span>1,194 of the 1,200 people answered</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="0" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="36" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">13</text><text x="36" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">A lot</text><rect x="76" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="112" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">47</text><text x="112" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Some</text><rect x="152" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="188" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">292</text><text x="188" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Little</text><rect x="228" y="38" width="72" height="58" rx="6" fill="#a0134f"/><text x="264" y="75" text-anchor="middle" font-weight="600" fill="#fff" font-size="21">842</text><text x="264" y="118" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">None</text><text x="0" y="160" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Total: 1,194</text><text x="300" y="160" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">No answer: 6</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#flor-y-la-base-del-latinobarómetro"
+            ><small>Chapter 3</small><b>Latinobarómetro data</b><span>70.5% have no trust at all in Congress</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="0" y1="150" x2="300" y2="150" stroke="#2b1420" stroke-width="1"/><rect x="8" y="148.075" width="58" height="1.925" rx="0" fill="#a0134f"/><text x="37" y="140.075" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">1.1 %</text><text x="37" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">A lot</text><rect x="83" y="143.175" width="58" height="6.825" rx="0" fill="#a0134f"/><text x="112" y="135.175" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">3.9 %</text><text x="112" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Some</text><rect x="158" y="107.125" width="58" height="42.88" rx="0" fill="#a0134f"/><text x="187" y="99.125" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">24.5 %</text><text x="187" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">Little</text><rect x="233" y="26.625" width="58" height="123.4" rx="0" fill="#a0134f"/><text x="262" y="18.625" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">70.5 %</text><text x="262" y="170" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">None</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#flor-y-la-confianza-en-las-instituciones"
+            ><small>Chapter 4</small><b>Trust in institutions</b><span>People with some or a lot of trust in each institution</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="14" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Church</text><rect x="140" y="3" width="107.8" height="14" rx="1" fill="#958b90"/><text x="253.82" y="14" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">59.9 %</text><text x="0" y="34" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Armed forces</text><rect x="140" y="23" width="81" height="14" rx="1" fill="#958b90"/><text x="227" y="34" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">45.0 %</text><text x="0" y="54" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Police</text><rect x="140" y="43" width="58.14" height="14" rx="1" fill="#958b90"/><text x="204.14" y="54" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">32.3 %</text><text x="0" y="74" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Electoral authority</text><rect x="140" y="63" width="54.9" height="14" rx="1" fill="#958b90"/><text x="200.9" y="74" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">30.5 %</text><text x="0" y="94" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Judiciary</text><rect x="140" y="83" width="32.04" height="14" rx="1" fill="#958b90"/><text x="178.04" y="94" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">17.8 %</text><text x="0" y="114" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Presidency</text><rect x="140" y="103" width="21.96" height="14" rx="1" fill="#958b90"/><text x="167.96" y="114" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">12.2 %</text><text x="0" y="134" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Government</text><rect x="140" y="123" width="16.74" height="14" rx="1" fill="#958b90"/><text x="162.74" y="134" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">9.3 %</text><text x="0" y="154" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Political parties</text><rect x="140" y="143" width="14.04" height="14" rx="1" fill="#958b90"/><text x="160.04" y="154" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">7.8 %</text><text x="0" y="174" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">Congress</text><rect x="140" y="163" width="9" height="14" rx="1" fill="#a0134f"/><text x="155" y="174" text-anchor="start" font-weight="600" fill="#a0134f" font-size="14">5.0 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#flor-y-la-variación-entre-encuestas"
+            ><small>Chapter 5</small><b>Variation between surveys</b><span>Ten simulated surveys if 5% of the population trusted Congress</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="150" y1="2" x2="150" y2="142" stroke="#2b1420" stroke-width="1.5"/><circle cx="186" cy="12" r="5" fill="#4fa070"/><circle cx="144" cy="25" r="5" fill="#4fa070"/><circle cx="144" cy="38" r="5" fill="#4fa070"/><circle cx="168" cy="51" r="5" fill="#4fa070"/><circle cx="150" cy="64" r="5" fill="#4fa070"/><circle cx="48" cy="77" r="5" fill="#4fa070"/><circle cx="108" cy="90" r="5" fill="#4fa070"/><circle cx="204" cy="103" r="5" fill="#4fa070"/><circle cx="138" cy="116" r="5" fill="#4fa070"/><circle cx="144" cy="129" r="5" fill="#4fa070"/><line x1="0" y1="146" x2="300" y2="146" stroke="#2b1420" stroke-width="1"/><text x="30" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3 %</text><text x="90" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">4 %</text><text x="150" y="166" text-anchor="middle" font-weight="600" fill="#2b1420" font-size="14">5 %</text><text x="210" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6 %</text><text x="270" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#flor-y-la-confianza-en-el-congreso"
+            ><small>Chapter 6</small><b>Trust in Congress</b><span>95% confidence interval for the population</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="78" y1="78" x2="228" y2="78" stroke="#a0134f" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="78" r="10" fill="#a0134f" stroke="#fff" stroke-width="3"/><text x="150" y="52" text-anchor="middle" font-weight="600" fill="#a0134f" font-size="19">5.0 %</text><text x="78" y="108" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3.8 %</text><text x="228" y="108" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6.3 %</text><line x1="270" y1="30" x2="270" y2="146" stroke="#958b90" stroke-width="1.5" stroke-dasharray="4 4"/><text x="274" y="20" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">2021 report</text><line x1="0" y1="146" x2="300" y2="146" stroke="#2b1420" stroke-width="1"/><text x="30" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">3 %</text><text x="90" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">4 %</text><text x="150" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">5 %</text><text x="210" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">6 %</text><text x="270" y="166" text-anchor="middle" font-weight="400" fill="#2b1420" font-size="14">7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#flor-y-la-confianza-de-hombres-y-mujeres"
+            ><small>Chapter 7</small><b>Men and women</b><span>People who trust Congress, by sex</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><text x="0" y="22" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Men</text><text x="300" y="22" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Base: 598</text><rect x="0" y="34" width="300" height="34" rx="3" fill="#e9e1e5"/><rect x="0" y="34" width="19.2" height="34" rx="2" fill="#a0134f"/><text x="27.2" y="56" text-anchor="start" font-weight="600" fill="#a0134f" font-size="16">6.4 %</text><text x="0" y="104" text-anchor="start" font-weight="600" fill="#2b1420" font-size="14">Women</text><text x="300" y="104" text-anchor="end" font-weight="400" fill="#66505a" font-size="14">Base: 596</text><rect x="0" y="116" width="300" height="34" rx="3" fill="#e9e1e5"/><rect x="0" y="116" width="11.1" height="34" rx="2" fill="#a0134f"/><text x="19.1" y="138" text-anchor="start" font-weight="600" fill="#a0134f" font-size="16">3.7 %</text></svg></a
+          >
+        </li>
+        <li>
+          <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#flor-y-los-factores-asociados-con-la-confianza"
+            ><small>Chapter 8</small><b>Associated factors</b><span>Relationship of each factor with trust in nine institutions</span
+            ><svg viewBox="0 0 300 180" aria-hidden="true"><line x1="172" y1="4" x2="172" y2="146" stroke="#2b1420" stroke-width="1"/><text x="164" y="166" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">Less trust</text><text x="300" y="166" text-anchor="end" font-weight="400" fill="#2b1420" font-size="14">More trust</text><text x="0" y="20" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Satisfaction with</text><text x="0" y="36" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">democracy</text><line x1="247.7" y1="22" x2="282.9" y2="22" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="265.3" cy="22" r="6" fill="#a0134f"/><text x="0" y="63" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Economy</text><line x1="219.7" y1="58" x2="249" y2="58" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="234.3" cy="58" r="6" fill="#a0134f"/><text x="0" y="99" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Woman</text><line x1="132" y1="94" x2="181.5" y2="94" stroke="#958b90" stroke-width="4" stroke-linecap="round"/><circle cx="156.5" cy="94" r="6" fill="#958b90"/><text x="0" y="135" text-anchor="start" font-weight="400" fill="#2b1420" font-size="14">Age, 10 years</text><line x1="148.8" y1="130" x2="164.3" y2="130" stroke="#a0134f" stroke-width="4" stroke-linecap="round"/><circle cx="156.5" cy="130" r="6" fill="#a0134f"/></svg></a
+          >
+        </li>
+        </ul>
+        <p class="fuente">Data: Latinobarómetro 2023, Peru.</p>
+      </section>
+      <section class="datafora" id="datafora">
+        <div class="cab-d">
+          <h2 class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</h2>
+          <div>
+            <p>
+              The interactive charts are part of the book. In the online version they appear in the chapters, next to the explanation of each concept, and in the PDF and EPUB they open with a QR code. They show, for example, how many intervals no longer contain the population value when the confidence level is lowered. Each one includes questions and the code to reproduce it in R.
+            </p>
+            <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html">Open the interactive charts</a>
+          </div>
+        </div>
+        <div class="cine" data-cine>
+          <div role="tablist" aria-label="Videos of the interactive charts" aria-orientation="vertical">
+              <button type="button" role="tab" id="t-limite-central" aria-controls="cine" aria-selected="true" data-sim="limite-central">
+                <b>Central limit theorem</b><span>The distribution of sample means approaches the normal distribution as the sample size increases.</span><i></i>
+              </button>
+              <button type="button" role="tab" id="t-correlacion" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="correlacion">
+                <b>Correlation</b><span>Spread of the points around the line for each value of&nbsp;r.</span><i></i>
+              </button>
+              <button type="button" role="tab" id="t-intervalos-confianza" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="intervalos-confianza">
+                <b>Confidence intervals</b><span>One hundred confidence intervals compared with the population value.</span><i></i>
+              </button>
+              <button type="button" role="tab" id="t-plano-regresion" aria-controls="cine" aria-selected="false" tabindex="-1" data-sim="plano-regresion">
+                <b>Regression plane</b><span>Regression with two explanatory variables, in a three-dimensional chart.</span><i></i>
+              </button>
+          </div>
+          <div class="pantalla" role="tabpanel" id="cine" aria-labelledby="t-limite-central">
+            <video muted playsinline preload="none"></video>
+            <noscript><img width="1920" height="1200" src="video/df-limite-central.webp" alt="Interactive chart of the central limit theorem" loading="lazy" /></noscript>
+          </div>
+        </div>
+        <h3>Interactive charts by chapter</h3>
+        <div class="simulaciones">
+            <details open>
+              <summary><h4>Foundations of statistics</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-variables">Types of variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#medicion">Reliable and valid measurement</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Sampling methods</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#no-respuesta">Nonresponse and weights</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#asignacion-azar">Random assignment and causality</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Foundations of R</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#operaciones-vectores">Vector operations</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#seleccion-vectores">Vector selection</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Integration</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#datos-faltantes">Missing data</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#union-tablas">Joining tables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#verbos-dplyr">dplyr functions</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#capas-ggplot">Components of a ggplot2 chart</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#eleccion-grafico">Choosing a chart</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Descriptive statistics</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#division-n-1">Dividing by n − 1</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#centro-dispersion">Mean, median, and standard deviation</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#percentiles">Percentiles and box plot</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#desigualdad">Lorenz curve and Gini coefficient</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#forma-distribucion">Skewness and kurtosis</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#histograma">Histogram and box plot</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#barras-dos-variables">Bars with two variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#graficos-escalas">Charts and scales</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Correlation</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tablas-contingencia">Contingency tables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#cambio-porcentual">Percentage points and relative change</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grupos-personas">Relationships between groups and between people</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Probability</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Law of large numbers</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#probabilidad-condicional">Conditional probability</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribuciones">Probability distributions</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normal">Normal distribution</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#funciones-probabilidad">Probability functions in R</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-z">Comparison with z-scores</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#limite-central">Central limit theorem</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Statistical inference</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Confidence intervals</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribucion-t">T distribution and degrees of freedom</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-proporcion">Confidence interval of a proportion</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-p">P-value</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-prueba">Confidence interval and t-test</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#revision-repetida">Repeated checks of the results</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-error">Types of error</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tamano-muestra">Sample size</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normalidad">Normality assumption</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Group comparison</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Comparison of two means</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-proporciones">Comparison of two proportions</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-media">Regression to the mean</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestras-relacionadas">Related samples</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">ANOVA</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparaciones-multiples">Multiple comparisons</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Chi-square</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#efecto-estudios">Effect size in small studies</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#varianzas">Classic and Welch t-tests</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#rangos">Values and ranks</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prueba-fisher">Fisher's exact test</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#bootstrap">Bootstrap</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#permutacion">Permutation test</a></li>
+              </ul>
+            </details>
+            <details open>
+              <summary><h4>Regression</h4></summary>
+              <ul>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Regression line</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion-pendiente">Correlation and slope</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#determinacion">Coefficient of determination</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#pendiente-muestras">Inference about the slope</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valores-influyentes">Influential values</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#residuos">Residuals and assumptions</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Regression plane</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#multicolinealidad">Multicollinearity</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#variables-control">Control variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#variables-categoricas">Categorical variables in regression</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prediccion">Predicting new cases</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#interaccion">Interaction between variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#observaciones-agrupadas">Grouped observations</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grafico-coeficientes">Coefficient plot</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-logistica">Logistic regression</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-polinomica">Polynomial regression and overfitting</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-poisson">Poisson regression</a></li>
+              </ul>
+            </details>
+        </div>
+      </section>
+      <section class="ejercicios" id="ejercicios" aria-labelledby="t-ejercicios">
+        <h2 id="t-ejercicios">Exercises</h2>
+        <p class="intro">One question from each chapter of the book. Choosing an option shows the answer with an explanation.</p>
+        <ul>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 1</p>
+            <h3 id="ej-1">For a study on public transport use, the population is divided by socioeconomic level (high, middle, low) and a proportional sample is selected at random from each group. What type of sampling is this?</h3>
+            <ol aria-labelledby="ej-1">
+              <li><button type="button"><b>a)</b><span>Simple random</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>Stratified</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Systematic</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Cluster</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option b.</strong> The population is divided into strata and people are selected at random within all of them. In cluster sampling, by contrast, only some groups are selected.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#ejercicios">Exercises for chapter 1</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 2</p>
+            <h3 id="ej-2">What type of element is each of these values, in this order: <code>TRUE</code>, <code>12.5</code>, and <code>"Rojo"</code>?</h3>
+            <ol aria-labelledby="ej-2">
+              <li><button type="button" data-correcta><b>a)</b><span>Logical, numeric, character</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Ordinal, continuous, nominal</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Character, numeric, logical</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Integer, logical, nominal</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option a.</strong> Options b and d mix the types of elements in R with the types of variables from chapter 1. Ordinal, continuous, and nominal describe variables, while <code>class()</code> returns <code>logical</code>, <code>numeric</code>, and <code>character</code>.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#ejercicios">Exercises for chapter 2</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 3</p>
+            <h3 id="ej-3">The column names of a dataset contain spaces and capital letters. Which package and function convert them to a uniform format?</h3>
+            <ol aria-labelledby="ej-3">
+              <li><button type="button"><b>a)</b><span><code>tidyr</code> and <code>drop_na()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span><code>janitor</code> and <code>clean_names()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span><code>dplyr</code> and <code>mutate()</code></span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span><code>tibble</code> and <code>glimpse()</code></span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option b.</strong> <code>clean_names()</code> converts the names to lowercase and replaces spaces with underscores. For example, <code>Ingreso Mensual</code> becomes <code>ingreso_mensual</code>.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#ejercicios">Exercises for chapter 3</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 4</p>
+            <h3 id="ej-4">The correlation between age and hours of social media use is −0.72. Which statement is correct?</h3>
+            <ol aria-labelledby="ej-4">
+              <li><button type="button"><b>a)</b><span>Older people tend to spend more time on social media.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Age and social media use are not associated.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>c)</b><span>Older people tend to spend less time on social media.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Aging causes a 72% reduction in social media use.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option c.</strong> The negative sign indicates that use tends to be lower at older ages. A correlation is not a percentage, nor does it demonstrate a causal relationship, so option d contains two errors.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#ejercicios">Exercises for chapter 4</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 5</p>
+            <h3 id="ej-5">Ana scores 650 on an exam with a mean of 500 and a standard deviation of 100. Juan scores 85 on another exam, with a mean of 75 and a standard deviation of 10. Who performed better relative to their group?</h3>
+            <ol aria-labelledby="ej-5">
+              <li><button type="button" data-correcta><b>a)</b><span>Ana</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Juan</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>Both performed equally well relative to their group</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>It cannot be determined from this information</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option a.</strong> Ana's score is equivalent to z = (650 − 500) / 100 = 1.5 and Juan's to z = (85 − 75) / 10 = 1. Ana is more standard deviations above the mean of her group.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#ejercicios">Exercises for chapter 5</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 6</p>
+            <h3 id="ej-6">Two confidence intervals for the mean are calculated from the same sample, one at 95% and the other at 99%. How does the second compare with the first?</h3>
+            <ol aria-labelledby="ej-6">
+              <li><button type="button"><b>a)</b><span>Narrower</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>Wider</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>The same</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>Narrower or wider, depending on the standard deviation</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option b.</strong> A higher confidence level uses a larger critical value, which increases the margin of error. Gaining confidence without losing precision requires a larger sample.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#ejercicios">Exercises for chapter 6</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 7</p>
+            <h3 id="ej-7">The 95% confidence interval for the difference in approval of a policy between two regions goes from −0.02 to 0.10. Which interpretation is correct?</h3>
+            <ol aria-labelledby="ej-7">
+              <li><button type="button" data-correcta><b>a)</b><span>There is not enough evidence that approval differs between the regions.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>b)</b><span>Approval is the same in both regions.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>The null hypothesis is rejected, because almost the entire interval is positive.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>The difference is 10 percentage points.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option a.</strong> The interval includes zero, so the data are compatible with no difference. They are also compatible with a difference of up to 10 points, so it cannot be claimed that the proportions are equal (option b).</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#ejercicios">Exercises for chapter 7</a>
+          </li>
+          <li data-ejercicio>
+            <p class="cap-n">Chapter 8</p>
+            <h3 id="ej-8">A model has a coefficient of determination R² of 0.67. What does this mean?</h3>
+            <ol aria-labelledby="ej-8">
+              <li><button type="button"><b>a)</b><span>The model is significant in 67% of cases.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-correcta><b>b)</b><span>The model explains 67% of the variability of y in the data.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>c)</b><span>The model gets 67% of its predictions right.</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button"><b>d)</b><span>The correlation between x and y is 0.67.</span><i aria-hidden="true"></i></button></li>
+            </ol>
+            <details>
+              <summary>Answer</summary>
+              <p role="status"><strong data-resultado></strong> <strong>Option b.</strong> R² is the proportion of the variability of y explained by the model. It is neither the percentage of correct predictions nor the correlation. In a simple regression, the correlation is the square root of R², with the sign of the slope: here, 0.82 or −0.82.</p>
+            </details>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#ejercicios">Exercises for chapter 8</a>
+          </li>
+        </ul>
+      </section>
+      <section class="b" id="presentacion">
+        <h2 class="sec">Book launch</h2>
+        <p class="grande">
+          I presented the book in May 2025 at the Faculty of Law and Political Science of the Universidad Nacional Mayor de San Marcos.
+        </p>
+        <div class="fotos-presentacion" role="group" aria-label="Photos of the launch" tabindex="0">
+          <figure class="foto" style="--forma: 665 / 873">
+            <div>
+              <img src="img/presentacion-mesa.webp" width="1330" height="1746" alt="Gonzalo speaks into a microphone and gestures toward the table where the book is" loading="lazy" />
+            </div>
+            <figcaption>Faculty auditorium</figcaption>
+          </figure>
+          <figure class="foto" style="--forma: 665 / 887">
+            <div>
+              <img src="img/presentacion-exposicion.webp" width="665" height="887" alt="Gonzalo smiles while speaking into a microphone" loading="lazy" />
+            </div>
+            <figcaption>Talk</figcaption>
+          </figure>
+          <figure class="foto" style="--forma: 768 / 1024">
+            <div>
+              <img src="img/presentacion-libro.webp" width="768" height="1024" alt="Gonzalo holds a copy of the book under the San Marcos coat of arms" loading="lazy" />
+            </div>
+            <figcaption>Printed copy</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="b dos inv" id="autor">
+        <figure class="foto alta">
+          <div>
+            <img
+              src="img/libro-charla.webp"
+              srcset="img/libro-charla-s.webp 1080w, img/libro-charla.webp 1800w"
+              sizes="(max-width: 1000px) 92vw, 46vw"
+              width="1800"
+              height="1800"
+              alt="Gonzalo speaks into a microphone, with the book on the table"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Book launch, San Marcos, 2025</figcaption>
+        </figure>
+        <div>
+          <h2>Author</h2>
+          <p class="grande">
+            I have a bachelor's degree in Political Science from the Universidad Nacional Mayor de San Marcos and work in survey-based social research. I have taught R courses at San Marcos, Skill, Métrica 23, and Lab Datos Perú.
+          </p>
+          <a class="boton" href="cv-en.html">View my experience</a>
+        </div>
+        <div class="citas">
+          <div class="cita origen">
+            <h3>Origin of the book</h3>
+            <blockquote>
+              <p>
+                "The idea for this book came in early 2024, when I had the opportunity to work as a teaching assistant for the course on statistics with R at the Professional School of Political Science of the Universidad Nacional Mayor de San Marcos."
+              </p>
+              <p>"In that sense, this book was conceived as a free resource, and it will remain one."</p>
+            </blockquote>
+            <p class="fuente">
+              <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/intro.html">Introduction to the book, translated from Spanish</a>
+            </p>
+          </div>
+          <div class="cita">
+            <h3>APA citation</h3>
+            <p data-copia="Copy citation" data-copiado="Citation copied">
+              Almendariz Villanueva, G. (2025). <em>R para el análisis de datos</em>. https://gonzaloalmendariz<wbr />.github.io/<wbr />rparaelanalisisdedatos/
+            </p>
+            <p hidden data-copia="Copy as BibTeX" data-copiado="Citation copied">
+              @book{almendariz2025r, author = {Almendariz Villanueva, Gonzalo}, title = {R para el análisis de datos}, year = {2025}, isbn = {978-612-03-0846-2}, url = {https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/}}
+            </p>
+          </div>
+          <div class="cita">
+            <h3>Corrections</h3>
+            <p>
+              If you find an error or have a suggestion about the book, you can write to me. <a class="accion" href="mailto:gonzaloalmendariz@gmail.com?subject=Correcci%C3%B3n%20del%20libro">Send a correction</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contact</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Links">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Peru. Book illustrations by Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web-en.js"></script>
+    <script type="module" src="menu-en.js"></script>
+    <script type="module" src="libro-en.js"></script>
+  </body>
+</html>

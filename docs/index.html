@@ -55,6 +55,16 @@
         ]
       }
     </script>
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/index-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script>
+      try {
+        if (localStorage.getItem("idioma") === "en") location.replace("index-en.html" + location.hash);
+      } catch {}
+    </script>
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="casa">
     <header class="cab">
@@ -63,6 +73,7 @@
         <a href="index.html" aria-current="page">Inicio</a><a href="proyectos.html">Proyectos</a
         ><a href="libro.html">Libro</a><a href="cv.html">Perfil</a>
       </nav>
+      <!-- idioma --><a class="idioma" href="index-en.html" hreflang="en" lang="en" aria-label="ES EN, view in English"><span class="si">ES</span> <span>EN</span></a><!-- /idioma -->
     </header>
     <main>
       <section class="hero">
