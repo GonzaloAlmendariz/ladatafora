@@ -536,7 +536,7 @@ body:has(> main > .perdida:first-child) {
   position: absolute;
   inset: 8% -5% -3% 5%;
   z-index: -1;
-  background: #2b1420;
+  background: var(--tinta);
   opacity: 0.6;
   filter: blur(calc(var(--ancho) * 0.06));
 }
@@ -972,7 +972,7 @@ dd {
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
-  border-radius: 0.5rem 0 0 0;
+  border-radius: var(--r-1) 0 0 0;
 }
 .c-arena {
   --fondo: #fbecd0;
@@ -1309,14 +1309,14 @@ footer nav {
 /* IncoreR */
 .inc {
   background: var(--lavanda);
-  color: #2b1420;
+  color: var(--tinta);
   --f: #2b1420;
   --c: #fff;
 }
 .muestra {
   overflow: hidden;
   border-radius: var(--r) var(--r) 0 0;
-  background: #fff;
+  background: var(--papel);
   view-transition-name: escena-incorer;
 }
 .muestra iframe {
@@ -1553,7 +1553,7 @@ pre .ot {
   overflow: hidden;
   padding-bottom: 1.375rem;
   border-radius: var(--r);
-  background: #fff;
+  background: var(--papel);
 }
 .detalle li :is(img, video) {
   object-fit: cover;
@@ -1930,7 +1930,7 @@ pre .ot {
   box-sizing: border-box;
   object-fit: contain;
   padding: 0.12em;
-  background: #fff;
+  background: var(--papel);
 }
 .indice b .logo {
   width: 2.25rem;
@@ -2021,7 +2021,7 @@ pre .ot {
     background: var(--arena);
   }
   .conceptos canvas {
-    background: #fff;
+    background: var(--papel);
   }
   canvas {
     forced-color-adjust: none;
