@@ -6,17 +6,18 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="R package and web page for exploring and analyzing the data of the Regional Competitiveness Index of the Instituto Peruano de Economía, by region."
+      content="Competitiveness data for the 25 regions of Peru, from 2016 to 2025. Explore them in the browser or in R, with maps, comparisons, and time series."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="IncoreR, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="R package and web page for exploring and analyzing the data of the Regional Competitiveness Index of the Instituto Peruano de Economía."
+      content="Competitiveness data for the 25 regions of Peru, to explore in the browser or in R."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer-en.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-incorer.jpg" />
+    <meta property="og:image:alt" content="IncoreR Web showing the map of Peru and the rank of each region" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -117,8 +118,8 @@
           </p>
           <ul aria-label="Screens of IncoreR Web">
             <li><a href="incorer-web.html#/panorama"><b>Map and ranking</b><span>The 25 regions by overall score, pillar, or indicator</span></a></li>
-            <li><a href="incorer-web.html#/region?r=CUS"><b>Regional profile</b><span>Pillars, indicators, and similar regions, with a summary that can be copied</span></a></li>
-            <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP,PUN"><b>Comparison</b><span>Up to five regions in a single chart</span></a></li>
+            <li><a href="incorer-web.html#/region?r=CUS"><b>Regional profile</b><span>Pillars, indicators, and similar regions, with a one-page summary to print or share</span></a></li>
+            <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP"><b>Comparison</b><span>Differences between two regions and trends for up to five</span></a></li>
             <li><a href="incorer-web.html#/matriz"><b>Matrix</b><span>Score of every region on each pillar and indicator</span></a></li>
             <li><a href="incorer-web.html#/relacion"><b>Relationship</b><span>Scatterplot and correlation of two indicators</span></a></li>
             <li><a href="incorer-web.html#/brechas"><b>Gaps</b><span>Distance between the five highest and the five lowest regions</span></a></li>
@@ -139,7 +140,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
 <span class="fu">library</span>(incorer)
 <span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>) <span class="co"># Childhood anemia</span></pre></div>
           <dl>
-            <div><dt>Version</dt><dd>0.10.0, for R 4.2 or later</dd></div>
+            <div><dt>Version</dt><dd>0.13.0, for R 4.2 or later</dd></div>
             <div><dt>License</dt><dd>MIT, which allows the code to be used and modified</dd></div>
             <div><dt>Code</dt><dd><a class="accion" href="https://github.com/GonzaloAlmendariz/incorer">GitHub repository</a></dd></div>
           </dl>
@@ -147,28 +148,28 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
         <div class="inc-funciones">
           <h3>Maps and charts</h3>
           <ul>
-            <li><a href="manual-incorer.html#barras"><code>general_barras()</code><span>Overall score or score of one pillar, as bars</span><img src="img/manual-incorer/07.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#valor-de-los-indicadores"><code>valor_mapa()</code><span>Original value of an indicator on the map, such as the percentage of children with anemia</span><img src="img/manual-incorer/31.webp" width="1344" height="1120" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#puestos"><code>general_puestos()</code><span>Rank of each region in the 2016 to 2025 editions</span><img src="img/manual-incorer/15.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#cambio-entre-dos-ediciones"><code>general_cambio()</code><span>Points gained or lost by each region between two editions</span><img src="img/manual-incorer/16.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#puntaje-de-los-indicadores"><code>indc_heatmap()</code><span>Score of every region on the indicators of a pillar</span><img src="img/manual-incorer/25.webp" width="1344" height="1056" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#dispersión-y-distribución-1"><code>valor_ridgeline()</code><span>Distribution of an indicator across regions, by edition</span><img src="img/manual-incorer/36.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#relación-entre-indicadores"><code>bivalor_correlaciones()</code><span>Correlation between several indicators</span><img src="img/manual-incorer/39.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#ficha"><code>ficha_region()</code><span>Sheet with the pillars, the trend, and the highest and lowest ranks of a region</span><img src="img/manual-incorer/41.webp" width="1600" height="1376" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#diferencia"><code>diferencia_regiones()</code><span>Points that each pillar contributes to the difference between two regions</span><img src="img/manual-incorer/42.webp" width="1344" height="576" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#brechas"><code>brecha_regiones()</code><span>Distance between the regions with the highest and lowest scores, by year</span><img src="img/manual-incorer/46.webp" width="1344" height="992" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#ponderacion"><code>rango_puestos()</code><span>Ranks each region would have with different weights for the pillars</span><img src="img/manual-incorer/49.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#barras"><code>general_<wbr />barras()</code><span>Overall score or score of one pillar, as bars</span><img src="img/manual-incorer/08.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#valor-de-los-indicadores"><code>valor_<wbr />mapa()</code><span>Original value of an indicator on the map, such as the percentage of children with anemia</span><img src="img/manual-incorer/32.webp" width="1344" height="1120" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#puestos"><code>general_<wbr />puestos()</code><span>Rank of each region in the 2016 to 2025 editions</span><img src="img/manual-incorer/16.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#cambio-entre-dos-ediciones"><code>general_<wbr />cambio()</code><span>Points gained or lost by each region between two editions</span><img src="img/manual-incorer/17.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#puntaje-de-los-indicadores"><code>indc_<wbr />heatmap()</code><span>Score of every region on the indicators of a pillar</span><img src="img/manual-incorer/26.webp" width="1344" height="1056" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#dispersión-y-distribución-1"><code>valor_<wbr />ridgeline()</code><span>Distribution of an indicator across regions, by edition</span><img src="img/manual-incorer/37.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#relación-entre-indicadores"><code>bivalor_<wbr />correlaciones()</code><span>Correlation between several indicators</span><img src="img/manual-incorer/40.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#ficha"><code>ficha_<wbr />region()</code><span>Sheet with the pillars, the trend, and the highest and lowest ranks of a region</span><img src="img/manual-incorer/42.webp" width="1600" height="1376" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#diferencia"><code>diferencia_<wbr />regiones()</code><span>Points that each pillar contributes to the difference between two regions</span><img src="img/manual-incorer/43.webp" width="1344" height="576" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#brechas"><code>brecha_<wbr />regiones()</code><span>Distance between the regions with the highest and lowest scores, by year</span><img src="img/manual-incorer/47.webp" width="1344" height="992" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#ponderacion"><code>rango_<wbr />puestos()</code><span>Ranks each region would have with different weights for the pillars</span><img src="img/manual-incorer/50.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
           </ul>
-          <figure aria-hidden="true"><img src="img/manual-incorer/07.webp" width="1344" height="928" alt="" loading="lazy" /></figure>
+          <figure aria-hidden="true"><img src="img/manual-incorer/08.webp" width="1344" height="928" alt="" loading="lazy" /></figure>
         </div>
         <h3>Reports, calculations, and sources</h3>
         <ul class="inc-otras">
-          <li><a href="manual-incorer.html#informe"><code>informe_region()</code><span>Report on one region with its 42 indicators, in HTML or Word</span></a></li>
-          <li><a href="manual-incorer.html#simulación"><code>simular_puntaje()</code><span>Score and rank of a region if its data change</span></a></li>
-          <li><a href="manual-incorer.html#regiones-con-un-perfil-similar"><code>regiones_similares()</code><span>Regions with the most similar scores across the six pillars</span></a></li>
-          <li><a href="manual-incorer.html#fuentes-y-notas-de-los-indicadores"><code>fuentes_indicadores()</code><span>Institution that produced each indicator and year of the data</span></a></li>
-          <li><a href="manual-incorer.html#fuentes-y-condiciones-de-uso"><code>citar_incore()</code><span>Citation for the data of each edition</span></a></li>
-          <li><a href="manual-incorer.html#incorer-web"><code>explorar_incore()</code><span>IncoreR Web, opened from R</span></a></li>
+          <li><a href="manual-incorer.html#informe"><code>informe_<wbr />region()</code><span>Report on one region with its 42 indicators, in HTML or Word</span></a></li>
+          <li><a href="manual-incorer.html#simulación"><code>simular_<wbr />puntaje()</code><span>Score and rank of a region if its data change</span></a></li>
+          <li><a href="manual-incorer.html#regiones-con-un-perfil-similar"><code>regiones_<wbr />similares()</code><span>Regions with the most similar scores across the six pillars</span></a></li>
+          <li><a href="manual-incorer.html#fuentes-y-notas-de-los-indicadores"><code>fuentes_<wbr />indicadores()</code><span>Institution that produced each indicator and year of the data</span></a></li>
+          <li><a href="manual-incorer.html#fuentes-y-condiciones-de-uso"><code>citar_<wbr />incore()</code><span>Citation for the data of each edition</span></a></li>
+          <li><a href="manual-incorer.html#incorer-web"><code>explorar_<wbr />incore()</code><span>IncoreR Web, opened from R</span></a></li>
         </ul>
         <p class="nota">
           The simulation, the differences, the gaps, and the ranks with different pillar weights are IncoreR's own calculations based on INCORE data. They are not IPE data.
@@ -181,12 +182,12 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
           <p data-copia="Copy citation" data-copiado="Citation copied">
             Instituto Peruano de Economía. (2025). <em>Índice de Competitividad Regional (INCORE) 2025</em> [Data set]. https://incoreperu.pe
           </p>
-          <p class="aclara">Any work that uses these data must cite IPE. <code>citar_incore()</code> returns the citation for each edition.</p>
+          <p class="aclara">Any work that uses these data must cite IPE. <code>citar_<wbr />incore()</code> returns the citation for each edition.</p>
         </div>
         <div>
           <h3>Package citation</h3>
           <p data-copia="Copy citation" data-copiado="Citation copied">
-            Almendariz Villanueva, G. (2026). <em>IncoreR</em> (Version 0.10.0) [R package]. https://github.com/<wbr />GonzaloAlmendariz/<wbr />incorer
+            Almendariz Villanueva, G. (2026). <em>IncoreR</em> (Version 0.13.0) [R package]. https://github.com/<wbr />GonzaloAlmendariz/<wbr />incorer
           </p>
         </div>
         <div>

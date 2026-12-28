@@ -122,13 +122,6 @@
     opacity var(--d-2);
 }
 
-@media (min-width: 47.5625em) {
-  /* El menú conserva su ancho y, si falta espacio, se recorta el nombre de la sección */
-  .con-menu .cab > nav {
-    flex: none;
-  }
-}
-
 @media (max-width: 47.5em) {
   /* En el teléfono queda fija una sola fila: el nombre al inicio y, después, la sección */
   .con-menu,

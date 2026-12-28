@@ -11,7 +11,8 @@ export function ampliar(imagenes, excepto) {
     const abrir = () => {
       // Donde el botón no se muestra, la imagen ya se lee completa
       if (!boton.offsetWidth) return;
-      imagen.src = img.currentSrc || img.src;
+      // Una captura recortada se amplía completa
+      imagen.src = img.dataset.ampliada || img.currentSrc || img.src;
       imagen.alt = img.alt;
       vista.setAttribute("aria-label", img.alt);
       vista.querySelector("p").textContent = img.closest("figure, li")?.querySelector("figcaption, h3")?.textContent.trim() ?? img.alt;
@@ -28,7 +29,8 @@ export function ampliar(imagenes, excepto) {
     img.addEventListener("click", abrir);
     const marco = document.createElement("span");
     marco.className = "ampliable";
-    (img.closest(".captura") ?? img).before(marco);
-    marco.append(img.closest(".captura") ?? img, boton);
+    const pieza = img.closest(".captura") ?? img.closest("picture") ?? img;
+    pieza.before(marco);
+    marco.append(pieza, boton);
   });
 }

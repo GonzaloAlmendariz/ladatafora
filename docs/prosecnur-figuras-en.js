@@ -445,7 +445,7 @@ const pon = (f, sel, v) => {
 const avisa = (nombre) => (f) => f.dispatchEvent(new Event(nombre));
 const valores = (sel, ...vs) => vs.map((v) => (f) => pon(f, sel, v));
 const desliza = (sel, ...paradas) =>
-  paradas.slice(1).flatMap((b, k) => Array.from({ length: 60 }, (_, i) => Object.assign((f) => pon(f, sel, i === 59 ? b : paradas[k] + ((b - paradas[k]) * (1 - Math.cos((Math.PI * (i + 1)) / 60))) / 2), { espera: i === 59 ? 700 : 16 })));
+  paradas.slice(1).flatMap((b, k) => Array.from({ length: 24 }, (_, i) => Object.assign((f) => pon(f, sel, i === 23 ? b : paradas[k] + ((b - paradas[k]) * (1 - Math.cos((Math.PI * (i + 1)) / 24))) / 2), { espera: i === 23 ? 700 : 40 })));
 const MUESTRA = {
   manzanas: [avisa("una"), avisa("una"), avisa("una"), avisa("muchas")],
   recorrido: valores("#r-k", 2, 4, 5).map((p) => Object.assign(p, { espera: 1900 })),

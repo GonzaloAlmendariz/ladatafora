@@ -154,18 +154,3 @@ addEventListener("pageswap", () => {
 addEventListener("pageshow", ({ persisted }) => {
   if (persisted) nombrados.forEach(([e, nombre]) => (e.style.viewTransitionName = nombre));
 });
-
-// Una página incrustada se prepara en una pausa de la lectura, y no mientras la persona se desplaza
-const incrustadas = document.querySelectorAll('iframe[loading="lazy"]');
-if (incrustadas.length) {
-  let pausa;
-  const preparar = () => {
-    removeEventListener("scroll", esperar);
-    incrustadas.forEach((x) => (x.loading = "eager"));
-  };
-  const esperar = () => {
-    clearTimeout(pausa);
-    pausa = setTimeout(preparar, 500);
-  };
-  addEventListener("scroll", esperar, { passive: true });
-}

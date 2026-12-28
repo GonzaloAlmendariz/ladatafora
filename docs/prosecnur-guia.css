@@ -58,12 +58,23 @@ body.pg:has(> main > .pg-hero) {
   grid-column: 1 / -1;
   margin-top: clamp(1rem, 2.5vw, 3rem);
 }
+.pg [data-pelicula] {
+  display: grid;
+}
+/* El video va sobre su imagen fija, que se ve mientras carga */
+.pg [data-pelicula] > * {
+  display: block;
+  grid-area: 1 / 1;
+}
 .pg [data-pelicula] video {
+  position: relative;
+  background: none;
+}
+.pg [data-pelicula] :is(img, video) {
   width: 100%;
   height: auto;
   aspect-ratio: 1.6;
   border-radius: var(--r);
-  background: var(--mod-s);
   object-fit: cover;
 }
 
@@ -99,6 +110,7 @@ body.pg:has(> main > .pg-hero) {
   min-height: 2.75rem;
   padding: 0 1rem;
   border-radius: 99rem;
+  background: rgb(255 255 255 / 0.07);
   font-size: var(--t-apoyo);
   font-weight: 500;
   text-decoration: none;
@@ -118,7 +130,8 @@ body.pg:has(> main > .pg-hero) {
   border-radius: 0.3125rem;
 }
 .pg-barra [aria-current] {
-  background: color-mix(in srgb, var(--barra), #fff 17%);
+  background: #fff;
+  color: var(--mod-h);
   font-weight: 600;
 }
 .pg-barra a:focus-visible {
@@ -131,7 +144,7 @@ body.pg:has(> main > .pg-hero) {
     color: #002457;
   }
   .pg-barra a:not([aria-current]):hover {
-    background: rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.18);
   }
 }
 
@@ -705,7 +718,7 @@ main > .it {
   }
 }
 @media (max-width: 47.5em) {
-  .pg [data-pelicula] video {
+  .pg [data-pelicula] :is(img, video) {
     aspect-ratio: 0.8;
   }
   .pg-que dl {
@@ -788,5 +801,53 @@ main > .it {
   .pg footer nav a:hover {
     background: #fff;
     color: var(--tinta);
+  }
+}
+
+/* Capturas recortadas: las anchas ocupan la página y las angostas van en pareja */
+.pg picture {
+  display: contents;
+}
+.pg figure img {
+  height: auto;
+}
+.pg-fila.gran .pg-med {
+  grid-column: 1 / -1;
+}
+.pg-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 26rem));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3.5rem);
+  align-items: start;
+}
+@media (max-width: 47.5em) {
+  .pg-par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Separación de un botón que sigue a un texto o a una tabla */
+.pg p:has(> .boton) {
+  margin-top: 1.5rem;
+}
+
+/* Archivos que produce la aplicación: dos columnas de la misma altura y el libro de códigos a todo el ancho */
+.pg-archivos {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 1.75rem clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: 2rem;
+}
+.pg-archivos > div {
+  display: grid;
+  gap: 1.75rem;
+  align-content: space-between;
+}
+.pg-archivos > figure {
+  grid-column: 1 / -1;
+}
+@media (max-width: 47.5em) {
+  .pg-archivos {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

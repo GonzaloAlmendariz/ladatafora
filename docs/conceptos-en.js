@@ -1,7 +1,6 @@
 // Inicio: cuatro conceptos del libro con datos simulados.
 // Cada figura es una función del tiempo y devuelve el valor que muestra su control.
 // Cuando la persona mueve el control, la figura usa ese valor y deja de avanzar sola.
-
 const TINTA = "#2b1420",
   GRIS = "#675a62",
   LINEA = "#d9d2d6",
@@ -14,13 +13,6 @@ const azar = () => ((semilla = (semilla * 16807) % 2147483647), semilla / 214748
 const normal = () => Math.sqrt(-2 * Math.log(azar())) * Math.cos(2 * Math.PI * azar());
 const tramo = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const suave = (x) => x * x * (3 - 2 * x);
-const mezcla = (a, b, x) => {
-  const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
-    [p, q] = [n(a), n(b)];
-  return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * x)).join()})`;
-};
-// Los trazos se atenúan antes de volver a empezar, para que el ciclo no se corte
-const ciclo = (t, dura) => Math.min(tramo(t % dura, 0, 0.35), 1 - tramo(t % dura, dura - 0.6, dura - 0.05));
 const media = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
 function rotulo(c, texto, x, y, { alinear = "left", peso = 500, tam = 13, color = GRIS } = {}) {
@@ -52,12 +44,7 @@ const MUESTRAS = Array.from({ length: 6 }, () => {
 function muestreo(c, w, h, t, valor) {
   const k = Math.floor(t / 4) % MUESTRAS.length,
     u = t % 4,
-    elegidas = valor ? ORDEN.slice(0, valor) : MUESTRAS[k].slice(0, Math.floor(u / 0.18) + 1),
-    // Cada persona toma color al ser elegida y lo pierde antes de la muestra siguiente
-    tono = (i) => {
-      const n = elegidas.indexOf(i);
-      return n < 0 ? 0 : valor ? 1 : suave(Math.min(tramo(u - n * 0.18, 0, 0.3), 1 - tramo(u, 3.6, 3.98)));
-    };
+    elegidas = valor ? ORDEN.slice(0, valor) : MUESTRAS[k].slice(0, Math.floor(u / 0.18) + 1);
   rotulo(c, valor ? "Sample" : `Sample ${k + 1}`, 0, 15, { peso: 600, tam: 15, color: TINTA });
   rotulo(c, `${elegidas.length} of 32 people`, w, 15, { alinear: "right" });
   const pw = w / 8,
@@ -66,7 +53,7 @@ function muestreo(c, w, h, t, valor) {
   for (let i = 0; i < 32; i++) {
     const x = pw * ((i % 8) + 0.5),
       y = 30 + ph * Math.floor(i / 8) + ph * 0.3;
-    c.fillStyle = mezcla(LINEA, MAGENTA, tono(i));
+    c.fillStyle = elegidas.includes(i) ? MAGENTA : LINEA;
     punto(c, x, y, r, c.fillStyle);
     c.beginPath();
     c.roundRect(x - r * 1.7, y + r * 1.35, r * 3.4, ph * 0.36, [r * 1.6, r * 1.6, r * 0.3, r * 0.3]);
@@ -129,8 +116,6 @@ function numeros(c, w, h, t, valor) {
   c.strokeStyle = AZUL;
   c.lineWidth = 1.75;
   c.lineJoin = "round";
-  const ver = valor === undefined ? ciclo(t, 11) : 1;
-  c.globalAlpha = ver;
   for (const serie of SERIES) {
     c.beginPath();
     for (let i = 1; i <= n; i++) c.lineTo(px(i), py(serie[i - 1]));
@@ -138,9 +123,7 @@ function numeros(c, w, h, t, valor) {
   }
   c.restore();
   trazo(c, 0, py(1 / 6), w, py(1 / 6), MAGENTA, 2);
-  c.globalAlpha = ver;
   for (const serie of SERIES) punto(c, px(n), py(serie[n - 1]), 3.5, AZUL);
-  c.globalAlpha = 1;
   rotulo(c, "Probability: 16.7%", w, py(0.32), { alinear: "right", color: MAGENTA, peso: 600 });
   rotulo(c, "0", 0, h - 3);
   rotulo(c, `${LANZA}`, w, h - 3, { alinear: "right" });
@@ -174,14 +157,10 @@ function intervalos(c, w, h, t, valor) {
   rotulo(c, `contain the mean, ${nivel}%`, w, 15, { alinear: "right" });
   vistos.forEach((v, i) => {
     const x = ((i + 0.5) / 50) * w,
-      color = v.contiene ? AZUL : MAGENTA,
-      // Cada intervalo se abre desde su media
-      abre = valor === undefined ? suave(tramo((t % 11) - i * 0.16, 0, 0.35)) : 1;
-    c.globalAlpha = valor === undefined ? Math.min(abre, 1 - tramo(t % 11, 10.4, 10.95)) : 1;
-    trazo(c, x, py(v.m - v.e * abre), x, py(v.m + v.e * abre), color, v.contiene ? 2 : 3);
+      color = v.contiene ? AZUL : MAGENTA;
+    trazo(c, x, py(v.m - v.e), x, py(v.m + v.e), color, v.contiene ? 2 : 3);
     punto(c, x, py(v.m), v.contiene ? 2.2 : 3, color);
   });
-  c.globalAlpha = 1;
   trazo(c, 0, py(170), w, py(170), TINTA, 1.5);
   return valor ?? 2;
 }

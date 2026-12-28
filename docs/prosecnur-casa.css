@@ -42,10 +42,10 @@
   padding-top: 1.25rem;
   border-top: 2px solid var(--mod);
 }
-.casa :is(.pg-modulos a, .pg-ejercicio, .pg-mapa button, .pg [data-pelicula] video) {
+.casa :is(.pg-modulos a, .pg-ejercicio, .pg-mapa button, .pg [data-pelicula] :is(img, video)) {
   border-radius: 9px;
 }
-.casa.pg [data-pelicula] video {
+.casa.pg [data-pelicula] :is(img, video) {
   border-radius: 9px;
 }
 .casa .it-gente li:not(.va) {
@@ -70,4 +70,9 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+}
+
+/* Sobre el fondo de la web, las secciones necesitan un relleno propio para verse como botones */
+.casa .pg-indice a {
+  background: #fff;
 }

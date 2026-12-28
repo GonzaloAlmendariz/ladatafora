@@ -271,6 +271,21 @@
   .vj-paso .c b {
     font-size: 2.5rem;
   }
+  /* La cifra va debajo del video, para que este ocupe casi todo el ancho */
+  .viva .vj-paso :is(.txt, .vj-cuerpo, .vj-cuerpo > div) {
+    display: contents;
+  }
+  /* Cada función se queda quieta un momento antes de que suba la siguiente */
+  .viva .vj-paso:not(:last-child) {
+    margin-bottom: 14svh;
+  }
+  .viva .vj-paso .t {
+    margin-top: -0.5rem;
+  }
+  .viva .vj-paso :is(.c, .e) {
+    order: 1;
+    margin-top: 0;
+  }
   .vj-paso {
     gap: 1.125rem;
     padding: 1.25rem var(--m) 1.5rem;
@@ -279,59 +294,6 @@
     height: clamp(17rem, 100svh - var(--barra) - var(--texto, 14rem) - 3.75rem, 114vw);
     width: auto;
     aspect-ratio: 0.8;
-  }
-}
-/* Teléfono: las funciones van en una fila que se desliza hacia el costado, y la siguiente se asoma */
-.vj-mando {
-  display: none;
-}
-@media screen and (max-width: 47.5em) and (orientation: portrait), screen and (max-width: 29.99em) {
-  .vj-mando {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem var(--m) 1rem;
-  }
-  .vj-mando p {
-    margin: 0;
-    font-size: var(--t-apoyo);
-    font-variant-numeric: tabular-nums;
-  }
-  .viva .vj-escena {
-    display: flex;
-    gap: 0.875rem;
-    padding: 0 var(--m);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding: 0 var(--m);
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .viva .vj-escena::-webkit-scrollbar {
-    display: none;
-  }
-  .viva .vj-paso {
-    position: static;
-    flex: none;
-    align-content: start;
-    width: 86vw;
-    min-height: 0;
-    padding: 0;
-    border-radius: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-  .viva .vj-paso .med {
-    order: -1;
-    width: 100%;
-    transform: none;
-  }
-  .viva .vj-paso .med video {
-    width: 100%;
-    height: auto;
-  }
-  .viva .vj-paso .e {
-    margin-top: 1rem;
   }
 }
 /* Teléfono echado: el texto a la izquierda y el video vertical a la derecha.
@@ -417,7 +379,6 @@
   margin: clamp(1.75rem, 3vw, 3rem) 0 0;
   padding: 0 var(--m);
   overflow-x: auto;
-  overscroll-behavior-x: contain;
   scroll-padding: 0 var(--m);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
