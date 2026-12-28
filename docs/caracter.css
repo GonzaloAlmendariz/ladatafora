@@ -214,6 +214,9 @@ body.casa:has(> main > .cabeza:first-child) {
     grid-area: auto;
     padding-inline: var(--m);
   }
+  .casa .portada dl {
+    margin-top: 1.75rem;
+  }
   .casa .portada .txt {
     padding-top: 1.75rem;
   }
@@ -731,4 +734,25 @@ body.casa:has(> main > .perdida:first-child) {
 .casa .dos.inv .alta img {
   aspect-ratio: 1;
   object-position: 50% 88%;
+}
+
+/* Bajo un título con línea, el primer elemento no lleva la suya */
+.casa .simulaciones > details:first-child {
+  border-top: 0;
+}
+@media (max-width: 47.5em) {
+  .casa .pf-metodos dl > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+/* Ejercicios en el teléfono: la respuesta y el capítulo quedan al pie, a la misma altura en todas las tarjetas */
+@media (max-width: 37.5em) {
+  .casa [data-ejercicio] details {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  .casa [data-ejercicio] > a {
+    margin-top: 0.75rem;
+  }
 }
