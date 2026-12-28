@@ -531,6 +531,7 @@ body.casa:has(> main > .perdida:first-child) {
     text-align: left;
   }
   .casa .lista-p.lista-p img,
+  .casa main.perfil .accion.accion.accion.accion,
   .casa .perfil :is(.pf-fotos, .todo) {
     display: none;
   }
