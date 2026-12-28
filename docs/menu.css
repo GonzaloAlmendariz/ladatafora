@@ -10,6 +10,10 @@
 .con-menu .vj {
   --barra: 4rem;
 }
+.con-menu .cab .nom {
+  flex: none;
+  white-space: nowrap;
+}
 .con-menu .barra-p,
 .con-menu .indice-libro,
 .con-menu .pf-ir {

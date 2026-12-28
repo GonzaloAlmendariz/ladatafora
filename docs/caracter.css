@@ -70,19 +70,19 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .pf-fotos .todo img {
   height: auto;
   aspect-ratio: 2.1;
-  object-position: 50% 62%;
+  object-position: 50% 70%;
 }
 .casa .pf-fotos .todo figcaption {
   padding-inline: var(--m);
 }
 .casa .pf-fotos figure:nth-child(2) {
-  grid-column: span 5;
-}
-.casa .pf-fotos figure:nth-child(3) {
   grid-column: span 4;
 }
-.casa .pf-fotos figure:nth-child(4) {
+.casa .pf-fotos figure:nth-child(3) {
   grid-column: span 3;
+}
+.casa .pf-fotos figure:nth-child(4) {
+  grid-column: span 5;
 }
 @media (min-width: 47.5625em) {
   .casa .pf-fotos figure:not(.todo) img {
@@ -90,10 +90,10 @@ body.casa:has(> main > .cabeza:first-child) {
   }
 }
 .casa .pf-fotos figure:nth-child(2) img {
-  object-position: 0 50%;
+  object-position: 100% 75%;
 }
 .casa .pf-fotos figure:nth-child(3) img {
-  object-position: 100% 75%;
+  object-position: 60% 50%;
 }
 .casa .pf-metodos {
   padding-block: 0 var(--hueco);
