@@ -477,8 +477,7 @@ body:has(> main > .perdida:first-child) {
   background: #eef1f1 center / cover;
   aspect-ratio: 1920 / 1200;
 }
-.pelicula video,
-.movil video {
+.pelicula video {
   width: 100%;
   height: 100%;
 }
@@ -499,15 +498,6 @@ body:has(> main > .perdida:first-child) {
 }
 .v-incorer {
   background-image: url("video/incorer.webp");
-}
-.movil.v-arttracker {
-  background-image: url("video/arttracker-movil.webp");
-}
-.movil.v-flowtracker {
-  background-image: url("video/flowtracker-movil.webp");
-}
-.movil.v-incorer {
-  background-image: url("video/incorer-movil.webp");
 }
 .tomo {
   display: grid;
@@ -536,7 +526,7 @@ body:has(> main > .perdida:first-child) {
   position: absolute;
   inset: 8% -5% -3% 5%;
   z-index: -1;
-  background: #2b1420;
+  background: var(--tinta);
   opacity: 0.6;
   filter: blur(calc(var(--ancho) * 0.06));
 }
@@ -942,15 +932,6 @@ dd {
   margin-top: 0.75rem;
   font-size: var(--t-nota);
 }
-.movil {
-  overflow: hidden;
-  aspect-ratio: 1 / 2;
-  background: #fff center / cover;
-  width: 100%;
-  border-radius: 2.125rem;
-  border: 0.4375rem solid #17151a;
-  box-shadow: 0 1.5rem 2.5rem -20px #2b142080;
-}
 .proy + .b {
   padding-top: clamp(3rem, 6vw, 5rem);
 }
@@ -972,7 +953,7 @@ dd {
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
-  border-radius: 0.5rem 0 0 0;
+  border-radius: var(--r-1) 0 0 0;
 }
 .c-arena {
   --fondo: #fbecd0;
@@ -1259,10 +1240,6 @@ footer nav {
   footer .b {
     grid-template-columns: 1fr;
   }
-  .movil {
-    max-width: 15rem;
-    justify-self: center;
-  }
   .filas li,
   .dos .filas li {
     grid-template-columns: 1fr;
@@ -1309,14 +1286,14 @@ footer nav {
 /* IncoreR */
 .inc {
   background: var(--lavanda);
-  color: #2b1420;
+  color: var(--tinta);
   --f: #2b1420;
   --c: #fff;
 }
 .muestra {
   overflow: hidden;
   border-radius: var(--r) var(--r) 0 0;
-  background: #fff;
+  background: var(--papel);
   view-transition-name: escena-incorer;
 }
 .muestra iframe {
@@ -1553,7 +1530,7 @@ pre .ot {
   overflow: hidden;
   padding-bottom: 1.375rem;
   border-radius: var(--r);
-  background: #fff;
+  background: var(--papel);
 }
 .detalle li :is(img, video) {
   object-fit: cover;
@@ -1586,9 +1563,6 @@ pre .ot {
 @media (max-width: 62.5em) {
   .detalle {
     grid-template-columns: 1fr;
-  }
-  .detalle .movil {
-    display: none;
   }
 }
 @media (max-width: 47.5em) {
@@ -1792,7 +1766,6 @@ pre .ot {
   @supports (animation-timeline: view()) {
     .indice > *,
     .detalle li,
-    .psn-det li,
     .muestrario a,
     .capitulos > *,
     .casos li {
@@ -1930,7 +1903,7 @@ pre .ot {
   box-sizing: border-box;
   object-fit: contain;
   padding: 0.12em;
-  background: #fff;
+  background: var(--papel);
 }
 .indice b .logo {
   width: 2.25rem;
@@ -2021,9 +1994,16 @@ pre .ot {
     background: var(--arena);
   }
   .conceptos canvas {
-    background: #fff;
+    background: var(--papel);
   }
   canvas {
     forced-color-adjust: none;
+  }
+}
+
+/* Sin JavaScript: cada video muestra su imagen fija */
+@media (scripting: none) {
+  .pelicula video {
+    display: none;
   }
 }

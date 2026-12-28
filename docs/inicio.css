@@ -202,7 +202,7 @@
   flex-direction: column;
   padding: 1.25rem;
   border-radius: var(--r);
-  background: #fff;
+  background: var(--papel);
 }
 .conceptos canvas {
   display: block;
@@ -861,5 +861,25 @@ main:has(> .aviso) + footer {
   .estudios li,
   footer {
     break-inside: avoid;
+  }
+}
+
+/* Sin JavaScript: no quedan figuras vacías y las cuatro etapas se leen completas */
+@media (scripting: none) {
+  .encuesta,
+  .conceptos canvas {
+    display: none;
+  }
+  .arena > .txt {
+    grid-column: 1 / -1;
+  }
+  .etapas {
+    display: block;
+    padding-bottom: 0;
+  }
+  .etapas span {
+    position: static;
+    height: auto;
+    opacity: 1;
   }
 }
