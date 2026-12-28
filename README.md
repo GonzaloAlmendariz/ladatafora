@@ -14,7 +14,7 @@ GitHub Pages publica la carpeta `docs/` de la rama `main`. Son páginas HTML que
 | `docs/incorer.html` y `docs/manual-incorer.html` | Paquete IncoreR y su manual |
 | `docs/paquete.css` | Estilos propios de la página del paquete |
 | `docs/incorer-web.html` | IncoreR Web, una página con los datos incluidos que genera `incorer::explorar_incore()` |
-| `docs/guia-prosecnur.html` | Guía del paquete de R Prosecnur, anterior a la aplicación |
+| `docs/guia-prosecnur.html` | Guía de la aplicación Prosecnur, con sus estilos en `guia.css` y sus capturas en `img/guia/` |
 | `docs/prosecnur.html` | Dirección anterior, que lleva a `proyectos.html#prosecnur` |
 | `docs/web.css` y `docs/web.js` | Estilos, videos, pestañas y recorrido por los módulos |
 | `docs/escenas.js` | Escenas animadas de los módulos de Prosecnur |
