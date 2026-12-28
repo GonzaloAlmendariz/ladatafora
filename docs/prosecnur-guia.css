@@ -1030,6 +1030,88 @@ main > .it {
   background: #fff;
 }
 
+.it-reglas {
+  display: grid;
+  gap: 0.5rem;
+}
+.it-reglas button {
+  justify-content: start;
+  padding: 0.625rem 1rem;
+  text-align: left;
+}
+.it-base table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  line-height: 1.35;
+}
+.it-base :is(th, td) {
+  padding: clamp(0.625rem, 1vw, 1.125rem) clamp(0.5rem, 1.2vw, 1.5rem);
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+  transition: background-color var(--d-3);
+}
+.it-base thead th {
+  font-size: var(--t-apoyo);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.it-base .mal {
+  background: var(--mod-h);
+  color: #fff;
+  font-weight: 600;
+}
+.it-base .it-lee {
+  margin-top: 1rem;
+  min-height: 0;
+}
+.it-jornada rect {
+  fill: color-mix(in srgb, var(--tinta) 7%, #fff);
+}
+.it-jornada .suya {
+  fill: color-mix(in srgb, var(--mod) 32%, #fff);
+}
+.it-jornada .ruta {
+  fill: none;
+  stroke: var(--mod-h);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 6;
+}
+.it-jornada circle {
+  fill: var(--mod-h);
+}
+.it-jornada .lejos circle {
+  fill: #f3cf8c;
+  stroke: var(--tinta);
+  stroke-width: 2.5;
+}
+.it-jornada text {
+  fill: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+.it-jornada .lejos text {
+  fill: var(--tinta);
+}
+.it-cruce .eje {
+  stroke: var(--linea);
+}
+.it-cruce .inter {
+  fill: none;
+  stroke: var(--mod);
+  stroke-width: 6;
+}
+.it-cruce .punto {
+  fill: var(--mod-h);
+}
+.it-cruce .fuerte {
+  font-size: 20px;
+  font-weight: 600;
+}
+.it-cruce .pocos-c .inter {
+  stroke-dasharray: 8 6;
+}
+
 @media (max-width: 62.5em) {
   .pg-hero,
   .pg-fila,
@@ -1134,6 +1216,16 @@ main > .it {
   }
   .it-tamano .it-grafico .fuerte {
     font-size: 30px;
+  }
+  .it-cruce .it-grafico .fuerte {
+    font-size: 30px;
+  }
+  .it-jornada .it-grafico text {
+    font-size: 19px;
+  }
+  .it-base :is(th, td) {
+    padding: 0.625rem 0.375rem;
+    font-size: var(--t-nota);
   }
   .it-planes button {
     padding-inline: 0.5rem;
