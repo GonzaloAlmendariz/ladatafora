@@ -76,16 +76,18 @@ body.casa:has(> main > .cabeza:first-child) {
   padding-inline: var(--m);
 }
 .casa .pf-fotos figure:nth-child(2) {
-  grid-column: span 7;
+  grid-column: span 5;
 }
 .casa .pf-fotos figure:nth-child(3) {
-  grid-column: span 5;
+  grid-column: span 4;
 }
 .casa .pf-fotos figure:nth-child(4) {
-  grid-column: span 5;
+  grid-column: span 3;
 }
-.casa .pf-fotos figure:nth-child(5) {
-  grid-column: span 7;
+@media (min-width: 47.5625em) {
+  .casa .pf-fotos figure:not(.todo) img {
+    height: 28vw;
+  }
 }
 .casa .pf-fotos figure:nth-child(2) img {
   object-position: 0 50%;
@@ -145,6 +147,13 @@ body.casa:has(> main > .cabeza:first-child) {
   padding-inline: 0;
   border-top: 2px solid;
   background: none;
+}
+/* Safari no resuelve la altura en porcentaje dentro de una fila automática */
+@media (min-width: 47.5625em) {
+  .casa .cap:not(.anexo) > img {
+    height: auto;
+    align-self: start;
+  }
 }
 .casa .cap.anexo {
   border-radius: 9px;
