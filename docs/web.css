@@ -2009,3 +2009,21 @@ pre .ot {
     position: static;
   }
 }
+
+/* Modo de contraste alto del sistema: la página abierta y la etapa en curso se distinguen, y los dibujos conservan su fondo */
+@media (forced-colors: active) {
+  .cab nav a[aria-current]::after,
+  .etapas [aria-current]::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .encuesta canvas {
+    background: var(--arena);
+  }
+  .conceptos canvas {
+    background: #fff;
+  }
+  canvas {
+    forced-color-adjust: none;
+  }
+}
