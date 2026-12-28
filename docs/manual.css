@@ -374,6 +374,9 @@ main > .doc {
   .doc :is(p, ul, ol, blockquote) {
     max-width: 50rem;
   }
+  .doc figure p {
+    max-width: none;
+  }
   .doc table {
     width: 100%;
   }
