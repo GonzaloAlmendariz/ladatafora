@@ -65,158 +65,174 @@ function mapa(f) {
   };
   const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const fondo = rgb(getComputedStyle(f.closest(".pg-hero")).backgroundColor);
-  const tintas = enlaces.map((a) => mezcla(rgb(getComputedStyle(a).getPropertyValue("--mod")), [255, 255, 255], 0.42));
+  const tintas = enlaces.map((a) => mezcla(rgb(getComputedStyle(a).getPropertyValue("--mod")), [255, 255, 255], 0.45));
   const fuerza = claves.map(() => 1);
   let vivo = null,
     avance = quieto ? 1 : 0,
-    W,
-    H,
-    caminos,
+    columna,
+    salidas,
+    piso,
     escala,
     centro,
-    tramo;
+    W,
+    H;
 
-  const cubica = (a, b, d, e, n) =>
-    Array.from({ length: n }, (_, i) => {
-      const t = i / n,
-        u = 1 - t;
-      return [0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * d[k] + t ** 3 * e[k]);
-    });
-  // Punto del hilo i dentro del logo. s va de la punta de arriba (0) a la de abajo (1)
-  const GIRO = (-35 * Math.PI) / 180;
-  function trenza(i, s, om) {
-    const q = 1 - s,
-      sn = Math.sin(Math.PI * q),
-      th = 0.35 + 2 * Math.PI * q + (i * 2 * Math.PI) / 7 + om,
-      x = 88 * q - 44,
-      y = 20 * Math.max(0, sn) ** 0.85 * Math.sin(th),
-      z = Math.cos(th) * Math.max(0, sn) ** 0.35;
-    return {
-      x: centro[0] + (x * Math.cos(GIRO) - y * Math.sin(GIRO)) * escala,
-      y: centro[1] + (x * Math.sin(GIRO) + y * Math.cos(GIRO)) * escala,
-      z,
-      w: (2.2 + 1.35 * (z + 1)) * (0.32 + 0.68 * Math.max(0, sn) ** 0.6) * escala,
-    };
-  }
-  function medir() {
-    const r = f.getBoundingClientRect(),
-      l = sitio.getBoundingClientRect(),
-      k = devicePixelRatio || 1;
-    [W, H] = [r.width, r.height];
-    lienzo.width = W * k;
-    lienzo.height = H * k;
-    c.setTransform(k, 0, 0, k, 0, 0);
-    escala = l.width / 100;
-    centro = [l.left - r.left + l.width / 2, l.top - r.top + l.height / 2];
-    const punta = [centro[0] + 44 * Math.cos(GIRO) * escala, centro[1] + 44 * Math.sin(GIRO) * escala],
-      eje = [Math.cos(GIRO), Math.sin(GIRO)];
-    const cajas = enlaces.map((a) => a.getBoundingClientRect()),
-      columna = cajas[1].top > cajas[0].bottom - 2,
-      piso = Math.max(...cajas.map((b) => b.bottom)) - r.top;
-    tramo = [piso, l.bottom - r.top];
-    caminos = cajas.map((b, i) => {
-      let a, giro, antes, sale;
-      if (columna) {
-        // Teléfono: los hilos salen por el costado y bajan juntos
-        a = [b.right - r.left, b.top - r.top + b.height / 2];
-        giro = [a[0] + 12 + i * ((W - a[0] - 16) / 6), piso + 10];
-        antes = [giro[0] + 14, a[1] - 4];
-        sale = [giro[0], a[1] + (giro[1] - a[1]) * 0.35];
-        return [...cubica(a, [a[0] + 24, a[1]], sale, giro, 50), ...cubica(giro, [giro[0], giro[1] + 50], [punta[0] + eje[0] * 40, punta[1] + eje[1] * 40], punta, 50)];
+  const suave = (t) => {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * t * (t * (6 * t - 15) + 10);
+  };
+  const llega = (t) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, t)));
+  // Curva sin quiebres que pasa cerca de los puntos de control y toca el primero y el último
+  function curva(p, n) {
+    const q = [p[0], p[0], ...p, p.at(-1), p.at(-1)],
+      puntos = [];
+    for (let k = 0; k < q.length - 3; k++)
+      for (let m = 0; m < n; m++) {
+        const t = m / n,
+          b = [(1 - t) ** 3, 3 * t ** 3 - 6 * t * t + 4, -3 * t ** 3 + 3 * t * t + 3 * t + 1, t ** 3];
+        puntos.push([0, 1].map((e) => b.reduce((v, x, r) => v + x * q[k + r][e], 0) / 6));
       }
-      a = [b.left - r.left + b.width / 2, piso];
-      const alto = punta[1] - piso;
-      giro = [Math.min(W - 6, punta[0] + W * 0.12) - i * W * 0.05, piso + alto * (0.56 + 0.05 * Math.sin(i * 2.4))];
-      return [...cubica(a, [a[0], a[1] + alto * 0.5], [giro[0] + (a[0] - giro[0]) * 0.22, giro[1] - alto * 0.12], giro, 60), ...cubica(giro, [Math.min(W - 4, giro[0] - (a[0] - giro[0]) * 0.16), giro[1] + alto * 0.1], [punta[0] + eje[0] * alto * 0.42, punta[1] + eje[1] * alto * 0.42], punta, 60)];
-    });
+    return puntos;
   }
-  function cinta(pts, extra, color) {
-    if (pts.length < 2) return;
+  // Punto del logo. x va por el eje del huso, de -44 a 44, e y es la distancia al eje
+  const GIRO = (-35 * Math.PI) / 180,
+    [cos, sen] = [Math.cos(GIRO), Math.sin(GIRO)];
+  const lugar = (x, y) => [centro[0] + (x * cos - y * sen) * escala, centro[1] + (x * sen + y * cos) * escala];
+  // Vuelta visible del hilo i: th va de 3π/2, en el borde de arriba, a 5π/2, en el de abajo
+  function banda(i, om, vuelta = 0) {
+    const fase = 0.35 + om + (i * 2 * Math.PI) / 7,
+      th = (q) => fase + 2 * Math.PI * q - 2 * Math.PI * vuelta,
+      q0 = Math.max(0, (1.5 * Math.PI - fase) / (2 * Math.PI) + vuelta),
+      q1 = Math.min(1, (2.5 * Math.PI - fase) / (2 * Math.PI) + vuelta),
+      puntos = [];
+    if (q1 - q0 < 0.02) return puntos;
+    for (let k = 0; k <= 90; k++) {
+      const t = k / 90,
+        q = q1 + (q0 - q1) * t,
+        sn = Math.max(0, Math.sin(Math.PI * q));
+      const [x, y] = lugar(88 * q - 44, 20 * sn ** 0.85 * Math.sin(th(q)));
+      // Se ensancha al entrar y termina en punta
+      puntos.push({ x, y, w: 5.1 * escala * (0.4 + 0.6 * sn ** 0.6) * suave(t / 0.42) ** 0.8 * suave((1 - t) / 0.5) ** 0.75 * Math.min(1, (q1 - q0) / 0.3) });
+    }
+    return puntos;
+  }
+  function hilo(i, om) {
+    // Los hilos llegan al logo en orden inverso. En la computadora, por eso, cada uno se cruza con todos los demás
+    const j = 6 - i,
+      b = banda(j, om),
+      e = [b[0].x, b[0].y],
+      ancho = Math.max(1.6, 0.42 * escala),
+      n = Math.hypot(b[0].x - b[4].x, b[0].y - b[4].y),
+      t = [(b[0].x - b[4].x) / n, (b[0].y - b[4].y) / n],
+      // Llega al logo en la dirección de su banda. a es la distancia y d, la separación hacia afuera
+      u = (a, d) => [e[0] + (t[0] * a - t[1] * d) * escala, e[1] + (t[1] * a + t[0] * d) * escala],
+      s = salidas[i],
+      punta = lugar(44, 0);
+    let control;
+    if (columna) {
+      const x = W - 5 - i * ((W - Math.max(...salidas.map((q) => q[0])) - 18) / 6),
+        largo = punta[1] - s[1];
+      control = [s, [(s[0] + x) / 2, s[1]], [x, s[1]], [x, s[1] + largo * 0.4], ...(x > punta[0] + 3 * escala ? [[x, s[1] + largo * 0.8], [punta[0] + (3 + j * 2.5) * escala, punta[1] + (j * 4.5 - 6) * escala], u(9 + j, 1 + j * 0.7)] : [[x + (punta[0] - x) * 0.45, s[1] + largo * 0.72], u(3, -1)]), u(x > punta[0] + 3 * escala ? 5 : 1.5, 0), e];
+    } else {
+      const alto = punta[1] - piso,
+        fin = punta[0] + W * 0.023 * Math.max(0, j - 0.8);
+      control = [
+        s,
+        [s[0], s[1] + alto * 0.36],
+        [s[0] + (fin - s[0]) * 0.36, piso + alto * 0.55],
+        ...(j > 2 ? [[s[0] + (fin - s[0]) * 0.82, piso + alto * (0.72 + j * 0.012)]] : []),
+        ...(j > 2 ? [[fin + W * 0.004 * j, punta[1] + (j * 3.6 - 9) * escala]] : []),
+        u(12 + j * 1.3, 1 + j * 0.8),
+        u(5, 0),
+        e,
+      ];
+    }
+    const c1 = curva(control, 24).map(([x, y]) => ({ x, y, w: ancho }));
+    b.forEach((p, k) => (p.w = k < 45 ? Math.max(ancho, p.w) : p.w));
+    return [...c1, ...b];
+  }
+  function trazar(pts, relleno) {
     const izq = [],
       der = [];
     pts.forEach((p, k) => {
       const a = pts[Math.max(0, k - 1)],
         b = pts[Math.min(pts.length - 1, k + 1)],
         n = Math.hypot(b.x - a.x, b.y - a.y) || 1,
-        m = (p.w + extra) / 2 / n;
+        m = p.w / 2 / n;
       izq.push([p.x - (b.y - a.y) * m, p.y + (b.x - a.x) * m]);
-      der.push([p.x + (b.y - a.y) * m, p.y - (b.x - a.x) * m]);
+      der.unshift([p.x + (b.y - a.y) * m, p.y - (b.x - a.x) * m]);
     });
-    c.fillStyle = `rgb(${color})`;
+    c.fillStyle = relleno;
     c.beginPath();
-    [...izq, ...der.reverse()].forEach((p) => c.lineTo(...p));
+    [...izq, ...der].forEach((p) => c.lineTo(...p));
     c.fill();
   }
-  function dibujar() {
-    c.clearRect(0, 0, W, H);
-    // Primero bajan los hilos y después se trenzan
-    const baja = Math.min(1, avance / 0.45),
-      gira = Math.max(0, (avance - 0.45) / 0.55),
-      om = ((-4 * Math.PI) / 7) * (1 - gira);
-    caminos.forEach((pts, i) => {
-      const van = pts.slice(0, Math.ceil(pts.length * baja)).map(([x, y]) => ({ x, y, w: 0.7 * escala }));
-      const color = mezcla(fondo, tintas[i], 0.25 + 0.75 * fuerza[i]);
-      cinta(van, 5, fondo);
-      cinta(van, 0, color);
-    });
-    if (!gira) return;
-    const N = 320,
-      partes_ = [];
-    caminos.forEach((_, i) => {
-      let t;
-      for (let j = 0; j <= N * gira; j++) {
-        const p = trenza(i, j / N, om),
-          lado = p.z >= 0;
-        if (!t || t.lado !== lado) {
-          if (t) t.pts.push(p);
-          t = { i, lado, pts: [...(t ? [t.pts.at(-2)] : []), p] };
-          partes_.push(t);
-        } else t.pts.push(p);
-      }
-    });
-    const pintar = ({ i, pts }) => {
-      for (let j = 0; j < pts.length - 1; j += 2) {
-        const luz = 0.13 + 0.87 * Math.min(1, Math.max(0, pts[j].z) * 1.5) ** 0.6;
-        cinta(pts.slice(j, j + 4), 0, mezcla(fondo, tintas[i], luz * (0.25 + 0.75 * fuerza[i])));
-      }
-    };
-    // El huso recorta las puntas de las cintas
-    c.save();
-    c.beginPath();
-    [1, -1].forEach((lado) => {
-      for (let k = 0; k <= 60; k++) {
-        const q = lado > 0 ? k / 60 : 1 - k / 60,
-          x = 90 * q - 45,
-          y = lado * 21.6 * Math.max(0, Math.sin(Math.PI * q)) ** 0.75;
-        c.lineTo(centro[0] + (x * Math.cos(GIRO) - y * Math.sin(GIRO)) * escala, centro[1] + (x * Math.sin(GIRO) + y * Math.cos(GIRO)) * escala);
-      }
-    });
-    c.clip();
-    partes_.filter((t) => !t.lado).forEach(pintar);
-    partes_.filter((t) => t.lado).forEach((t) => {
-      cinta(t.pts.slice(5, -5), 2.1 * escala, fondo);
-      pintar(t);
-    });
-    c.restore();
+  // La cabeza del hilo termina en punta mientras avanza
+  function hasta(pts, t) {
+    if (t >= 1) return pts;
+    const fin = t * (pts.length - 1),
+      n = Math.floor(fin),
+      van = pts.slice(0, n + 1);
+    if (n < 1) return [];
+    const [a, b] = [pts[n], pts[n + 1]];
+    van.push({ x: a.x + (b.x - a.x) * (fin - n), y: a.y + (b.y - a.y) * (fin - n), w: a.w });
+    return van.map((p, k) => ({ ...p, w: p.w * Math.min(1, Math.sqrt((van.length - 1 - k) / 22)) }));
   }
-  let cuadro, antes_;
-  function mover(ahora) {
-    const dt = Math.min(50, ahora - (antes_ ?? ahora));
-    antes_ = ahora;
-    const alto = innerHeight,
-      y0 = f.getBoundingClientRect().top;
-    // Al desplazarse, los hilos bajan con la página
-    const meta = quieto ? 1 : Math.max(0.3, Math.min(1, (alto * 0.95 - y0 - tramo[0]) / ((tramo[1] - tramo[0]) * 0.8)));
-    if (avance < meta) avance = Math.min(meta, avance + dt / 2600);
-    const unidos = vivo && new Set([vivo, ...PASA.filter((x) => x[0] === vivo || x[1] === vivo).flatMap((x) => x.slice(0, 2))]);
-    let quedan = avance < meta;
-    fuerza.forEach((v, i) => {
-      const m = !vivo || claves[i] === vivo ? 1 : unidos.has(claves[i]) ? 0.7 : 0.1;
-      fuerza[i] = Math.abs(m - v) < 0.01 || quieto ? m : v + (m - v) * Math.min(1, dt / 90);
-      quedan ||= fuerza[i] !== m;
+  function medir() {
+    const r = f.getBoundingClientRect(),
+      l = sitio.getBoundingClientRect(),
+      k = Math.min(3, devicePixelRatio || 1);
+    [W, H] = [r.width, r.height];
+    lienzo.width = W * k;
+    lienzo.height = H * k;
+    c.setTransform(k, 0, 0, k, 0, 0);
+    escala = l.width / 100;
+    centro = [l.left - r.left + l.width / 2, l.top - r.top + l.height / 2];
+    const cajas = enlaces.map((a) => a.getBoundingClientRect());
+    columna = cajas[1].top > cajas[0].bottom - 2;
+    piso = Math.max(...cajas.map((b) => b.bottom)) - r.top;
+    salidas = cajas.map((b) => (columna ? [b.right - r.left - 1, b.top - r.top + b.height / 2] : [b.left - r.left + b.width / 2, b.bottom - r.top - 1]));
+  }
+  function dibujar(ahora) {
+    c.clearRect(0, 0, W, H);
+    // El huso gira mientras se forma y después conserva un movimiento leve
+    const om = -1.1 * (1 - suave(avance)) + (quieto ? 0 : 0.07 * Math.sin(ahora / 2600) * suave(avance * 2 - 1));
+    const tono = (i) => {
+      const color = mezcla(fondo, tintas[i], 0.16 + 0.84 * fuerza[i]),
+        [a, b] = [lugar(44, 0), lugar(-44, 0)],
+        g = c.createLinearGradient(a[0], a[1], b[0], b[1]);
+      g.addColorStop(0, `rgb(${color})`);
+      g.addColorStop(0.5, `rgb(${mezcla(color, [255, 255, 255], 0.12 * fuerza[i])})`);
+      g.addColorStop(1, `rgb(${mezcla(color, fondo, 0.18)})`);
+      return g;
+    };
+    [6, 0].forEach((j) => {
+      const i = 6 - j,
+        extra = banda(j, om, j ? 1 : -1),
+        t = suave((avance - 0.82) / 0.18);
+      if (extra.length && t) trazar(extra.map((p) => ({ ...p, w: p.w * t })), tono(i));
     });
-    dibujar();
-    cuadro = quedan ? requestAnimationFrame(mover) : (antes_ = undefined);
+    tintas.forEach((_, i) => {
+      const pts = hasta(hilo(i, om), llega((avance - (i % 3) * 0.03) / 0.94));
+      if (pts.length < 3) return;
+      trazar(pts, tono(i));
+    });
+  }
+  let cuadro, antes, visible;
+  function mover(ahora) {
+    const dt = Math.min(50, ahora - (antes ?? ahora));
+    antes = ahora;
+    // Los hilos bajan solos hasta donde alcanza la vista y siguen al desplazarse
+    const vista = (innerHeight * 0.98 - f.getBoundingClientRect().top - piso) / (H - piso),
+      meta = quieto ? 1 : Math.max(0.3, Math.min(1, vista * 1.15));
+    if (meta > avance) avance = Math.min(1, avance + Math.min(dt / 3200, (meta - avance) * (1 - Math.exp(-dt / 260)) + 0.00005 * dt));
+    const unidos = vivo && new Set(PASA.filter((x) => x[0] === vivo || x[1] === vivo).flatMap((x) => x.slice(0, 2)));
+    fuerza.forEach((v, i) => {
+      const m = !vivo || claves[i] === vivo ? 1 : unidos.has(claves[i]) ? 0.62 : 0.06;
+      fuerza[i] = quieto ? m : v + (m - v) * (1 - Math.exp(-dt / 140));
+    });
+    dibujar(ahora);
+    cuadro = visible && !quieto ? requestAnimationFrame(mover) : (antes = undefined);
   }
   const pedir = () => (cuadro ??= requestAnimationFrame(mover));
   function elegir(k) {
@@ -234,7 +250,10 @@ function mapa(f) {
     a.addEventListener("blur", () => elegir(null));
   });
   $("ol").addEventListener("pointerleave", () => elegir(null));
-  addEventListener("scroll", pedir, { passive: true });
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    pedir();
+  }).observe(f);
   const ajustar = () => {
     medir();
     pedir();
