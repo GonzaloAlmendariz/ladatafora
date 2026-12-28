@@ -392,80 +392,45 @@
 }
 
 /* Debajo del inicio, cada aplicación ordena sus secciones a su manera.
-   ArtTracker: el título ocupa las mismas semanas que su barra en el cronograma */
-.ap-art .ap-sec {
-  --de: 0;
-  --dura: 6;
-}
-#plan {
-  --dura: 4;
-}
-#proyectos {
-  --dura: 2;
-}
-#notas {
-  --de: 1;
-  --dura: 3;
-}
-#esperas {
-  --de: 2;
-  --dura: 2;
-}
-#equipo {
-  --de: 2;
-  --dura: 4;
-}
-#revision {
-  --de: 4;
-  --dura: 2;
-}
-#reuniones {
-  --de: 5;
-  --dura: 1;
-}
-.ap-art .ap-sec > h2 {
-  position: relative;
-  max-width: none;
-  margin-bottom: clamp(1.75rem, 3vw, 3rem);
-  padding: 1.75rem 0 2.25rem calc(var(--de) * 100% / 6 + 0.625rem);
-  background: linear-gradient(to right, var(--linea) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%;
-}
-.ap-art .ap-sec > h2::after {
-  content: "";
-  position: absolute;
-  bottom: 0.75rem;
-  left: calc(var(--de) * 100% / 6);
-  width: calc(var(--dura) * 100% / 6);
-  height: 0.625rem;
-  border-radius: 99rem;
-  background: var(--acento);
-}
-/* "Reuniones" cabe en su semana a cualquier ancho */
-@media (min-width: 47.5625em) {
+   ArtTracker: el título junto a la explicación, y debajo la pantalla a todo el ancho */
+@media (min-width: 62.5625em) {
+  .ap-art .ap-sec {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0 var(--calle);
+  }
   .ap-art .ap-sec > h2 {
-    font-size: 2.85vw;
+    grid-area: 1 / 1;
+    margin-bottom: 0;
+    font-size: var(--t-anio);
+    line-height: 1.1;
   }
-}
-@media (max-width: 47.5em) {
-  .ap-art .ap-sec > h2 {
-    padding-left: 0;
+  .ap-art .ap-sec > .ap-fila {
+    display: contents;
   }
-}
-@supports (animation-timeline: view()) {
-  .ap-art .ap-sec > h2::after {
-    transform-origin: 0 50%;
-    animation: ap-dura linear both;
-    animation-timeline: view();
-    animation-range: entry 60% cover 38%;
+  .ap-art .ap-fila > .ap-txt {
+    position: static;
+    grid-column: 2;
+    order: 0;
+    columns: 2 22rem;
+    column-gap: var(--calle);
   }
-}
-@keyframes ap-dura {
-  from {
-    transform: scaleX(0.04);
+  .ap-art .ap-fila:first-of-type > .ap-txt {
+    grid-row: 1;
+  }
+  .ap-art .ap-txt p + p {
+    margin-top: 0;
+  }
+  .ap-art .ap-fila > .ap-med {
+    grid-column: 1 / -1;
+    margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+  .ap-art .ap-fila + .ap-fila > .ap-txt {
+    margin-top: clamp(3rem, 5vw, 6rem);
   }
 }
 
-/* FlowTracker: el título y la explicación en una columna, y las pantallas al lado, como en un estado de cuenta */
+/* FlowTracker: el título y la explicación en una columna, y las pantallas al lado */
 @media (min-width: 62.5625em) {
   .ap-flow .ap-sec {
     display: grid;
