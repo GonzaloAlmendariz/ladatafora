@@ -460,6 +460,13 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
   });
 })();
 
+// En el teléfono, el código largo se corta después de un paréntesis y no a mitad de un nombre
+for (const codigo of document.querySelectorAll(".doc pre.sourceCode code")) {
+  const textos = document.createTreeWalker(codigo, NodeFilter.SHOW_TEXT);
+  const conParentesis = [];
+  while (textos.nextNode()) if (textos.currentNode.data.includes("(")) conParentesis.push(textos.currentNode);
+  for (const t of conParentesis) t.replaceWith(...t.data.split(/(?<=\()/).flatMap((x) => (x.endsWith("(") ? [x, document.createElement("wbr")] : [x])));
+}
 copiar(".doc pre.sourceCode");
 
 // Lo anterior cambia la altura de la página: volver al destino del enlace
