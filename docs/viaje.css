@@ -110,7 +110,9 @@
     width: var(--ancho-t);
     opacity: var(--o, 0);
     transform: translateY(calc(-50% + var(--y, 60px)));
-    visibility: var(--v, hidden);
+    /* Oculto solo a la vista: el lector de pantalla lee todas las funciones en orden */
+    pointer-events: var(--v, none);
+    user-select: var(--v, none);
   }
   .viva .vj-paso .med {
     position: absolute;
