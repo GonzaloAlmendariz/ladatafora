@@ -155,6 +155,8 @@ document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
     dibujar = FIGURAS[lienzo.dataset.concepto];
   let w, h, cuadro, antes, t = 0;
   const pintar = () => {
+    // Mientras la página se acomoda, el lienzo puede medir cero
+    if (!w || h < 40) return;
     c.clearRect(0, 0, w, h);
     dibujar(c, w, h, t);
   };
