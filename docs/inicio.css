@@ -321,6 +321,17 @@
   width: 100%;
   height: 100%;
 }
+/* La figura cabe entera en la ventana y acompaña al texto mientras se lee */
+@media (min-width: 62.5625em) {
+  .encuesta {
+    min-height: 0;
+  }
+  .encuesta canvas {
+    position: sticky;
+    top: 5.5rem;
+    height: clamp(26rem, 100svh - 8rem, 52rem);
+  }
+}
 
 .estudios {
   grid-column: 1 / -1;
@@ -335,7 +346,7 @@
 }
 .estudios span {
   margin-bottom: 1rem;
-  font: 600 clamp(2.75rem, 4vw, 5.5rem)/0.95 var(--serif);
+  font: 600 var(--t-anio)/0.95 var(--serif);
   letter-spacing: -0.04em;
   color: var(--magenta);
 }
