@@ -796,3 +796,10 @@ body.casa:has(> main > .perdida:first-child) {
     display: none;
   }
 }
+
+/* Libro: cierre de la lista de capítulos */
+.casa .cierre {
+  max-width: 60ch;
+  padding: clamp(2rem, 3vw, 3rem) 0 var(--hueco);
+  font-size: var(--t-guia);
+}
