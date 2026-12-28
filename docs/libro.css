@@ -1202,6 +1202,19 @@ main {
   }
 }
 
+/* Teléfonos angostos: un dato por fila, para que el ISBN no toque la columna siguiente */
+@media screen and (max-width: 24.25em) {
+  .portada dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+  .portada dl > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
 /* Impresión */
 @media print {
   * {
