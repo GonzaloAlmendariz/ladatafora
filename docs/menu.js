@@ -21,7 +21,8 @@ function secciones() {
   });
 }
 
-const lista = cab && HTMLElement.prototype.hasOwnProperty("popover") ? secciones().filter((s) => s.destino) : [];
+// En Prosecnur queda fija su barra de módulos, y el índice de secciones va al inicio de cada módulo
+const lista = cab && !document.querySelector(".pg-barra") && HTMLElement.prototype.hasOwnProperty("popover") ? secciones().filter((s) => s.destino) : [];
 if (lista.length > 1) {
   raiz.classList.add("con-menu");
   const boton = Object.assign(document.createElement("button"), { type: "button", className: "menu-s", hidden: true });
