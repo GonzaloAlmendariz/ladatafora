@@ -16,7 +16,12 @@ matchMedia("(max-width: 47.5em)").addEventListener("change", () =>
 const alVerse = new IntersectionObserver(
   (vistos) =>
     vistos.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) v.play().catch(() => {});
+      if (isIntersecting) {
+        // Safari puede elegir la versión antes de conocer el ancho de la pantalla
+        const debida = $$("source", v).find((f) => !f.media || matchMedia(f.media).matches);
+        if (debida && v.currentSrc && v.currentSrc !== debida.src) v.load();
+        v.play().catch(() => {});
+      }
       else v.pause();
     }),
   { threshold: 0.25 },
