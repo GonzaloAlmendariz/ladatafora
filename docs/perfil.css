@@ -562,12 +562,18 @@
     align-items: start;
     padding: 1.25rem 0 0;
   }
+  footer .b > :is(div, nav) {
+    grid-area: auto;
+    padding: 0;
+    border: 0;
+  }
   .correo {
     overflow-wrap: normal;
     margin: 0;
     padding: 0;
     color: inherit;
     font-size: 1.25rem;
+    letter-spacing: normal;
   }
   footer nav {
     display: block;
