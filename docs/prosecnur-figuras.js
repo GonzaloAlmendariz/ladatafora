@@ -615,6 +615,109 @@ function tablero(f) {
   actualizar();
 }
 
+// Reglas de consistencia sobre una base pequeña
+function reglas(f) {
+  const { $, $$, dato, leer } = partes(f);
+  const D = [
+    [101, 34, 2, "Propia", 5],
+    [102, 17, 1, "Propia", 3],
+    [103, 45, 0, "Pública", 2],
+    [104, 29, 0, "Propia", 4],
+    [105, 52, 1, "", 1],
+    [106, 38, 3, "Propia", 9],
+    [107, 84, 1, "Pública", 2],
+    [108, 26, 1, "Eléctrica", 6],
+  ];
+  // Cada regla devuelve las columnas que hay que señalar
+  const R = [
+    (d) => (d[1] < 18 || d[1] > 80 ? [1] : []),
+    (d) => (d[4] < 1 || d[4] > 7 ? [4] : []),
+    (d) => (d[3] === "Propia" && d[2] < 1 ? [2, 3] : []),
+    (d) => (d[3] === "" ? [3] : []),
+  ];
+  const botones = $$("[data-r]");
+  $("tbody").innerHTML = D.map((d) => `<tr>${d.map((v, i) => (i ? `<td>${v === "" ? "Sin respuesta" : v}</td>` : `<th scope="row">${v}</th>`)).join("")}</tr>`).join("");
+  function actualizar() {
+    let casos = 0,
+      veces = 0;
+    D.forEach((d, i) => {
+      const mal = botones.flatMap((b, k) => (b.getAttribute("aria-pressed") === "true" && R[k](d).length ? [R[k](d)] : []));
+      const col = new Set(mal.flat());
+      [...$("tbody").rows[i].cells].forEach((c, k) => c.classList.toggle("mal", col.has(k)));
+      casos += !!mal.length;
+      veces += mal.length;
+    });
+    dato("c", `${casos} de ${D.length}`);
+    dato("v", veces);
+    leer(casos ? `${casos === 1 ? "1 caso requiere" : `${casos} casos requieren`} una decisión: mantener, corregir, vaciar o excluir.` : "Ninguna regla activa señala casos.");
+  }
+  botones.forEach((b) =>
+    b.addEventListener("click", () => {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+      actualizar();
+    }),
+  );
+  actualizar();
+}
+
+// Entrevistas de un día, en orden de hora, y su distancia a la manzana asignada
+function jornada(f) {
+  const { $, dato, leer, salida } = partes(f);
+  // Una cuadra mide 100 metros y ocupa 120 unidades, con la calle incluida
+  const L = 120,
+    X = 20,
+    Y = 0,
+    M = [X + L + 12, Y + 2 * L + 12, 96, 96];
+  const E = [[565, 168, 262], [610, 214, 258], [660, 236, 306], [715, 222, 350], [800, 170, 346], [860, 628, 92], [925, 158, 300], [985, 190, 252]];
+  const metros = ([, x, y]) => Math.round((Math.hypot(Math.max(M[0] - x, 0, x - M[0] - M[2]), Math.max(M[1] - y, 0, y - M[1] - M[3])) / L) * 100);
+  const hora = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  let calles = "";
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) calles += `<rect x="${X + i * L + 12}" y="${Y + j * L + 12}" width="96" height="${j === 3 ? 86 : 96}" class="${i === 1 && j === 2 ? "suya" : ""}" />`;
+  function actualizar() {
+    const h = +$("#j-h").value,
+      van = E.filter((e) => e[0] <= h),
+      u = van.at(-1);
+    salida("j-h", hora(h));
+    $("svg").innerHTML = `${calles}<path d="M${van.map((e) => `${e[1]} ${e[2]}`).join("L")}" class="ruta" />${van.map((e, i) => `<g class="${metros(e) > 300 ? "lejos" : ""}"><circle cx="${e[1]}" cy="${e[2]}" r="15" /><text x="${e[1]}" y="${e[2] + 6}" text-anchor="middle">${i + 1}</text></g>`).join("")}`;
+    if (!van.length) $("svg .ruta").removeAttribute("d");
+    dato("n", van.length);
+    dato("m", van.length ? `${Math.max(...van.map(metros))} m` : "0 m");
+    leer(!u ? "Todavía no hay entrevistas." : `Entrevista ${van.length}, a las ${hora(u[0])}, ${metros(u) ? `a ${metros(u)} metros de la manzana. Supera el máximo de 300 y pasa a revisión.` : "dentro de la manzana."}`);
+  }
+  f.addEventListener("input", actualizar);
+  actualizar();
+}
+
+// Diferencia de dos proporciones, con la prueba z de proporción conjunta
+function cruce(f) {
+  const { $, dato, leer, salida } = partes(f);
+  const A = [0.42, 160],
+    x = (p) => 60 + p * 640;
+  function actualizar() {
+    const B = [+$("#x-p").value / 100, +$("#x-n").value];
+    salida("x-p", pct(B[0] * 100));
+    salida("x-n", B[1]);
+    const junta = (A[0] * A[1] + B[0] * B[1]) / (A[1] + B[1]),
+      z = Math.abs(B[0] - A[0]) / Math.sqrt(junta * (1 - junta) * (1 / A[1] + 1 / B[1])),
+      pocos = B[1] < 50,
+      si = !pocos && z > 1.96,
+      dif = Math.round(Math.abs(B[0] - A[0]) * 100);
+    let g = "";
+    [0, 0.25, 0.5, 0.75, 1].forEach((p) => (g += `<line x1="${x(p)}" x2="${x(p)}" y1="20" y2="270" class="eje" /><text x="${x(p)}" y="304" text-anchor="middle">${p * 100} %</text>`));
+    [["Propia", ...A], ["Pública", ...B]].forEach(([t, p, n], i) => {
+      const e = 1.96 * Math.sqrt((p * (1 - p)) / n),
+        y = 95 + i * 115;
+      g += `<g class="${i && pocos ? "pocos-c" : ""}"><text x="${x(p)}" y="${y - 24}" text-anchor="middle" class="fuerte">${t}, ${Math.round(p * 100)} %</text><path d="M${x(Math.max(0, p - e))} ${y}H${x(Math.min(1, p + e))}" class="inter" /><circle cx="${x(p)}" cy="${y}" r="11" class="punto" /></g>`;
+    });
+    $("svg").innerHTML = g;
+    dato("d", `${dif} ${dif === 1 ? "punto" : "puntos"}`);
+    dato("s", pocos ? "No se compara" : si ? "Sí" : "No");
+    leer(pocos ? "El grupo tiene menos de 50 casos. El cruce lo marca y no lo compara." : si ? "La tabla señala la diferencia con una letra." : "Con estos casos, la diferencia puede deberse al azar de la muestra.");
+  }
+  f.addEventListener("input", actualizar);
+  actualizar();
+}
+
 // Al verse por primera vez, cada figura se muestra sola. Se detiene en cuanto la persona la usa
 const pon = (f, sel, v) => {
   const e = f.querySelector(sel);
@@ -641,6 +744,9 @@ const MUESTRA = {
   equipo: desliza("#e-p", 8, 25, 8),
   umbrales: desliza("#u-t", 0, 12, 5),
   codigos: [["r-3", 1], ["r-4", 0], ["r-5", 2], ["r-6", 0], ["r-7", 1]].map((x) => marca(...x)),
+  reglas: [0, 1, 2, 3].map((k) => pulsa(`[data-r="${k}"]`)).flatMap((q, k, t) => (k ? q : [(f) => t.forEach((r) => r(f)), q])),
+  jornada: desliza("#j-h", 540, 1020).map((p) => Object.assign(p, { espera: 220 })),
+  cruce: [...desliza("#x-n", 100, 400, 20, 100)],
   pesos: desliza("#p-j", 50, 15, 50),
   tablero: [marca("b-r", 2), marca("b-r", 3), marca("b-b", 2), marca("b-b", ""), marca("b-r", "")],
 };
@@ -673,7 +779,7 @@ function mostrarSola(f) {
   ["pointerdown", "keydown", "focusin"].forEach((t) => f.addEventListener(t, (e) => e.isTrusted && parar()));
 }
 
-const figuras = { mapa, tamano, semilla, cuestionario, yo, filtro, pares, manzanas, recorrido, equipo, umbrales, codigos, pesos, tablero };
+const figuras = { mapa, tamano, semilla, cuestionario, yo, filtro, pares, manzanas, recorrido, equipo, umbrales, codigos, pesos, tablero, reglas, jornada, cruce };
 document.querySelectorAll("[data-it]").forEach((f) => {
   const caja = f.querySelector(".it-caja");
   if (caja) caja.hidden = false;
