@@ -70,6 +70,9 @@ body > .cab {
   position: relative;
   top: 0;
 }
+.presenta .grande p + p {
+  margin-top: 0.75rem;
+}
 .barra-p {
   position: sticky;
   top: 0;
