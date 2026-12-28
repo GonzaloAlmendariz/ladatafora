@@ -445,6 +445,12 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .perdida .boton {
   align-self: start;
 }
+.casa .perdida .idas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-self: start;
+}
 .casa .perdida img {
   grid-area: 1 / 2 / 5 / 3;
 }
