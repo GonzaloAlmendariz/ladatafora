@@ -75,49 +75,78 @@
 <h2><span class="header-section-number">3</span> Formularios</h2>
 <p>Un formulario digital contiene las preguntas de una encuesta y las reglas que las ordenan. El módulo permite crearlo desde cero, importar uno existente o traducir una encuesta de SurveyMonkey. Trabaja con XLSForm, un formato de Excel que usan plataformas como KoboToolbox y ODK para recoger respuestas en teléfonos y tabletas.</p>
 <div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Pestañas</th></tr></thead><tbody><tr><td>Edición</td><td>Constructor, Editor XLSForm, Listas de opciones y Vista del cuestionario</td></tr><tr><td>Reglas</td><td>Mapa de lógica, Restricciones, Cálculos, Filtros de opciones y Experimentos</td></tr><tr><td>Revisión</td><td>Probar formulario, Resumen y Versión impresa</td></tr></tbody></table></div>
+<section id="formulario-nuevo" class="level2">
+<h3><span class="header-section-number">3.1</span> Formulario nuevo</h3>
+<p>Un proyecto puede tener varios formularios, por ejemplo uno por cada público. "Nuevo formulario" ofrece tres formas de empezar.</p>
+<div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Opción</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>Empezar de cero</td><td>Cuestionario que todavía no existe en formato digital</td></tr><tr><td>Importar XLSForm</td><td>Archivo de Excel preparado antes o por otra persona</td></tr><tr><td>Traducir de SurveyMonkey</td><td>Encuesta publicada en esa plataforma. Antes de crear el borrador se muestra qué preguntas y saltos no se pueden traducir</td></tr></tbody></table></div>
+</section>
 <section id="constructor" class="level2">
-<h3><span class="header-section-number">3.1</span> Constructor</h3>
+<h3><span class="header-section-number">3.2</span> Constructor</h3>
 <p>Es la pestaña para escribir el cuestionario. A la izquierda está la estructura, con las secciones y preguntas en orden. A la derecha se edita la pregunta elegida: su texto, la ayuda para quien responde, sus opciones y su código, que es el nombre de la columna en la base de datos.</p>
 <figure class="figure"><img src="img/guia/constructor.webp" width="1920" height="1200" alt="Constructor con la estructura del cuestionario y la edición de la pregunta Seguridad de la ruta" loading="lazy" decoding="async" /><figcaption>Pregunta de selección única con una escala de cinco opciones</figcaption></figure>
 <p>Los iconos junto a cada pregunta indican si es obligatoria, si aparece solo en ciertos casos y si acepta un rango de valores.</p>
 </section>
 <section id="tipos-de-pregunta" class="level2">
-<h3><span class="header-section-number">3.2</span> Tipos de pregunta</h3>
+<h3><span class="header-section-number">3.3</span> Tipos de pregunta</h3>
 <p>El tipo determina cómo se responde y qué análisis se podrá hacer después. Las opciones cerradas se cuentan directamente. El texto libre requiere una etapa adicional, la <a href="#codificacion">codificación</a>.</p>
 <figure class="figure"><img src="img/guia/tipos.webp" width="1920" height="1200" alt="Ventana Añadir pieza al formulario con los tipos de pregunta agrupados" loading="lazy" decoding="async" /><figcaption>Tipos de pregunta y bloques disponibles</figcaption></figure>
 <div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Uso</th><th scope="col">Ejemplo</th></tr></thead><tbody><tr><td>Selección única</td><td>Una respuesta de una lista</td><td>Tipo de bicicleta que usa</td></tr><tr><td>Selección múltiple</td><td>Varias respuestas de una lista</td><td>Motivos de viaje</td></tr><tr><td>Escala Likert</td><td>Grado de acuerdo o satisfacción</td><td>Seguridad de la ruta, de muy mala a muy buena</td></tr><tr><td>Ranking</td><td>Opciones en orden de preferencia</td><td>Tres mejoras más urgentes</td></tr><tr><td>Texto corto</td><td>Respuesta escrita libre</td><td>Mejora que haría en su ruta</td></tr><tr><td>Número entero o decimal</td><td>Cantidad o medida</td><td>Kilómetros por semana</td></tr><tr><td>Fecha y hora</td><td>Momento de un hecho</td><td>Fecha de la entrevista</td></tr><tr><td>Punto GPS</td><td>Ubicación registrada por el dispositivo</td><td>Lugar de la entrevista</td></tr><tr><td>Foto, audio o video</td><td>Archivo tomado durante la entrevista</td><td>Foto del estacionamiento</td></tr></tbody></table></div>
 <p>También hay bloques listos con varias preguntas, por ejemplo la selección de departamento, provincia y distrito con los códigos del INEI, o el listado de personas de un hogar. Este último es una sección repetible: sus preguntas se responden una vez por cada persona.</p>
 </section>
+<section id="secciones" class="level2">
+<h3><span class="header-section-number">3.4</span> Secciones y campos automáticos</h3>
+<p>Las secciones agrupan las preguntas de un mismo tema y pueden depender de una condición. El caso más común es el consentimiento informado: si la persona no acepta participar, las demás secciones no se abren.</p>
+<p>El formulario también registra datos que no se preguntan. Conviene agregarlos al inicio, porque después del trabajo de campo ya no se pueden recuperar.</p>
+<div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Campo</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>Inicio y fin de la entrevista</td><td>Medir la duración y detectar entrevistas demasiado cortas</td></tr><tr><td>Código personal</td><td>Saber quién respondió cuando cada persona recibe su propio enlace</td></tr><tr><td>Público del enlace</td><td>Mostrar a cada público sus preguntas y separar sus resultados</td></tr><tr><td>Valor fijo</td><td>Registrar el mismo dato en todas las respuestas, como el número de medición</td></tr><tr><td>Identificador de la unidad</td><td>Relacionar la respuesta con su caso, aula o vivienda del marco muestral</td></tr></tbody></table></div>
+<p>Una pregunta puede ser opcional, obligatoria u obligatoria con condición. Si es obligatoria, se escribe también el mensaje que aparece cuando alguien la deja en blanco.</p>
+</section>
+<section id="editor-xlsform" class="level2">
+<h3><span class="header-section-number">3.5</span> Editor XLSForm</h3>
+<p>Quienes conocen el formato pueden trabajar directamente en sus hojas. Cada fila de Cuestionario es una pregunta, una sección o un campo automático, y cada columna, una de sus propiedades: tipo, código, texto, ayuda, obligatoriedad y condición. Se puede pegar un rango copiado de Excel o Google Sheets. Al elegir una celda con una regla, la barra superior explica cómo se lee.</p>
+<figure class="figure"><img src="img/guia/hojas.webp" width="1920" height="1200" alt="Editor XLSForm con las columnas de tipo, código, texto visible, ayuda, obligatoria y condición" loading="lazy" decoding="async" /><figcaption>Hoja Cuestionario de un formulario de 29 filas</figcaption></figure>
+</section>
 <section id="listas-de-opciones" class="level2">
-<h3><span class="header-section-number">3.3</span> Listas de opciones</h3>
-<p>Las respuestas posibles se guardan en listas. Dos preguntas pueden usar la misma, como ocurre con las escalas, y un cambio en la lista se refleja en ambas. El banco de listas contiene las más frecuentes, entre ellas sí o no, escalas y departamentos del Perú.</p>
+<h3><span class="header-section-number">3.6</span> Listas de opciones</h3>
+<p>Las respuestas posibles se guardan en listas. Dos preguntas pueden usar la misma, como ocurre con las escalas, y un cambio en la lista se refleja en ambas. Si dos listas tienen las mismas opciones en el mismo orden, la pestaña propone unificarlas, lo que evita procesar por separado preguntas con la misma escala. El banco de listas contiene las más frecuentes, entre ellas sí o no, escalas y departamentos del Perú.</p>
 <figure class="figure"><img src="img/guia/opciones.webp" width="1920" height="1200" alt="Pestaña Listas de opciones con nueve listas en uso y la escala de Muy mala a Muy buena" loading="lazy" decoding="async" /><figcaption>Escala de cinco opciones que usan dos preguntas</figcaption></figure>
 </section>
 <section id="logica" class="level2">
-<h3><span class="header-section-number">3.4</span> Saltos y condiciones</h3>
-<p>Una condición hace que una pregunta aparezca solo cuando corresponde. En el ejemplo, "Otro tipo de bicicleta" se muestra si la respuesta a "Tipo de bicicleta" fue "Otra". El Mapa de lógica muestra todas las condiciones y las relaciones entre secciones.</p>
+<h3><span class="header-section-number">3.7</span> Saltos y condiciones</h3>
+<p>Una condición hace que una pregunta aparezca solo cuando corresponde. En el ejemplo, "Otro tipo de bicicleta" se muestra si la respuesta a "Tipo de bicicleta" fue "Otra". El Mapa de lógica muestra todas las condiciones y las relaciones entre secciones. También permite crearlas: se arrastra una línea desde la pregunta de origen hasta la pregunta o sección que depende de ella y se elige el criterio.</p>
 <figure class="figure"><img src="img/guia/logica.webp" width="1920" height="1200" alt="Mapa de lógica con las secciones Identificación e Infraestructura unidas por una flecha" loading="lazy" decoding="async" /><figcaption>Condiciones del formulario y relación entre sus dos secciones</figcaption></figure>
+<div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Pregunta de origen</th><th scope="col">Criterios</th></tr></thead><tbody><tr><td>Cualquiera</td><td>Tiene un valor, está vacía, es igual a, es distinta de</td></tr><tr><td>Número</td><td>Además, es mayor que, es menor que, está entre</td></tr><tr><td>Selección múltiple</td><td>Incluye o no incluye una opción</td></tr></tbody></table></div>
+<p>Dos condiciones se combinan con Y cuando deben cumplirse ambas, y con O cuando basta una. "Tiene 18 años o más Y usa bicicleta" selecciona a menos personas que "Tiene 18 años o más O usa bicicleta".</p>
+</section>
+<section id="filtros-de-opciones" class="level2">
+<h3><span class="header-section-number">3.8</span> Filtros de opciones</h3>
+<p>Una condición decide si aparece una pregunta completa. Un filtro decide cuáles de sus opciones se muestran según una respuesta anterior. Se usa sobre todo en listas geográficas: al elegir una provincia, la pregunta siguiente muestra solo sus distritos. También sirve para preguntar por el medio preferido únicamente entre los que la persona marcó antes.</p>
+<p>"Nuevo filtro" guía la configuración en tres pasos: la pregunta, la forma del filtro y su detalle. La pestaña avisa si una opción nunca se mostrará o si una respuesta deja la lista vacía.</p>
 </section>
 <section id="restricciones" class="level2">
-<h3><span class="header-section-number">3.5</span> Restricciones</h3>
+<h3><span class="header-section-number">3.9</span> Restricciones</h3>
 <p>Una restricción define qué valores acepta una pregunta. Si la edad debe estar entre 18 y 80 años, el formulario pide corregir cualquier otra cifra durante la entrevista. La pestaña prueba la regla con valores cercanos a los límites y muestra el mensaje que verá el encuestador.</p>
 <figure class="figure"><img src="img/guia/restricciones.webp" width="1920" height="1200" alt="Regla de edad de 18 a 80, tabla de valores aceptados y rechazados y vista en el teléfono" loading="lazy" decoding="async" /><figcaption>Restricción de la edad y resultado con cinco valores de prueba</figcaption></figure>
+<p>Además de los rangos numéricos, se pueden limitar las fechas, el número de opciones marcadas en una selección múltiple y el formato de un texto, como el de un correo o un teléfono. Las opciones "Ninguno" y "No sabe" se definen como excluyentes para que no se marquen junto con otras.</p>
 </section>
 <section id="calculos" class="level2">
-<h3><span class="header-section-number">3.6</span> Cálculos</h3>
+<h3><span class="header-section-number">3.10</span> Cálculos</h3>
 <p>Un cálculo obtiene una variable a partir de otras respuestas, sin preguntarla. Los más frecuentes vienen como ejemplos que se pueden insertar y ajustar: grupo de edad, promedio de varias escalas, número de opciones marcadas o duración de la entrevista.</p>
 <figure class="figure"><img src="img/guia/calculos.webp" width="1920" height="1200" alt="Pestaña Cálculos con seis ejemplos, entre ellos tramo de edad, índice promedio y duración" loading="lazy" decoding="async" /><figcaption>Ejemplos de cálculos con su expresión</figcaption></figure>
 </section>
 <section id="experimentos" class="level2">
-<h3><span class="header-section-number">3.7</span> Experimentos</h3>
-<p>Un experimento de encuesta asigna al azar distintas versiones de una pregunta para medir si el cambio influye en la respuesta. El módulo incluye ocho diseños, entre ellos la elección por pares, las viñetas, el experimento de lista y MaxDiff. Cada uno muestra un ejemplo antes de insertarlo en el formulario.</p>
+<h3><span class="header-section-number">3.11</span> Experimentos</h3>
+<p>Un experimento de encuesta asigna al azar distintas versiones de una pregunta o de un texto. Como los grupos se forman al azar, son comparables, y la diferencia entre sus respuestas se puede atribuir a la versión recibida. El módulo incluye ocho diseños, y cada uno muestra un ejemplo antes de insertarlo en el formulario.</p>
+<div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Diseño</th><th scope="col">Procedimiento</th></tr></thead><tbody><tr><td>Elección por pares</td><td>La persona elige entre dos perfiles con características asignadas al azar</td></tr><tr><td>Viñetas</td><td>Califica un caso descrito, en el que algunos datos cambian al azar</td></tr><tr><td>Versiones al azar</td><td>Responde una de varias redacciones de la misma pregunta</td></tr><tr><td>Experimento de lista</td><td>Indica cuántas afirmaciones son ciertas, sin decir cuáles. Un grupo recibe una afirmación adicional sobre un tema sensible</td></tr><tr><td>Respaldo</td><td>Evalúa una propuesta, con o sin el apoyo de un actor</td></tr><tr><td>Orden al azar</td><td>Recibe las preguntas u opciones en un orden distinto</td></tr><tr><td>Tratamiento y control</td><td>Un grupo recibe una información y el otro no</td></tr><tr><td>MaxDiff</td><td>En cada pantalla marca el elemento más importante y el menos importante</td></tr></tbody></table></div>
 <figure class="figure"><img src="img/guia/experimentos.webp" width="1920" height="1200" alt="Pestaña Experimentos con ocho diseños y la configuración de Elección por pares" loading="lazy" decoding="async" /><figcaption>Diseño de elección por pares con una vista previa</figcaption></figure>
 </section>
 <section id="probar-y-exportar" class="level2">
-<h3><span class="header-section-number">3.8</span> Revisión y exportación</h3>
-<p>"Probar formulario" permite responder la encuesta como lo haría un participante y seguir los saltos. "Resumen" muestra el número de preguntas, la duración estimada y los pendientes antes de publicar.</p>
+<h3><span class="header-section-number">3.12</span> Revisión y exportación</h3>
+<p>"Vista del cuestionario" muestra el formulario completo para leerlo de corrido. "Probar formulario" permite responderlo como lo haría un participante y seguir los saltos. Las respuestas de prueba no se guardan. "Resumen" muestra el número de preguntas, la duración estimada y los pendientes antes de publicar.</p>
+<figure class="figure"><img src="img/guia/cuestionario.webp" width="1920" height="1200" alt="Pestaña Vista del cuestionario con las secciones a la izquierda y las primeras preguntas" loading="lazy" decoding="async" /><figcaption>Lectura del formulario completo</figcaption></figure>
 <figure class="figure"><img src="img/guia/probar.webp" width="1920" height="1200" alt="Pestaña Probar formulario con las primeras preguntas de la sección Identificación" loading="lazy" decoding="async" /><figcaption>Prueba del formulario por secciones</figcaption></figure>
 <figure class="figure"><img src="img/guia/resumen.webp" width="1920" height="1200" alt="Pestaña Resumen con el número de preguntas, secciones, condiciones y duración por sección" loading="lazy" decoding="async" /><figcaption>Resumen de un formulario de 23 preguntas, con una duración estimada de 9 a 10 minutos</figcaption></figure>
+<p>La versión impresa sirve para encuestas en papel y para que el cliente revise el cuestionario. Se elige el número de columnas y la forma de escribir los saltos, que en papel son instrucciones para el encuestador. Las preguntas seguidas que usan la misma escala se pueden reunir en una tabla.</p>
+<figure class="figure"><img src="img/guia/impreso.webp" width="1920" height="1200" alt="Pestaña Versión impresa con las opciones de portada y columnas, y la vista previa de la primera página" loading="lazy" decoding="async" /><figcaption>Versión impresa a dos columnas</figcaption></figure>
 <p>El botón "Exportar" genera los siguientes archivos.</p>
 <div class="tabla" tabindex="0"><table><thead><tr><th scope="col">Archivo</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>XLSForm para Kobo u ODK</td><td>Se sube a la plataforma que recogerá las respuestas</td></tr><tr><td>XLSForm para Prosecnur</td><td>Conserva además el diagnóstico y los ajustes de la versión impresa</td></tr><tr><td>Versión impresa en PDF o Word</td><td>Encuestas en papel o revisión con el cliente</td></tr><tr><td>Libro de códigos en Excel o Word</td><td>Lista de variables con sus opciones</td></tr></tbody></table></div>
 <div class="guia-ej"><h4>Ejemplo guiado: pregunta que depende de otra</h4><ol><li>En Constructor, agrega una pregunta de selección única: "¿Usó la bicicleta en la última semana?", con las opciones "Sí" y "No".</li><li>Debajo, agrega una de número entero: "¿Cuántos días la usó?".</li><li>En la segunda, define la condición: aparece si la respuesta a la primera es "Sí".</li><li>Agrega una restricción de 1 a 7.</li><li>En Probar formulario, responde "No" y comprueba que la segunda pregunta no aparece.</li></ol></div>
