@@ -787,10 +787,12 @@ dd {
   }
 }
 .indice b {
+  text-wrap: balance;
   font: 600 var(--t-ficha)/1.15 var(--serif);
   letter-spacing: -0.015em;
 }
 .indice span {
+  text-wrap: balance;
   font-size: var(--t-nota);
   line-height: 1.4;
 }
@@ -819,8 +821,16 @@ dd {
 }
 /* Proyectos agrupados por categoría */
 .indice.grupos {
-  grid-template-columns: 3fr 2fr 1fr;
-  gap: 2rem;
+  /* Las seis fichas miden lo mismo, sin contar las separaciones dentro de cada categoría */
+  --sep: 2rem;
+  --ficha: calc((100% - 2.25rem - 2 * var(--sep)) / 6);
+  grid-template-columns: calc(3 * var(--ficha) + 1.5rem) calc(2 * var(--ficha) + 0.75rem) var(--ficha);
+  gap: var(--sep);
+}
+@media (min-width: 62.5625em) and (max-width: 87.5em) {
+  .indice.grupos {
+    --sep: 1.25rem;
+  }
 }
 .grupos .g {
   display: grid;
