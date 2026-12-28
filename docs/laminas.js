@@ -28,7 +28,7 @@ carril.before(barra);
 const marcar = () => {
   actual = Math.round(carril.scrollLeft / carril.clientWidth);
   nombres.forEach((b, i) => (i === actual ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
-  lugar.textContent = `${laminas[actual].dataset.lamina}, ${actual + 1} de ${laminas.length}`;
+  lugar.replaceChildren(laminas[actual].dataset.lamina, Object.assign(document.createElement("span"), { textContent: `${actual + 1} de ${laminas.length}` }));
   antes.disabled = actual === 0;
   despues.disabled = actual === laminas.length - 1;
   // Lo que no está a la vista no recibe el teclado
