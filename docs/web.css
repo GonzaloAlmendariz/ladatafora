@@ -477,8 +477,7 @@ body:has(> main > .perdida:first-child) {
   background: #eef1f1 center / cover;
   aspect-ratio: 1920 / 1200;
 }
-.pelicula video,
-.movil video {
+.pelicula video {
   width: 100%;
   height: 100%;
 }
@@ -499,15 +498,6 @@ body:has(> main > .perdida:first-child) {
 }
 .v-incorer {
   background-image: url("video/incorer.webp");
-}
-.movil.v-arttracker {
-  background-image: url("video/arttracker-movil.webp");
-}
-.movil.v-flowtracker {
-  background-image: url("video/flowtracker-movil.webp");
-}
-.movil.v-incorer {
-  background-image: url("video/incorer-movil.webp");
 }
 .tomo {
   display: grid;
@@ -942,15 +932,6 @@ dd {
   margin-top: 0.75rem;
   font-size: var(--t-nota);
 }
-.movil {
-  overflow: hidden;
-  aspect-ratio: 1 / 2;
-  background: #fff center / cover;
-  width: 100%;
-  border-radius: 2.125rem;
-  border: 0.4375rem solid #17151a;
-  box-shadow: 0 1.5rem 2.5rem -20px #2b142080;
-}
 .proy + .b {
   padding-top: clamp(3rem, 6vw, 5rem);
 }
@@ -1258,10 +1239,6 @@ footer nav {
   .filas.doble,
   footer .b {
     grid-template-columns: 1fr;
-  }
-  .movil {
-    max-width: 15rem;
-    justify-self: center;
   }
   .filas li,
   .dos .filas li {
@@ -1587,9 +1564,6 @@ pre .ot {
   .detalle {
     grid-template-columns: 1fr;
   }
-  .detalle .movil {
-    display: none;
-  }
 }
 @media (max-width: 47.5em) {
   .detalle ul {
@@ -1792,7 +1766,6 @@ pre .ot {
   @supports (animation-timeline: view()) {
     .indice > *,
     .detalle li,
-    .psn-det li,
     .muestrario a,
     .capitulos > *,
     .casos li {
