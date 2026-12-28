@@ -365,6 +365,22 @@ main > .doc {
     box-shadow: 0 1.5rem 2rem rgb(43 20 32 / 0.16);
   }
 }
+/* Junto al índice, los gráficos, las tablas y el código llenan la columna. El texto conserva su medida de lectura */
+@media (min-width: 75em) and (max-width: 87.49em) {
+  .doc {
+    max-width: none;
+    margin: 0;
+  }
+  .doc :is(p, ul, ol, blockquote) {
+    max-width: 50rem;
+  }
+  .doc figure p {
+    max-width: none;
+  }
+  .doc table {
+    width: 100%;
+  }
+}
 /* En pantallas anchas el código va junto a su resultado */
 @media (min-width: 87.5em) {
   .doc-layout {
@@ -926,4 +942,10 @@ main > .doc {
 .doc .galeria a:active,
 .copiar-codigo:active {
   transform: scale(0.98);
+}
+
+/* Una etiqueta de HTML va en una sola línea: pasa a la siguiente en cualquier ancho */
+.doc pre.sourceCode.html,
+.doc pre.sourceCode.html code {
+  white-space: pre-wrap;
 }
