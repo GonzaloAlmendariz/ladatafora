@@ -63,7 +63,7 @@ revisar.forEach((p, i) => (p.dudosa = i));
 
 let ancho, alto, chico, letra, yBase;
 function medir() {
-  const dpr = Math.min(devicePixelRatio || 1, 2.5);
+  const dpr = Math.min(devicePixelRatio || 1, 3);
   ancho = caja.clientWidth;
   alto = lienzo.clientHeight;
   lienzo.width = ancho * dpr;
