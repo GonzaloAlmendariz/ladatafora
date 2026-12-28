@@ -961,22 +961,24 @@ body:has(> main > .man.inc:first-child) {
   background: none;
 }
 .man.inc :is(.boton, .boton.borde) {
-  border-radius: 0;
+  border-radius: 9px;
 }
 .man.inc ~ :is(.doc, :has(.doc)) {
   border-top: 2px solid;
 }
 .man.inc :is(.grande, dd),
-.man.inc ~ :is(.doc, :has(.doc)) :is(p, li, dd):not(.galeria *) {
+.man.inc ~ :is(.doc, :has(.doc)) :is(p, li, dd):not(.galeria *, .doc-toc *) {
   font-family: var(--serif);
 }
 .man.inc ~ :is(.doc, :has(.doc)) :is(pre, blockquote, .mas, .captura img, .galeria img, .doc-toc a, input),
 .man.inc ~ :is(.doc, :has(.doc)) :is(figure, .cell-output-display) img {
-  border-radius: 0;
+  border-radius: 9px;
 }
 .man.inc ~ :is(.doc, :has(.doc)) :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
   padding-inline: 0.25em;
-  border-radius: 0;
+  border-radius: 5px;
   background: color-mix(in srgb, var(--tinta) 7%, transparent);
 }
 .man.inc ~ :is(.doc, :has(.doc)) :is(blockquote, .cell-output pre, pre[style], thead th) {
@@ -996,6 +998,7 @@ body:has(> main > .man.inc:first-child) {
   background: none;
 }
 .man.inc ~ :is(.doc, :has(.doc)) .doc-toc a.activo {
+  border-radius: 0;
   background: none;
   box-shadow: inset 3px 0 #c2185b;
 }
