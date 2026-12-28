@@ -87,6 +87,13 @@
     aspect-ratio: auto;
   }
 }
+/* En una ventana baja, el índice queda a la vista */
+@media screen and (min-width: 47.5625em) and (max-height: 47.5em) {
+  .pf-hero .txt {
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+}
 .pf-hero + .b {
   padding-top: var(--hueco);
 }
@@ -384,6 +391,7 @@
   }
   .pf-hero > img {
     order: -1;
+    max-height: 56svh;
     aspect-ratio: 1;
     object-position: 50% 14%;
   }
@@ -466,6 +474,25 @@
   }
 }
 
+/* Teléfono echado o página ampliada: el retrato va al lado, con la cara completa */
+@media screen and (min-width: 30em) and (max-width: 47.5em) and (max-height: 31.25em) {
+  .pf-hero {
+    grid-template-columns: minmax(0, 1fr) 38%;
+  }
+  .pf-hero > img {
+    order: 0;
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-position: 50% 20%;
+  }
+  .pf-ir {
+    order: 1;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
 @media print {
   .pf-ir {
     display: none;
