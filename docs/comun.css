@@ -12,7 +12,7 @@
   font-family: var(--sans);
 }
 .casa :is(.boton, .copiar) {
-  border-radius: 0;
+  border-radius: 9px;
 }
 .casa .logo {
   border-radius: 22%;

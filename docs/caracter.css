@@ -1,7 +1,4 @@
 /* Perfil, Libro y Proyectos: se carga al final */
-.casa .foto > div {
-  border-radius: 0;
-}
 .casa h2.sec {
   padding-bottom: 0.75rem;
   border-bottom: 2px solid;
@@ -150,7 +147,7 @@ body.casa:has(> main > .cabeza:first-child) {
   background: none;
 }
 .casa .cap.anexo {
-  border-radius: 0;
+  border-radius: 9px;
 }
 .casa :is(.metodos, .capas, .datafora, .ejercicios) {
   background: none;
@@ -160,7 +157,7 @@ body.casa:has(> main > .cabeza:first-child) {
 }
 .casa .simulaciones a {
   border: 1px solid var(--raya);
-  border-radius: 0;
+  border-radius: 9px;
   background: none;
 }
 .casa :is(.anio, .cursos, .pf-dos ul, .pf-recon) > :first-child:is(li),
@@ -180,8 +177,11 @@ body.casa:has(> main > .cabeza:first-child) {
   border-radius: 0;
   background: none;
 }
-.casa :is(.capas pre, .hojas-capa, .pantalla, .temas + ul > li) {
+.casa .temas + ul > li {
   border-radius: 0;
+}
+.casa :is(.capas pre, .hojas-capa, .pantalla) {
+  border-radius: 9px;
 }
 .casa .estudio {
   background: var(--arena);
@@ -338,8 +338,15 @@ body.casa:has(> main > .perdida:first-child) {
   border-radius: 0;
   background: none;
 }
-.casa :is(.temas button, [data-ejercicio] ol button) {
+.casa .temas button {
+  border-radius: 9px;
+}
+.casa [data-ejercicio] ol button:not(.bien, .mal) {
   border-radius: 0;
+}
+/* Lo que sí tiene un borde propio (botones, código, capturas y fotografías con margen) lleva una esquina leve */
+.casa :is(.sims img, .sims video, .comun-i img, .pf-fotos figure:not(.todo) > div, .pf-hero > img, .foto > div, .simul .pelicula) {
+  border-radius: 9px;
 }
 .casa [data-ejercicio] ol button:not(.bien, .mal) {
   border-width: 0 0 1px;
