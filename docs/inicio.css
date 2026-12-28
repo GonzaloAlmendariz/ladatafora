@@ -672,7 +672,7 @@ main:has(> .aviso) + footer {
   }
 }
 /* Tableta: el nombre a la izquierda y la presentación a la derecha */
-@media (min-width: 47.5625em) and (max-width: 62.5em) and (min-height: 31.3125em) {
+@media (min-width: 47.5625em) and (max-width: 62.5em) and (min-height: 37.5625em) {
   .hero .txt {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     column-gap: var(--calle);
@@ -691,7 +691,7 @@ main:has(> .aviso) + footer {
   }
 }
 /* Teléfono apaisado: el nombre y la foto van lado a lado */
-@media (min-width: 37.5em) and (max-width: 62.5em) and (max-height: 31.25em) {
+@media (min-width: 37.5em) and (max-width: 62.5em) and (max-height: 37.5em) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     min-height: calc(100svh - 4rem);

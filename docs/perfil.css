@@ -475,7 +475,7 @@
 }
 
 /* Teléfono echado o página ampliada: el retrato va al lado, con la cara completa */
-@media screen and (min-width: 30em) and (max-width: 47.5em) and (max-height: 31.25em) {
+@media screen and (min-width: 30em) and (max-width: 47.5em) and (max-height: 37.5em) {
   .pf-hero {
     grid-template-columns: minmax(0, 1fr) 38%;
   }
