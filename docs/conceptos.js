@@ -233,7 +233,7 @@ document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
 
 // Teléfono: los conceptos van en una fila, con sus nombres debajo
 const conceptos = document.querySelector(".conceptos ul");
-indice(
+if (conceptos) indice(
   conceptos,
   [...conceptos.children],
   [...conceptos.querySelectorAll("h4")].map((h) => h.textContent.trim()),
