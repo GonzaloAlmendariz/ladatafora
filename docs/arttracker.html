@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ArtTracker, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="ArtTracker, aplicación para la gestión y organización de proyectos: actividades del equipo en distintas vistas y notas que modifican responsables y plazos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="ArtTracker, Gonzalo Almendariz" />
+    <meta property="og:description" content="ArtTracker, aplicación para la gestión y organización de proyectos: actividades del equipo en distintas vistas y notas que modifican responsables y plazos." />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/arttracker.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-arttracker.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/arttracker.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="ampliar.css" /><link rel="stylesheet" href="comun.css" /><link rel="stylesheet" href="menu.css" />
+    <link rel="stylesheet" href="apps.css" />
+  </head>
+  <body class="ap ap-art casa">
+    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
+    <main>
+<section class="ap-hero"><h1><img src="img/logo/arttracker.svg" width="96" height="96" alt="" />ArtTracker</h1>
+<div><p class="grande">Aplicación para la gestión y organización de proyectos. Reúne las actividades de un equipo, permite verlas y distribuirlas en distintas vistas, y tiene notas inteligentes que modifican los responsables y los plazos.</p><dl><div><dt>Tipo</dt><dd>Aplicación web y de escritorio para Mac</dd></div><div><dt>Ejemplo</dt><dd>Equipo ficticio de estudios ambientales, con cuatro proyectos</dd></div></dl></div>
+<nav class="ap-gantt" aria-label="Secciones de ArtTracker"><div class="ap-semanas" aria-hidden="true"><span>28 dic</span><span>4 ene</span><span>11 ene</span><span>18 ene</span><span>25 ene</span><span>1 feb</span></div><ol><li style="--de: 1; --a: 3; --n: 0"><a href="#proyectos">Proyectos</a></li><li style="--de: 1; --a: 5; --n: 1"><a href="#plan">Plan</a></li><li style="--de: 2; --a: 5; --n: 2"><a href="#notas">Notas inteligentes</a></li><li style="--de: 3; --a: 5; --n: 3"><a href="#esperas">Esperas</a></li><li style="--de: 3; --a: 7; --n: 4"><a href="#equipo">Equipo</a></li><li style="--de: 5; --a: 7; --n: 5"><a href="#revision">Revisión</a></li><li style="--de: 6; --a: 7; --n: 6"><a href="#reuniones">Reuniones</a></li></ol></nav></section>
+
+<section class="ap-sec" id="proyectos" data-seccion="Proyectos">
+<h2>Proyectos</h2>
+<div class="ap-fila ancha"><div class="ap-txt"><p>Cada proyecto muestra su etapa, la próxima entrega y la fecha final. Los que tienen un problema informado por el equipo aparecen primero.</p><p>En la misma pantalla están las personas con más trabajo del que permiten sus días disponibles y las entregas más cercanas.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/art-panorama_vista_general-m.webp" width="936" height="1297" /><img src="img/apps/art-panorama_vista_general.webp" width="2348" height="1554" alt="Lista de proyectos con su línea de tiempo, etapa y fecha final, personas con sobrecarga y próximas entregas" loading="lazy" decoding="async" /></picture><figcaption>Cuatro proyectos, uno de ellos detenido por un documento que no ha llegado</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="plan" data-seccion="Plan">
+<h2>Plan</h2>
+<div class="ap-fila "><div class="ap-txt"><p>El plan de un proyecto se divide en fases, actividades y tareas. Se puede ver como lista, cronograma, calendario o árbol, y un cambio en una vista aparece también en las demás.</p></div><div class="ap-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/art-vistas.webp" aria-label="Actividades de un proyecto en lista, cronograma, calendario y árbol, con datos ficticios"><source src="video/art-vistas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/art-vistas.mp4" type="video/mp4" /></video></div><figcaption>Un mismo plan en cuatro vistas</figcaption></figure></div></div>
+<div class="ap-fila ancha"><div class="ap-txt"><p>El cronograma une cada actividad con las que dependen de ella. Al mover una actividad con fecha acordada se pide el motivo del cambio, que queda en el historial.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/art-panorama_linea_tiempo-m.webp" width="936" height="1262" /><img src="img/apps/art-panorama_linea_tiempo.webp" width="2390" height="1732" alt="Cronograma por días con las barras de cada actividad, su responsable y sus dependencias" loading="lazy" decoding="async" /></picture><figcaption>Cronograma de dos proyectos, con sus fases, actividades y entregas</figcaption></figure></div></div>
+<div class="ap-fila inversa"><div class="ap-txt"><p>La vista de árbol presenta el mismo plan de abajo hacia arriba, desde el inicio hasta la fecha final. Las fases forman el tronco, y las actividades y sus tareas, las ramas.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/art-calendario_ramas-m.webp" width="936" height="946" /><img src="img/apps/art-calendario_ramas.webp" width="2390" height="1714" alt="Árbol con la fase de ejecución y las actividades de laboratorio, muestreo y redacción a ambos lados" loading="lazy" decoding="async" /></picture><figcaption>Árbol de un estudio de calidad del agua</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="notas" data-seccion="Notas inteligentes">
+<h2>Notas inteligentes</h2>
+<div class="ap-fila "><div class="ap-txt"><p>Una nota escrita en lenguaje común reconoce las actividades, las personas y las fechas que menciona. Antes de guardarla se ve qué responsables y plazos cambian en el plan.</p><p>Cada actividad conserva las notas que la modificaron, con su fecha y su autor.</p></div><div class="ap-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/art-plan.webp" aria-label="Una nota sobre el muestreo de un río cambia el responsable y las fechas del plan, con datos ficticios"><source src="video/art-plan-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/art-plan.mp4" type="video/mp4" /></video></div><figcaption>Una nota cambia el responsable y las fechas de un muestreo</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="esperas" data-seccion="Esperas">
+<h2>Esperas</h2>
+<div class="ap-fila ancha"><div class="ap-txt"><p>Una parte del trabajo depende de personas ajenas al equipo, que deben dar un permiso, enviar datos o aprobar un documento. Cada espera registra a quién se le pidió, hasta cuándo debe responder y qué actividad está detenida.</p><p>Una actividad en espera no se cuenta como atrasada. El aviso aparece cuando vence el plazo de la respuesta.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/art-panorama_esperas-m.webp" width="936" height="1140" /><img src="img/apps/art-panorama_esperas.webp" width="2376" height="1460" alt="Esperas agrupadas en sin respuesta a tiempo, esperando respuesta y llegaron en la semana" loading="lazy" decoding="async" /></picture><figcaption>Una respuesta vencida, tres pendientes y una que llegó en la semana</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="equipo" data-seccion="Equipo">
+<h2>Equipo</h2>
+<div class="ap-fila ancha"><div class="ap-txt"><p>La carga compara los días de trabajo asignados a cada persona con los que tiene disponibles, semana por semana y en todos los proyectos a la vez.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/art-equipo_proyeccion_carga-m.webp" width="936" height="1287" /><img src="img/apps/art-equipo_proyeccion_carga.webp" width="2361" height="1340" alt="Carga por semana de todo el equipo y de cada persona, con el detalle de Mateo" loading="lazy" decoding="async" /></picture><figcaption>Carga del equipo en las próximas semanas</figcaption></figure></div></div>
+<div class="ap-fila inversa"><div class="ap-txt"><p>Cuando alguien tiene trabajo de más, la aplicación propone otra fecha u otra persona para una de sus actividades, y muestra el efecto antes de aplicarlo.</p><p>La tabla de funciones indica quién coordina y quién ejecuta cada proyecto, y señala los que no tienen a nadie asignado.</p></div><div class="ap-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/art-reparto.webp" aria-label="Días de trabajo de cada persona por semana, y una actividad que pasa de una persona a otra, con datos ficticios"><source src="video/art-reparto-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/art-reparto.mp4" type="video/mp4" /></video></div><figcaption>Una actividad pasa de Mateo a Samuel</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="revision" data-seccion="Revisión de documentos">
+<h2>Revisión de documentos</h2>
+<div class="ap-fila "><div class="ap-txt"><p>Cada documento conserva sus versiones y las observaciones de cada ronda. Quien revisa comprueba una por una las correcciones antes de dar el visto bueno.</p></div><div class="ap-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/art-revision.webp" aria-label="Observaciones de un reporte de laboratorio que se marcan como resueltas hasta su aprobación, con datos ficticios"><source src="video/art-revision-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/art-revision.mp4" type="video/mp4" /></video></div><figcaption>Tres observaciones de un reporte de laboratorio</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="reuniones" data-seccion="Reuniones">
+<h2>Reuniones</h2>
+<div class="ap-fila ancha"><div class="ap-txt"><p>El estado semanal reúne, por proyecto, lo que se entrega, lo que cambió desde la semana anterior, lo que está en espera y la situación que informó el equipo.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/art-panorama_estado_semanal-m.webp" width="936" height="1296" /><img src="img/apps/art-panorama_estado_semanal.webp" width="2376" height="1580" alt="Tabla con las entregas, los cambios y las esperas de cada proyecto" loading="lazy" decoding="async" /></picture><figcaption>Estado de cuatro proyectos para la reunión del lunes</figcaption></figure></div></div>
+<div class="ap-fila "><div class="ap-txt"><p>Durante la reunión se recorre la lista de temas y se anotan los acuerdos, que quedan unidos a su proyecto.</p></div><div class="ap-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/art-reunion.webp" aria-label="Resumen de la semana para una reunión y registro de un acuerdo, con datos ficticios"><source src="video/art-reunion-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/art-reunion.mp4" type="video/mp4" /></video></div><figcaption>Registro de un acuerdo durante la reunión</figcaption></figure></div></div>
+</section>
+<section class="ap-sec" id="telefono" data-seccion="ArtTracker en el teléfono">
+<h2>ArtTracker en el teléfono</h2>
+<div class="ap-fila ancha"><div class="ap-txt"><p>En el teléfono se consultan las prioridades del día y el calendario, se marca lo terminado y se escriben notas.</p></div><div class="ap-med"><div class="ap-tel" role="group" aria-label="Pantallas del teléfono" tabindex="0"><figure><img src="img/apps/art-panorama_hoy-t.webp" width="975" height="1950" alt="Prioridades del día en el teléfono, con lo atrasado y lo próximo" loading="lazy" decoding="async" /><figcaption>Prioridades del día</figcaption></figure><figure><img src="img/apps/art-calendario_calendario-t.webp" width="975" height="1950" alt="Agenda del 28 de diciembre en el teléfono" loading="lazy" decoding="async" /><figcaption>Agenda</figcaption></figure><figure><img src="img/apps/art-equipo_cobertura-t.webp" width="975" height="1950" alt="Funciones del equipo en el teléfono, por proyecto" loading="lazy" decoding="async" /><figcaption>Funciones del equipo</figcaption></figure></div></div></div>
+</section>
+<nav class="ap-fin" aria-label="Otras páginas"><a class="boton" href="proyectos.html#arttracker">Volver a Proyectos</a></nav>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contacto</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Enlaces">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web.js"></script>
+    <script type="module" src="apps.js"></script><script type="module" src="menu.js"></script>
+  </body>
+</html>
