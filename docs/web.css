@@ -514,6 +514,8 @@ body:has(> main > .perdida:first-child) {
   transform: translateX(-2px) rotateY(90deg);
 }
 .dorso {
+  /* Sin efecto 3D, el navegador lo pinta detrás de la portada */
+  z-index: -1;
   inset: 0;
   border-radius: 3px;
   background: #4d0b29;
