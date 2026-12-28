@@ -89,6 +89,8 @@ function presentar(vj) {
   function medir() {
     m = parseFloat(getComputedStyle(vj.querySelector(".vj-cab")).paddingLeft);
     ponerBotones();
+    if (vertical.matches) escena.tabIndex = 0;
+    else escena.removeAttribute("tabindex");
     if (ancha.matches) {
       W = escena.clientWidth;
       H = escena.clientHeight;
@@ -146,6 +148,42 @@ function presentar(vj) {
     elegir(i);
   }
 
+  // Teléfono: las funciones forman una fila que se desliza hacia el costado, con su cuenta y sus flechas
+  const mando = document.createElement("div");
+  mando.className = "vj-mando";
+  const cuenta = document.createElement("p"),
+    flechas = document.querySelector(".vj-flechas")?.cloneNode(true);
+  mando.append(cuenta);
+  if (flechas) mando.append(flechas);
+  tramo.prepend(mando);
+  const de = document.documentElement.lang === "en" ? "of" : "de";
+  const lugarDe = (i) => Math.min(pasos[i].offsetLeft - pasos[0].offsetLeft, escena.scrollWidth - escena.clientWidth);
+  let vista = 0;
+  function contar() {
+    cuenta.textContent = `${vista + 1} ${de} ${pasos.length}`;
+    if (!flechas) return;
+    flechas.children[0].setAttribute("aria-disabled", vista === 0);
+    flechas.children[1].setAttribute("aria-disabled", vista === pasos.length - 1);
+  }
+  contar();
+  [...(flechas?.children ?? [])].forEach((b, k) =>
+    b.addEventListener("click", () => {
+      const i = vista + (k ? 1 : -1);
+      if (pasos[i]) escena.scrollTo({ left: lugarDe(i), behavior: "smooth" });
+    }),
+  );
+  function moverFila(alto) {
+    const lejos = (k) => Math.abs(lugarDe(k) - escena.scrollLeft);
+    const i = pasos.reduce((a, _, k) => (lejos(k) < lejos(a) ? k : a), 0);
+    if (i !== vista) {
+      vista = i;
+      contar();
+    }
+    const r = escena.getBoundingClientRect();
+    elegir(r.top < alto * 0.75 && r.bottom > alto * 0.2 ? vista : -1);
+  }
+  escena.addEventListener("scroll", () => vertical.matches && moverFila(innerHeight), { passive: true });
+
   function mover() {
     const alto = innerHeight,
       caja = vj.getBoundingClientRect();
@@ -156,6 +194,7 @@ function presentar(vj) {
     const p = lim((alto * 0.82 - ri.top) / (ri.height + alto * 0.22)) * (palabras.length + 6);
     palabras.forEach((s, i) => (s.style.opacity = 0.56 + 0.44 * lim((p - i) / 6)));
     if (ancha.matches) moverVentana(alto);
+    else if (vertical.matches) moverFila(alto);
     else moverTarjetas(alto);
   }
 
