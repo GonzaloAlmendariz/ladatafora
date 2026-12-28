@@ -380,55 +380,81 @@
         <div class="vj-cab">
           <h2 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h2>
           <div>
-            <p>Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar. También registra tarjetas, préstamos y metas de ahorro.</p>
+            <p>Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar.</p>
           </div>
         </div>
-        <p class="vj-idea">El saldo que muestra un banco no descuenta lo que todavía falta pagar, como el alquiler o las cuotas de una compra. FlowTracker sí lo descuenta, y permite simular una compra antes de hacerla para ver cómo quedarían los meses siguientes.</p>
+        <p class="vj-idea">El saldo de una cuenta incluye dinero que ya está comprometido, como el alquiler, los servicios o las cuotas de la tarjeta. FlowTracker descuenta esos pagos y calcula los fondos disponibles, también para los próximos meses.</p>
         <div class="vj-pasos">
           <div class="vj-escena">
+            <div class="vj-paso" style="--fondo: #cfdbe0">
+              <div class="txt">
+                <h3>Ingresos y gastos</h3>
+                <p class="t">Registra los ingresos y los gastos por categoría, y separa los gastos fijos de los variables.</p>
+                <p class="e"><b>Ejemplo</b> Una cena de S/ 86.50 se suma a los gastos del mes, que llegan a S/ 4,237.30.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-movimientos" aria-label="Registro de ingresos y gastos por categoría, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-movimientos.webp" alt="Registro de ingresos y gastos por categoría, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
             <div class="vj-paso" style="--fondo: #d3dbc6">
               <div class="txt">
-                <h3>Dinero disponible</h3>
-                <p class="t">Resta los pagos que vencen antes del siguiente sueldo y muestra cuánto queda para gastar.</p>
-                <p class="c"><b>S/ 18,538</b>disponibles en el ejemplo, de S/ 21,285 que hay en las cuentas</p>
+                <h3>Fondos disponibles</h3>
+                <p class="t">Descuenta del saldo los pagos que vencen antes del siguiente sueldo y muestra cuánto dinero queda para gastar.</p>
+                <p class="e"><b>Ejemplo</b> De S/ 21,366.40 en las cuentas, S/ 2,747.46 corresponden a pagos por venir y S/ 18,618.94 están disponibles.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-disponible" aria-label="Los pagos pendientes se restan uno a uno del dinero que hay en las cuentas, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-disponible.webp" alt="Los pagos pendientes se restan uno a uno del dinero que hay en las cuentas, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #ead2c6">
               <div class="txt">
                 <h3>Simulación de una compra</h3>
-                <p class="t">Calcula cuánto dinero quedaría en los próximos meses si la compra se paga de una vez o en cuotas.</p>
-                <p class="c"><b>6 cuotas</b>de S/ 300 para una compra de S/ 1,800, en el ejemplo</p>
+                <p class="t">Permite comparar el pago al contado con el pago en cuotas, y ver el saldo de los próximos meses antes de comprar.</p>
+                <p class="e"><b>Ejemplo</b> Compra de S/ 1,800 en seis cuotas de S/ 300.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-compra" aria-label="Simulación de una compra de 1,800 soles en un solo pago y en seis cuotas, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-compra.webp" alt="Simulación de una compra de 1,800 soles en un solo pago y en seis cuotas, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #eadbb0">
               <div class="txt">
-                <h3>Pago adelantado de un préstamo</h3>
-                <p class="t">Calcula cuántos meses antes terminaría el préstamo y cuánto interés se dejaría de pagar con un monto adicional cada mes.</p>
-                <p class="c"><b>8 meses</b>menos de préstamo al pagar S/ 300 más cada mes, en el ejemplo. El interés baja en S/ 743</p>
+                <h3>Cuentas compartidas</h3>
+                <p class="t">Reúne en una cuenta común los aportes y los gastos de varias personas. Cada una mantiene aparte sus finanzas personales.</p>
+                <p class="e"><b>Ejemplo</b> Con un aporte de S/ 1,680, la cuenta de la casa pasa de S/ 888.30 a S/ 2,568.30.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-prestamo" aria-label="Simulación de un pago adicional al mes en un préstamo vehicular, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-prestamo.webp" alt="Simulación de un pago adicional al mes en un préstamo vehicular, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-compartidas" aria-label="Cuenta común de un hogar con los aportes de cada persona, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-compartidas.webp" alt="Cuenta común de un hogar con los aportes de cada persona, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #d8d0e6">
               <div class="txt">
-                <h3>Ahorro por metas</h3>
-                <p class="t">Separa el dinero de cada meta, como un viaje, y estima la fecha en que se completará.</p>
-                <p class="c"><b>17 %</b>de la meta de un viaje, después de agregar S/ 200 en el ejemplo</p>
+                <h3>Gastos del hogar</h3>
+                <p class="t">Reparte el presupuesto del hogar en partes iguales o según el porcentaje acordado, e indica cuánto aportó cada persona y cuánto falta.</p>
+                <p class="e"><b>Ejemplo</b> Un presupuesto de S/ 2,800 pasa de repartirse en 60 % y 40 % a partes iguales, con S/ 1,400 por persona.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-ahorro" aria-label="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-ahorro.webp" alt="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-hogar" aria-label="Reparto del presupuesto de un hogar entre sus integrantes, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-hogar.webp" alt="Reparto del presupuesto de un hogar entre sus integrantes, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
           </div>
+        </div>
+        <div class="vj-mas">
+          <header>
+            <h3>Más funciones</h3>
+            <div class="vj-flechas"><button type="button" aria-label="Función anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" aria-label="Función siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div>
+          </header>
+          <ul class="vj-fila" tabindex="0" aria-label="Más funciones de FlowTracker">
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="flow-ahorro" aria-label="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-ahorro.webp" alt="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Ahorro por metas</h4>
+              <p>Separa el dinero de cada meta, como un viaje, y estima la fecha en que se completará.</p>
+            </li>
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="flow-prestamo" aria-label="Un pago adicional de 300 soles al mes termina el préstamo 8 meses antes, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-prestamo.webp" alt="Un pago adicional de 300 soles al mes termina el préstamo 8 meses antes, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Pago adelantado de un préstamo</h4>
+              <p>Calcula cuántos meses antes terminaría el préstamo y cuánto interés se dejaría de pagar con un monto adicional cada mes.</p>
+            </li>
+          </ul>
         </div>
         <div class="vj-fin">
           <dl>
             <div>
               <dt>Tipo</dt>
-              <dd>Aplicación web y de escritorio</dd>
+              <dd>Aplicación web y de escritorio para Mac</dd>
             </div>
             <div>
               <dt>Uso</dt>
-              <dd>Dinero personal y gastos del hogar, con un perfil compartido</dd>
+              <dd>Finanzas personales y gastos del hogar</dd>
             </div>
             <div>
               <dt>Datos</dt>
