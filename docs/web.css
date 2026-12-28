@@ -270,6 +270,9 @@ h3.sec {
   transform: scale(0.97);
 }
 /* Al tocar una tarjeta se hunde un poco: en el teléfono no hay cursor que la señale */
+:is(.cab nav, .pf-ir, .indice-libro) a:active {
+  opacity: 0.65;
+}
 :is(.indice, .muestrario) a:active:active {
   transform: scale(0.98);
   transition-duration: var(--d-1);
@@ -478,6 +481,12 @@ body:has(> main > .perdida:first-child) {
 .movil video {
   width: 100%;
   height: 100%;
+}
+/* La portada carga primero: web.js agrega .lista al terminar la carga de la página */
+@media (scripting: enabled) {
+  html:not(.lista) main > :not(:first-child) .pelicula {
+    background-image: none;
+  }
 }
 .v-prosecnur {
   background-image: url("video/prosecnur.webp");

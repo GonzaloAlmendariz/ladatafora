@@ -4,6 +4,10 @@ const $$ = (s, en = document) => [...en.querySelectorAll(s)];
 
 // Videos: arrancan solos al verse y se repiten
 const videos = $$("[data-pelicula] video");
+// Las imágenes de los videos se piden cuando la portada ya cargó
+const lista = () => document.documentElement.classList.add("lista");
+if (document.readyState === "complete") lista();
+else addEventListener("load", lista, { once: true });
 // Al girar el teléfono o cambiar el ancho, cada video toma la versión que corresponde
 matchMedia("(max-width: 47.5em)").addEventListener("change", () =>
   videos.forEach((v) => {
