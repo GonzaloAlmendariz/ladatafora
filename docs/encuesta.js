@@ -14,10 +14,10 @@ const TINTA = "#2b1420",
   CELDA = "#f3cf8c",
   APAGADO = "#b7b0c4";
 const ZONAS = [
-  { n: "Norte", N: 420, desde: 3 },
-  { n: "Centro", N: 300, desde: 7 },
-  { n: "Este", N: 280, desde: 1 },
-  { n: "Sur", N: 200, desde: 5 },
+  { n: "Norte", N: 420 },
+  { n: "Centro", N: 300 },
+  { n: "Este", N: 280 },
+  { n: "Sur", N: 200 },
 ];
 const RESPUESTAS = [
   ["Todos los días", 18],
@@ -42,8 +42,10 @@ const poblacion = [],
   muestra = [];
 ZONAS.forEach((z, k) => {
   z.m = [];
+  // Selección aleatoria simple de una de cada diez personas en cada zona
+  const elegidas = new Set(mezclar([...Array(z.N).keys()]).slice(0, z.N / 10));
   for (let i = 0; i < z.N; i++) {
-    const p = { k, i, elegida: i % 10 === z.desde };
+    const p = { k, i, elegida: elegidas.has(i) };
     poblacion.push(p);
     if (p.elegida) {
       p.j = z.m.push(p) - 1;
