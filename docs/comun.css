@@ -188,3 +188,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media print {
+  .casa .accion.accion.accion,
+  .casa :is(p, dd, li) > .accion.accion.accion,
+  .casa .ir.ir > .accion.accion.accion {
+    display: inline;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+  }
+}
