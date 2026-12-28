@@ -787,10 +787,12 @@ dd {
   }
 }
 .indice b {
+  text-wrap: balance;
   font: 600 var(--t-ficha)/1.15 var(--serif);
   letter-spacing: -0.015em;
 }
 .indice span {
+  text-wrap: balance;
   font-size: var(--t-nota);
   line-height: 1.4;
 }
