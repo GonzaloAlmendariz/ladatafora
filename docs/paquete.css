@@ -444,6 +444,9 @@
   .inc-general {
     padding-right: 1.5rem;
   }
+  .inc-elegir {
+    max-width: none;
+  }
   .inc-region {
     padding-bottom: 1rem;
   }
@@ -456,9 +459,6 @@
     grid-template-columns: minmax(0, 1fr) 7.5rem;
     grid-template-rows: auto 1fr;
     gap: 0.125rem 1rem;
-  }
-  .inc-funciones li code {
-    overflow-wrap: anywhere;
   }
   .inc-funciones li img {
     display: block;
