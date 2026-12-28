@@ -807,6 +807,21 @@ main > .doc {
   .doc img:not([src*="Limpieza"], [src*="flujo_codif"]) {
     max-height: 13cm;
   }
+  /* IncoreR: dos gráficos por hoja, cada uno junto al código que lo produce */
+  .doc img[src*="manual-incorer"] {
+    max-height: 9cm;
+  }
+  .doc .cell > .cell-code {
+    break-after: avoid;
+  }
+  body,
+  main,
+  .doc,
+  .doc > :last-child {
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
 }
 
 /* Listas de casos observados */

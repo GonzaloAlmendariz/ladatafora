@@ -1183,3 +1183,118 @@ main {
     overflow-wrap: anywhere;
   }
 }
+
+/* Impresión */
+@media print {
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+  }
+  .indice-libro,
+  .botones,
+  .boton,
+  .cine,
+  .temas,
+  .banda > [aria-hidden],
+  .capas figcaption,
+  .citas button,
+  footer {
+    display: none !important;
+  }
+  li,
+  h2,
+  dl,
+  figure,
+  .cap,
+  .metodos,
+  .capas,
+  .flor,
+  .simulaciones > details,
+  .citas > div {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .metodos {
+    break-before: page;
+  }
+  #autor .foto {
+    max-width: 24rem;
+  }
+  /* El gráfico terminado, con todo su código */
+  .hojas-capa img {
+    opacity: 0 !important;
+  }
+  .hojas-capa picture:last-child img,
+  .capas pre button {
+    opacity: 1 !important;
+  }
+  .banda,
+  .banda > div {
+    display: grid;
+    width: auto;
+    transform: none;
+  }
+  .banda > div {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-inline: var(--m);
+  }
+  .banda img {
+    width: 100%;
+    height: auto;
+  }
+  .capitulos,
+  .metodos ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .cap h3 {
+    font-size: 1.0625rem;
+  }
+  .cap p {
+    font-size: 0.875rem;
+  }
+  /* Las ocho preguntas, dos por fila */
+  .temas + ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .temas + ul > li {
+    grid-area: auto;
+    display: block;
+    padding: 1.25rem;
+    visibility: visible !important;
+  }
+  .temas + ul .cap-n {
+    display: block;
+  }
+  [data-ejercicio] h3 {
+    font-size: 0.9375rem;
+  }
+  [data-ejercicio] ol {
+    gap: 0.25rem;
+  }
+  [data-ejercicio] ol button {
+    min-height: 0;
+    padding-block: 0.25rem;
+    font-size: 0.875rem;
+  }
+  [data-ejercicio] details {
+    display: none;
+  }
+}
+
+/* Sin JavaScript, la imagen del video ocupa su lugar */
+@media (scripting: none) {
+  .pantalla video {
+    display: none;
+  }
+  .pantalla noscript img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r);
+  }
+}

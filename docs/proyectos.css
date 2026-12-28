@@ -519,3 +519,23 @@ html {
     background: Highlight;
   }
 }
+
+/* En la tableta la introducción toma más ancho que el título */
+@media (min-width: 47.51em) and (max-width: 62.5em) {
+  .cabeza .presenta {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+/* Sin JavaScript, la imagen del video ocupa su lugar */
+@media (scripting: none) {
+  main video {
+    display: none;
+  }
+  main noscript img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r);
+  }
+}
