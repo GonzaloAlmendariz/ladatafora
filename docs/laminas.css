@@ -20,14 +20,13 @@
   grid-template-rows: subgrid;
   justify-items: start;
 }
-.casa :is(.tres, .l-incorer) .pelicula {
+.casa .tres .pelicula {
   border-radius: 9px;
 }
 .tres .pelicula {
   width: 100%;
 }
-.tres h3,
-.l-incorer h2 {
+.tres h3 {
   display: flex;
   align-items: center;
   gap: 0.875rem;
@@ -78,6 +77,12 @@
 }
 .nombres-l :is([aria-current], button:hover) {
   border-bottom-color: var(--magenta);
+}
+.barra-l .boton {
+  flex: none;
+}
+.laminas + .regiones {
+  padding-top: var(--hueco);
 }
 .barra-l .boton:disabled {
   opacity: 0.35;
@@ -194,99 +199,58 @@
 .capitulos a:hover span {
   color: var(--magenta);
 }
-.l-datafora .txt {
-  grid-template-columns: 5fr 7fr;
-  gap: 1rem var(--calle);
-}
-.l-datafora h2 {
-  grid-row: 1 / 3;
-}
-.l-datafora ul {
+/* Un gráfico por lámina, con su explicación y su control */
+.l-concepto > div {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem clamp(1.5rem, 2.5vw, 3rem);
+  grid-template: auto minmax(0, 1fr) / 5fr 7fr;
+  gap: 1.5rem var(--calle);
+}
+.l-concepto .serie {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0;
-  padding: 2rem 0 0;
-  list-style: none;
+  grid-column: 1 / -1;
+  font: 600 var(--t-ficha) / 1.2 var(--serif);
 }
-.l-datafora li {
-  display: grid;
-  align-content: start;
+.l-concepto .serie .logo {
+  width: 2.5rem;
+  height: 2.5rem;
 }
-.l-datafora canvas {
+.l-concepto canvas {
+  grid-area: 2 / 2;
   display: block;
   width: 100%;
-  height: min(23vw, var(--alto) - 21rem);
-  margin: 0.75rem 0;
+  height: 100%;
+  min-height: 0;
 }
-.l-datafora h4 {
-  order: -1;
-  margin: 0;
-  font: 600 var(--t-ficha) / 1.15 var(--serif);
+.l-concepto .txt {
+  grid-area: 2 / 1;
+  align-content: center;
 }
-.l-datafora .control {
+.l-concepto .txt p {
+  max-width: 44ch;
+}
+.l-concepto .control {
   display: grid;
+  width: min(100%, 24rem);
   font-size: var(--t-nota);
 }
-.l-datafora input {
+.l-concepto input {
   width: 100%;
   height: 2.75rem;
   margin: 0;
   accent-color: var(--magenta);
 }
-.l-incorer {
-  --fondo-l: #fff;
-}
-.l-incorer > div {
-  display: grid;
-  grid-template-columns: 4fr 8fr;
-  align-items: center;
-  gap: 2rem var(--calle);
-}
-.l-incorer h2 .logo {
-  width: 1.1em;
-  height: 1.1em;
-}
-.l-incorer .pelicula {
-  justify-self: end;
-  width: min(100%, (var(--alto) - 7rem) * 1.6);
-  box-shadow: 0 0 0 1px var(--linea);
-}
-.l-clases > div {
-  display: grid;
-  grid-template: minmax(0, 1fr) auto / 7fr 5fr;
-  gap: 0.375rem;
-  padding: 0;
-}
-@media (min-width: 62.5625em) {
-  .l-clases > div {
-    height: var(--alto);
-  }
-}
-.l-clases img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-}
-.l-clases img:nth-of-type(1) {
-  grid-row: 1 / 3;
+.lamina > div {
   height: var(--alto);
-  object-position: 50% 60%;
-}
-.l-clases img:nth-of-type(2) {
-  position: relative;
-  object-position: 0 50%;
-}
-.l-clases .txt {
-  padding: 2rem var(--m) 2rem 2.5rem;
 }
 
 @media (max-width: 62.5em) {
   .laminas {
     display: flex;
     flex-direction: column;
-    --alto: 0px;
+    --alto: clamp(31rem, 100svh - 8rem, 46rem);
   }
   .barra-l {
     position: sticky;
@@ -295,8 +259,7 @@
     background: var(--papel);
     order: 1;
     justify-content: space-between;
-    min-height: 5rem;
-    border-bottom: 2px solid;
+    min-height: 4.5rem;
   }
   .nombres-l {
     display: none;
@@ -307,53 +270,30 @@
     font: 600 var(--t-apoyo) / 1.2 var(--sans);
     text-align: center;
   }
+  .lugar-l span {
+    display: block;
+    font-weight: 400;
+  }
   .barra-l .boton {
     padding-inline: 0.875rem;
   }
-  .l-incorer > div,
-  .l-datafora .txt {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    align-content: start;
+  .l-concepto > div {
+    grid-template: auto minmax(8rem, 1fr) auto / minmax(0, 1fr);
+    gap: 1rem;
   }
-  .l-datafora h2 {
-    grid-row: auto;
+  .l-concepto :is(canvas, .txt) {
+    grid-area: auto;
   }
-  .l-datafora ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: 1.5rem;
+  .l-concepto .serie .logo {
+    width: 2rem;
+    height: 2rem;
   }
-  .l-datafora canvas {
-    height: 36vw;
+  .l-concepto .txt {
+    gap: 0.75rem;
   }
-  .l-datafora .control {
-    display: none;
-  }
-  .l-capitulos > div {
-    grid-template-rows: auto auto;
-    align-content: start;
-  }
-  .capitulos {
-    height: auto;
-    grid-template: none / repeat(4, minmax(0, 1fr));
-  }
-  .capitulos a {
-    grid-template-rows: auto 1fr;
-  }
-  .capitulos img {
-    height: auto;
-  }
-  .l-clases > div {
-    grid-template: 46vw auto / 1fr 1fr;
-    align-content: start;
-  }
-  .l-clases img:nth-of-type(n) {
-    grid-row: 1;
-    height: 100%;
-  }
-  .l-clases .txt {
-    grid-column: 1 / -1;
-    padding: 1.5rem var(--m);
+  .l-concepto .txt p {
+    max-width: 60ch;
+    line-height: 1.45;
   }
 }
 @media (max-width: 47.5em) {
@@ -389,53 +329,72 @@
   .tres video {
     object-position: 50% 0;
   }
-  .l-libro > div {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    background:
-      linear-gradient(#7d0f3d00 45vw, #7d0f3d 88vw),
-      #7d0f3d url("img/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
-  }
-  .l-libro .volumen {
-    --ancho: 33vw;
-    justify-self: start;
+  .lamina > div {
+    padding-block: 1.25rem;
   }
   .lamina .txt p:not(.fuente) {
     font-size: var(--t-lectura);
   }
-  /* En el teléfono caben dos gráficos por lámina */
-  .l-datafora ul {
+  .l-libro > div {
     grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    background:
+      linear-gradient(#7d0f3d00 40vw, #7d0f3d 80vw),
+      #7d0f3d url("img/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
+  }
+  .l-libro .volumen {
+    --ancho: min(38vw, (var(--alto) - 26rem) * 0.7);
+    justify-self: start;
+  }
+  .l-libro .txt {
+    gap: 0.875rem;
+  }
+  .l-libro .txt p {
+    line-height: 1.4;
+  }
+  .l-capitulos > div {
     gap: 1rem;
   }
-  .l-datafora li:nth-child(n + 3) {
-    display: none;
-  }
-  .l-datafora canvas {
-    height: 50vw;
-    margin: 0.5rem 0 0;
-  }
-  .l-clases > div {
-    grid-template: 58vw 58vw auto / minmax(0, 1fr);
-  }
-  .l-clases img:nth-of-type(2) {
-    grid-row: 2;
-  }
   .capitulos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 1.25rem;
+    grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.25rem;
+    height: auto;
+    min-height: 0;
+  }
+  .capitulos a {
+    min-height: 0;
   }
   .capitulos span {
+    padding-top: 0.25rem;
     font-size: var(--t-apoyo);
   }
-  .capitulos img {
-    height: 19vw;
-    object-position: 0 100%;
+}
+@media (max-width: 47.5em) and (max-height: 38em) {
+  .laminas {
+    --alto: 35.5rem;
   }
-  .casa .l-incorer .pelicula.pelicula {
-    width: 11rem;
-    justify-self: center;
+}
+/* Teléfono en horizontal: la lámina crece lo que pida su contenido */
+@media (max-height: 30em) {
+  .laminas {
+    --alto: 24rem;
   }
+  .barra-l {
+    position: static;
+  }
+  .lamina > div {
+    height: auto;
+  }
+  .l-concepto > div {
+    grid-template: auto minmax(14rem, 1fr) / 1fr 1fr;
+  }
+  .l-concepto canvas {
+    grid-area: 2 / 2;
+  }
+  .l-concepto .txt {
+    grid-area: 2 / 1;
+  }
+}
 }
 @media print {
   .carril {
