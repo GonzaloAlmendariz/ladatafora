@@ -65,7 +65,7 @@ let ancho, alto, chico, letra, yBase;
 function medir() {
   const dpr = Math.min(devicePixelRatio || 1, 2.5);
   ancho = caja.clientWidth;
-  alto = caja.clientHeight;
+  alto = lienzo.clientHeight;
   lienzo.width = ancho * dpr;
   lienzo.height = alto * dpr;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -308,7 +308,7 @@ medir();
 new ResizeObserver(() => {
   medir();
   pintar();
-}).observe(caja);
+}).observe(lienzo);
 document.fonts.ready.then(pintar);
 new IntersectionObserver(
   ([v]) => {
