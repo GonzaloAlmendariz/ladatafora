@@ -1,0 +1,64 @@
+/* Guía de Prosecnur: ejemplos guiados y ejercicios */
+.guia-ej {
+  margin: 2rem 0;
+  padding: clamp(1.125rem, 2vw, 1.75rem);
+  border-radius: var(--r);
+  background: #e6ecf6;
+}
+.doc .guia-ej h4 {
+  margin: 0 0 0.75rem;
+}
+.doc .guia-ej > :last-child {
+  margin-bottom: 0;
+}
+.doc .guia-ej li::marker {
+  color: #002457;
+  font-weight: 600;
+}
+.guia-preg {
+  background: #f8efdc;
+}
+.guia-preg summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid #002457;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #002457;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.guia-preg summary::-webkit-details-marker {
+  display: none;
+}
+.guia-preg summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.guia-preg details[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.guia-preg summary:hover {
+  background: #002457;
+  color: #fff;
+}
+.doc .guia-preg details p {
+  margin: 1rem 0 0;
+}
+.guia figure img {
+  height: auto;
+}
+@media print {
+  .guia-ej,
+  .guia figure {
+    break-inside: avoid;
+  }
+}
