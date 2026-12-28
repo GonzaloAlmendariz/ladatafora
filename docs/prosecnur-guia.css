@@ -765,3 +765,28 @@ main > .it {
     break-inside: avoid;
   }
 }
+
+/* Pie: los enlaces se ven como botones */
+.pg footer .correo {
+  text-decoration: none;
+}
+.pg footer nav {
+  display: flex;
+  gap: 0.5rem;
+}
+.pg footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 9px;
+  font: 600 var(--t-apoyo) / 1.2 var(--sans);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pg footer nav a:hover {
+    background: #fff;
+    color: var(--tinta);
+  }
+}
