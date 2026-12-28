@@ -159,6 +159,9 @@
     position: sticky;
     top: min(var(--barra), calc(100svh - var(--alto, 100svh)));
     display: grid;
+    /* Cubre por completo a la función anterior, aunque esa tenga más texto */
+    align-content: start;
+    min-height: calc(100svh - var(--barra));
     gap: 1.5rem;
     padding: 2rem var(--m) 2.5rem;
     border-radius: 1.5rem 1.5rem 0 0;
