@@ -907,6 +907,18 @@ main {
     min-height: 2.25rem;
   }
 }
+/* El nombre del capítulo ocupa dos líneas y puede ser más alto que su lista */
+@media (min-width: 47.5625em) and (max-width: 75em) {
+  .simulaciones ul {
+    align-content: start;
+    min-height: 3.25rem;
+  }
+}
+@media print {
+  .simulaciones > details {
+    break-inside: avoid;
+  }
+}
 .simulaciones summary::-webkit-details-marker {
   display: none;
 }

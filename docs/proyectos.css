@@ -492,7 +492,8 @@ html {
   h2,
   dl,
   .pelicula,
-  .obra-pag {
+  .obra-pag,
+  .comun-f {
     break-inside: avoid;
   }
 }

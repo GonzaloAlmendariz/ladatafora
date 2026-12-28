@@ -126,7 +126,7 @@ function presentar(vj) {
     if (caja.top < alto * 0.9) cargar(videos[0]);
     const ri = idea.getBoundingClientRect();
     const p = lim((alto * 0.82 - ri.top) / (ri.height + alto * 0.22)) * (palabras.length + 6);
-    palabras.forEach((s, i) => (s.style.opacity = 0.28 + 0.72 * lim((p - i) / 6)));
+    palabras.forEach((s, i) => (s.style.opacity = 0.56 + 0.44 * lim((p - i) / 6)));
     if (ancha.matches) moverVentana(alto);
     else moverTarjetas(alto);
   }
