@@ -45,10 +45,36 @@
 .pf-hero > img {
   width: 100%;
   height: 100%;
-  max-height: calc(100svh - 4rem);
+  max-height: calc(100svh - 7.5rem);
   aspect-ratio: 5 / 6;
   object-fit: cover;
   object-position: 50% 20%;
+}
+/* Índice de la página, al pie de la portada */
+.pf-ir {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0 var(--m);
+  background: var(--tinta);
+  color: #fff;
+  font-size: var(--t-apoyo);
+  font-weight: 600;
+}
+.pf-ir a {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  color: inherit;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+@media (hover: hover) {
+  .pf-ir a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 .pf-hero + .b {
   padding-top: var(--hueco);
@@ -217,8 +243,8 @@
   font-size: var(--t-item);
 }
 .obras .logo.tapa {
-  width: 1.75rem;
-  height: 2.5rem;
+  width: auto;
+  height: 2.25rem;
   border-radius: 0.125rem;
 }
 .obras .indice:not(.grupos) a:nth-child(n) > img {
@@ -350,6 +376,14 @@
     gap: 1.125rem;
     padding: 1.75rem var(--m) 2.5rem;
   }
+  .pf-ir {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 0.5rem;
+  }
+  .pf-ir a {
+    min-height: 2.75rem;
+  }
   .anio {
     grid-template-columns: 1fr;
   }
@@ -417,6 +451,9 @@
 }
 
 @media print {
+  .pf-ir {
+    display: none;
+  }
   @page {
     margin: 10mm 15mm;
   }
