@@ -326,7 +326,8 @@ document.querySelectorAll(".doc .tabla > table").forEach((tabla) => {
 // Ampliación de los gráficos y capturas
 ampliar(".doc figure img, .doc .captura img", ".galeria");
 
-// Buscador: secciones que contienen el texto, sin distinguir tildes ni mayúsculas
+// Buscador: secciones que contienen el texto, sin distinguir tildes ni mayúsculas.
+// Si ninguna lo contiene tal cual, secciones que reúnen palabras de la misma familia
 (() => {
   const indice = document.querySelector(".doc-toc");
   const lista = indice.querySelector("ul");
@@ -347,6 +348,55 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
     });
   };
 
+  const vacias = new Set("a al ante con cual como de del el en es la las lo los mi o para por que se sin su sus un una y".split(" "));
+  const parecidas = [
+    ["word", "docx"],
+    ["excel", "xlsx"],
+    ["guardar", "exportar", "descargar"],
+    ["imagen", "png", "figura", "grafico"],
+    ["web", "html"],
+  ];
+  // "Instalar", "instalado" e "instalación" comparten la raíz "instal"
+  const raiz = (p) => {
+    const r = p.replace(/(aciones|iciones|acion|icion|amiento|imiento|ando|iendo|ados|adas|idos|idas|ado|ada|ido|ida|ar|er|ir|es|s)$/, "");
+    return r.length < 3 ? p : r;
+  };
+  const patrones = (termino) =>
+    termino
+      .split(/[^\p{L}\p{N}_.]+/u)
+      .filter((p) => p && !vacias.has(p))
+      .map((p) => {
+        const formas = parecidas.find((g) => g.some((f) => raiz(f) === raiz(p))) ?? [p];
+        return new RegExp(`(?<![\\p{L}\\p{N}])(?:${formas.map((f) => raiz(f).replaceAll(".", "\\.")).join("|")})[\\p{L}\\p{N}]*`, "u");
+      });
+  const porTexto = (termino) => {
+    const secciones = new Map();
+    bloques.forEach((b) => {
+      const en = b.llano.indexOf(termino);
+      if (en >= 0 && !secciones.has(b.titulo)) secciones.set(b.titulo, { ...b, en, fin: en + termino.length });
+    });
+    return [...secciones.values()];
+  };
+  const porPalabras = (termino) => {
+    const buscadas = patrones(termino);
+    if (!buscadas.length) return [];
+    const secciones = new Map();
+    bloques.forEach((b) => {
+      const halladas = buscadas.map((r) => b.llano.match(r));
+      const cuantas = halladas.filter(Boolean).length;
+      if (!cuantas) return;
+      const previa = secciones.get(b.titulo) ?? { vistas: new Set(), cuantas: 0 };
+      halladas.forEach((h, i) => h && previa.vistas.add(i));
+      // El fragmento que se muestra es el que reúne más palabras
+      if (cuantas > previa.cuantas) {
+        const h = halladas.find(Boolean);
+        Object.assign(previa, b, { cuantas, en: h.index, fin: h.index + h[0].length });
+      }
+      secciones.set(b.titulo, previa);
+    });
+    return [...secciones.values()].filter((x) => x.vistas.size === buscadas.length).sort((a, b) => b.cuantas - a.cuantas);
+  };
+
   const caja = document.createElement("div");
   caja.className = "buscador";
   caja.innerHTML = '<label for="buscar">Buscar en el manual</label><input id="buscar" type="search" autocomplete="off" spellcheck="false" /><p role="status"></p><ol></ol>';
@@ -361,18 +411,12 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
     estado.textContent = "";
     if (!activo) return;
     preparar();
-    const secciones = new Map();
-    bloques.forEach((b) => {
-      const en = b.llano.indexOf(termino);
-      if (en < 0) return;
-      const previo = secciones.get(b.titulo);
-      if (previo) previo.veces++;
-      else secciones.set(b.titulo, { ...b, en, veces: 1 });
-    });
+    let halladas = porTexto(termino);
+    if (!halladas.length) halladas = porPalabras(termino);
     // Primero las secciones que llevan el término en el título
-    const orden = [...secciones.values()].sort((a, b) => (b.e === b.titulo) - (a.e === a.titulo));
+    const orden = halladas.sort((a, b) => (b.e === b.titulo) - (a.e === a.titulo));
     estado.textContent = orden.length ? `${orden.length} ${orden.length === 1 ? "sección" : "secciones"}` : "Sin resultados";
-    orden.forEach(({ e, titulo: t, texto, en }) => {
+    orden.forEach(({ e, titulo: t, texto, en, fin }) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + encodeURIComponent(t.parentElement.id);
@@ -382,7 +426,6 @@ ampliar(".doc figure img, .doc .captura img", ".galeria");
       if (e !== t) {
         // El fragmento empieza y termina en palabras completas
         const inicio = en < 32 ? 0 : Math.min(en, texto.indexOf(" ", en - 32) + 1);
-        const fin = en + termino.length;
         const corte = fin + 48 >= texto.length ? texto.length : Math.max(fin, texto.lastIndexOf(" ", fin + 48));
         const marca = document.createElement("mark");
         marca.textContent = texto.slice(en, fin);
