@@ -39,6 +39,7 @@
   --t-grupo: clamp(1.5rem, 2vw, 2.25rem);
   --t-seccion: clamp(2.25rem, 4vw, 5rem);
   --t-obra: clamp(2.5rem, 4.8vw, 6rem);
+  --corte: 64;
   --t-portada: clamp(3.25rem, 5.9vw, 9rem);
   /* Espacios */
   --m: clamp(1.25rem, 3.4vw, 6rem);
@@ -118,6 +119,28 @@ h3 {
   line-height: 1.12;
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+/* Corte fino para los títulos grandes. Chrome lo elige solo según el tamaño, pero no todos los navegadores lo hacen */
+:where(
+  h1,
+  h2,
+  h3.con-logo,
+  .tomo h3,
+  .correo,
+  .anio h3,
+  .cursos h3,
+  .estudios span,
+  .vj-idea,
+  .vj-paso h3,
+  .vj-paso .c b,
+  .vj-mas h3,
+  .niveles > li > b,
+  .general-p strong
+) {
+  font-variation-settings: "opsz" var(--corte);
+}
+:where(h2.grupo, .franja h2, .grupos h2, footer h2) {
+  font-variation-settings: "opsz" 24;
 }
 h1 {
   font-size: var(--t-obra);
@@ -673,6 +696,9 @@ dd {
   max-width: 38em;
 }
 @media (max-width: 47.5em) {
+  :root {
+    --corte: 40;
+  }
   .cabeza .presenta {
     grid-template-columns: minmax(0, 1fr);
   }
