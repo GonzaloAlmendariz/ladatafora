@@ -85,3 +85,20 @@
   font-weight: 600;
   text-decoration: none;
 }
+/* La tarjeta entera abre el módulo: su acción se ve como botón */
+.casa .pg-abrir {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid;
+  border-radius: 9px;
+  font: 500 0.875rem/1.2 var(--sans);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .casa .pg-modulos a:hover .pg-abrir {
+    background: #fff;
+    color: var(--mod);
+  }
+}
