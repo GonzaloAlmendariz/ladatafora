@@ -732,6 +732,9 @@ main:has(> .aviso) + footer {
 }
 
 @media (max-width: 22.4em) {
+  .perdida h1 {
+    font-size: min(3.25rem, 11vw);
+  }
   .franja .g {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -744,11 +747,9 @@ main:has(> .aviso) + footer {
     hyphens: manual;
   }
 }
-@media (max-width: 14em) {
-  .estudios li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .estudios :is(span, div) {
-    grid-column: 1;
+@media (max-width: 17em) {
+  .estudios li,
+  .clases li {
+    display: block;
   }
 }
