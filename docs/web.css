@@ -22,9 +22,38 @@
   --enlace: #3d4eb0;
   --serif: "Literata", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Fondos de cada proyecto y de las secciones claras */
+  --marino: #002457;
+  --bosque: #14524c;
+  --piedra: #e4dfd6;
+  --lavanda: #cfd6fc;
+  --lavanda-2: #dfe4fd;
+  --rosa: #f8dfe8;
+  /* Línea fina sobre cualquier fondo: toma el color de su texto */
+  --raya: color-mix(in srgb, currentColor 24%, transparent);
+  /* Letra: ocho tamaños. Los cuatro mayores crecen con la pantalla */
+  --t-nota: 0.875rem;
+  --t-apoyo: 0.9375rem;
+  --t-guia: clamp(1.125rem, 1.3vw, 1.375rem);
+  --t-ficha: 1.3125rem;
+  --t-grupo: clamp(1.5rem, 2vw, 2.25rem);
+  --t-seccion: clamp(2.25rem, 4vw, 5rem);
+  --t-obra: clamp(2.5rem, 4.8vw, 6rem);
+  --t-portada: clamp(3.25rem, 5.9vw, 9rem);
+  /* Espacios */
   --m: clamp(1.25rem, 3.4vw, 6rem);
-  --hueco: clamp(3.5rem, 8vw, 7rem);
+  --hueco: clamp(3.5rem, 7vw, 8rem);
+  --calle: clamp(1.75rem, 4vw, 5rem);
+  --junto: 0.375rem;
+  /* Esquinas: control, imagen dentro de una tarjeta, tarjeta */
+  --r-1: 0.5rem;
+  --r-2: 0.625rem;
   --r: 0.875rem;
+  /* Movimiento: pulsar, cambiar de estado, entrar, recorrer */
+  --d-1: 0.12s;
+  --d-2: 0.24s;
+  --d-3: 0.42s;
+  --d-4: 0.7s;
   --sale: cubic-bezier(0.16, 1, 0.3, 1);
   --resorte: linear(
     0,
@@ -91,15 +120,15 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  font-size: var(--t-obra);
   line-height: 1.02;
   letter-spacing: -0.03em;
 }
 h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: var(--t-seccion);
 }
 h3 {
-  font-size: 1.3125rem;
+  font-size: var(--t-ficha);
   line-height: 1.25;
 }
 p {
@@ -108,6 +137,12 @@ p {
 }
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness var(--d-1);
+}
+a:hover {
+  text-decoration-thickness: 2px;
 }
 :focus-visible {
   outline: 3px solid var(--azul);
@@ -130,16 +165,16 @@ h3.sec {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 .org {
-  font-size: 0.9375rem;
+  font-size: var(--t-apoyo);
   font-weight: 600;
 }
 .grande {
-  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-size: var(--t-guia);
   line-height: 1.55;
 }
 .nota {
   margin-top: 1rem;
-  font-size: 0.875rem;
+  font-size: var(--t-nota);
   color: var(--tinta-2);
 }
 .botones {
@@ -153,7 +188,7 @@ h3.sec {
   min-height: 3rem;
   padding: 0 1.375rem;
   border: 1.5px solid var(--f, var(--tinta));
-  border-radius: 0.5rem;
+  border-radius: var(--r-1);
   background: var(--f, var(--tinta));
   color: var(--c, #fff);
   font-size: 1rem;
@@ -205,6 +240,47 @@ h3.sec {
   padding: 0 var(--m);
   background: var(--papel);
   view-transition-name: encabezado;
+  --marca: var(--magenta);
+}
+/* Mientras la portada está a la vista, el encabezado lleva su mismo color y las dos se leen como una sola pieza */
+body:has(> main > :is(.hero, .cabeza.oscura):first-child) {
+  --cab-f: var(--tinta);
+  --cab-t: #fff;
+  --cab-m: var(--arena);
+}
+body:has(> main > .portada:first-child) {
+  --cab-f: var(--magenta);
+  --cab-t: #fff;
+  --cab-m: var(--arena);
+}
+body:has(> main > .pf-hero:first-child) {
+  --cab-f: var(--rosa);
+}
+body:has(> main > .paquete:first-child) {
+  --cab-f: var(--lavanda);
+}
+body:has(> main > .perdida:first-child) {
+  --cab-f: var(--arena);
+}
+@supports (animation-timeline: view()) and (timeline-scope: --portada) {
+  body {
+    timeline-scope: --portada;
+  }
+  main > :first-child {
+    view-timeline: --portada;
+  }
+  .cab {
+    animation: encabezado linear both;
+    animation-timeline: --portada;
+    animation-range: exit 82% exit 96%;
+  }
+}
+@keyframes encabezado {
+  from {
+    background: var(--cab-f, var(--papel));
+    color: var(--cab-t, var(--tinta));
+    --marca: var(--cab-m, var(--magenta));
+  }
 }
 .nom {
   font: 600 1.1875rem/1 var(--serif);
@@ -229,7 +305,7 @@ h3.sec {
   text-decoration: none;
 }
 .cab nav a:hover {
-  color: var(--magenta);
+  color: var(--marca);
 }
 .cab nav a[aria-current] {
   font-weight: 600;
@@ -239,7 +315,7 @@ h3.sec {
   position: absolute;
   inset: auto 0 0;
   height: 4px;
-  background: var(--magenta);
+  background: var(--marca);
   view-transition-name: pestana;
 }
 
@@ -252,7 +328,7 @@ h3.sec {
 }
 .foto figcaption {
   margin-top: 0.625rem;
-  font-size: 0.875rem;
+  font-size: var(--t-nota);
   line-height: 1.45;
   color: var(--tinta-2);
 }
@@ -304,19 +380,19 @@ h3.sec {
   color: #fff;
 }
 .pro {
-  background: #002457;
+  background: var(--marino);
   color: #fff;
   --f: #fff;
-  --c: #002457;
+  --c: var(--marino);
 }
 .art {
-  background: #14524c;
+  background: var(--bosque);
   color: #fff;
   --f: #fff;
-  --c: #14524c;
+  --c: var(--bosque);
 }
 .flow {
-  background: #e4dfd6;
+  background: var(--piedra);
   color: #2c2a27;
   --f: #2c2a27;
   --c: #fff;
@@ -326,7 +402,7 @@ h3.sec {
   position: relative;
 }
 .pelicula {
-  border-radius: 0.75rem;
+  border-radius: var(--r);
   overflow: hidden;
   background: #eef1f1 center / cover;
   aspect-ratio: 1920 / 1200;
@@ -438,7 +514,7 @@ h3.sec {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: var(--t-apoyo);
   font-weight: 500;
   line-height: 1.3;
   text-wrap: balance;
@@ -447,7 +523,7 @@ h3.sec {
 .muestrario span {
   background: var(--fondo);
   overflow: hidden;
-  border-radius: 0.625rem;
+  border-radius: var(--r-2);
 }
 .muestrario img {
   display: block;
@@ -465,7 +541,7 @@ h3.sec {
 .tomo .txt {
   display: grid;
   gap: 1.5rem;
-  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-size: var(--t-guia);
 }
 .tomo dl {
   display: grid;
@@ -473,11 +549,11 @@ h3.sec {
   gap: 1.125rem 1.75rem;
   margin-top: 0.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #ffffff50;
+  border-top: 1px solid var(--raya);
   font-size: 1rem;
 }
 dt {
-  font-size: 0.875rem;
+  font-size: var(--t-nota);
 }
 dd {
   font-weight: 600;
@@ -545,7 +621,7 @@ dd {
   border-bottom: 1px solid var(--linea);
 }
 .filas .f {
-  font-size: 0.9375rem;
+  font-size: var(--t-apoyo);
   font-weight: 600;
   line-height: 1.75;
   color: var(--magenta);
@@ -621,11 +697,11 @@ dd {
   transform: translateY(-4px);
 }
 .indice b {
-  font: 600 1.375rem/1.15 var(--serif);
+  font: 600 var(--t-ficha)/1.15 var(--serif);
   letter-spacing: -0.015em;
 }
 .indice span {
-  font-size: 0.875rem;
+  font-size: var(--t-nota);
   line-height: 1.4;
 }
 .indice img {
@@ -635,7 +711,7 @@ dd {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   margin-top: 1rem;
-  border-radius: 0.625rem;
+  border-radius: var(--r-2);
   transition: transform 0.5s var(--sale);
 }
 .indice a:hover img {
@@ -674,8 +750,8 @@ dd {
 .grupos h2 {
   grid-column: 1 / -1;
   padding-bottom: 0.625rem;
-  border-bottom: 1px solid #ffffff4d;
-  font: 600 1.375rem/1.2 var(--serif);
+  border-bottom: 1px solid var(--raya);
+  font: 600 var(--t-ficha)/1.2 var(--serif);
   letter-spacing: -0.015em;
 }
 @media (max-width: 62.5em) {
@@ -709,7 +785,7 @@ dd {
   gap: 1rem;
 }
 .proy h2 {
-  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  font-size: var(--t-obra);
 }
 .proy dl {
   display: grid;
@@ -720,7 +796,7 @@ dd {
   grid-template-columns: 7em 1fr;
   gap: 0.75rem;
   padding: 0.75rem 0;
-  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-top: 1px solid var(--raya);
   font-size: 1rem;
 }
 .proy dt {
@@ -738,7 +814,7 @@ dd {
   min-height: 2.75rem;
   padding: 0 1.125rem;
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: var(--r-1);
   background: none;
   color: inherit;
   font: 600 1rem var(--sans);
@@ -762,7 +838,7 @@ dd {
   z-index: -1;
   left: 0;
   top: 0;
-  border-radius: 0.5rem;
+  border-radius: var(--r-1);
   background: var(--f);
   transition:
     transform 0.42s var(--resorte),
@@ -770,12 +846,12 @@ dd {
 }
 .visor figure img {
   width: 100%;
-  border-radius: 0.75rem;
+  border-radius: var(--r);
 }
 .visor p,
 .visor figcaption {
   margin-top: 0.75rem;
-  font-size: 0.875rem;
+  font-size: var(--t-nota);
 }
 .movil {
   overflow: hidden;
@@ -877,7 +953,7 @@ footer .b {
   min-height: 2.75rem;
   padding: 0 0.875rem;
   border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-  border-radius: 0.5rem;
+  border-radius: var(--r-1);
   background: none;
   color: inherit;
   font: 500 0.9375rem/1 var(--sans);
@@ -900,8 +976,8 @@ footer p {
   grid-column: 1 / -1;
   max-width: none;
   padding-top: 1.5rem;
-  border-top: 1px solid #ffffff30;
-  font-size: 0.875rem;
+  border-top: 1px solid var(--raya);
+  font-size: var(--t-nota);
   color: #e3d5db;
 }
 
@@ -1127,14 +1203,14 @@ footer p {
 
 /* IncoreR */
 .inc {
-  background: #cfd6fc;
+  background: var(--lavanda);
   color: #2b1420;
   --f: #2b1420;
   --c: #fff;
 }
 .muestra {
   overflow: hidden;
-  border-radius: 0.75rem 0.75rem 0 0;
+  border-radius: var(--r) var(--r) 0 0;
   background: #fff;
   view-transition-name: escena-incorer;
 }
@@ -1145,7 +1221,7 @@ footer p {
   border: 0;
 }
 .proy.inc h1 {
-  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  font-size: var(--t-obra);
 }
 .proy + .simul {
   margin-top: 0;
@@ -1159,10 +1235,10 @@ pre {
 pre {
   margin: 0;
   padding: 1.5rem;
-  border-radius: 0.75rem;
+  border-radius: var(--r);
   background: var(--tinta);
   color: #f6ecf0;
-  font-size: 0.875rem;
+  font-size: var(--t-nota);
   line-height: 1.75;
   overflow-x: auto;
 }
@@ -1187,7 +1263,7 @@ pre .ot {
   color: #eec3d2;
 }
 .banda-inc {
-  background: #cfd6fc;
+  background: var(--lavanda);
   margin-bottom: var(--hueco);
 }
 .banda-inc .b {
@@ -1331,7 +1407,7 @@ pre .ot {
   }
   .visor figure:has(> img) {
     overflow-x: auto;
-    border-radius: 0.75rem;
+    border-radius: var(--r);
   }
   .visor figure > img {
     width: 230%;
@@ -1467,7 +1543,7 @@ pre .ot {
 }
 @media (max-width: 62.5em) {
   .muestrario a {
-    font-size: 0.875rem;
+    font-size: var(--t-nota);
     text-wrap: wrap;
   }
   .proy.inc .tabs button {
@@ -1505,13 +1581,13 @@ pre .ot {
 }
 .uso figcaption {
   margin-top: 0.75rem;
-  font-size: 0.9375rem;
+  font-size: var(--t-apoyo);
 }
 .hoja {
   overflow: hidden;
   aspect-ratio: 1.15;
   border: 1px solid var(--linea);
-  border-radius: 0.875rem;
+  border-radius: var(--r);
   container-type: size;
 }
 .hoja img {
@@ -1602,6 +1678,23 @@ pre .ot {
   }
 }
 
+/* Cada pantalla se asienta mientras entra: crece hasta ocupar su sitio y ahí queda */
+@media (min-width: 47.5625em) {
+  @supports (animation-timeline: view()) {
+    .banda > :is(.pelicula, .muestra),
+    .simul .pelicula {
+      animation: asienta linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes asienta {
+      from {
+        scale: 0.9;
+      }
+    }
+  }
+}
+
 /* Página no encontrada */
 .cabeza > h1 + .grande {
   margin: 1.25rem 0 2.5rem;
@@ -1647,7 +1740,7 @@ pre .ot {
   width: 100%;
   height: auto;
   margin-bottom: 1rem;
-  border-radius: 0.625rem;
+  border-radius: var(--r-2);
 }
 @keyframes muro {
   to {
@@ -1714,7 +1807,7 @@ pre .ot {
   height: 2.25rem;
   aspect-ratio: auto;
   margin: 0;
-  border-radius: 0.5rem;
+  border-radius: var(--r-1);
 }
 .indice a:hover .logo {
   transform: none;
