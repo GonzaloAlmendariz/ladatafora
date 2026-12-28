@@ -2,6 +2,9 @@
 // Cada figura es una función del tiempo y devuelve el valor que muestra su control.
 // Cuando la persona mueve el control, la figura usa ese valor y deja de avanzar sola.
 
+import { indice } from "./fila.js";
+import { persona } from "./personas.js";
+
 const TINTA = "#2b1420",
   GRIS = "#675a62",
   LINEA = "#d9d2d6",
@@ -14,11 +17,6 @@ const azar = () => ((semilla = (semilla * 16807) % 2147483647), semilla / 214748
 const normal = () => Math.sqrt(-2 * Math.log(azar())) * Math.cos(2 * Math.PI * azar());
 const tramo = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const suave = (x) => x * x * (3 - 2 * x);
-const mezcla = (a, b, x) => {
-  const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
-    [p, q] = [n(a), n(b)];
-  return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * x)).join()})`;
-};
 // Los trazos se atenúan antes de volver a empezar, para que el ciclo no se corte
 const ciclo = (t, dura) => Math.min(tramo(t % dura, 0, 0.35), 1 - tramo(t % dura, dura - 0.6, dura - 0.05));
 const media = (a) => a.reduce((s, x) => s + x, 0) / a.length;
@@ -62,16 +60,8 @@ function muestreo(c, w, h, t, valor) {
   rotulo(c, `${elegidas.length} de 32 personas`, w, 15, { alinear: "right" });
   const pw = w / 8,
     ph = (h - 30) / 4,
-    r = Math.min(pw * 0.2, ph * 0.17);
-  for (let i = 0; i < 32; i++) {
-    const x = pw * ((i % 8) + 0.5),
-      y = 30 + ph * Math.floor(i / 8) + ph * 0.3;
-    c.fillStyle = mezcla(LINEA, MAGENTA, tono(i));
-    punto(c, x, y, r, c.fillStyle);
-    c.beginPath();
-    c.roundRect(x - r * 1.7, y + r * 1.35, r * 3.4, ph * 0.36, [r * 1.6, r * 1.6, r * 0.3, r * 0.3]);
-    c.fill();
-  }
+    escala = Math.min(pw / 0.5, ph / 0.64);
+  for (let i = 0; i < 32; i++) persona(c, i, pw * ((i % 8) + 0.5), 30 + ph * (Math.floor(i / 8) + 0.52), escala, tono(i), MAGENTA);
   return elegidas.length;
 }
 
@@ -240,3 +230,11 @@ document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
     pintar();
   };
 });
+
+// Teléfono: los conceptos van en una fila, con sus nombres debajo
+const conceptos = document.querySelector(".conceptos ul");
+indice(
+  conceptos,
+  [...conceptos.children],
+  [...conceptos.querySelectorAll("h4")].map((h) => h.textContent.trim()),
+);
