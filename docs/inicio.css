@@ -160,7 +160,7 @@
 .banda :is(h2, h3.con-logo),
 .tomo h3 {
   font-size: var(--t-seccion);
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.025em;
 }
 .banda h3.con-logo {
@@ -436,7 +436,7 @@
 }
 .clases h2 {
   font-size: var(--t-seccion);
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.025em;
 }
 .clases li {
