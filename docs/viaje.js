@@ -1,4 +1,6 @@
 // Presentación de cada aplicación: el avance de la página mueve la ventana y los textos
+import { indice } from "./fila.js";
+
 const ancha = matchMedia("(min-width: 62.5625em) and (min-height: 33em)");
 // Con el teléfono echado también se usa el video vertical, que conserva las letras legibles
 const telefono = matchMedia("(max-width: 47.5em) and (orientation: portrait), (max-width: 62.5em) and (max-height: 32.99em)");
@@ -182,6 +184,7 @@ function presentar(vj) {
     const r = escena.getBoundingClientRect();
     elegir(r.top < alto * 0.75 && r.bottom > alto * 0.2 ? vista : -1);
   }
+  indice(escena, pasos, textos);
   escena.addEventListener("scroll", () => vertical.matches && moverFila(innerHeight), { passive: true });
 
   function mover() {
@@ -253,6 +256,15 @@ function mostrarFila(vj, fila, margen) {
     fila.scrollTo({ left: lugar(i), behavior: "smooth" });
     activar(i);
   };
+  indice(
+    fila,
+    tarjetas,
+    tarjetas.map((q) => q.querySelector("h4").textContent.trim()),
+    (i) => {
+      sola = false;
+      ir(i);
+    },
+  );
   antes.addEventListener("click", () => {
     sola = false;
     if (t) ir(t - 1);

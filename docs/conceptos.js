@@ -1,6 +1,8 @@
 // Inicio: cuatro conceptos del libro con datos simulados.
 // Cada figura es una función del tiempo y devuelve el valor que muestra su control.
 // Cuando la persona mueve el control, la figura usa ese valor y deja de avanzar sola.
+import { indice } from "./fila.js";
+
 const TINTA = "#2b1420",
   GRIS = "#675a62",
   LINEA = "#d9d2d6",
@@ -219,3 +221,11 @@ document.querySelectorAll("canvas[data-concepto]").forEach((lienzo) => {
     pintar();
   };
 });
+
+// Teléfono: los conceptos van en una fila
+const conceptos = document.querySelector(".conceptos ul");
+indice(
+  conceptos,
+  [...conceptos.children],
+  [...conceptos.querySelectorAll("h4")].map((h) => h.textContent.trim()),
+);
