@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Paquete de R para comparar las regiones del Perú con los datos del Índice de Competitividad Regional del Instituto Peruano de Economía: tablas, mapas y gráficos."
+      content="Paquete de R y página web para consultar y analizar los datos del Índice de Competitividad Regional del Instituto Peruano de Economía, por región."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="IncoreR, Gonzalo Almendariz" />
     <meta
       property="og:description"
-      content="Paquete de R para comparar las regiones del Perú con los datos del Índice de Competitividad Regional del Instituto Peruano de Economía: tablas, mapas y gráficos."
+      content="Paquete de R y página web para consultar y analizar los datos del Índice de Competitividad Regional del Instituto Peruano de Economía."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/incorer.html" />
     <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-incorer.jpg" />
@@ -66,15 +66,18 @@
         <div class="inc-txt">
           <h1 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h1>
           <p class="grande">
-            Página web y paquete de R para consultar el Índice de Competitividad Regional (INCORE), que elabora el Instituto Peruano de
-            Economía (IPE). Reúne los resultados de las 25 regiones del Perú en 42 indicadores, de 2016 a 2025.
+            El Índice de Competitividad Regional (INCORE) del Instituto Peruano de Economía (IPE) compara las 25 regiones del Perú en
+            42 indicadores. Con sus datos, de 2016 a 2025, desarrollé un paquete para analizarlos en R y una página web para consultarlos.
+          </p>
+          <p>
+            Pueden usarse en el diagnóstico de un gobierno regional o local, en una investigación o en una clase.
           </p>
           <div class="botones">
             <a class="boton" href="incorer-web.html">Abrir IncoreR Web</a
             ><a class="boton borde" href="manual-incorer.html">Leer el manual</a>
           </div>
-          <div class="inc-region" id="puntaje" data-seccion="Composición del puntaje">
-            <h2>Composición del puntaje</h2>
+          <div class="inc-region" id="puntaje" data-seccion="Composición del INCORE">
+            <h2>Composición del INCORE</h2>
             <p>
               Cada indicador se convierte en un puntaje de 0 a 10, donde 10 es lo más favorable. El promedio de siete indicadores es el
               puntaje de un pilar, y el promedio de los seis pilares, el puntaje general.
