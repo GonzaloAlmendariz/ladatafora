@@ -1,0 +1,301 @@
+/* Propuesta: aplicaciones con la misma estructura y el resto de Inicio en láminas horizontales */
+.tres {
+  padding: clamp(3rem, 5vw, 6rem) var(--m);
+  background: var(--tinta);
+  color: #fff;
+  --f: #fff;
+  --c: var(--tinta);
+}
+.tres ul:not(.fila-indice) {
+  display: grid;
+  grid-template: repeat(4, auto) / repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 3.5rem);
+  margin: 0;
+  padding: 2.5rem 0 0;
+  list-style: none;
+}
+.tres ul:not(.fila-indice) > li {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  justify-items: start;
+}
+.casa .tres .pelicula {
+  border-radius: 9px;
+}
+.tres .pelicula {
+  width: 100%;
+}
+.tres h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.tres h3 {
+  margin-bottom: 1.5rem;
+  font-size: var(--t-grupo);
+  line-height: 1;
+}
+.tres h3 .logo {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.tres p {
+  margin: 1.25rem 0 1.5rem;
+  max-width: 36ch;
+  font-size: var(--t-lectura);
+  line-height: 1.5;
+}
+
+/* Láminas */
+.laminas {
+  --alto: clamp(34rem, 100svh - 8.5rem, 54rem);
+  scroll-margin-top: 4rem;
+}
+.barra-l {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+  padding: 0 var(--m);
+}
+.nombres-l {
+  display: flex;
+  gap: 2rem;
+  align-self: stretch;
+  margin-right: auto;
+}
+.nombres-l button {
+  min-width: 3rem;
+  padding: 0;
+  border: 0;
+  border-block: 4px solid transparent;
+  background: none;
+  color: inherit;
+  font: 600 var(--t-ficha) / 1.2 var(--serif);
+  cursor: pointer;
+  transition: border-color var(--d-3);
+}
+.nombres-l :is([aria-current], button:hover) {
+  border-bottom-color: var(--magenta);
+}
+.laminas + .regiones {
+  padding-top: var(--hueco);
+}
+.carril {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carril::-webkit-scrollbar {
+  display: none;
+}
+.lamina {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 8.5rem;
+  background: var(--fondo-l, var(--papel));
+  view-timeline: --lamina inline;
+}
+.lamina > div {
+  box-sizing: border-box;
+  min-height: var(--alto);
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 3.5rem) var(--m);
+  background: var(--fondo-l, var(--papel));
+}
+.lamina h2 {
+  font-size: var(--t-seccion);
+  line-height: 1.02;
+}
+.lamina .txt {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.25rem;
+}
+.lamina .txt p:not(.fuente) {
+  max-width: 52ch;
+  font-size: var(--t-guia);
+}
+/* Al pasar, la lámina nueva cubre a la anterior, que casi no se mueve */
+@supports (animation-timeline: view()) {
+  @media screen {
+    .lamina:not(:last-child) > div {
+      animation: pasa linear both;
+      animation-timeline: --lamina;
+      animation-range: exit;
+    }
+  }
+}
+@keyframes pasa {
+  to {
+    transform: translateX(75%);
+  }
+}
+.l-libro {
+  --fondo-l: #7d0f3d;
+  color: #fff;
+  --f: #fff;
+  --c: #7d0f3d;
+}
+.l-libro > div {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 2rem var(--calle);
+  background:
+    linear-gradient(90deg, #7d0f3d00 30%, #7d0f3de6 62%),
+    #7d0f3d url("img/arte-curvas.webp") 0 55% / cover;
+}
+.l-libro .volumen {
+  --ancho: min(26vw, (100svh - 16rem) * 0.66, 30rem);
+}
+.l-capitulos {
+  --fondo-l: var(--arena);
+}
+.l-capitulos > div {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.capitulos {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: 1.25rem clamp(1rem, 2vw, 2.5rem);
+  height: calc(var(--alto) - 9.5rem);
+}
+.capitulos a {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  color: inherit;
+  text-decoration: none;
+}
+.capitulos img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 0 100%;
+}
+.capitulos span {
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--tinta);
+  font: 600 var(--t-ficha) / 1.2 var(--serif);
+}
+.capitulos a:hover span {
+  color: var(--magenta);
+}
+.lamina > div {
+  height: var(--alto);
+}
+
+@media (max-width: 62.5em) {
+  .laminas {
+    --alto: clamp(31rem, 100svh - 8rem, 46rem);
+  }
+  .l-libro > div {
+    height: 100%;
+  }
+}
+@media (max-width: 47.5em) {
+  .tres ul:not(.fila-indice) {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 0 1.25rem;
+    margin: 0 calc(-1 * var(--m));
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-padding: 0 var(--m);
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .tres ul:not(.fila-indice) > li {
+    scroll-snap-align: start;
+  }
+  .casa .tres > .fila-indice.fila-indice {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: 0;
+  }
+  .casa .tres .pelicula.pelicula {
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    border: 0;
+    border-radius: 9px !important;
+  }
+  .tres video {
+    object-position: 50% 0;
+  }
+  .lamina > div {
+    padding-block: 1.25rem;
+  }
+  .lamina .txt p:not(.fuente) {
+    font-size: var(--t-lectura);
+  }
+  .l-libro > div {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    background:
+      linear-gradient(#7d0f3d00 40vw, #7d0f3d 80vw),
+      #7d0f3d url("img/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
+  }
+  .l-libro .volumen {
+    --ancho: min(38vw, (var(--alto) - 26rem) * 0.7);
+    justify-self: start;
+  }
+  .l-libro .txt {
+    gap: 0.875rem;
+  }
+  .l-libro .txt p {
+    line-height: 1.4;
+  }
+  .l-capitulos > div {
+    gap: 1rem;
+  }
+  .capitulos {
+    grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.25rem;
+    height: auto;
+    min-height: 0;
+  }
+  .capitulos a {
+    min-height: 0;
+  }
+  .capitulos span {
+    padding-top: 0.25rem;
+    font-size: var(--t-apoyo);
+  }
+}
+@media (max-width: 47.5em) and (max-height: 38em) {
+  .laminas {
+    --alto: 35.5rem;
+  }
+}
+/* Teléfono en horizontal: la lámina crece lo que pida su contenido */
+@media (max-height: 30em) {
+  .laminas {
+    --alto: 24rem;
+  }
+}
+@media print {
+  .carril {
+    display: block;
+    overflow: visible;
+  }
+  .barra-l {
+    display: none;
+  }
+  .lamina > div {
+    min-height: 0;
+    height: auto;
+  }
+}

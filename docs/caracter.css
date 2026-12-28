@@ -107,9 +107,6 @@ body.casa:has(> main > .cabeza:first-child) {
   padding-block: 0 var(--hueco);
   background: none;
 }
-.casa .lista-p.en-perfil {
-  padding: 0;
-}
 
 /* Libro: el libro delante del dibujo de la contracubierta, y los datos sobre un color plano */
 .casa .portada {
@@ -163,10 +160,7 @@ body.casa:has(> main > .cabeza:first-child) {
     align-self: start;
   }
 }
-.casa .cap.anexo {
-  border-radius: 9px;
-}
-.casa :is(.metodos, .capas, .datafora, .ejercicios) {
+.casa :is(.metodos, .datafora) {
   background: none;
 }
 .casa #capitulos {
@@ -189,10 +183,7 @@ body.casa:has(> main > .cabeza:first-child) {
   border-radius: 0;
   background: none;
 }
-.casa .temas + ul > li {
-  border-radius: 0;
-}
-.casa :is(.capas pre, .hojas-capa, .pantalla) {
+.casa :is( .pantalla) {
   border-radius: 9px;
 }
 .casa .estudio {
@@ -354,26 +345,8 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .obra :is(img) {
   border-radius: 0;
 }
-.casa :is(.caps-p, .simul, .sims) {
+.casa :is( .simul) {
   background: none;
-}
-.casa .caps-p img {
-  border-radius: 0;
-  background: none;
-}
-.casa .caps-p a {
-  border-radius: 0;
-  background: none;
-}
-.casa .sims li {
-  border-radius: 0;
-}
-.casa .sims li {
-  border-bottom: 2px solid;
-  background: none;
-}
-.casa .sims :is(h3, p) {
-  padding-inline: 0;
 }
 
 /* Cada aplicación conserva un solo color, el suyo, en todas sus funciones */
@@ -423,11 +396,6 @@ body.casa:has(> main > .cabeza:first-child) {
 }
 
 /* Gráficos por capítulo: un botón por gráfico */
-.casa .simulaciones ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
 .casa [data-ejercicio] > .accion.accion.accion {
   margin-top: 0.75rem;
 }
@@ -471,13 +439,6 @@ body.casa:has(> main > .perdida:first-child) {
     grid-area: auto;
   }
 }
-.casa :is(.caps-p :is(small, h3, p), .sims li small) {
-  padding-inline: 0;
-}
-.casa .caps-p a,
-.casa .sims li {
-  padding-bottom: 1.25rem;
-}
 
 /* Ejercicios sobre el fondo de la página, sin recuadro */
 .casa [data-ejercicio] {
@@ -486,14 +447,11 @@ body.casa:has(> main > .perdida:first-child) {
   border-radius: 0;
   background: none;
 }
-.casa .temas button {
-  border-radius: 9px;
-}
 .casa [data-ejercicio] ol button:not(.bien, .mal) {
   border-radius: 0;
 }
 /* Lo que sí tiene un borde propio (botones, código, capturas y fotografías con margen) lleva una esquina leve */
-.casa :is(.sims img, .sims video, .pf-fotos figure:not(.todo) > div, .foto:not(.todo) > div, .simul .pelicula) {
+.casa :is( .pf-fotos figure:not(.todo) > div, .foto:not(.todo) > div, .simul .pelicula) {
   border-radius: 9px;
 }
 .casa [data-ejercicio] ol button:not(.bien, .mal) {
@@ -706,7 +664,7 @@ body.casa:has(> main > .perdida:first-child) {
 }
 
 /* La opción elegida se marca sin que su texto cambie de lugar */
-.casa [data-ejercicio] ol :is(.bien, .mal) {
+.casa [data-ejercicio] ol :is( .mal) {
   width: calc(100% + 1.5rem);
   margin-inline: -0.75rem;
   padding: calc(0.5rem - 1px) calc(0.75rem - 1px) 0.5rem;
@@ -717,19 +675,6 @@ body.casa:has(> main > .perdida:first-child) {
 }
 
 /* Apertura de Capítulos: la línea del título basta */
-@media (min-width: 47.5625em) {
-  .casa .inicio-lectura > div {
-    padding-top: 0;
-    border-top: 0;
-  }
-}
-.casa .inicio-lectura > div:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-.casa .inicio-lectura a.accion {
-  margin-top: 0.625rem;
-}
 /* Autor con su libro: la portada se ve completa */
 .casa .dos.inv .alta img {
   aspect-ratio: 1;
@@ -737,9 +682,6 @@ body.casa:has(> main > .perdida:first-child) {
 }
 
 /* Bajo un título con línea, el primer elemento no lleva la suya */
-.casa .simulaciones > details:first-child {
-  border-top: 0;
-}
 @media (max-width: 47.5em) {
   .casa .pf-metodos dl > div:first-child {
     padding-top: 0;
@@ -795,4 +737,11 @@ body.casa:has(> main > .perdida:first-child) {
   .casa .obras > .boton.boton {
     display: none;
   }
+}
+
+/* Libro: cierre de la lista de capítulos */
+.casa .cierre {
+  max-width: 60ch;
+  padding: clamp(2rem, 3vw, 3rem) 0 var(--hueco);
+  font-size: var(--t-guia);
 }
