@@ -856,7 +856,7 @@ section.paginas {
 }
 .pantalla {
   overflow: hidden;
-  aspect-ratio: 1920 / 1074;
+  aspect-ratio: 1920 / 1200;
   border-radius: var(--r);
   background: #fff;
 }

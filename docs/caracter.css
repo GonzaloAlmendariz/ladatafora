@@ -756,3 +756,43 @@ body.casa:has(> main > .perdida:first-child) {
     margin-top: 0.75rem;
   }
 }
+
+/* Perfil: los proyectos como parte de la hoja de vida, sin repetir la lista con la que abre Proyectos */
+.casa .pf-obras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--calle);
+  margin-bottom: 1.75rem;
+}
+.casa .pf-obras li {
+  padding: 1rem 0 1.125rem;
+  border-bottom: 1px solid var(--raya);
+}
+.casa .pf-obras h3 {
+  font: 600 var(--t-ficha)/1.2 var(--serif);
+}
+.casa .pf-obras p {
+  margin-top: 0.25rem;
+}
+@media (max-width: 62.5em) {
+  .casa .pf-obras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 47.5em) {
+  .casa .pf-obras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .casa .pf-obras {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+  .casa .pf-obras li {
+    padding: 0.4375rem 0;
+  }
+  .casa .obras > .boton.boton {
+    display: none;
+  }
+}
