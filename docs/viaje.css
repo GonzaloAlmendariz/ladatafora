@@ -173,7 +173,7 @@
     object-fit: cover;
   }
 }
-@media (max-width: 47.5em) and (orientation: portrait) {
+@media (max-width: 47.5em) and (orientation: portrait), (max-width: 29.99em) {
   .vj-paso .t {
     margin-top: 0.625rem;
   }
@@ -205,8 +205,9 @@
     aspect-ratio: 0.8;
   }
 }
-/* Teléfono echado: el texto a la izquierda y el video vertical a la derecha */
-@media screen and (max-width: 62.5em) and (max-height: 32.99em) and (orientation: landscape) {
+/* Teléfono echado: el texto a la izquierda y el video vertical a la derecha.
+   Con menos de 30em la página está muy ampliada y sigue la composición del teléfono */
+@media screen and (min-width: 30em) and (max-width: 62.5em) and (max-height: 32.99em) and (orientation: landscape) {
   .vj-paso {
     top: var(--barra);
     grid-template-columns: minmax(0, 1fr) max-content;
@@ -350,7 +351,7 @@
 .vj-fin .botones {
   margin-top: 2rem;
 }
-@media (max-width: 47.5em) and (orientation: portrait) {
+@media (max-width: 47.5em) and (orientation: portrait), (max-width: 29.99em) {
   .vj-fila {
     gap: 0.75rem;
   }
@@ -365,7 +366,7 @@
     align-items: center;
   }
 }
-@media screen and (max-width: 62.5em) and (max-height: 32.99em) and (orientation: landscape) {
+@media screen and (min-width: 30em) and (max-width: 62.5em) and (max-height: 32.99em) and (orientation: landscape) {
   .vj-fila li {
     display: grid;
     grid-template: auto 1fr / max-content minmax(0, 1fr);
