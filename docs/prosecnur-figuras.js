@@ -718,6 +718,95 @@ function cruce(f) {
   actualizar();
 }
 
+// Plantilla de correo que se completa con el listado
+function correo(f) {
+  const { $, leer, elegido } = partes(f);
+  const P = [
+    { nombre: "Lucía", estacion: "Parque Central", codigo: "BP-0417" },
+    { nombre: "Mateo", estacion: "Malecón", codigo: "BP-0932" },
+    { nombre: "", estacion: "Mercado Norte", codigo: "BP-1208" },
+    { nombre: "Rosa", estacion: "Biblioteca", codigo: "BP-1641" },
+  ];
+  const T = ["Hola, {{nombre}}:", "Usaste la bicicleta pública en la estación {{estacion}}. Queremos conocer tu experiencia con el servicio.", "La encuesta dura ocho minutos. Este enlace es personal:", "{{enlace}}"];
+  let quien = 0;
+  const lista_ = $(".it-personas");
+  lista_.innerHTML = P.map((p, i) => `<button type="button" data-p="${i}">${p.nombre || "Sin nombre"}<span>${p.codigo}</span></button>`).join("");
+  function actualizar() {
+    const p = P[quien],
+      plantilla = elegido("m-v") === "p",
+      D = { ...p, enlace: `encuesta.example/${p.codigo.toLowerCase()}` };
+    const llenar = (t) => (plantilla || D.nombre ? t : t.replace(", {{nombre}}", "")).replace(/\{\{(\w+)\}\}/g, (m, k) => `<mark>${plantilla ? m : D[k]}</mark>`);
+    $(".asunto").textContent = "Encuesta a usuarios de la bicicleta pública";
+    $(".it-carta div").innerHTML = T.map((t) => `<p>${llenar(t)}</p>`).join("");
+    [...lista_.children].forEach((b, i) => b.setAttribute("aria-pressed", i === quien));
+    leer(plantilla ? "Los campos entre llaves se reemplazan por los datos de cada persona." : D.nombre ? `La respuesta de ${D.nombre} llegará a Monitoreo con el código ${D.codigo}.` : `Falta el nombre del contacto ${D.codigo}. El saludo queda como "Hola:".`);
+  }
+  lista_.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-p]");
+    if (!b) return;
+    quien = +b.dataset.p;
+    actualizar();
+  });
+  f.addEventListener("input", actualizar);
+  actualizar();
+}
+
+// Las mismas 320 personas, organizadas según la escena
+function escenas(f) {
+  const { $, leer, accion } = partes(f);
+  const REG = [["Centro", 120], ["Norte", 80], ["Sur", 74], ["Este", 46]],
+    TIPO = [["Propia", 136, 38], ["Pública", 89, 32], ["Eléctrica", 75, 17], ["Otra", 20, 8]];
+  const G = [];
+  TIPO.forEach(([, n, malas], t) => Array.from({ length: n }, (_, i) => G.push({ t, mala: i < malas })));
+  // La región se reparte al azar, con los totales fijos
+  const r = azar(8);
+  const orden = G.map((_, i) => [r(), i]).sort((a, b) => a[0] - b[0]);
+  let k = 0;
+  REG.forEach(([, n], g) => {
+    for (let i = 0; i < n; i++) G[orden[k++][1]].g = g;
+  });
+  const E = [
+    ["Personas encuestadas", "La encuesta reunió 320 respuestas."],
+    ["Región", "La región Centro reúne 120 respuestas, el 37.5 % del total."],
+    ["Tipo de bicicleta", "La bicicleta propia es la más usada, con el 42.5 %."],
+    ["Calificación de la ruta", "En color, quienes califican su ruta como mala o muy mala. Son 95 personas, el 29.7 %."],
+  ];
+  const svg = $("svg");
+  svg.innerHTML = `<g class="rot"></g>${G.map(() => '<circle r="5.6" />').join("")}`;
+  const puntos = [...svg.querySelectorAll("circle")];
+  $(".it-guion").innerHTML = E.map(([t], i) => `<li><button type="button" data-e="${i}">${i + 1}. ${t}</button></li>`).join("");
+  let e = 0;
+  function actualizar() {
+    const cuenta = [0, 0, 0, 0],
+      grupos = e === 1 ? REG : TIPO;
+    G.forEach((p, i) => {
+      let x, y;
+      if (!e) [x, y] = [70 + (i % 32) * 20, 110 + Math.floor(i / 32) * 24];
+      else {
+        const g = e === 1 ? p.g : p.t,
+          n = cuenta[g]++;
+        [x, y] = [34 + g * 184 + (n % 10) * 15, 350 - Math.floor(n / 10) * 15];
+      }
+      puntos[i].style.transform = `translate(${x}px, ${y}px)`;
+      puntos[i].classList.toggle("tenue", e === 3 && !p.mala);
+    });
+    $(".rot").innerHTML = e ? grupos.map(([t, n, m], g) => `<text x="${28 + g * 184}" y="388" class="fuerte">${t}</text><text x="${28 + g * 184}" y="418">${pct(((e === 3 ? m / n : n / 320) * 100), 1)}</text>`).join("") : "";
+    f.querySelectorAll("[data-e]").forEach((b, i) => b.setAttribute("aria-pressed", i === e));
+    leer(E[e][1]);
+  }
+  const ir = (n) => {
+    e = (n + E.length) % E.length;
+    actualizar();
+  };
+  $(".it-guion").addEventListener("click", (v) => {
+    const b = v.target.closest("[data-e]");
+    if (b) ir(+b.dataset.e);
+  });
+  accion("ant", () => ir(e - 1));
+  accion("sig", () => ir(e + 1));
+  actualizar();
+}
+
 // Al verse por primera vez, cada figura se muestra sola. Se detiene en cuanto la persona la usa
 const pon = (f, sel, v) => {
   const e = f.querySelector(sel);
@@ -744,6 +833,8 @@ const MUESTRA = {
   equipo: desliza("#e-p", 8, 25, 8),
   umbrales: desliza("#u-t", 0, 12, 5),
   codigos: [["r-3", 1], ["r-4", 0], ["r-5", 2], ["r-6", 0], ["r-7", 1]].map((x) => marca(...x)),
+  correo: [pulsa('[data-p="1"]'), pulsa('[data-p="2"]'), marca("m-v", "p"), marca("m-v", "m"), pulsa('[data-p="0"]')].map((p) => Object.assign(p, { espera: 2200 })),
+  escenas: Array.from({ length: 3 }, () => (f) => f.querySelector('[data-a="sig"]').click()).map((p) => Object.assign(p, { espera: 3200 })),
   reglas: [0, 1, 2, 3].map((k) => pulsa(`[data-r="${k}"]`)).flatMap((q, k, t) => (k ? q : [(f) => t.forEach((r) => r(f)), q])),
   jornada: desliza("#j-h", 540, 1020).map((p) => Object.assign(p, { espera: 220 })),
   cruce: [...desliza("#x-n", 100, 400, 20, 100)],
@@ -779,7 +870,7 @@ function mostrarSola(f) {
   ["pointerdown", "keydown", "focusin"].forEach((t) => f.addEventListener(t, (e) => e.isTrusted && parar()));
 }
 
-const figuras = { mapa, tamano, semilla, cuestionario, yo, filtro, pares, manzanas, recorrido, equipo, umbrales, codigos, pesos, tablero, reglas, jornada, cruce };
+const figuras = { mapa, tamano, semilla, cuestionario, yo, filtro, pares, manzanas, recorrido, equipo, umbrales, codigos, pesos, tablero, reglas, jornada, cruce, correo, escenas };
 document.querySelectorAll("[data-it]").forEach((f) => {
   const caja = f.querySelector(".it-caja");
   if (caja) caja.hidden = false;
