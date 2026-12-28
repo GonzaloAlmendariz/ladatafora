@@ -78,7 +78,7 @@
 }
 .vj-paso .med {
   overflow: hidden;
-  border-radius: 0.875rem;
+  border-radius: var(--r);
 }
 @media (min-width: 62.5625em) {
   .vj:not(.viva) .vj-paso {
@@ -98,7 +98,7 @@
     height: var(--pantalla);
     overflow: hidden;
     background: var(--base);
-    transition: background-color 0.7s;
+    transition: background-color var(--d-4);
   }
   .viva .vj-paso {
     display: contents;
@@ -120,9 +120,9 @@
     width: var(--ancho-v);
     aspect-ratio: 1.6;
     overflow: hidden;
-    border-radius: 0.875rem;
+    border-radius: var(--r);
     transform: translate(calc(-50% + var(--vx, 0px)), calc(-50% + var(--vy, 0px))) scale(var(--s, 1));
-    clip-path: inset(var(--corte, 0%) 0 0 0 round 0.875rem);
+    clip-path: inset(var(--corte, 0%) 0 0 0 round var(--r));
     visibility: var(--vm, visible);
     will-change: transform, clip-path;
   }
@@ -159,7 +159,7 @@
   .vj-paso .med {
     justify-self: center;
     overflow: hidden;
-    border-radius: 0.875rem;
+    border-radius: var(--r);
     transform: translateY(var(--sube, 0px)) scale(var(--crece, 1));
   }
   /* El video cede altura para que el título y la función entera quepan en la pantalla */
@@ -255,8 +255,8 @@
   cursor: pointer;
   place-items: center;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color var(--d-2),
+    color var(--d-2);
 }
 @media (hover: hover) {
   .vj-flechas button:hover:enabled {
@@ -300,9 +300,9 @@
   opacity: 0.5;
 }
 .vj-fila video {
-  transition: opacity 0.6s;
+  transition: opacity var(--d-4);
   aspect-ratio: 1.6;
-  border-radius: 0.875rem;
+  border-radius: var(--r);
   object-fit: cover;
 }
 .vj-mas h3 {
@@ -332,7 +332,7 @@
   gap: 1.25rem 2rem;
   margin: 0;
   padding-top: 1.5rem;
-  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top: 1px solid var(--raya);
 }
 .vj-fin dt {
   font-size: 0.9375rem;
