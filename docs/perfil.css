@@ -230,6 +230,10 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-top: 0;
 }
+/* La sección no tiene espacio arriba: al llegar desde el índice queda bajo el encabezado */
+.obras {
+  scroll-margin-top: 3rem;
+}
 .obras .indice:not(.grupos) a:nth-child(n) {
   grid-column: auto;
   grid-template: auto auto 1fr / minmax(0, 1fr);
