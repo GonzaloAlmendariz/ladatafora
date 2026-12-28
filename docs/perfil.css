@@ -50,6 +50,19 @@
   object-fit: cover;
   object-position: 50% 20%;
 }
+/* El último elemento de cada lista no suma su aire al que ya deja la sección */
+@media screen {
+  .perfil .anio:last-child li:last-child,
+  .perfil .cursos > :last-child li:last-child,
+  .perfil .pf-dos li:last-child {
+    padding-bottom: 0;
+  }
+}
+@media screen and (min-width: 47.5625em) {
+  .perfil .cursos li:last-child {
+    padding-bottom: 0;
+  }
+}
 /* Índice de la página, con la misma forma que el de Libro */
 .pf-ir {
   grid-column: 1 / -1;
