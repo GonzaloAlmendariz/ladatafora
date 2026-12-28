@@ -197,8 +197,8 @@
           </li>
         </ul>
       </section>
-      <section class="laminas" id="recursos" data-seccion="Libro y gráficos interactivos" aria-label="Libro y gráficos interactivos">
-        <div class="carril" tabindex="0" role="group" aria-label="Láminas">
+      <section class="laminas" id="recursos" data-seccion="R para el análisis de datos" aria-label="R para el análisis de datos">
+        <div class="carril" tabindex="0" role="group" aria-label="Libro y capítulos">
           <article class="lamina l-libro" id="libro" data-lamina="Libro"><div>
             <div class="volumen">
           <div class="libro">
@@ -216,7 +216,7 @@
         </div>
             <div class="txt">
               <h2>R para el análisis de datos</h2>
-              <p>Empecé este libro en 2024, como asistente de cátedra del curso de estadística con R en la Universidad Nacional Mayor de San Marcos. Es de acceso libre, porque creo que el conocimiento debe ser accesible.</p>
+              <p>Explica los conceptos básicos de estadística y cómo aplicarlos en R, con gráficos interactivos y ejercicios. Lo empecé en 2024, como asistente de cátedra en la Universidad Nacional Mayor de San Marcos, y es de acceso libre.</p>
               <div class="botones"><a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/">Leer el libro en línea</a><a class="boton borde" href="libro.html">Conocer el libro</a></div>
             </div>
           </div></article>
@@ -248,46 +248,6 @@
               ><img width="900" height="900" src="img/cap-8.webp" alt="" loading="lazy" /><span>Regresión</span></a
             >
           </nav>
-          </div></article>
-          <article class="lamina l-concepto" id="datafora" data-lamina="Muestreo"><div>
-            <p class="serie"><img class="logo" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</p>
-            <canvas data-concepto="muestreo" role="img" aria-label="Ocho personas elegidas al azar entre 32, varias veces"></canvas>
-            <div class="txt">
-              <h2>Muestreo aleatorio simple</h2>
-              <p>Todas las personas de la población tienen la misma probabilidad de ser seleccionadas. Si se repite la selección, la muestra cambia.</p>
-              <label class="control"><span>Tamaño de la muestra</span><input type="range" min="1" max="32" step="1" value="8" /></label>
-              <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Abrir el gráfico interactivo</a>
-            </div>
-          </div></article>
-          <article class="lamina l-concepto" id="concepto-correlacion" data-lamina="Correlación"><div>
-            <p class="serie"><img class="logo" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</p>
-            <canvas data-concepto="correlacion" role="img" aria-label="Nube de puntos con distintos valores del coeficiente de correlación"></canvas>
-            <div class="txt">
-              <h2>Correlación</h2>
-              <p>Mide la dirección y la fuerza de la relación lineal entre dos variables, con un valor entre −1 y 1. Los valores cercanos a 0 indican una relación lineal débil o nula.</p>
-              <label class="control"><span>Coeficiente de correlación</span><input type="range" min="-1" max="1" step="0.05" value="0" /></label>
-              <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Abrir el gráfico interactivo</a>
-            </div>
-          </div></article>
-          <article class="lamina l-concepto" id="concepto-numeros" data-lamina="Grandes números"><div>
-            <p class="serie"><img class="logo" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</p>
-            <canvas data-concepto="numeros" role="img" aria-label="Proporción de veces que sale un 3 en cinco series de 300 lanzamientos de un dado"></canvas>
-            <div class="txt">
-              <h2>Ley de los grandes números</h2>
-              <p>A medida que aumentan los lanzamientos de un dado, la proporción de veces que sale 3 se acerca a su probabilidad, que es de 1 en 6.</p>
-              <label class="control"><span>Número de lanzamientos</span><input type="range" min="1" max="300" step="1" value="1" /></label>
-              <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Abrir el gráfico interactivo</a>
-            </div>
-          </div></article>
-          <article class="lamina l-concepto" id="concepto-intervalos" data-lamina="Intervalo de confianza"><div>
-            <p class="serie"><img class="logo" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</p>
-            <canvas data-concepto="intervalos" role="img" aria-label="Intervalos de confianza del 95 % de cincuenta muestras y media de la población"></canvas>
-            <div class="txt">
-              <h2>Intervalo de confianza</h2>
-              <p>Rango de valores que estima un dato de la población. Con un nivel de confianza del 95 %, cerca de 95 de cada 100 intervalos contienen el valor real.</p>
-              <label class="control"><span>Nivel de confianza</span><input type="range" min="0" max="3" step="1" value="2" /></label>
-              <a class="boton" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Abrir el gráfico interactivo</a>
-            </div>
           </div></article>
         </div>
       </section>
@@ -386,7 +346,6 @@
     <script type="module" src="web.js"></script>
     <script type="module" src="menu.js"></script>
     <script type="module" src="encuesta.js"></script>
-    <script type="module" src="conceptos.js"></script>
     <script type="module" src="laminas.js"></script>
   </body>
 </html>
