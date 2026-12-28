@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Processing, Prosecnur, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Checks, codes, and analyzes the responses, and prepares the tables and the report." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Processing, Prosecnur, Gonzalo Almendariz" />
+    <meta property="og:description" content="Checks, codes, and analyzes the responses, and prepares the tables and the report." />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento-en.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento-en.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="ampliar.css" />
+    <link rel="stylesheet" href="prosecnur-guia.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="prosecnur-casa.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento.html" />
+    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento-en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento.html" />
+    <link rel="stylesheet" href="idioma.css" />
+    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+  </head>
+  <body class="pg casa" style="--mod: #0f766e">
+    <header class="cab"><a class="nom" href="index-en.html">Gonzalo Almendariz</a><nav aria-label="Main"><a href="index-en.html">Home</a><a href="proyectos-en.html" aria-current="page">Projects</a><a href="libro-en.html">Book</a><a href="cv-en.html">Profile</a></nav>
+      <!-- idioma --><a class="idioma" href="prosecnur-procesamiento.html" hreflang="es" lang="es" aria-label="ES EN, ver en español"><span>ES</span> <span class="si">EN</span></a><!-- /idioma --></header>
+    <main>
+<nav class="pg-barra" aria-label="Prosecnur modules"><a class="pg-inicio" href="guia-prosecnur-en.html"><img src="img/logo/prosecnur.webp" width="24" height="24" alt="" />Prosecnur</a><a href="prosecnur-muestra-en.html" style="--punto: #7260ae">Sample size calculation</a><a href="prosecnur-formularios-en.html" style="--punto: #6466bd">Questionnaires</a><a href="prosecnur-hojas-de-ruta-en.html" style="--punto: #ac563b">Interview routes</a><a href="prosecnur-material-de-campo-en.html" style="--punto: #4f752c">Field materials</a><a href="prosecnur-monitoreo-en.html" style="--punto: #a0464e">Monitoring</a><a href="prosecnur-procesamiento-en.html" style="--punto: #0f766e" aria-current=page>Processing</a><a href="prosecnur-presentaciones-en.html" style="--punto: #4467ae">Presentations</a></nav>
+<section class="pg-hero">
+<div class="pg-tit"><p>Module 6 of 7</p><h1>Processing</h1></div>
+<div class="pg-que"><p class="grande">Checks, codes, and analyzes the responses, and prepares the tables and the report.</p><dl><div><dt>Input</dt><dd>Dataset of responses and its form</dd></div><div><dt>Output</dt><dd>Clean dataset, tables, codebook, and report</dd></div></dl></div>
+<div class="pg-cine"><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-codificacion.webp" aria-label="Processing module of Prosecnur, with fictional data"><source src="video/pro-codificacion-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-codificacion.mp4" type="video/mp4" /></video></div></div>
+</section>
+<nav class="pg-indice" aria-label="Sections of Processing"><h2>Sections</h2><ol><li><a href="#carga">Loading</a></li><li><a href="#validacion">Validation</a></li><li><a href="#codificacion">Coding</a></li><li><a href="#analitica">Analysis</a></li><li><a href="#graficos">Charts</a></li></ol></nav>
+<div class="pg-intro"><div class="pg-fila"><div class="pg-txt"><p>Processing takes the responses received through to the tables and the report. It has five sections that are completed in order, each one starting from the result of the previous one.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Section</th><th scope="col">Starts from</th><th scope="col">Result</th></tr></thead><tbody><tr><td data-col="Section">Loading</td><td data-col="Starts from">File of responses and form</td><td data-col="Result">Loaded dataset</td></tr><tr><td data-col="Section">Validation</td><td data-col="Starts from">Loaded dataset</td><td data-col="Result">Clean dataset</td></tr><tr><td data-col="Section">Coding</td><td data-col="Starts from">Text answers</td><td data-col="Result">Coded dataset</td></tr><tr><td data-col="Section">Analysis</td><td data-col="Starts from">Clean or coded dataset</td><td data-col="Result">Tables, indicators, and codebook</td></tr><tr><td data-col="Section">Charts</td><td data-col="Starts from">Results</td><td data-col="Result">Report in PowerPoint or Word</td></tr></tbody></table></div></div></div>
+</div>
+<section class="pg-sec" id="carga" data-seccion="Loading">
+<h2>Loading</h2>
+<div class="pg-fila"><div class="pg-txt"><p>A dataset is loaded from an Excel, CSV, or SPSS file, from KoboToolbox or SurveyMonkey, or from Monitoring. The form is loaded together with the responses. It indicates the type of each question, its options, and its conditions.</p></div><div class="pg-med"><figure><img src="img/guia/bases.webp" width="1920" height="1200" alt="Datasets tab with two datasets loaded and the options for adding another" loading="lazy" decoding="async" /><figcaption>Study with two datasets, one for each survey wave</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The review tab checks that each question has its column and that the codes match the lists. It also warns you if there are columns that are not in the form and if any seems to contain personal data. In the example it detects a column of telephone numbers and leaves it out of the analysis until someone decides to include it.</p></div><div class="pg-med"><figure><img src="img/guia/revision.webp" width="1920" height="1200" alt="Review tab with five checks and a column of telephone numbers awaiting a decision" loading="lazy" decoding="async" /><figcaption>Column with possible personal data</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="validacion" data-seccion="Validation">
+<h2>Validation</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Validation looks for answers that contradict the form or the rules of the study, and records what was done with each one. It begins with an exploration of the distribution of each question.</p></div><div class="pg-med"><figure><img src="img/guia/explorar.webp" width="1920" height="1200" alt="Exploration tab with the route safety question and its five answers" loading="lazy" decoding="async" /><figcaption>Distribution of a scale in the dataset received</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The rules are obtained from the form: required questions, skips, and constraints. You can add your own, for example that a person with no bicycles at home does not report using their own. The "Auditar" (audit) button applies the rules to all cases.</p></div><div class="pg-med"><figure><img src="img/guia/validacion-reglas.webp" width="1920" height="1200" alt="Rules tab with the groups for required questions, skips, and constraints" loading="lazy" decoding="async" /><figcaption>Rules obtained from the form</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>In the findings tab, you decide how to treat each inconsistency. Every decision includes a written reason.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Treatment</th><th scope="col">When it applies</th></tr></thead><tbody><tr><td data-col="Treatment">Leave as is</td><td data-col="When it applies">The value is real and the rest of the case supports it</td></tr><tr><td data-col="Treatment">Check against the paper form</td><td data-col="When it applies">There is a paper record to verify it</td></tr><tr><td data-col="Treatment">Correct the value</td><td data-col="When it applies">The correct answer is known</td></tr><tr><td data-col="Treatment">Clear the answer</td><td data-col="When it applies">The value is impossible and cannot be confirmed</td></tr><tr><td data-col="Treatment">Exclude the cases</td><td data-col="When it applies">The person does not belong to the study population</td></tr></tbody></table></div><figure><img src="img/guia/hallazgos.webp" width="1920" height="1200" alt="Histogram of age with limits at 18 and 80, and decision panel with the option to exclude the cases" loading="lazy" decoding="async" /><figcaption>Two people outside the age range, aged 17 and 84</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>When the dataset is closed, the decisions are applied and the clean dataset is generated, together with a record of each change. In the example, two cases are excluded, one value is cleared, and 318 responses remain. If a problem appears later, the dataset can be reopened.</p></div><div class="pg-med"><figure><img src="img/guia/cierre.webp" width="1920" height="1200" alt="Closing tab with the decisions applied, their reason, and their number" loading="lazy" decoding="async" /><figcaption>Dataset closed with 318 of 320 cases</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="codificacion" data-seccion="Coding">
+<h2>Coding</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Open-ended answers are grouped into codes. Those with the same text are assigned together, and the progress of each question is always visible.</p><p>The section has three tabs. The first is for choosing which questions are coded. In the second, codes are created and assigned to the answers, which appear grouped by text and sorted by frequency. The third adds the codes to the dataset.</p></div><div class="pg-med"><figure><img src="img/guia/codificar.webp" width="1920" height="1200" alt="Coding tab with the questions, the answers to be coded, and the codes for cycle lanes, road condition, and lighting" loading="lazy" decoding="async" /><figcaption>Three codes created and 76 of 318 answers assigned</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The original answer is kept. The codes are saved in a new column, ending in <code>_recod</code>, and are also added to the form.</p></div><div class="pg-med"><figure><img src="img/guia/aplicar.webp" width="1920" height="1200" alt="Tab for applying codes, with two questions, five new codes, and the answers that remain uncoded" loading="lazy" decoding="async" /><figcaption>New columns the dataset will receive</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="analitica" data-seccion="Analysis">
+<h2>Analysis</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Analysis prepares the variables and produces the tables. The first three tabs define how the data are read.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Tab</th><th scope="col">Function</th></tr></thead><tbody><tr><td data-col="Tab">Variables</td><td data-col="Function">Labels, sections, and variables included</td></tr><tr><td data-col="Tab">Categories</td><td data-col="Function">Order of the answers and special codes, such as "Don't know"</td></tr><tr><td data-col="Tab">Indicators</td><td data-col="Function">Scores that summarize several questions</td></tr><tr><td data-col="Tab">Weighting</td><td data-col="Function">Adjustment of the sample to the population</td></tr><tr><td data-col="Tab">Frequencies</td><td data-col="Function">Distribution of each question</td></tr><tr><td data-col="Tab">Cross-tabulations</td><td data-col="Function">Comparison of one question between groups</td></tr><tr><td data-col="Tab">Comparisons</td><td data-col="Function">Comparison between survey waves or datasets</td></tr><tr><td data-col="Tab">Output</td><td data-col="Function">Final files of the study</td></tr></tbody></table></div></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Ordinal lists are marked as such, and the tables keep their order instead of sorting them by frequency.</p></div><div class="pg-med"><figure><img src="img/guia/categorias.webp" width="1920" height="1200" alt="Categories tab with the five options of a scale and the ordinal setting turned on" loading="lazy" decoding="async" /><figcaption>Scale marked as ordinal</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>An indicator combines several questions into a score. In the example, the overall index is the average of the route and infrastructure scores. The panel shows how it is calculated, how many cases have a value, and its margin of error.</p></div><div class="pg-med"><figure><img src="img/guia/indicadores.webp" width="1920" height="1200" alt="Indicators tab with the overall index of 63.1 and its two components" loading="lazy" decoding="async" /><figcaption>Index made up of two scores</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Weighting uses a column of weights in the dataset or rebalances the sample by stratum. It also shows the effective sample size and the minimum and maximum weights.</p><p>A cross-tabulation compares the answers of several groups. The letters show which columns differ, according to the test or the minimum difference defined for the study. A column with fewer than 50 cases is marked with <code>.b</code> and is not compared.</p></div><div class="pg-med"><figure><img src="img/guia/cruces.webp" width="1920" height="1200" alt="Table of column percentages for own, public, electric, and other bicycles, with the base of each group" loading="lazy" decoding="async" /><figcaption>Route safety by type of bicycle</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The delivery tab brings together the final files: the dataset in SPSS, CSV, and Excel, R code that reproduces the processing, the codebook, the final form, the technical sheet, and the tables.</p></div><div class="pg-med"><figure><img src="img/guia/entrega.webp" width="1920" height="1200" alt="Delivery tab with eight files and the variables of the codebook" loading="lazy" decoding="async" /><figcaption>Files delivered with the dataset, and preview of the codebook</figcaption></figure><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-procesamiento.webp" aria-label="Route safety in each region and a slide with the result, with fictional data"><source src="video/pro-procesamiento-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-procesamiento.mp4" type="video/mp4" /></video></div><figcaption>Comparison between regions</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="graficos" data-seccion="Charts">
+<h2>Charts</h2>
+<div class="pg-fila"><div class="pg-txt"><p>The Charts section builds the report slide by slide. On the left is the structure, with the cover, the chapters, and the slides. In the center you edit the selected slide, with its title, chart, and base of cases.</p></div><div class="pg-med"><figure><img src="img/guia/laminas.webp" width="1920" height="1200" alt="Slide editor with a bar chart of route safety and the base of 318 cyclists" loading="lazy" decoding="async" /><figcaption>Slide with the distribution of one question</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The report settings define the comparisons, the technical sheet, and the rounding rules. The format settings cover colors, typeface, and logos. Before exporting, the output tab checks whether any slides have pending items. The report is generated in PowerPoint, with editable charts, or in Word.</p></div><div class="pg-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-graficos.webp" aria-label="Gallery of chart types and change from bars to a donut, with fictional data"><source src="video/pro-graficos-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-graficos.mp4" type="video/mp4" /></video></div><figcaption>Changing the chart type of a slide</figcaption></figure></div></div>
+
+<div class="pg-ejemplo"><h3>Guided example: from an inconsistency to the table</h3><ol><li>In Validación (validation), open Reglas (rules) and click "Auditar" (audit).</li><li>In Hallazgos (findings), choose the age rule. There are two cases outside the range from 18 to 80.</li><li>Choose "Excluir los casos" (exclude the cases), write the reason, and click "Guardar y seguir" (save and continue).</li><li>Resolve the other findings and, in Cierre (closing), click "Cerrar la base" (close the dataset).</li><li>In Analítica (analysis), open Frecuencias (frequencies). The total of each table goes from 320 to 318.</li></ol></div></section>
+
+<nav class="pg-sigue" aria-label="Other modules"><a href="prosecnur-monitoreo-en.html" style="--mod: #a0464e"><span>Previous module</span><b>Monitoring</b></a><a class="pg-todos" href="guia-prosecnur-en.html#modulos"><span>Prosecnur</span><b>All modules</b></a><a href="prosecnur-presentaciones-en.html" style="--mod: #4467ae"><span>Next module</span><b>Presentations</b></a></nav>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contact</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Links">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Peru. Book illustrations by Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web-en.js"></script>
+    <script type="module" src="prosecnur-guia-en.js"></script>
+    <script type="module" src="prosecnur-figuras-en.js"></script>
+    <script type="module" src="menu-en.js"></script>
+  </body>
+</html>
