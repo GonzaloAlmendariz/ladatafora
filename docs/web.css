@@ -495,6 +495,7 @@ body:has(> main > .perdida:first-child) {
 .pelicula video {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 /* La portada carga primero: web.js agrega .lista al terminar la carga de la página */
 @media (scripting: enabled) {
@@ -1452,14 +1453,17 @@ pre .ot {
     background-image: url("video/incorer-movil.webp");
   }
   .pelicula {
+    /* La pantalla mide 1 a 2 sin contar el marco: así el video cubre por completo su imagen fija */
+    box-sizing: content-box;
     aspect-ratio: 1 / 2;
-    width: min(100%, 17.5rem);
+    width: min(100% - 0.875rem, 16.625rem);
     margin-inline: auto;
     border: 0.4375rem solid #17151a;
-    border-radius: 2.125rem !important;
+    border-radius: 1.75rem !important;
   }
   .pelicula.v-prosecnur {
     aspect-ratio: 4 / 5;
+    box-sizing: border-box;
     width: 100%;
     border: 0;
     border-radius: 0.75rem !important;

@@ -413,6 +413,11 @@ body.casa:has(> main > .cabeza:first-child) {
 .casa .inc-breve .pelicula {
   margin: 0 var(--m) var(--hueco);
 }
+@media (max-width: 47.5em) {
+  .casa .inc-breve .pelicula {
+    margin-inline: auto;
+  }
+}
 
 /* Gráficos por capítulo: un botón por gráfico */
 .casa .simulaciones ul {
