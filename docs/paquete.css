@@ -466,3 +466,7 @@
     height: 12cm;
   }
 }
+
+.inc-txt .grande + p {
+  margin-top: 0.9em;
+}
