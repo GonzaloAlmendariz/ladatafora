@@ -596,9 +596,6 @@ main {
     scroll-padding-inline: var(--m);
     scrollbar-width: none;
   }
-  .ejercicios ul {
-    align-items: start;
-  }
   [data-ejercicio] {
     display: flex;
     flex-direction: column;
@@ -611,6 +608,7 @@ main {
   }
   [data-ejercicio] > a {
     align-self: start;
+    margin-top: auto;
   }
 }
 
@@ -965,6 +963,7 @@ main {
   }
   .portada dl {
     grid-template-columns: repeat(2, auto);
+    column-gap: 1rem;
     margin-top: 0;
   }
   .capitulos {
