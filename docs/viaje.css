@@ -53,6 +53,19 @@
   font-size: var(--t-lectura);
   line-height: 1.5;
 }
+/* Ejemplo del video. IncoreR lleva en su lugar una cifra (.c) */
+.vj-paso .e {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: var(--t-base);
+  line-height: 1.45;
+}
+.vj-paso .e b {
+  display: block;
+  font-size: var(--t-nota);
+  font-weight: 600;
+}
 .vj-paso .c {
   margin-top: 1.5rem;
   font-size: var(--t-base);
@@ -146,6 +159,9 @@
     position: sticky;
     top: min(var(--barra), calc(100svh - var(--alto, 100svh)));
     display: grid;
+    /* Cubre por completo a la función anterior, aunque esa tenga más texto */
+    align-content: start;
+    min-height: calc(100svh - var(--barra));
     gap: 1.5rem;
     padding: 2rem var(--m) 2.5rem;
     border-radius: 1.5rem 1.5rem 0 0;
@@ -191,7 +207,7 @@
   .viva .vj-paso .t {
     margin-top: -0.5rem;
   }
-  .viva .vj-paso .c {
+  .viva .vj-paso :is(.c, .e) {
     order: 1;
     margin-top: 0;
   }

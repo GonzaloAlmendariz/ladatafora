@@ -1,0 +1,591 @@
+/* Perfil, Libro y Proyectos: se carga al final */
+.casa h2.sec {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid;
+}
+
+body.casa:has(> main > .pf-hero:first-child) {
+  --cab-f: var(--papel);
+}
+body.casa:has(> main > .portada:first-child) {
+  --cab-f: #7d0f3d;
+}
+body.casa:has(> main > .cabeza:first-child) {
+  --cab-f: var(--papel);
+  --cab-t: var(--tinta);
+  --cab-m: var(--magenta);
+}
+
+/* Perfil: nombre y presentación a la izquierda, retrato hasta el borde derecho */
+.casa .pf-hero {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: 1fr auto;
+  gap: 0 var(--calle);
+  padding: 0 0 0 var(--m);
+  background: var(--papel);
+}
+.casa .pf-hero .txt {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 3.5rem) 0 clamp(1.5rem, 2.5vw, 3rem);
+}
+.casa .pf-hero h1 {
+  font-size: 7.3vw;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.casa .pf-hero > img {
+  grid-area: 1 / 2 / 2 / 3;
+  width: 100%;
+  height: 100%;
+  min-height: min(46vw, 82svh);
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.casa .pf-hero .rol {
+  max-width: none;
+  margin-top: auto;
+  padding-top: clamp(1rem, 1.6vw, 2.5rem);
+  font: 600 var(--t-seccion)/1.08 var(--serif);
+  letter-spacing: -0.02em;
+}
+.casa .pf-hero .grande {
+  max-width: 60ch;
+  margin-top: 1.25rem;
+}
+.casa .pf-hero .botones {
+  margin-top: 1.5rem;
+}
+.casa .pf-ir {
+  margin-left: calc(-1 * var(--m));
+  margin-top: 1rem;
+}
+.casa .pf-premio {
+  align-items: start;
+}
+.casa .pf-fotos {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.casa .pf-fotos .todo {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--m));
+}
+.casa .pf-fotos .todo > div {
+  border-radius: 0;
+}
+.casa .pf-fotos .todo img {
+  height: auto;
+  aspect-ratio: 2.1;
+  object-position: 50% 70%;
+}
+.casa .pf-fotos .todo figcaption {
+  padding-inline: var(--m);
+}
+.casa .pf-fotos figure:nth-child(2) {
+  grid-column: span 4;
+}
+.casa .pf-fotos figure:nth-child(3) {
+  grid-column: span 3;
+}
+.casa .pf-fotos figure:nth-child(4) {
+  grid-column: span 5;
+}
+@media (min-width: 47.5625em) {
+  .casa .pf-fotos figure:not(.todo) img {
+    height: 28vw;
+  }
+}
+.casa .pf-fotos figure:nth-child(2) img {
+  object-position: 100% 75%;
+}
+.casa .pf-fotos figure:nth-child(3) img {
+  object-position: 60% 50%;
+}
+.casa .pf-metodos {
+  padding-block: 0 var(--hueco);
+  background: none;
+}
+.casa .lista-p.en-perfil {
+  padding: 0;
+}
+
+/* Libro: el libro delante del dibujo de la contracubierta, y los datos sobre un color plano */
+.casa .portada {
+  overflow: clip;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 var(--calle);
+  padding: 0 var(--m) 0 0;
+  background: #7d0f3d;
+}
+.casa .portada .volumen {
+  --ancho: min(25vw, 52svh, 34rem);
+}
+.casa .portada::before {
+  content: "";
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: stretch;
+  background: url("img/arte-curvas.webp") 30% 40% / cover;
+}
+.casa .portada .volumen {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+  margin-block: clamp(3rem, 6vw, 6rem);
+}
+.casa .portada .txt {
+  grid-area: 1 / 2;
+  align-self: end;
+  padding-top: 4rem;
+}
+.casa .portada dl {
+  grid-area: 2 / 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: end;
+  margin-bottom: 2.5rem;
+}
+.casa .capitulos {
+  gap: clamp(2.5rem, 4vw, 4.5rem) clamp(1rem, 2vw, 2.5rem);
+}
+.casa .cap:not(.anexo) {
+  border-radius: 0;
+  background: none;
+}
+.casa .cap:not(.anexo) > div {
+  padding-inline: 0;
+  border-top: 2px solid;
+  background: none;
+}
+/* Safari no resuelve la altura en porcentaje dentro de una fila automática */
+@media (min-width: 47.5625em) {
+  .casa .cap:not(.anexo) > img {
+    height: auto;
+    align-self: start;
+  }
+}
+.casa .cap.anexo {
+  border-radius: 9px;
+}
+.casa :is(.metodos, .capas, .datafora, .ejercicios) {
+  background: none;
+}
+.casa #capitulos {
+  padding-bottom: 0;
+}
+.casa :is(.anio, .cursos, .pf-dos ul, .pf-recon) > :first-child:is(li),
+.casa #experiencia > .anio:nth-of-type(1) {
+  border-top: 0;
+}
+.casa .metodos h2,
+.casa .datafora > h3 {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid;
+}
+.casa .metodos ul {
+  gap: clamp(2rem, 3vw, 3.5rem) clamp(1.5rem, 3vw, 4rem);
+}
+.casa .metodos li {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.casa .temas + ul > li {
+  border-radius: 0;
+}
+.casa :is(.capas pre, .hojas-capa, .pantalla) {
+  border-radius: 9px;
+}
+.casa .estudio {
+  background: var(--arena);
+}
+.casa .casos a {
+  padding-inline: 0;
+  border-top: 2px solid;
+  border-radius: 0;
+  background: none;
+}
+
+@media (max-width: 47.5em) {
+  .casa .portada {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .casa .portada :is(.txt, dl) {
+    grid-area: auto;
+    padding-inline: var(--m);
+  }
+  .casa .portada .txt {
+    padding-top: 1.75rem;
+  }
+  .casa .portada::before,
+  .casa .portada .volumen {
+    grid-area: 1 / 1;
+  }
+  .casa .portada .volumen {
+    --ancho: 50vw;
+    margin-block: 2rem;
+  }
+  .casa .pf-fotos {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .casa .pf-fotos figure:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  .casa .pf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .casa .pf-hero h1 {
+    font-size: 14.5vw;
+  }
+  .casa .pf-hero > img {
+    grid-area: auto;
+    order: -1;
+    height: auto;
+    min-height: 0;
+    width: calc(100% + var(--m));
+    max-width: none;
+    margin-left: calc(-1 * var(--m));
+    aspect-ratio: 1;
+  }
+  .casa .pf-hero > .txt > * {
+    padding-right: var(--m);
+  }
+}
+
+/* Proyectos */
+.casa .cabeza.oscura {
+  background: var(--papel);
+  color: inherit;
+}
+.casa .cabeza .lista-p {
+  padding: clamp(1.5rem, 3vw, 3rem) 0 0;
+}
+/* Proyectos abre con todo lo desarrollado: cada fila dice qué es y para qué sirve */
+.casa .cabeza .todo-intro {
+  margin: 1.25rem 0 0;
+  max-width: none;
+  font-size: clamp(1.25rem, 1.7vw, 2rem);
+  line-height: 1.5;
+}
+.casa .lista-p.todo {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 3vw, 3.5rem);
+}
+.casa .lista-p.todo .g {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 0 var(--calle);
+  border-top: 2px solid;
+}
+.casa .lista-p.todo h2 {
+  grid-row: 1 / 9;
+  padding: 1.25rem 0 0;
+  border: 0;
+  font-size: var(--t-grupo);
+  text-wrap: balance;
+}
+.casa .lista-p.todo a {
+  grid-column: 2;
+  grid-template-columns: 3.5rem minmax(0, 6fr) minmax(0, 5fr);
+  gap: 0 1.25rem;
+  padding: 1rem 0;
+}
+.casa .lista-p.todo a:last-child {
+  border: 0;
+}
+.casa .lista-p.todo .logo {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.casa .lista-p.todo .logo.tapa {
+  justify-self: center;
+  width: 2.75rem;
+  height: auto;
+}
+.casa .lista-p.todo b {
+  font-size: clamp(1.75rem, 2.7vw, 4rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.casa .lista-p.todo span {
+  text-align: left;
+  font: 400 clamp(1.0625rem, 1.25vw, 1.5rem)/1.4 var(--serif);
+}
+@media (max-width: 62.5em) {
+  .casa .lista-p.todo .g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .casa .lista-p.todo h2 {
+    grid-row: auto;
+    padding-bottom: 0.25rem;
+  }
+  .casa .lista-p.todo a {
+    grid-column: 1;
+  }
+}
+@media (max-width: 47.5em) {
+  .casa .lista-p.todo a {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.375rem 1rem;
+  }
+  .casa .lista-p.todo .logo {
+    align-self: start;
+    margin-top: 0.25rem;
+  }
+}
+@media (max-width: 47.5em) {
+  .casa .cap:not(.anexo) > div {
+    padding-left: 1rem;
+  }
+}
+
+/* Libro en Proyectos, con el mismo dibujo que en Inicio */
+.casa .obra {
+  background: linear-gradient(#7d0f3d99, #7d0f3dcc 60%), #7d0f3d url("img/arte-curvas.webp") 50% 78% / cover;
+}
+.casa .obra :is(img) {
+  border-radius: 0;
+}
+.casa :is(.caps-p, .simul, .sims) {
+  background: none;
+}
+.casa .caps-p img {
+  border-radius: 0;
+  background: none;
+}
+.casa .caps-p a {
+  border-radius: 0;
+  background: none;
+}
+.casa .sims li {
+  border-radius: 0;
+}
+.casa .sims li {
+  border-bottom: 2px solid;
+  background: none;
+}
+.casa .sims :is(h3, p) {
+  padding-inline: 0;
+}
+
+/* Cada aplicación conserva un solo color, el suyo, en todas sus funciones */
+.casa .vj-paso {
+  --fondo: var(--base) !important;
+}
+.casa .vj-escena {
+  background-color: var(--base) !important;
+}
+/* Prosecnur: retrato junto a la presentación */
+.casa .vj-retrato {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  padding-top: clamp(3rem, 5vw, 5.5rem);
+}
+.casa .vj-retrato .vj-idea {
+  padding: 0 clamp(2rem, 4vw, 5rem) clamp(2.5rem, 4vw, 4.5rem) var(--m);
+  font-size: clamp(1.625rem, 2.7vw, 3.25rem);
+}
+.casa .vj-retrato img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+@media (max-width: 47.5em) {
+  .casa .vj-retrato {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .casa .vj-retrato .vj-idea {
+    padding-right: var(--m);
+  }
+}
+.casa .inc-breve .vj-cab {
+  margin-bottom: clamp(2rem, 3vw, 3.5rem);
+}
+.casa .inc-breve .pelicula {
+  margin: 0 var(--m) var(--hueco);
+}
+
+/* Gráficos por capítulo: un botón por gráfico */
+.casa .simulaciones ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.casa [data-ejercicio] > .accion.accion.accion {
+  margin-top: 0.75rem;
+}
+
+/* Página de error */
+.casa .perdida {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-content: end;
+  justify-items: start;
+  gap: 1.25rem var(--calle);
+  padding: clamp(2rem, 4vw, 4rem) var(--m) 0;
+}
+.casa .perdida h1 {
+  align-self: end;
+  font-size: var(--t-portada);
+}
+.casa .perdida .boton {
+  align-self: start;
+}
+.casa .perdida img {
+  grid-area: 1 / 2 / 5 / 3;
+}
+.casa .perdida ~ .lista-p {
+  border-top: 2px solid;
+}
+body.casa:has(> main > .perdida:first-child) {
+  --cab-f: var(--papel);
+}
+@media (max-width: 47.5em) {
+  .casa .perdida {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .casa .perdida img {
+    grid-area: auto;
+  }
+}
+.casa :is(.caps-p :is(small, h3, p), .sims li small) {
+  padding-inline: 0;
+}
+.casa .caps-p a,
+.casa .sims li {
+  padding-bottom: 1.25rem;
+}
+
+/* Ejercicios sobre el fondo de la página, sin recuadro */
+.casa [data-ejercicio] {
+  padding: clamp(1.25rem, 2vw, 2rem) 0;
+  border-top: 2px solid;
+  border-radius: 0;
+  background: none;
+}
+.casa .temas button {
+  border-radius: 9px;
+}
+.casa [data-ejercicio] ol button:not(.bien, .mal) {
+  border-radius: 0;
+}
+/* Lo que sí tiene un borde propio (botones, código, capturas y fotografías con margen) lleva una esquina leve */
+.casa :is(.sims img, .sims video, .pf-fotos figure:not(.todo) > div, .foto:not(.todo) > div, .simul .pelicula) {
+  border-radius: 9px;
+}
+.casa [data-ejercicio] ol button:not(.bien, .mal) {
+  border-width: 0 0 1px;
+  padding-inline: 0;
+}
+.casa .metodos {
+  padding-top: clamp(4rem, 7vw, 7.5rem);
+}
+
+/* En el teléfono, el dibujo de la contracubierta en su tamaño menor */
+@media (max-width: 47.5em) {
+  .casa .portada::before {
+    background-image: url("img/arte-curvas-s.webp");
+  }
+  .casa .obra {
+    background-image: linear-gradient(#7d0f3da6, #7d0f3d 14rem), url("img/arte-curvas-s.webp");
+  }
+}
+
+/* Perfil impreso: hoja blanca y proyectos en tres columnas */
+@media print {
+  body.casa:has(.perfil) {
+    background: #fff;
+  }
+  .casa .lista-p.lista-p {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    padding: 0;
+  }
+  .casa .lista-p .g {
+    display: block;
+    margin: 0;
+  }
+  .casa .lista-p.lista-p a {
+    display: block;
+    min-height: 0;
+    padding: 0.375rem 0;
+  }
+  .casa .lista-p.lista-p b {
+    display: block;
+    font-size: 1.125rem;
+  }
+  .casa .lista-p.lista-p :is(h2, h3) {
+    font-size: 1rem;
+  }
+  .casa .lista-p span {
+    text-align: left;
+  }
+  .casa .lista-p.lista-p img,
+  .casa .perfil :is(.pf-fotos, .todo) {
+    display: none;
+  }
+  .casa .pf-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    gap: 0.375rem 2rem;
+    padding: 0 0 1rem;
+    background: none;
+  }
+  .casa .pf-hero .txt {
+    padding: 0;
+  }
+  .casa .pf-hero :is(h1, .rol, .grande) {
+    margin-top: 0.375rem;
+    padding-top: 0;
+    grid-column: 1;
+    max-width: none;
+  }
+  .casa .pf-hero h1 {
+    font-size: 2.75rem;
+    letter-spacing: -0.03em;
+  }
+  .casa .pf-hero .rol {
+    font-size: 1.375rem;
+  }
+  .casa .pf-hero > img {
+    grid-area: 1 / 2 / 2 / 3;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 5 / 6;
+  }
+  .casa .perfil .b,
+  .casa .pf-metodos {
+    padding-top: 1rem !important;
+  }
+  .casa .perfil li {
+    padding-block: 0.4375rem;
+  }
+  .casa h2.sec {
+    padding-bottom: 0.375rem;
+    border-bottom-width: 1px;
+  }
+  .casa .cursos li,
+  .casa .cursos li p {
+    line-height: 1.3;
+  }
+  .casa .pf-dos li p {
+    line-height: 1.35;
+  }
+  .casa .perfil .b {
+    padding-top: 0.75rem !important;
+  }
+  html:has(.perfil) {
+    font-size: 10.5px;
+  }
+}
