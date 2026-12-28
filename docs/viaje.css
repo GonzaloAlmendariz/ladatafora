@@ -116,16 +116,74 @@
   .viva .vj-paso {
     display: contents;
   }
+  /* Lista de funciones: la que muestra la ventana abre su explicación */
+  .viva .vj-escena {
+    display: grid;
+    grid-template-columns: var(--ancho-t);
+    align-content: center;
+    padding-left: var(--m);
+  }
   .viva .vj-paso .txt {
-    position: absolute;
-    top: 50%;
-    left: var(--m);
-    width: var(--ancho-t);
     opacity: var(--o, 0);
-    transform: translateY(calc(-50% + var(--y, 60px)));
-    /* Oculto solo a la vista: el lector de pantalla lee todas las funciones en orden */
-    pointer-events: var(--v, none);
-    user-select: var(--v, none);
+    visibility: var(--v, hidden);
+    transform: translateY(var(--y, 40px));
+    border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  }
+  .viva .vj-paso:last-child .txt {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  }
+  .viva .vj-paso h3 {
+    font-size: clamp(1.1875rem, 1.6vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .viva .vj-paso h3 button {
+    display: block;
+    width: 100%;
+    padding: clamp(0.5rem, 1.35svh, 0.9375rem) 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    opacity: 0.66;
+    cursor: pointer;
+    transition: opacity var(--d-3);
+  }
+  .viva .vj-paso.abierto h3 button,
+  .viva .vj-paso h3 button:is(:hover, :focus-visible) {
+    opacity: 1;
+  }
+  .viva .vj-cuerpo {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.3, 0, 0.1, 1),
+      opacity 0.3s,
+      visibility 0.55s;
+  }
+  .viva .vj-cuerpo > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .viva .abierto .vj-cuerpo {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: inherit;
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.3, 0, 0.1, 1),
+      opacity 0.45s 0.15s;
+  }
+  .viva .vj-paso .t {
+    margin-top: 0;
+  }
+  .viva .vj-paso .e {
+    margin: 0.875rem 0 1.25rem;
+    padding: 0;
+    border: 0;
   }
   .viva .vj-paso .med {
     position: absolute;
@@ -145,6 +203,23 @@
     height: 100%;
     object-fit: cover;
     transform: translateY(var(--pv, 0%));
+  }
+}
+/* Ventana baja: la lista entera cabe junto a la ventana de la aplicación */
+@media screen and (min-width: 62.5625em) and (min-height: 33em) and (max-height: 46em) {
+  .viva .vj-paso h3 {
+    font-size: 1.0625rem;
+  }
+  .viva .vj-paso h3 button {
+    padding: 0.3125rem 0;
+  }
+  .viva .vj-paso .t {
+    font-size: var(--t-base);
+    line-height: 1.4;
+  }
+  .viva .vj-paso .e {
+    margin: 0.5rem 0 0.625rem;
+    font-size: var(--t-nota);
   }
 }
 /* Teléfono y tableta: cada función ocupa la pantalla y la siguiente se desliza encima */
@@ -197,12 +272,12 @@
     font-size: 2.5rem;
   }
   /* La cifra va debajo del video, para que este ocupe casi todo el ancho */
-  .viva .vj-paso .txt {
+  .viva .vj-paso :is(.txt, .vj-cuerpo, .vj-cuerpo > div) {
     display: contents;
   }
   /* Cada función se queda quieta un momento antes de que suba la siguiente */
   .viva .vj-paso:not(:last-child) {
-    margin-bottom: 40svh;
+    margin-bottom: 14svh;
   }
   .viva .vj-paso .t {
     margin-top: -0.5rem;
