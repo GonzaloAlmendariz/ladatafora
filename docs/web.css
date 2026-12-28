@@ -157,6 +157,7 @@ h3 {
 }
 p {
   text-wrap: pretty;
+  text-wrap: pretty;
   max-width: 66ch;
 }
 a {
@@ -185,6 +186,10 @@ a:hover {
   inset: 0.75rem -0.625rem;
   border: 2px solid;
   border-radius: var(--r-1);
+}
+::selection {
+  background: var(--arena);
+  color: var(--tinta);
 }
 [hidden] {
   display: none !important;
@@ -293,7 +298,12 @@ body:has(> main > .portada:first-child) {
 body:has(> main > .pf-hero:first-child) {
   --cab-f: var(--rosa);
 }
-body:has(> main > .paquete:first-child) {
+body:has(> main > .man.pro:first-child) {
+  --cab-f: var(--marino);
+  --cab-t: #fff;
+  --cab-m: var(--arena);
+}
+body:has(> main > :is(.paquete, .man.inc):first-child) {
   --cab-f: var(--lavanda);
 }
 body:has(> main > .perdida:first-child) {
@@ -1409,7 +1419,7 @@ pre .ot {
   }
   .pelicula.v-prosecnur {
     aspect-ratio: 4 / 5;
-    width: auto;
+    width: 100%;
     border: 0;
     border-radius: 0.75rem !important;
   }
