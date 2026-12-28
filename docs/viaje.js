@@ -97,7 +97,7 @@ function presentar(vj) {
         f = lim(sale * 2);
       txt.setProperty("--o", o * (1 - f));
       txt.setProperty("--y", `${(1 - o) * 70 - f * 70}px`);
-      txt.setProperty("--v", o * (1 - f) > 0 ? "visible" : "hidden");
+      txt.setProperty("--v", o * (1 - f) > 0 ? "auto" : "none");
     });
     const cerca = u > -1.2 && u < INICIO + pasos.length * DURA + 1;
     const i = cerca ? Math.max(0, Math.min(pasos.length - 1, Math.floor((u - INICIO + CAMBIO / 2) / DURA))) : -1;

@@ -1202,6 +1202,19 @@ main {
   }
 }
 
+/* Teléfonos angostos: un dato por fila, para que el ISBN no toque la columna siguiente */
+@media screen and (max-width: 24.25em) {
+  .portada dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+  .portada dl > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
 /* Impresión */
 @media print {
   * {
@@ -1320,4 +1333,15 @@ main {
 /* Respuesta al tocar */
 :is(.cap, .casos a, .simulaciones a, .indice-libro a, .capas code button, .temas button, .cine button, [data-ejercicio] ol button):active {
   transform: scale(0.98);
+}
+
+/* Contraste alto de Windows: los dibujos conservan sus colores sobre blanco */
+@media (forced-colors: active) {
+  :is(.metodos, .personas, .casos) svg {
+    background: #fff;
+    forced-color-adjust: none;
+  }
+  .casos svg {
+    padding: 8px;
+  }
 }
