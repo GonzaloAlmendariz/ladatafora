@@ -1285,3 +1285,16 @@ main {
     display: none;
   }
 }
+
+/* Sin JavaScript, la imagen del video ocupa su lugar */
+@media (scripting: none) {
+  .pantalla video {
+    display: none;
+  }
+  .pantalla noscript img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r);
+  }
+}

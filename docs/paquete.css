@@ -616,3 +616,16 @@ main > section.b.fuentes {
     border: 1px solid GrayText;
   }
 }
+
+/* Sin JavaScript, la imagen del video ocupa su lugar */
+@media (scripting: none) {
+  .pelicula video {
+    display: none;
+  }
+  .pelicula noscript img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r);
+  }
+}
