@@ -1461,7 +1461,7 @@ pre .ot {
     border: 0.4375rem solid #17151a;
     border-radius: 1.75rem !important;
   }
-  .pelicula.v-prosecnur {
+  .pelicula:is(.v-prosecnur, .v-flowtracker) {
     aspect-ratio: 4 / 5;
     box-sizing: border-box;
     width: 100%;
