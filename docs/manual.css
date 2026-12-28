@@ -949,3 +949,66 @@ main > .doc {
 .doc pre.sourceCode.html code {
   white-space: pre-wrap;
 }
+
+/* Manual de IncoreR: mismo fondo, letra de lectura y líneas que la página del paquete */
+body:has(> main > .man.inc:first-child) {
+  --papel: #edebf0;
+  --cab-f: var(--papel);
+  --linea: #cbc6d3;
+  background: var(--papel);
+}
+.man.inc {
+  background: none;
+}
+.man.inc :is(.boton, .boton.borde) {
+  border-radius: 9px;
+}
+.man.inc ~ :is(.doc, :has(.doc)) {
+  border-top: 2px solid;
+}
+.man.inc :is(.grande, dd),
+.man.inc ~ :is(.doc, :has(.doc)) :is(p, li, dd):not(.galeria *, .doc-toc *) {
+  font-family: var(--serif);
+}
+.man.inc ~ :is(.doc, :has(.doc)) :is(pre, blockquote, .mas, .captura img, .galeria img, .doc-toc a, input),
+.man.inc ~ :is(.doc, :has(.doc)) :is(figure, .cell-output-display) img {
+  border-radius: 9px;
+}
+.man.inc ~ :is(.doc, :has(.doc)) :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
+  padding-inline: 0.25em;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tinta) 7%, transparent);
+}
+.man.inc ~ :is(.doc, :has(.doc)) :is(blockquote, .cell-output pre, pre[style], thead th) {
+  background: #fff !important;
+}
+.man.inc ~ :is(.doc, :has(.doc)) thead th {
+  border-bottom: 2px solid;
+  background: none !important;
+}
+.man.inc ~ :is(.doc, :has(.doc)) .galeria {
+  padding: 1.25rem 0 0;
+  border-top: 2px solid;
+  border-radius: 0;
+  background: none;
+}
+.man.inc ~ :is(.doc, :has(.doc)) .galeria code {
+  background: none;
+}
+.man.inc ~ :is(.doc, :has(.doc)) .doc-toc a.activo {
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 3px 0 #c2185b;
+}
+@media (hover: hover) {
+  .man.inc ~ :is(.doc, :has(.doc)) .doc-toc a:hover {
+    background: color-mix(in srgb, var(--tinta) 6%, transparent);
+  }
+}
+@media print {
+  body:has(> main > .man.inc) {
+    background: none;
+  }
+}

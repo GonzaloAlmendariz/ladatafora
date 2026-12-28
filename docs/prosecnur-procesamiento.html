@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Procesamiento, Prosecnur, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Revisa, codifica y analiza las respuestas, y prepara las tablas y el informe." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Procesamiento, Prosecnur, Gonzalo Almendariz" />
+    <meta property="og:description" content="Revisa, codifica y analiza las respuestas, y prepara las tablas y el informe." />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-procesamiento.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="ampliar.css" />
+    <link rel="stylesheet" href="prosecnur-guia.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="prosecnur-casa.css" />
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body class="pg casa" style="--mod: #0f766e">
+    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
+    <main>
+<nav class="pg-barra" aria-label="Módulos de Prosecnur"><a class="pg-inicio" href="guia-prosecnur.html"><img src="img/logo/prosecnur.webp" width="24" height="24" alt="" />Prosecnur</a><a href="prosecnur-muestra.html" style="--punto: #7260ae">Cálculo de muestra</a><a href="prosecnur-formularios.html" style="--punto: #6466bd">Formularios</a><a href="prosecnur-hojas-de-ruta.html" style="--punto: #ac563b">Hojas de ruta</a><a href="prosecnur-material-de-campo.html" style="--punto: #4f752c">Material de campo</a><a href="prosecnur-monitoreo.html" style="--punto: #a0464e">Monitoreo</a><a href="prosecnur-procesamiento.html" style="--punto: #0f766e" aria-current=page>Procesamiento</a><a href="prosecnur-presentaciones.html" style="--punto: #4467ae">Presentaciones</a></nav>
+<section class="pg-hero">
+<div class="pg-tit"><p>Módulo 6 de 7</p><h1>Procesamiento</h1></div>
+<div class="pg-que"><p class="grande">Revisa, codifica y analiza las respuestas, y prepara las tablas y el informe.</p><dl><div><dt>Recibe</dt><dd>Base de respuestas y su formulario</dd></div><div><dt>Entrega</dt><dd>Base limpia, tablas, libro de códigos e informe</dd></div></dl></div>
+<div class="pg-cine"><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-codificacion.webp" aria-label="Módulo Procesamiento de Prosecnur, con datos ficticios"><source src="video/pro-codificacion-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-codificacion.mp4" type="video/mp4" /></video></div></div>
+</section>
+<nav class="pg-indice" aria-label="Secciones de Procesamiento"><h2>Secciones</h2><ol><li><a href="#carga">Carga</a></li><li><a href="#validacion">Validación</a></li><li><a href="#codificacion">Codificación</a></li><li><a href="#analitica">Analítica</a></li><li><a href="#graficos">Gráficos</a></li></ol></nav>
+<div class="pg-intro"><div class="pg-fila"><div class="pg-txt"><p>Procesamiento lleva las respuestas recibidas hasta las tablas y el informe. Tiene cinco secciones que se recorren en orden, y cada una parte del resultado de la anterior.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Sección</th><th scope="col">Entrada</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td data-col="Sección">Carga</td><td data-col="Entrada">Archivo de respuestas y formulario</td><td data-col="Resultado">Base cargada</td></tr><tr><td data-col="Sección">Validación</td><td data-col="Entrada">Base cargada</td><td data-col="Resultado">Base limpia</td></tr><tr><td data-col="Sección">Codificación</td><td data-col="Entrada">Respuestas de texto</td><td data-col="Resultado">Base codificada</td></tr><tr><td data-col="Sección">Analítica</td><td data-col="Entrada">Base limpia o codificada</td><td data-col="Resultado">Tablas, indicadores y libro de códigos</td></tr><tr><td data-col="Sección">Gráficos</td><td data-col="Entrada">Resultados</td><td data-col="Resultado">Informe en PowerPoint o Word</td></tr></tbody></table></div></div></div>
+</div>
+<section class="pg-sec" id="carga" data-seccion="Carga">
+<h2>Carga</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Una base se carga desde un archivo de Excel, CSV o SPSS, desde KoboToolbox o SurveyMonkey, o desde Monitoreo. Junto con las respuestas se carga el formulario, que indica el tipo de cada pregunta, sus opciones y sus condiciones.</p></div><div class="pg-med"><figure><img src="img/guia/bases.webp" width="1920" height="1200" alt="Pestaña Bases con dos bases cargadas y las opciones para agregar otra" loading="lazy" decoding="async" /><figcaption>Estudio con dos bases, una por cada medición</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>La pestaña Revisión comprueba que cada pregunta tenga su columna y que los códigos coincidan con las listas. También avisa si hay columnas que no están en el formulario y si alguna parece contener datos personales. En el ejemplo detecta una columna de teléfonos y la deja fuera del análisis hasta que alguien decida incorporarla.</p></div><div class="pg-med"><figure><img src="img/guia/revision.webp" width="1920" height="1200" alt="Pestaña Revisión con cinco comprobaciones y una columna de teléfonos por decidir" loading="lazy" decoding="async" /><figcaption>Columna con un posible dato personal</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="validacion" data-seccion="Validación">
+<h2>Validación</h2>
+<div class="pg-fila"><div class="pg-txt"><p>La validación busca respuestas que contradicen el formulario o las reglas del estudio, y registra qué se hizo con cada una. Empieza en Explorar, donde se revisa la distribución de cada pregunta.</p></div><div class="pg-med"><figure><img src="img/guia/explorar.webp" width="1920" height="1200" alt="Pestaña Explorar con la pregunta Seguridad de la ruta y sus cinco respuestas" loading="lazy" decoding="async" /><figcaption>Distribución de una escala en la base recibida</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Las reglas se obtienen del formulario: preguntas obligatorias, saltos y restricciones. Se pueden añadir reglas propias, por ejemplo que una persona sin bicicletas en el hogar no declare usar una propia. El botón "Auditar" aplica las reglas a todos los casos.</p></div><div class="pg-med"><figure><img src="img/guia/validacion-reglas.webp" width="1920" height="1200" alt="Pestaña Reglas con las familias obligatorias, saltos y restricciones" loading="lazy" decoding="async" /><figcaption>Reglas obtenidas del formulario</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>En Hallazgos se decide el tratamiento de cada inconsistencia. Toda decisión lleva un motivo escrito.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Tratamiento</th><th scope="col">Cuándo corresponde</th></tr></thead><tbody><tr><td data-col="Tratamiento">Dejar como está</td><td data-col="Cuándo corresponde">El valor es real y el resto del caso lo respalda</td></tr><tr><td data-col="Tratamiento">Revisar con la ficha física</td><td data-col="Cuándo corresponde">Existe un registro en papel para comprobarlo</td></tr><tr><td data-col="Tratamiento">Corregir el valor</td><td data-col="Cuándo corresponde">Se conoce la respuesta correcta</td></tr><tr><td data-col="Tratamiento">Vaciar la respuesta</td><td data-col="Cuándo corresponde">El valor es imposible y no se puede confirmar</td></tr><tr><td data-col="Tratamiento">Excluir los casos</td><td data-col="Cuándo corresponde">La persona no pertenece a la población del estudio</td></tr></tbody></table></div><figure><img src="img/guia/hallazgos.webp" width="1920" height="1200" alt="Histograma de la edad con los límites de 18 y 80 años y panel de decisión con Excluir los casos" loading="lazy" decoding="async" /><figcaption>Dos personas fuera del rango de edad, de 17 y 84 años</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Al cerrar la base se aplican las decisiones y se genera la base limpia, junto con un registro de cada cambio. En el ejemplo se excluyen dos casos, se vacía un valor y quedan 318 respuestas. Si más adelante aparece un problema, la base se puede reabrir.</p></div><div class="pg-med"><figure><img src="img/guia/cierre.webp" width="1920" height="1200" alt="Pestaña Cierre con las decisiones aplicadas, su motivo y su cantidad" loading="lazy" decoding="async" /><figcaption>Base cerrada con 318 de 320 casos</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="codificacion" data-seccion="Codificación">
+<h2>Codificación</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Las respuestas abiertas se agrupan en códigos. Las que tienen el mismo texto se asignan juntas, y el avance de cada pregunta queda a la vista.</p><p>La sección tiene tres pestañas. En Preguntas se elige qué se codifica. En Codificar se crean los códigos y se les asignan las respuestas, que aparecen agrupadas por texto y ordenadas por frecuencia. En Aplicar se añaden los códigos a la base.</p></div><div class="pg-med"><figure><img src="img/guia/codificar.webp" width="1920" height="1200" alt="Pestaña Codificar con las preguntas, las respuestas por codificar y los códigos Ciclovías, Estado de la pista e Iluminación" loading="lazy" decoding="async" /><figcaption>Tres códigos creados y 76 de 318 respuestas asignadas</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>La respuesta original se conserva. Los códigos se guardan en una columna nueva, terminada en <code>_recod</code>, y también se añaden al formulario.</p></div><div class="pg-med"><figure><img src="img/guia/aplicar.webp" width="1920" height="1200" alt="Pestaña Aplicar con dos preguntas, cinco códigos nuevos y las respuestas que quedan sin código" loading="lazy" decoding="async" /><figcaption>Columnas nuevas que recibirá la base</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="analitica" data-seccion="Analítica">
+<h2>Analítica</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Analítica prepara las variables y produce las tablas. Las tres primeras pestañas definen cómo se leen los datos.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Pestaña</th><th scope="col">Función</th></tr></thead><tbody><tr><td data-col="Pestaña">Variables</td><td data-col="Función">Etiquetas, secciones y variables que se incluyen</td></tr><tr><td data-col="Pestaña">Categorías</td><td data-col="Función">Orden de las respuestas y códigos especiales, como "No sabe"</td></tr><tr><td data-col="Pestaña">Indicadores</td><td data-col="Función">Puntajes que resumen varias preguntas</td></tr><tr><td data-col="Pestaña">Ponderación</td><td data-col="Función">Ajuste de la muestra a la población</td></tr><tr><td data-col="Pestaña">Frecuencias</td><td data-col="Función">Distribución de cada pregunta</td></tr><tr><td data-col="Pestaña">Cruces</td><td data-col="Función">Comparación de una pregunta entre grupos</td></tr><tr><td data-col="Pestaña">Comparativos</td><td data-col="Función">Comparación entre mediciones o bases</td></tr><tr><td data-col="Pestaña">Entrega</td><td data-col="Función">Archivos finales del estudio</td></tr></tbody></table></div></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Las listas ordinales se marcan como tales, y las tablas conservan su orden en lugar de ordenarlas por frecuencia.</p></div><div class="pg-med"><figure><img src="img/guia/categorias.webp" width="1920" height="1200" alt="Pestaña Categorías con las cinco opciones de una escala y la opción Es ordinal activada" loading="lazy" decoding="async" /><figcaption>Escala marcada como ordinal</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Un indicador reúne varias preguntas en un puntaje. En el ejemplo, el índice general es el promedio de los puntajes de recorrido e infraestructura. El panel muestra cómo se calcula, cuántos casos tienen valor y su margen de error.</p></div><div class="pg-med"><figure><img src="img/guia/indicadores.webp" width="1920" height="1200" alt="Pestaña Indicadores con el índice general de 63.1 y sus dos componentes" loading="lazy" decoding="async" /><figcaption>Índice compuesto de dos puntajes</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Ponderación usa una columna de pesos de la base o reequilibra la muestra por estrato. Muestra además el tamaño efectivo y los pesos mínimo y máximo.</p><p>Un cruce compara las respuestas de varios grupos. Las letras señalan qué columnas se diferencian, según la prueba o la diferencia mínima definida para el estudio. Una columna con menos de 50 casos se marca con <code>.b</code> y no se compara.</p></div><div class="pg-med"><figure><img src="img/guia/cruces.webp" width="1920" height="1200" alt="Tabla de porcentajes por columna para bicicleta propia, pública, eléctrica y otra, con la base de cada grupo" loading="lazy" decoding="async" /><figcaption>Seguridad de la ruta según el tipo de bicicleta</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Entrega reúne los archivos finales: la base en SPSS, CSV y Excel, un código de R que permite reproducir el procesamiento, el libro de códigos, el formulario final, la ficha técnica y las tablas.</p></div><div class="pg-med"><figure><img src="img/guia/entrega.webp" width="1920" height="1200" alt="Pestaña Entrega con ocho entregables y las variables del libro de códigos" loading="lazy" decoding="async" /><figcaption>Entregables de la base y vista previa del libro de códigos</figcaption></figure><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-procesamiento.webp" aria-label="Seguridad de la ruta en cada región y lámina con el resultado, con datos ficticios"><source src="video/pro-procesamiento-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-procesamiento.mp4" type="video/mp4" /></video></div><figcaption>Comparación entre regiones</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="graficos" data-seccion="Gráficos">
+<h2>Gráficos</h2>
+<div class="pg-fila"><div class="pg-txt"><p>La sección Gráficos arma el informe lámina por lámina. A la izquierda está la estructura, con la portada, los capítulos y las láminas. Al centro se edita la lámina elegida, con su título, el gráfico y la base de casos.</p></div><div class="pg-med"><figure><img src="img/guia/laminas.webp" width="1920" height="1200" alt="Editor de láminas con un gráfico de barras de Seguridad de la ruta y la base de 318 ciclistas" loading="lazy" decoding="async" /><figcaption>Lámina con la distribución de una pregunta</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>En Informe se definen las comparaciones, la ficha técnica y las reglas de redondeo. En Formato se eligen los colores, la letra y los logos. Salida revisa si hay láminas con pendientes antes de exportar. El informe se genera en PowerPoint, con gráficos que se pueden editar, o en Word.</p></div><div class="pg-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-graficos.webp" aria-label="Galería de tipos de gráfico y cambio de barras a dona, con datos ficticios"><source src="video/pro-graficos-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-graficos.mp4" type="video/mp4" /></video></div><figcaption>Cambio del tipo de gráfico de una lámina</figcaption></figure></div></div>
+
+<div class="pg-ejemplo"><h3>Ejemplo guiado: de una inconsistencia a la tabla</h3><ol><li>En Validación, abre Reglas y pulsa "Auditar".</li><li>En Hallazgos, elige la regla de la edad. Hay dos casos fuera del rango de 18 a 80.</li><li>Elige "Excluir los casos", escribe el motivo y pulsa "Guardar y seguir".</li><li>Resuelve los demás hallazgos y, en Cierre, pulsa "Cerrar la base".</li><li>En Analítica, abre Frecuencias. El total de cada tabla pasa de 320 a 318.</li></ol></div></section>
+
+<nav class="pg-sigue" aria-label="Otros módulos"><a href="prosecnur-monitoreo.html" style="--mod: #a0464e"><span>Módulo anterior</span><b>Monitoreo</b></a><a class="pg-todos" href="guia-prosecnur.html#modulos"><span>Prosecnur</span><b>Todos los módulos</b></a><a href="prosecnur-presentaciones.html" style="--mod: #4467ae"><span>Módulo siguiente</span><b>Presentaciones</b></a></nav>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contacto</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Enlaces">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web.js"></script>
+    <script type="module" src="prosecnur-guia.js"></script>
+    <script type="module" src="prosecnur-figuras.js"></script>
+    <script type="module" src="menu.js"></script>
+  </body>
+</html>

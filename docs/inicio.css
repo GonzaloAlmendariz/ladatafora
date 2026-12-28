@@ -74,6 +74,12 @@
   white-space: nowrap;
   letter-spacing: -0.01em;
 }
+/* En pantallas medianas, "Recursos para aprender a analizar datos" cabe en una línea sin tocar el título siguiente */
+@media (min-width: 62.5625em) and (max-width: 87.5em) {
+  .franja h2 {
+    font-size: min(var(--t-ficha), 1.45vw);
+  }
+}
 .franja a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -92,9 +98,6 @@
   width: 3.25rem;
   height: 3.25rem;
   border-radius: var(--r);
-}
-.franja .logo.arco {
-  padding: 0.375rem;
 }
 .franja .logo.tapa {
   height: auto;
