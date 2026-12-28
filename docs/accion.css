@@ -26,11 +26,11 @@ footer nav a {
   text-decoration: none;
 }
 /* La dirección de una referencia y el correo se leen como texto */
-.doc a.uri,
+.doc p a.uri.uri,
 footer .correo {
   text-decoration: none;
 }
-.doc a.uri {
+.doc p a.uri.uri {
   color: inherit;
 }
 @media (hover: hover) {
