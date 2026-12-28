@@ -99,6 +99,7 @@ body.pg:has(> main > .pg-hero) {
   min-height: 2.75rem;
   padding: 0 1rem;
   border-radius: 99rem;
+  background: rgb(255 255 255 / 0.07);
   font-size: var(--t-apoyo);
   font-weight: 500;
   text-decoration: none;
@@ -118,7 +119,8 @@ body.pg:has(> main > .pg-hero) {
   border-radius: 0.3125rem;
 }
 .pg-barra [aria-current] {
-  background: color-mix(in srgb, var(--barra), #fff 17%);
+  background: #fff;
+  color: var(--mod-h);
   font-weight: 600;
 }
 .pg-barra a:focus-visible {
@@ -131,7 +133,7 @@ body.pg:has(> main > .pg-hero) {
     color: #002457;
   }
   .pg-barra a:not([aria-current]):hover {
-    background: rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.18);
   }
 }
 
@@ -788,5 +790,27 @@ main > .it {
   .pg footer nav a:hover {
     background: #fff;
     color: var(--tinta);
+  }
+}
+
+/* Capturas recortadas: las anchas ocupan la página y las angostas van en pareja */
+.pg picture {
+  display: contents;
+}
+.pg figure img {
+  height: auto;
+}
+.pg-fila.gran .pg-med {
+  grid-column: 1 / -1;
+}
+.pg-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 26rem));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3.5rem);
+  align-items: start;
+}
+@media (max-width: 47.5em) {
+  .pg-par {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
