@@ -125,7 +125,7 @@
           </p>
           <ul aria-label="Pantallas de IncoreR Web">
             <li><a href="incorer-web.html#/panorama"><b>Mapa y puestos</b><span>Las 25 regiones según su puntaje general, un pilar o un indicador</span></a></li>
-            <li><a href="incorer-web.html#/region?r=CUS"><b>Perfil de una región</b><span>Pilares, indicadores y regiones similares, con un resumen que se puede copiar</span></a></li>
+            <li><a href="incorer-web.html#/region?r=CUS"><b>Perfil de una región</b><span>Pilares, indicadores y regiones similares, con un resumen de una página para imprimir o compartir</span></a></li>
             <li><a href="incorer-web.html#/comparacion?rs=CUS,AQP,PUN"><b>Comparación</b><span>Hasta cinco regiones en un mismo gráfico</span></a></li>
             <li><a href="incorer-web.html#/matriz"><b>Matriz</b><span>Puntaje de todas las regiones en cada pilar e indicador</span></a></li>
             <li><a href="incorer-web.html#/relacion"><b>Relación</b><span>Dispersión y correlación de dos indicadores</span></a></li>
@@ -148,7 +148,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
 <span class="fu">library</span>(incorer)
 <span class="fu">valor_mapa</span>(2025, <span class="st">"SAL2"</span>) <span class="co"># Anemia infantil</span></pre></div>
           <dl>
-            <div><dt>Versión</dt><dd>0.11.0, para R 4.2 o superior</dd></div>
+            <div><dt>Versión</dt><dd>0.12.0, para R 4.2 o superior</dd></div>
             <div><dt>Licencia</dt><dd>MIT, que permite usar y modificar el código</dd></div>
             <div><dt>Código</dt><dd><a class="accion" href="https://github.com/GonzaloAlmendariz/incorer">Repositorio en GitHub</a></dd></div>
           </dl>
@@ -156,19 +156,19 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
         <div class="inc-funciones">
           <h3>Mapas y gráficos</h3>
           <ul>
-            <li><a href="manual-incorer.html#barras"><code>general_<wbr />barras()</code><span>Puntaje general o de un pilar, en barras</span><img src="img/manual-incorer/07.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#valor-de-los-indicadores"><code>valor_<wbr />mapa()</code><span>Dato original de un indicador en el mapa, como el porcentaje de niños con anemia</span><img src="img/manual-incorer/31.webp" width="1344" height="1120" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#puestos"><code>general_<wbr />puestos()</code><span>Puesto de cada región en las ediciones de 2016 a 2025</span><img src="img/manual-incorer/15.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#cambio-entre-dos-ediciones"><code>general_<wbr />cambio()</code><span>Puntos que cambió cada región entre dos ediciones</span><img src="img/manual-incorer/16.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#puntaje-de-los-indicadores"><code>indc_<wbr />heatmap()</code><span>Puntaje de todas las regiones en los indicadores de un pilar</span><img src="img/manual-incorer/25.webp" width="1344" height="1056" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#dispersión-y-distribución-1"><code>valor_<wbr />ridgeline()</code><span>Distribución de un indicador entre las regiones, por edición</span><img src="img/manual-incorer/36.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#relación-entre-indicadores"><code>bivalor_<wbr />correlaciones()</code><span>Correlación entre varios indicadores</span><img src="img/manual-incorer/39.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#ficha"><code>ficha_<wbr />region()</code><span>Lámina con los pilares, la evolución y los puestos extremos de una región</span><img src="img/manual-incorer/41.webp" width="1600" height="1376" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#diferencia"><code>diferencia_<wbr />regiones()</code><span>Puntos que aporta cada pilar a la diferencia entre dos regiones</span><img src="img/manual-incorer/42.webp" width="1344" height="576" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#brechas"><code>brecha_<wbr />regiones()</code><span>Distancia entre las regiones de mayor y de menor puntaje, por año</span><img src="img/manual-incorer/46.webp" width="1344" height="992" alt="" loading="lazy" /></a></li>
-            <li><a href="manual-incorer.html#ponderacion"><code>rango_<wbr />puestos()</code><span>Puestos que ocuparía cada región con otro peso de los pilares</span><img src="img/manual-incorer/49.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#barras"><code>general_<wbr />barras()</code><span>Puntaje general o de un pilar, en barras</span><img src="img/manual-incorer/08.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#valor-de-los-indicadores"><code>valor_<wbr />mapa()</code><span>Dato original de un indicador en el mapa, como el porcentaje de niños con anemia</span><img src="img/manual-incorer/32.webp" width="1344" height="1120" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#puestos"><code>general_<wbr />puestos()</code><span>Puesto de cada región en las ediciones de 2016 a 2025</span><img src="img/manual-incorer/16.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#cambio-entre-dos-ediciones"><code>general_<wbr />cambio()</code><span>Puntos que cambió cada región entre dos ediciones</span><img src="img/manual-incorer/17.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#puntaje-de-los-indicadores"><code>indc_<wbr />heatmap()</code><span>Puntaje de todas las regiones en los indicadores de un pilar</span><img src="img/manual-incorer/26.webp" width="1344" height="1056" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#dispersión-y-distribución-1"><code>valor_<wbr />ridgeline()</code><span>Distribución de un indicador entre las regiones, por edición</span><img src="img/manual-incorer/37.webp" width="1344" height="928" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#relación-entre-indicadores"><code>bivalor_<wbr />correlaciones()</code><span>Correlación entre varios indicadores</span><img src="img/manual-incorer/40.webp" width="1344" height="1024" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#ficha"><code>ficha_<wbr />region()</code><span>Lámina con los pilares, la evolución y los puestos extremos de una región</span><img src="img/manual-incorer/42.webp" width="1600" height="1376" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#diferencia"><code>diferencia_<wbr />regiones()</code><span>Puntos que aporta cada pilar a la diferencia entre dos regiones</span><img src="img/manual-incorer/43.webp" width="1344" height="576" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#brechas"><code>brecha_<wbr />regiones()</code><span>Distancia entre las regiones de mayor y de menor puntaje, por año</span><img src="img/manual-incorer/47.webp" width="1344" height="992" alt="" loading="lazy" /></a></li>
+            <li><a href="manual-incorer.html#ponderacion"><code>rango_<wbr />puestos()</code><span>Puestos que ocuparía cada región con otro peso de los pilares</span><img src="img/manual-incorer/50.webp" width="1344" height="1088" alt="" loading="lazy" /></a></li>
           </ul>
-          <figure aria-hidden="true"><img src="img/manual-incorer/07.webp" width="1344" height="928" alt="" loading="lazy" /></figure>
+          <figure aria-hidden="true"><img src="img/manual-incorer/08.webp" width="1344" height="928" alt="" loading="lazy" /></figure>
         </div>
         <h3>Informes, cálculos y fuentes</h3>
         <ul class="inc-otras">
@@ -197,7 +197,7 @@ remotes::<span class="fu">install_github</span>(<wbr><span class="st">"GonzaloAl
         <div>
           <h3>Cita del paquete</h3>
           <p data-copia="Copiar cita" data-copiado="Cita copiada">
-            Almendariz Villanueva, G. (2026). <em>IncoreR</em> (versión 0.11.0) [Paquete de R].
+            Almendariz Villanueva, G. (2026). <em>IncoreR</em> (versión 0.12.0) [Paquete de R].
             https://github.com/<wbr />GonzaloAlmendariz/<wbr />incorer
           </p>
         </div>
