@@ -13,4 +13,4 @@ ampliar(".pg-sec figure img");
 // El módulo actual queda a la vista en la barra, también en el teléfono
 const barra = document.querySelector(".pg-barra"),
   actual = barra.querySelector("[aria-current]");
-barra.scrollLeft = actual.offsetLeft - (barra.clientWidth - actual.offsetWidth) / 2;
+barra.scrollLeft = actual.matches(".pg-inicio") ? 0 : actual.offsetLeft - (barra.clientWidth + barra.firstElementChild.offsetWidth - actual.offsetWidth) / 2;
