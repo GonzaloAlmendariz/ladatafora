@@ -346,7 +346,7 @@
 }
 .estudios span {
   margin-bottom: 1rem;
-  font: 600 clamp(2.75rem, 4vw, 5.5rem)/0.95 var(--serif);
+  font: 600 var(--t-anio)/0.95 var(--serif);
   letter-spacing: -0.04em;
   color: var(--magenta);
 }

@@ -8,7 +8,7 @@
 }
 .perfil .anio h3,
 .perfil .cursos h3 {
-  font-size: var(--t-seccion);
+  font-size: var(--t-anio);
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--magenta);
