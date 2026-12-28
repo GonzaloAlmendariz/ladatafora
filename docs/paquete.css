@@ -651,3 +651,10 @@ main > section.b.fuentes {
 :is(.tarjetas-r, .otras-r, .pantallas-w) a:active {
   transform: scale(0.98);
 }
+
+/* La etiqueta más larga de la ficha entra en una línea */
+@media (min-width: 47.5625em) {
+  .paquete.proy dl div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
