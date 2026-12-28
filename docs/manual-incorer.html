@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de IncoreR, Gonzalo Almendariz</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manual del paquete IncoreR para R, con ejemplos de mapas, puestos, comparaciones y fichas de las regiones del Perú con los datos del INCORE."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:title" content="Manual de IncoreR, Gonzalo Almendariz"><meta property="og:description" content="Manual del paquete IncoreR para R, con ejemplos de mapas, puestos, comparaciones y fichas de las regiones del Perú con los datos del INCORE."><meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-manual-incorer.jpg">
 <meta property="og:image:alt" content="Cuatro gráficos hechos con IncoreR"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/manual-incorer.html"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono-telefono.png"><link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="ampliar.css"><link rel="stylesheet" href="copiar.css"><link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="accion.css"></head><body>
 <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
-<main><section class="man inc"><div class="b"><h1 class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><span>Manual de IncoreR</span></h1><p class="grande">Instrucciones para obtener tablas, mapas y gráficos de las regiones del Perú con R, un programa gratuito de análisis de datos</p><nav aria-label="IncoreR"><a class="boton" href="incorer.html">Página del paquete</a><a class="boton borde" href="incorer-web.html">IncoreR Web</a></nav><dl class="datos-man"><div><dt>Fuente</dt><dd>INCORE 2025, Instituto Peruano de Economía (IPE)</dd></div><div><dt>Datos</dt><dd>25 regiones, 6 pilares y 42 indicadores, de 2016 a 2025</dd></div><div><dt>Versión</dt><dd>IncoreR 0.12.0</dd></div><div><dt>Lenguaje</dt><dd>R 4.2 o superior</dd></div></dl></div></section><article class="doc">
+<main><section class="man inc"><div class="b"><h1 class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><span>Manual de IncoreR</span></h1><p class="grande">Instrucciones para obtener tablas, mapas y gráficos de las regiones del Perú con R, un programa gratuito de análisis de datos</p><nav aria-label="IncoreR"><a class="boton" href="incorer.html">Página del paquete</a><a class="boton borde" href="incorer-web.html">IncoreR Web</a></nav><dl class="datos-man"><div><dt>Fuente</dt><dd>INCORE 2025, Instituto Peruano de Economía (IPE)</dd></div><div><dt>Datos</dt><dd>25 regiones, 6 pilares y 42 indicadores, de 2016 a 2025</dd></div><div><dt>Versión</dt><dd>IncoreR 0.13.0</dd></div><div><dt>Lenguaje</dt><dd>R 4.2 o superior</dd></div></dl></div></section><article class="doc">
 
 
 
@@ -179,7 +179,7 @@
 </tr>
 <tr class="even">
 <td>Comparación</td>
-<td>Hasta cinco regiones por pilar, por edición y por indicador, y aporte de cada uno a la diferencia entre dos regiones</td>
+<td>Diferencias entre dos regiones, por pilar y por indicador, y evolución de hasta cinco</td>
 </tr>
 <tr class="odd">
 <td>Matriz</td>
@@ -248,7 +248,9 @@
 </figure>
 </div>
 <p>Al abrir Inicio, el mapa y los puestos recorren las ediciones, de la primera a la más reciente. En Región, Panorama, Comparación, Relación y Ponderación, el botón “Más detalle” abre las tablas y los cálculos adicionales. El botón “Código de R” muestra la instrucción que produce el mismo resultado con el paquete. Cada gráfico se descarga como imagen PNG. La dirección de la página guarda la región, el indicador, la edición, los valores simulados y los pesos, de modo que se puede volver a la misma vista.</p>
-<p>En “Región”, el botón “Resumen en una página” reúne en una hoja A4 el puntaje, el puesto, los pilares, la evolución y los indicadores con mejor y peor puesto, cada uno con su definición y el promedio de las regiones. La hoja incluye la fuente y se puede imprimir, guardar en PDF, descargar como imagen o compartir desde el teléfono.</p>
+<p>En “Región”, el botón “Resumen en una página” reúne en una hoja A4 el puntaje, el puesto, los pilares, la evolución y los indicadores con mejor y peor puesto, cada uno con su definición y el valor nacional. La hoja incluye la fuente y se puede imprimir, guardar en PDF, descargar como imagen o compartir desde el teléfono.</p>
+<p>Cada región tiene su propia dirección, que termina en su nombre sin tildes: <code>#/cusco</code>, <code>#/lima-provincias</code>. El botón “Copiar enlace” de “Región” la copia para enviarla.</p>
+<p>IncoreR ordena las regiones por su puntaje. En la edición 2025, seis puestos de la base del IPE no siguen ese orden, dos en Entorno económico y cuatro en Apertura externa. “Acerca del índice” los enumera.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img loading="lazy" aria-label="Resumen de Cusco en una hoja A4, con su puntaje, sus pilares, su evolución y sus indicadores con mejor y peor puesto" src="img/manual-incorer/07.webp" class="img-fluid figure-img" style="width:70.0%" alt="Resumen de Cusco en una hoja A4, con su puntaje, sus pilares, su evolución y sus indicadores con mejor y peor puesto"></p>
@@ -838,7 +840,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="gmwezxzplz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="ccleopfcrl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
