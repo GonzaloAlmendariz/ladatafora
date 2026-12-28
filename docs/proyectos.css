@@ -1,3 +1,66 @@
+/* Simulaciones de la Datáfora */
+.sims {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(2.5rem, 4.5vw, 4.5rem) var(--m);
+  background: #e9edf5;
+}
+.sims ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sims li {
+  overflow: hidden;
+  padding-bottom: 1.375rem;
+  border-radius: var(--r);
+  background: #fff;
+}
+.sims li :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 600;
+  object-fit: cover;
+  margin-bottom: 1.125rem;
+  border-bottom: 1px solid #dbe1ec;
+}
+.sims h3,
+.sims li p {
+  padding-inline: 1.25rem;
+}
+.sims li p {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 62.5em) {
+  .sims ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 47.5em) {
+  .sims ul {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 0.75rem;
+    margin-inline: calc(var(--m) * -1);
+    padding-inline: var(--m);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m);
+    scrollbar-width: none;
+  }
+  .sims li {
+    scroll-snap-align: start;
+  }
+}
+
 /* Página Proyectos. Usa los colores y las letras de web.css */
 html {
   scroll-padding-top: 4rem;
@@ -47,7 +110,7 @@ html {
   height: 3px;
   background: var(--magenta);
   transform: scaleX(0);
-  transition: transform 0.3s var(--sale);
+  transition: transform var(--d-2) var(--sale);
 }
 .barra-p a[aria-current] {
   font-weight: 600;
@@ -81,12 +144,6 @@ html {
   border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   font: 600 clamp(1.375rem, 1.8vw, 2rem)/1.2 var(--serif);
   letter-spacing: -0.015em;
-}
-.proy .grupo {
-  margin-bottom: 1.5rem;
-}
-.psn-cab > p:last-child {
-  font-size: 1.0625rem;
 }
 
 /* Libro */
@@ -166,7 +223,7 @@ html {
   border-radius: var(--r);
   background: #fff;
   text-decoration: none;
-  transition: transform 0.4s var(--sale);
+  transition: transform var(--d-3) var(--sale);
 }
 .comun-f a:hover {
   transform: translateY(-4px);
@@ -217,35 +274,9 @@ html {
     scroll-snap-align: start;
   }
 }
-
-/* La categoría queda junto a su primer proyecto */
-.psn > .grupo {
-  margin-bottom: calc(clamp(1.75rem, 3vw, 3rem) * -0.35);
-}
-.psn-cab {
-  align-items: start;
-}
-@media (min-width: 62.5625em) {
-  .psn {
-    padding-top: clamp(2rem, 2.6vw, 3.5rem);
-  }
-  .psn-cab > p {
-    padding-top: 0.25rem;
-  }
-}
 @media (min-width: 81.25em) {
-  .proy > .b:has(> .grupo) {
-    row-gap: 1.5rem;
-    padding-top: clamp(2rem, 2.6vw, 3.5rem);
-  }
-  .proy .grupo {
-    margin-bottom: 0;
-  }
-  .psn-det {
+  .sims {
     padding-block: clamp(2rem, 2.8vw, 3.5rem);
-  }
-  .detalle {
-    padding-block: clamp(2rem, 2.8vw, 3.5rem) !important;
   }
 }
 
@@ -278,24 +309,6 @@ html {
   }
 }
 
-.visor figure figcaption {
-  font-size: 1rem;
-}
-.visor .pie {
-  margin-top: 0.25rem;
-  opacity: 0.85;
-}
-@media (min-width: 62.5625em) {
-  .detalle .movil {
-    align-self: center;
-  }
-}
-@media (min-width: 47.5625em) and (max-width: 68.75em) {
-  .detalle ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* En pantallas medianas la barra va sin logos, para que quepan todos los proyectos */
 @media (min-width: 62.5625em) and (max-width: 80em) {
   .barra-p .logo {
@@ -313,7 +326,7 @@ html {
 
 /* Simulaciones de la Datáfora: cada tarjeta abre la suya */
 .sims {
-  background: #dfe4ff;
+  background: var(--lavanda-2);
 }
 .sims li {
   padding: 0;
@@ -342,14 +355,6 @@ html {
   .sims li small {
     padding-inline: 1.0625rem;
   }
-}
-
-/* Pestañas con borde: se reconocen como botones */
-.visor .tabs button {
-  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-}
-.visor .tabs button[aria-selected="true"] {
-  border-color: transparent;
 }
 
 /* Capítulos del libro */
@@ -409,7 +414,7 @@ html {
   background: var(--arena);
 }
 .caps-p .c-azul {
-  background: #cfd6fc;
+  background: var(--lavanda);
 }
 .caps-p .c-rosa {
   background: #f0c5d3;
@@ -443,7 +448,6 @@ html {
 /* Impresión */
 @media print {
   .barra-p,
-  .tabs,
   .botones,
   footer {
     display: none !important;
@@ -452,28 +456,22 @@ html {
     animation: none !important;
     print-color-adjust: exact;
   }
-  .detalle ul,
-  .psn-det ul,
+  .sims ul,
   .caps-p ul {
     grid-auto-flow: row;
     overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
   }
-  .detalle ul,
-  .psn-det ul {
+  .sims ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .caps-p ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .detalle .movil {
-    display: none;
-  }
   li,
   h2,
   dl,
-  .visor,
   .pelicula,
   .obra-pag {
     break-inside: avoid;
@@ -481,11 +479,6 @@ html {
 }
 
 /* En pantallas táctiles las tarjetas ya se leen completas */
-@media (pointer: coarse) {
-  :is(.detalle, .psn-det) .ampliar {
-    display: none;
-  }
-}
 
 /* En el teléfono angosto, los nombres del índice conservan un tamaño que cabe en su tarjeta */
 @media (max-width: 22.4em) {
@@ -509,13 +502,10 @@ html {
   .indice.grupos b.con-logo {
     font-size: 1.125rem !important;
   }
-  .proy dl {
+  .vj dl {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .proy dl div {
-    display: block;
-  }
-  .proy :is(p, li, dt, dd) {
+  .vj :is(p, li, dt, dd) {
     -webkit-hyphens: auto;
     hyphens: auto;
     overflow-wrap: anywhere;

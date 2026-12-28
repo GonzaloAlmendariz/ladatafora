@@ -198,7 +198,7 @@
   background: #fff;
   color: var(--tinta);
   text-decoration: none;
-  transition: transform 0.35s var(--sale);
+  transition: transform var(--d-3) var(--sale);
 }
 .tarjetas-r a:hover {
   transform: translateY(-4px);
@@ -299,7 +299,7 @@
   min-width: calc(100% + 1.5rem);
   margin-inline: -0.75rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: var(--r-1);
 }
 .uso:has(#t-r-mapa[aria-selected="true"]) .l-mapa,
 .uso:has(#t-r-ficha[aria-selected="true"]) .l-ficha,
@@ -333,7 +333,7 @@
   height: 100%;
   object-fit: contain;
   border: 1px solid var(--linea);
-  border-radius: 0.875rem;
+  border-radius: var(--r);
   background: #fff;
 }
 .hojas-r .hoja {
@@ -342,7 +342,7 @@
 .hojas-r table {
   width: 100%;
   border: 1px solid var(--linea);
-  border-radius: 0.875rem;
+  border-radius: var(--r);
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
@@ -374,7 +374,7 @@
   font-weight: 600;
 }
 .hojas-r thead {
-  background: #cfd6fc;
+  background: var(--lavanda);
 }
 @media (max-width: 47.5em) {
   .hojas-r > div {
@@ -432,11 +432,11 @@
   overflow: hidden;
   padding-bottom: 1.125rem;
   border: 1px solid #aab4ea;
-  border-radius: 0.625rem;
+  border-radius: var(--r-2);
   background: #fff;
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.15s;
+  transition: border-color var(--d-1);
 }
 .pantallas-w a:hover {
   border-color: var(--tinta);
