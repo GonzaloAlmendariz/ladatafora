@@ -101,12 +101,17 @@
 .franja .logo {
   transition: transform var(--d-3) var(--sale);
 }
-.franja a:hover .logo {
-  transform: translateY(-0.25rem);
+@media (hover: hover) {
+  .franja a:hover .logo {
+    transform: translateY(-0.25rem);
+  }
+  .franja a:hover b {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
 }
-.franja a:hover b {
-  text-decoration: underline 2px;
-  text-underline-offset: 0.2em;
+.franja a:active .logo {
+  transform: scale(0.92);
 }
 .lib {
   background: var(--magenta);
@@ -755,5 +760,76 @@ main:has(> .aviso) + footer {
   .estudios li,
   .clases li {
     display: block;
+  }
+}
+
+/* Impresión: cada proyecto entero, con sus colores y la imagen fija de su video */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html {
+    font-size: 11px;
+  }
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cab {
+    position: static;
+  }
+  .cab nav,
+  .boton,
+  .copiar,
+  .encuesta,
+  .muestra,
+  .pelicula video,
+  .conceptos {
+    display: none !important;
+  }
+  .hero .foto img {
+    min-height: 0;
+    max-height: 22rem;
+  }
+  .banda {
+    display: grid !important;
+    min-height: 0 !important;
+    padding: 2.5rem var(--m) !important;
+  }
+  .banda:has(> .pelicula) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+    gap: 1.5rem 2rem;
+    align-items: center;
+  }
+  .banda:has(> .pelicula) > :is(.txt, .pelicula) {
+    grid-area: auto;
+    order: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+  .banda > .pelicula {
+    display: block !important;
+    order: 1;
+  }
+  /* En pantallas anchas esta imagen no se descarga y saldría en blanco */
+  .banda.inc {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .banda.inc > .pelicula {
+    display: none !important;
+  }
+  .mitades {
+    display: block;
+  }
+  .banda,
+  .tomo,
+  .clases,
+  .franja,
+  .estudios li,
+  footer {
+    break-inside: avoid;
   }
 }
