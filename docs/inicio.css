@@ -672,14 +672,14 @@
   }
 }
 @media (max-width: 47.5em) {
-  /* El video empieza debajo del encabezado de la simulación, que salía cortado */
+  /* Misma proporción que el video para teléfono */
   .dat .pelicula {
-    aspect-ratio: 1080 / 1976;
-    background-position: 50% 100%;
+    aspect-ratio: 1 / 2;
+    background-position: 50% 0;
   }
   .dat .pelicula video {
     object-fit: cover;
-    object-position: 50% 100%;
+    object-position: 50% 0;
   }
 }
 /* Tableta: el nombre a la izquierda y la presentación a la derecha */
@@ -733,9 +733,9 @@
   }
 }
 @media (min-width: 47.5625em) {
-  /* El video termina donde termina la simulación, sin la franja blanca de abajo */
+  /* Misma proporción que el video */
   .dat .pelicula {
-    aspect-ratio: 1920 / 1116;
+    aspect-ratio: 1920 / 1200;
     background-position: 50% 0;
   }
   .dat .pelicula video {

@@ -1757,7 +1757,7 @@ pre .ot {
 .simul .pelicula {
   align-self: center;
   background-position: 50% 0;
-  aspect-ratio: 1920 / 1074;
+  aspect-ratio: 1920 / 1200;
   margin-block: clamp(2.5rem, 5vw, 5rem);
 }
 .v-datafora {
