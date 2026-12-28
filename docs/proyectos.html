@@ -27,6 +27,9 @@
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="viaje.css" />
     <link rel="stylesheet" href="proyectos.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="caracter.css" />
+    <link rel="stylesheet" href="menu.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -136,7 +139,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="casa">
     <header class="cab">
       <a class="nom" href="index.html">Gonzalo Almendariz</a>
       <nav aria-label="Principal">
@@ -146,30 +149,25 @@
     </header>
     <main>
       <section class="b cabeza oscura">
-        <div class="presenta">
-          <h1>Proyectos</h1>
-          <div class="grande">
-            <p>Estos son los proyectos que he desarrollado. Prosecnur acompaña a los investigadores en todas las etapas de una encuesta, ArtTracker sirve para gestionar proyectos y equipos en ciencias sociales, y FlowTracker, para llevar las finanzas personales.</p>
-            <p>También escribí un libro para estudiantes que quieren adentrarse en el análisis cuantitativo, y elaboré IncoreR, que facilita a investigadores y gobiernos locales el uso de los datos del INCORE, el índice de competitividad regional del Instituto Peruano de Economía (IPE).</p>
-          </div>
+        <h1>Proyectos</h1>
+        <p class="todo-intro">Aplicaciones, un libro y un paquete de R que he desarrollado.</p>
+        <nav class="lista-p todo" aria-label="Proyectos por categoría">
+        <div class="g g3">
+          <h2>Aplicaciones</h2>
+          <a class="pro" href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Acompaña todas las etapas de una encuesta, desde el cuestionario hasta los resultados.</span></a>
+          <a class="art" href="#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" /><b>ArtTracker</b><span>Gestión de proyectos y equipos en ciencias sociales.</span></a>
+          <a class="flow" href="#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" /><b>FlowTracker</b><span>Finanzas personales y gastos del hogar.</span></a>
         </div>
-        <nav class="indice grupos" aria-label="Proyectos por categoría">
-          <div class="g g3">
-            <h2>Aplicaciones</h2>
-            <a class="pro" href="#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" /></a>
-            <a class="art" href="#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" /></a>
-            <a class="flow" href="#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" /></a>
-          </div>
-          <div class="g g2">
-            <h2>Recursos para aprender a analizar datos</h2>
-            <a class="lib" href="#libro"><b>R para el análisis de datos</b><span>Libro de acceso libre</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" /></a>
-            <a class="dat" href="#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Gráficos interactivos de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" /></a>
-          </div>
-          <div class="g g1">
-            <h2>Paquete de R</h2>
-            <a class="inc" href="#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" /></a>
-          </div>
-        </nav>
+        <div class="g g2">
+          <h2>Recursos para aprender a analizar datos</h2>
+          <a class="lib" href="#libro"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de acceso libre para iniciarse en el análisis cuantitativo.</span></a>
+          <a class="dat" href="#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Gráficos interactivos incluidos en los capítulos del libro.</span></a>
+        </div>
+        <div class="g g1">
+          <h2>Paquete de R</h2>
+          <a class="inc" href="#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Paquete y página web que facilitan el uso de los datos del INCORE, el índice de competitividad regional del Instituto Peruano de Economía (IPE).</span></a>
+        </div>
+      </nav>
       </section>
       <nav class="barra-p" aria-label="Proyectos de esta página">
         <a href="#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</a
@@ -184,57 +182,68 @@
           <p class="grupo">Aplicaciones</p>
           <h2 class="con-logo" style="view-transition-name: titulo-prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h2>
           <div>
-            <p>Aplicación de escritorio para estudios por encuesta. Sirve para calcular y seleccionar la muestra, dar seguimiento al trabajo de campo y presentar los resultados. La desarrollé en Pulso PUCP para evitar reprocesos y mantener la trazabilidad de los datos entre una etapa y otra.</p>
+            <p>Aplicación de escritorio para quienes investigan con encuestas. Acompaña las distintas etapas de un estudio: permite diseñar el cuestionario y la muestra, dar seguimiento al trabajo de campo, procesar los datos y presentar los resultados en gráficos, informes y páginas web.</p>
           </div>
         </div>
-        <p class="vj-idea">Un estudio por encuesta comprende el diseño de la muestra y del cuestionario, el trabajo de campo, el procesamiento de los datos y el informe. Prosecnur reúne esas etapas en un solo archivo por estudio, y lo definido en una se usa en las siguientes.</p>
+        <div class="vj-retrato">
+          <p class="vj-idea">El cuestionario, la muestra, los datos y los gráficos de una encuesta suelen trabajarse en programas distintos, y cada cambio se copia a mano de uno a otro. Prosecnur guarda el estudio completo en un archivo, y lo definido en una etapa se usa en las siguientes.</p>
+          <img src="img/retrato-campus.webp" srcset="img/retrato-campus-s.webp 800w, img/retrato-campus.webp 1500w" sizes="(max-width: 47.5em) 100vw, 42vw" width="1500" height="1726" alt="Gonzalo Almendariz, autor de Prosecnur" loading="lazy" />
+        </div>
         <div class="vj-pasos">
           <div class="vj-escena">
+            <div class="vj-paso" style="--fondo: #123a6b">
+              <div class="txt">
+                <h3>Diseño del cuestionario</h3>
+                <p class="t">Permite redactar las preguntas, definir cuáles recibe cada persona según lo que ya respondió y probar el cuestionario antes del trabajo de campo.</p>
+                <p class="e"><b>Ejemplo</b> Cuestionario sobre el uso de la bicicleta, con datos ficticios.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-formularios" aria-label="Diseño del cuestionario: edición, mapa de condiciones y prueba del cuestionario, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-formularios.webp" alt="Diseño del cuestionario: edición, mapa de condiciones y prueba del cuestionario, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
+            <div class="vj-paso" style="--fondo: #3b2a5a">
+              <div class="txt">
+                <h3>Tamaño de la muestra</h3>
+                <p class="t">Calcula el tamaño de la muestra de cada grupo según su población, el margen de error y la tasa de respuesta esperada.</p>
+                <p class="e"><b>Ejemplo</b> Operarios, talleres y usuarios de un servicio de bicicletas.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-muestra" aria-label="Tamaño de la muestra de cada grupo según el margen de error, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-muestra.webp" alt="Tamaño de la muestra de cada grupo según el margen de error, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
             <div class="vj-paso" style="--fondo: #5b2a1c">
               <div class="txt">
                 <h3>Selección de manzanas</h3>
-                <p class="t">Selecciona al azar las manzanas de la muestra y traza el orden en que se visitan las viviendas.</p>
-                <p class="c"><b>800</b>entrevistas en 8 distritos, en el estudio de ejemplo</p>
+                <p class="t">Reparte las entrevistas entre los distritos, selecciona al azar las manzanas y traza el orden en que se visitan las viviendas.</p>
+                <p class="e"><b>Ejemplo</b> 800 entrevistas en 8 distritos.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-rutas" aria-label="Selección de manzanas: reparto por distrito en el mapa de Lima y acercamiento a una manzana seleccionada, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-rutas.webp" alt="Selección de manzanas: reparto por distrito en el mapa de Lima y acercamiento a una manzana seleccionada, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #0f3a5f">
               <div class="txt">
-                <h3>Ubicación de las entrevistas</h3>
-                <p class="t">Muestra en el mapa dónde se hizo cada entrevista y a qué distancia quedó de la manzana asignada.</p>
-                <p class="c"><b>498</b>de las 800 entrevistas del ejemplo, ya hechas</p>
+                <h3>Seguimiento del trabajo de campo</h3>
+                <p class="t">Compara las entrevistas realizadas con la meta del estudio y las ubica en el mapa, para comprobar que se hicieron en la manzana asignada.</p>
+                <p class="e"><b>Ejemplo</b> 498 de las 800 entrevistas, ya realizadas.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-monitoreo" aria-label="Avance de las entrevistas y ubicación en el mapa de las que se hicieron en un día, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-monitoreo.webp" alt="Avance de las entrevistas y ubicación en el mapa de las que se hicieron en un día, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #5a1f29">
               <div class="txt">
-                <h3>Entrevistas por revisar</h3>
-                <p class="t">Identifica las entrevistas muy breves o hechas lejos del lugar asignado, y las agrupa por encuestador.</p>
-                <p class="c"><b>50</b>de las 498 entrevistas del ejemplo: 29 muy breves y 21 hechas a más de 300 metros</p>
+                <h3>Control de calidad</h3>
+                <p class="t">Señala las entrevistas que conviene revisar, como las muy breves o las registradas lejos del lugar asignado, y las agrupa por encuestador.</p>
+                <p class="e"><b>Ejemplo</b> 50 entrevistas por revisar: 29 por su duración y 21 por su ubicación.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-dudosas" aria-label="Entrevistas por revisar según su duración y su distancia de la manzana, por encuestador y por distrito, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-dudosas.webp" alt="Entrevistas por revisar según su duración y su distancia de la manzana, por encuestador y por distrito, con datos ficticios" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #3b2a5a">
-              <div class="txt">
-                <h3>Entrevistas no logradas</h3>
-                <p class="t">Registra los intentos de entrevista y los motivos por los que no se lograron, como una casa sin nadie o una persona que no quiso participar.</p>
-                <p class="c"><b>165</b>intentos del ejemplo en los que no había nadie en la casa, de 798 en total</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-ausencias" aria-label="Intentos de entrevista y motivos por los que no se lograron, por distrito y por día, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-ausencias.webp" alt="Intentos de entrevista y motivos por los que no se lograron, por distrito y por día, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #0a4540">
               <div class="txt">
                 <h3>Codificación de respuestas abiertas</h3>
-                <p class="t">Asigna una categoría a cada respuesta escrita por la persona entrevistada, para analizarla junto con las demás preguntas.</p>
-                <p class="c"><b>320</b>respuestas escritas en el ejemplo</p>
+                <p class="t">Permite clasificar en categorías lo que cada persona respondió con sus propias palabras, para analizarlo junto con las demás preguntas.</p>
+                <p class="e"><b>Ejemplo</b> 320 respuestas sobre las mejoras que cada ciclista haría en su ruta.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-codificacion" aria-label="Codificación de respuestas abiertas: cada respuesta escrita se arrastra a su categoría, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-codificacion.webp" alt="Codificación de respuestas abiertas: cada respuesta escrita se arrastra a su categoría, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
-            <div class="vj-paso" style="--fondo: #123a6b">
+            <div class="vj-paso" style="--fondo: #234a2c">
               <div class="txt">
-                <h3>Creación de gráficos</h3>
-                <p class="t">Convierte las respuestas en gráficos que se pueden modificar en PowerPoint, con el número de personas que respondió.</p>
-                <p class="c"><b>43 %</b>de los ciclistas del ejemplo usa una bicicleta propia</p>
+                <h3>Gráficos e informes</h3>
+                <p class="t">Elabora los gráficos a partir de las respuestas y los exporta a PowerPoint, donde se pueden editar. Cada gráfico indica cuántas personas respondieron.</p>
+                <p class="e"><b>Ejemplo</b> Tipo de bicicleta que usan 320 ciclistas.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="pro-graficos" aria-label="Creación de gráficos: galería de tipos y cambio de barras a dona, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-graficos.webp" alt="Creación de gráficos: galería de tipos y cambio de barras a dona, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
@@ -242,39 +251,34 @@
         </div>
         <div class="vj-mas">
           <header>
-            <h3>Otras tareas</h3>
-            <div class="vj-flechas"><button type="button" aria-label="Tarea anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" aria-label="Tarea siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div>
+            <h3>Más funciones</h3>
+            <div class="vj-flechas"><button type="button" aria-label="Función anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" aria-label="Función siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div>
           </header>
-          <ul class="vj-fila" tabindex="0" aria-label="Otras tareas de Prosecnur">
-            <li>
-              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-muestra" aria-label="Tamaño de la muestra de cada grupo según el margen de error, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-muestra.webp" alt="Tamaño de la muestra de cada grupo según el margen de error, con datos ficticios" loading="lazy" /></noscript>
-              <h4>Tamaño de la muestra</h4>
-              <p>Calcula el tamaño de la muestra según el margen de error, que es la diferencia máxima que se espera entre las respuestas de la muestra y las de toda la población.</p>
-            </li>
-            <li>
-              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-formularios" aria-label="Diseño del cuestionario: edición, mapa de condiciones y prueba del cuestionario, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-formularios.webp" alt="Diseño del cuestionario: edición, mapa de condiciones y prueba del cuestionario, con datos ficticios" loading="lazy" /></noscript>
-              <h4>Diseño del cuestionario</h4>
-              <p>Permite redactar las preguntas, definir los saltos entre ellas y probar el cuestionario antes del trabajo de campo.</p>
-            </li>
-            <li>
-              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-material" aria-label="Hojas para los encuestadores con el plano de una manzana, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-material.webp" alt="Hojas para los encuestadores con el plano de una manzana, con datos ficticios" loading="lazy" /></noscript>
-              <h4>Hojas para los encuestadores</h4>
-              <p>Prepara para imprimir los datos de la manzana, el plano de la zona y el camino que debe seguir cada encuestador.</p>
-            </li>
+          <ul class="vj-fila" tabindex="0" aria-label="Más funciones de Prosecnur">
             <li>
               <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-procesamiento" aria-label="Comparación entre grupos: seguridad de la ruta en cada región y lámina con el resultado, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-procesamiento.webp" alt="Comparación entre grupos: seguridad de la ruta en cada región y lámina con el resultado, con datos ficticios" loading="lazy" /></noscript>
-              <h4>Comparación entre grupos</h4>
+              <h4>Resultados por grupo</h4>
               <p>Compara las respuestas de cada grupo, como las regiones, con las del total de personas entrevistadas.</p>
             </li>
             <li>
               <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-presentaciones" aria-label="Página web con los resultados de una región, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-presentaciones.webp" alt="Página web con los resultados de una región, con datos ficticios" loading="lazy" /></noscript>
-              <h4>Página web con los resultados</h4>
-              <p>Publica los gráficos del estudio en una página web, en la que se elige el grupo que se quiere consultar.</p>
+              <h4>Página web de resultados</h4>
+              <p>Reúne los gráficos del estudio en una página web, con filtros para consultar cada grupo.</p>
             </li>
             <li>
               <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-recorridos" aria-label="Presentación con gráficos animados: edición y vista a pantalla completa, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-recorridos.webp" alt="Presentación con gráficos animados: edición y vista a pantalla completa, con datos ficticios" loading="lazy" /></noscript>
-              <h4>Presentación con gráficos animados</h4>
+              <h4>Presentación interactiva</h4>
               <p>Muestra los resultados a pantalla completa, con gráficos que cambian al avanzar.</p>
+            </li>
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-material" aria-label="Hojas para los encuestadores con el plano de una manzana, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-material.webp" alt="Hojas para los encuestadores con el plano de una manzana, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Material de campo</h4>
+              <p>Prepara las hojas que lleva cada encuestador, con los datos de la manzana, el plano de la zona y el orden de visita.</p>
+            </li>
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="pro-ausencias" aria-label="Intentos de entrevista y motivos por los que no se lograron, por distrito y por día, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/pro-ausencias.webp" alt="Intentos de entrevista y motivos por los que no se lograron, por distrito y por día, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Entrevistas no logradas</h4>
+              <p>Registra los intentos de entrevista y el motivo por el que no se lograron, como la ausencia de personas en la vivienda o el rechazo a participar.</p>
             </li>
           </ul>
         </div>
@@ -283,6 +287,10 @@
             <div>
               <dt>Plataforma</dt>
               <dd>Mac y Windows</dd>
+            </div>
+            <div>
+              <dt>Estado</dt>
+              <dd>En desarrollo</dd>
             </div>
             <div>
               <dt>Lenguajes de programación</dt>
@@ -297,48 +305,56 @@
               <dd>Encuesta ficticia sobre el uso de la bicicleta</dd>
             </div>
           </dl>
-          <div class="botones"><a class="boton borde" href="guia-prosecnur.html">Guía de Prosecnur</a></div>
+          <div class="botones"><a class="boton borde" href="guia-prosecnur.html">Módulos de Prosecnur</a></div>
         </div>
       </section>
       <section class="vj" id="arttracker" data-viaje style="--base: #14524c; --letra: #fff">
         <div class="vj-cab">
           <h2 class="con-logo" style="view-transition-name: titulo-arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h2>
           <div>
-            <p>Aplicación para la gestión y organización de proyectos. Reúne las actividades de un equipo y permite verlas y distribuirlas en distintas vistas, como el tablero, el cronograma y la carga de trabajo. También reúne los documentos en revisión y los acuerdos de cada reunión.</p>
+            <p>Aplicación para la gestión y organización de proyectos. Reúne las actividades de un equipo, permite verlas y distribuirlas en distintas vistas, como la lista, el cronograma y el calendario, y tiene notas inteligentes que modifican los responsables y los plazos.</p>
           </div>
         </div>
-        <p class="vj-idea">Las fechas de un proyecto suelen cambiar en reuniones y mensajes, y el plan escrito queda desactualizado. Las notas inteligentes de ArtTracker reconocen lo acordado, muestran qué responsables y plazos cambian, y actualizan el plan en el mismo paso.</p>
+        <p class="vj-idea">En una reunión se cambia una fecha o una actividad pasa a otra persona, y el plan escrito queda desactualizado. En ArtTracker ese acuerdo se anota, y la nota modifica el plan.</p>
         <div class="vj-pasos">
           <div class="vj-escena">
             <div class="vj-paso" style="--fondo: #0f403b">
               <div class="txt">
-                <h3>Notas que actualizan el plan</h3>
-                <p class="t">Reconoce la actividad y la fecha escritas en una nota, y cambia la fecha de las actividades que dependen de ella.</p>
-                <p class="c"><b>5 días</b>se mueven dos actividades del ejemplo al escribir una nota</p>
+                <h3>Vistas del proyecto</h3>
+                <p class="t">Las mismas actividades se pueden ver en una lista, en un cronograma, en un calendario o en forma de árbol. Un cambio en una vista aparece también en las demás.</p>
+                <p class="e"><b>Ejemplo</b> El muestreo de un río en las cuatro vistas de un mismo proyecto.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-plan" aria-label="Una nota sobre la toma de muestras de agua en un río cambia las fechas del plan, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-plan.webp" alt="Una nota sobre la toma de muestras de agua en un río cambia las fechas del plan, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-vistas" aria-label="Actividades de un proyecto en lista, cronograma, calendario y árbol, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-vistas.webp" alt="Actividades de un proyecto en lista, cronograma, calendario y árbol, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #1d3f63">
               <div class="txt">
-                <h3>Reparto del trabajo</h3>
-                <p class="t">Compara los días de trabajo asignados a cada persona con los que tiene disponibles, y propone qué actividades pasar a otra persona o a otra fecha.</p>
-                <p class="c"><b>14 días</b>de trabajo menos para una persona del ejemplo, al pasar una actividad a otra</p>
+                <h3>Notas inteligentes</h3>
+                <p class="t">Reconoce las actividades, las personas y las fechas que menciona una nota, y muestra qué responsables y plazos cambian antes de guardarla. Cada actividad conserva las notas que la modificaron.</p>
+                <p class="e"><b>Ejemplo</b> Una nota pasa el muestreo del río de Mateo a Samuel y lo extiende cinco días. El análisis de laboratorio, que depende de él, también se mueve.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-reparto" aria-label="Días de trabajo de cada persona por semana, y una actividad que pasa de una persona a otra, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-reparto.webp" alt="Días de trabajo de cada persona por semana, y una actividad que pasa de una persona a otra, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-plan" aria-label="Una nota sobre el muestreo de un río cambia el responsable y las fechas del plan, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-plan.webp" alt="Una nota sobre el muestreo de un río cambia el responsable y las fechas del plan, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #5a3417">
               <div class="txt">
-                <h3>Revisión de documentos</h3>
-                <p class="t">Conserva cada versión de un documento y las observaciones que recibió, e indica cuáles ya se resolvieron.</p>
-                <p class="c"><b>3 de 3</b>observaciones resueltas en el documento del ejemplo, antes de aprobarlo</p>
+                <h3>Distribución del trabajo</h3>
+                <p class="t">Compara las actividades de cada persona con sus días disponibles. Si alguien tiene trabajo de más, propone cambiar la fecha o el responsable de una actividad.</p>
+                <p class="e"><b>Ejemplo</b> Mateo tiene 15 días de trabajo asignados en una sola semana. Al pasar una actividad a Samuel, le quedan 10.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-revision" aria-label="Observaciones de un reporte de laboratorio que se marcan como resueltas hasta su aprobación, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-revision.webp" alt="Observaciones de un reporte de laboratorio que se marcan como resueltas hasta su aprobación, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-reparto" aria-label="Días de trabajo de cada persona por semana, y una actividad que pasa de una persona a otra, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-reparto.webp" alt="Días de trabajo de cada persona por semana, y una actividad que pasa de una persona a otra, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #472047">
               <div class="txt">
-                <h3>Preparación de reuniones</h3>
-                <p class="t">Reúne lo terminado, lo próximo y lo que falta conversar de cada proyecto, y guarda los acuerdos que se escriben durante la reunión.</p>
-                <p class="c"><b>4</b>temas por conversar en la reunión del ejemplo</p>
+                <h3>Revisión de documentos</h3>
+                <p class="t">Conserva las versiones de cada documento y las observaciones que recibió, para comprobar que se resolvieron antes de aprobarlo.</p>
+                <p class="e"><b>Ejemplo</b> Reporte de laboratorio con tres observaciones.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-revision" aria-label="Observaciones de un reporte de laboratorio que se marcan como resueltas hasta su aprobación, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-revision.webp" alt="Observaciones de un reporte de laboratorio que se marcan como resueltas hasta su aprobación, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
+            <div class="vj-paso" style="--fondo: #3a3f1c">
+              <div class="txt">
+                <h3>Reuniones y acuerdos</h3>
+                <p class="t">Reúne lo terminado, lo próximo y los temas por conversar de cada proyecto, y guarda los acuerdos que se toman durante la reunión.</p>
+                <p class="e"><b>Ejemplo</b> Reunión semanal del equipo, con cuatro temas por conversar.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="art-reunion" aria-label="Resumen de la semana para una reunión y registro de un acuerdo, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/art-reunion.webp" alt="Resumen de la semana para una reunión y registro de un acuerdo, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
@@ -352,7 +368,7 @@
             </div>
             <div>
               <dt>Uso</dt>
-              <dd>Proyectos con varias personas y fechas de entrega</dd>
+              <dd>Proyectos de investigación con equipos y fechas de entrega</dd>
             </div>
             <div>
               <dt>Ejemplo</dt>
@@ -365,59 +381,85 @@
         <div class="vj-cab">
           <h2 class="con-logo" style="view-transition-name: titulo-flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h2>
           <div>
-            <p>Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar. También registra tarjetas, préstamos y metas de ahorro.</p>
+            <p>Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar.</p>
           </div>
         </div>
-        <p class="vj-idea">El saldo que muestra un banco no descuenta lo que todavía falta pagar, como el alquiler o las cuotas de una compra. FlowTracker sí lo descuenta, y permite simular una compra antes de hacerla para ver cómo quedarían los meses siguientes.</p>
+        <p class="vj-idea">El saldo de una cuenta incluye dinero que ya está comprometido, como el alquiler, los servicios o las cuotas de la tarjeta. FlowTracker descuenta esos pagos y calcula los fondos disponibles, también para los próximos meses.</p>
         <div class="vj-pasos">
           <div class="vj-escena">
+            <div class="vj-paso" style="--fondo: #cfdbe0">
+              <div class="txt">
+                <h3>Ingresos y gastos</h3>
+                <p class="t">Registra los ingresos y los gastos por categoría, y separa los gastos fijos de los variables.</p>
+                <p class="e"><b>Ejemplo</b> Una cena de S/ 86.50 se suma a los gastos del mes, que llegan a S/ 4,237.30.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-movimientos" aria-label="Registro de ingresos y gastos por categoría, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-movimientos.webp" alt="Registro de ingresos y gastos por categoría, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
             <div class="vj-paso" style="--fondo: #d3dbc6">
               <div class="txt">
-                <h3>Dinero disponible</h3>
-                <p class="t">Resta los pagos que vencen antes del siguiente sueldo y muestra cuánto queda para gastar.</p>
-                <p class="c"><b>S/ 18,538</b>disponibles en el ejemplo, de S/ 21,285 que hay en las cuentas</p>
+                <h3>Fondos disponibles</h3>
+                <p class="t">Descuenta del saldo los pagos que vencen antes del siguiente sueldo y muestra cuánto dinero queda para gastar.</p>
+                <p class="e"><b>Ejemplo</b> De S/ 21,366.40 en las cuentas, S/ 2,747.46 corresponden a pagos por venir y S/ 18,618.94 están disponibles.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-disponible" aria-label="Los pagos pendientes se restan uno a uno del dinero que hay en las cuentas, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-disponible.webp" alt="Los pagos pendientes se restan uno a uno del dinero que hay en las cuentas, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #ead2c6">
               <div class="txt">
                 <h3>Simulación de una compra</h3>
-                <p class="t">Calcula cuánto dinero quedaría en los próximos meses si la compra se paga de una vez o en cuotas.</p>
-                <p class="c"><b>6 cuotas</b>de S/ 300 para una compra de S/ 1,800, en el ejemplo</p>
+                <p class="t">Permite comparar el pago al contado con el pago en cuotas, y ver el saldo de los próximos meses antes de comprar.</p>
+                <p class="e"><b>Ejemplo</b> Compra de S/ 1,800 en seis cuotas de S/ 300.</p>
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-compra" aria-label="Simulación de una compra de 1,800 soles en un solo pago y en seis cuotas, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-compra.webp" alt="Simulación de una compra de 1,800 soles en un solo pago y en seis cuotas, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #eadbb0">
               <div class="txt">
-                <h3>Pago adelantado de un préstamo</h3>
-                <p class="t">Calcula cuántos meses antes terminaría el préstamo y cuánto interés se dejaría de pagar con un monto adicional cada mes.</p>
-                <p class="c"><b>8 meses</b>menos de préstamo al pagar S/ 300 más cada mes, en el ejemplo. El interés baja en S/ 743</p>
+                <h3>Cuentas compartidas</h3>
+                <p class="t">Reúne en una cuenta común los aportes y los gastos de varias personas. Cada una mantiene aparte sus finanzas personales.</p>
+                <p class="e"><b>Ejemplo</b> Con un aporte de S/ 1,680, la cuenta de la casa pasa de S/ 888.30 a S/ 2,568.30.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-prestamo" aria-label="Simulación de un pago adicional al mes en un préstamo vehicular, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-prestamo.webp" alt="Simulación de un pago adicional al mes en un préstamo vehicular, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-compartidas" aria-label="Cuenta común de un hogar con los aportes de cada persona, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-compartidas.webp" alt="Cuenta común de un hogar con los aportes de cada persona, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #d8d0e6">
               <div class="txt">
-                <h3>Ahorro por metas</h3>
-                <p class="t">Separa el dinero de cada meta, como un viaje, y estima la fecha en que se completará.</p>
-                <p class="c"><b>17 %</b>de la meta de un viaje, después de agregar S/ 200 en el ejemplo</p>
+                <h3>Gastos del hogar</h3>
+                <p class="t">Reparte el presupuesto del hogar en partes iguales o según el porcentaje acordado, e indica cuánto aportó cada persona y cuánto falta.</p>
+                <p class="e"><b>Ejemplo</b> Un presupuesto de S/ 2,800 pasa de repartirse en 60 % y 40 % a partes iguales, con S/ 1,400 por persona.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-ahorro" aria-label="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-ahorro.webp" alt="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="flow-hogar" aria-label="Reparto del presupuesto de un hogar entre sus integrantes, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-hogar.webp" alt="Reparto del presupuesto de un hogar entre sus integrantes, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
           </div>
+        </div>
+        <div class="vj-mas">
+          <header>
+            <h3>Más funciones</h3>
+            <div class="vj-flechas"><button type="button" aria-label="Función anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" aria-label="Función siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div>
+          </header>
+          <ul class="vj-fila" tabindex="0" aria-label="Más funciones de FlowTracker">
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="flow-ahorro" aria-label="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-ahorro.webp" alt="Aporte de 200 soles a la meta de un viaje y fecha estimada para completarla, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Ahorro por metas</h4>
+              <p>Separa el dinero de cada meta, como un viaje, y estima la fecha en que se completará.</p>
+            </li>
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="flow-prestamo" aria-label="Un pago adicional de 300 soles al mes termina el préstamo 8 meses antes, con datos ficticios"></video><noscript><img width="1920" height="1200" src="video/flow-prestamo.webp" alt="Un pago adicional de 300 soles al mes termina el préstamo 8 meses antes, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Pago adelantado de un préstamo</h4>
+              <p>Calcula cuántos meses antes terminaría el préstamo y cuánto interés se dejaría de pagar con un monto adicional cada mes.</p>
+            </li>
+          </ul>
         </div>
         <div class="vj-fin">
           <dl>
             <div>
               <dt>Tipo</dt>
-              <dd>Aplicación web y de escritorio</dd>
+              <dd>Aplicación web y de escritorio para Mac</dd>
             </div>
             <div>
               <dt>Uso</dt>
-              <dd>Dinero personal y gastos del hogar, con un perfil compartido</dd>
+              <dd>Finanzas personales y gastos del hogar</dd>
             </div>
             <div>
               <dt>Datos</dt>
-              <dd>En el equipo de cada persona. Al pasar a otro equipo viajan cifrados, y nadie más puede leerlos</dd>
+              <dd>En el dispositivo, o en una cuenta para abrirlos desde varios dispositivos</dd>
             </div>
             <div>
               <dt>Lenguaje de programación</dt>
@@ -599,7 +641,7 @@
           </li>
         </ul>
       </section>
-      <section class="vj" id="incorer" data-viaje style="--base: #cfd6fc; --letra: #2b1420">
+      <section class="vj inc-breve" id="incorer" style="--base: var(--papel); --letra: var(--tinta)">
         <div class="vj-cab">
           <p class="grupo">Paquete de R</p>
           <h2 class="con-logo" style="view-transition-name: titulo-incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</h2>
@@ -608,42 +650,17 @@
             <div class="botones"><a class="boton" href="incorer-web.html">Abrir IncoreR Web</a><a class="boton borde" href="incorer.html">Ver el paquete de R</a></div>
           </div>
         </div>
-        <p class="vj-idea">El INCORE resume los indicadores de cada región, como la anemia infantil o el acceso a internet, en un puntaje de 0 a 10. IncoreR permite ver el puntaje y el valor original de cada indicador, compararlos entre regiones y años, y descargarlos. La página web no requiere programar.</p>
-        <div class="vj-pasos">
-          <div class="vj-escena">
-            <div class="vj-paso" style="--fondo: #c3ccfa">
-              <div class="txt">
-                <h3>Evolución de las regiones</h3>
-                <p class="t">Muestra en el mapa el puntaje de cada región, año por año, de 2016 a 2025.</p>
-                <p class="c"><b>4.21</b>puntaje de Puno en 2025. En 2016 era 3.39</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-mapa" aria-label="Mapa del Perú con el puntaje de cada región de 2016 a 2025"></video><noscript><img width="1920" height="1200" src="video/inc-mapa.webp" alt="Mapa del Perú con el puntaje de cada región de 2016 a 2025" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #f3d5e2">
-              <div class="txt">
-                <h3>Diferencia entre regiones</h3>
-                <p class="t">Compara cada año el puntaje de las cinco regiones más altas y el de las cinco más bajas. Es un cálculo propio, no un dato del IPE.</p>
-                <p class="c"><b>2.86</b>puntos de diferencia en 2025. En 2016 eran 3.08</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-brechas" aria-label="Diferencia de puntaje entre las cinco regiones más altas y las cinco más bajas de 2016 a 2025"></video><noscript><img width="1920" height="1200" src="video/inc-brechas.webp" alt="Diferencia de puntaje entre las cinco regiones más altas y las cinco más bajas de 2016 a 2025" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #d5e5cf">
-              <div class="txt">
-                <h3>Relación entre dos indicadores</h3>
-                <p class="t">Ubica las regiones según dos indicadores, como el uso de internet y el empleo formal, y calcula su correlación.</p>
-                <p class="c"><b>0.60</b>en una escala de -1 a 1. Las regiones donde más personas usan internet suelen tener más empleo formal</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-relacion" aria-label="Regiones según su uso de internet y su empleo formal, con el valor de la relación"></video><noscript><img width="1920" height="1200" src="video/inc-relacion.webp" alt="Regiones según su uso de internet y su empleo formal, con el valor de la relación" loading="lazy" /></noscript></div>
-            </div>
-            <div class="vj-paso" style="--fondo: #cfe3ee">
-              <div class="txt">
-                <h3>Simulación del puntaje</h3>
-                <p class="t">Calcula el puntaje y el puesto que tendría una región si cambiara uno de sus indicadores. Es un cálculo propio, no un dato del IPE ni una predicción.</p>
-                <p class="c"><b>20</b>puesto que tendría Puno, hoy en el 23, si el acceso a agua clorada subiera de 15 % a cerca de 70 %</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inc-cambio" aria-label="Puntaje y puesto de Puno al aumentar el acceso a agua clorada"></video><noscript><img width="1920" height="1200" src="video/inc-cambio.webp" alt="Puntaje y puesto de Puno al aumentar el acceso a agua clorada" loading="lazy" /></noscript></div>
-            </div>
-          </div>
+        <div class="pelicula v-incorer" data-pelicula style="view-transition-name: escena-incorer">
+          <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Uso de IncoreR Web: mapa de regiones, perfil de una región, comparación, matriz, relación entre indicadores y simulador"
+          >
+          <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+          <source src="video/incorer.mp4" type="video/mp4" />
+          </video>
         </div>
         <div class="vj-fin">
           <dl>
@@ -674,13 +691,14 @@
           <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
         </div>
         <nav aria-label="Enlaces">
-          <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
-          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a>
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
         </nav>
         <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="menu.js"></script>
     <script type="module" src="viaje.js"></script>
     <script type="module" src="proyectos.js"></script>
   </body>

@@ -1,0 +1,52 @@
+/* Acciones breves de IncoreR y su manual: se ven como botones pequeños, no como texto subrayado */
+.accion,
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 9px;
+  color: inherit;
+  font: 600 var(--t-apoyo) / 1.2 var(--sans);
+  text-decoration: none;
+  transition:
+    background-color var(--d-1),
+    color var(--d-1);
+}
+/* Dentro de una oración */
+.doc p a[href^="http"]:not(.uri) {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--linea);
+  border-radius: 7px;
+  color: inherit;
+  font: 500 0.86em/1.35 var(--sans);
+  text-decoration: none;
+}
+/* La dirección de una referencia y el correo se leen como texto */
+.doc p a.uri.uri,
+footer .correo {
+  text-decoration: none;
+}
+.doc p a.uri.uri {
+  color: inherit;
+}
+@media (hover: hover) {
+  .accion:hover,
+  .doc p a[href^="http"]:not(.uri):hover {
+    background: var(--tinta);
+    color: #fff;
+  }
+  footer nav a:hover {
+    background: #fff;
+    color: var(--tinta);
+  }
+}
+@media (pointer: coarse) {
+  .accion,
+  footer nav a {
+    min-height: 2.75rem;
+  }
+}

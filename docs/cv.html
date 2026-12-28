@@ -24,6 +24,9 @@
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="perfil.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="caracter.css" />
+    <link rel="stylesheet" href="menu.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -32,7 +35,7 @@
           "@type": "Person",
           "name": "Gonzalo Almendariz Villanueva",
           "url": "https://gonzaloalmendariz.github.io/ladatafora/",
-          "image": "https://gonzaloalmendariz.github.io/ladatafora/img/retrato-dia.webp",
+          "image": "https://gonzaloalmendariz.github.io/ladatafora/img/retrato-campus.webp",
           "jobTitle": "Analista cuantitativo",
           "worksFor": {
             "@type": "Organization",
@@ -50,7 +53,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="casa">
     <header class="cab">
       <a class="nom" href="index.html">Gonzalo Almendariz</a>
       <nav aria-label="Principal">
@@ -65,7 +68,7 @@
           <p class="rol">Analista cuantitativo y desarrollador de aplicaciones</p>
           <p class="grande">
             Estudié Ciencia Política y aprendí programación estadística de manera autodidacta. Me dedico a la investigación social con encuestas, desde el diseño de la muestra hasta la presentación de resultados. También desarrollo aplicaciones, enseño estadística y R, y escribí el libro
-            <a href="libro.html">R para el análisis de datos</a>.
+            R para el análisis de datos.
           </p>
           <div class="botones">
             <a class="boton" href="mailto:gonzaloalmendariz@gmail.com">Escribir un correo</a
@@ -75,10 +78,13 @@
           </div>
         </div>
         <img
-          src="img/retrato-dia.webp"
-          width="461"
-          height="692"
-          alt="Retrato de Gonzalo Almendariz con camisa blanca"
+          src="img/retrato-campus.webp"
+          srcset="img/retrato-campus-s.webp 800w, img/retrato-campus.webp 1500w"
+          sizes="(max-width: 47.5em) 100vw, 42vw"
+          width="1500"
+          height="1726"
+          alt="Gonzalo Almendariz en el campus de la Pontificia Universidad Católica del Perú, 2025"
+          fetchpriority="high"
         />
         <nav class="pf-ir" aria-label="Secciones de esta página">
           <a href="#experiencia">Experiencia</a>
@@ -112,7 +118,7 @@
               </div>
               <p>
                 Analicé la comunicación tóxica, los discursos de odio y la desinformación en la conversación política digital durante la primera vuelta de las Elecciones Generales 2026. También diseñé el tablero que se presentó en la sala.
-                <a href="https://www.undp.org/es/node/578506">Ver la nota</a>
+                <a class="accion" href="https://www.undp.org/es/node/578506">Ver la nota</a>
               </p>
             </li>
           </ul>
@@ -142,7 +148,7 @@
               </div>
               <p>
                 Procesé y analicé en R las respuestas de 995 participantes sobre gestión pública, seguridad y participación. Con análisis de texto identifiqué los temas principales de las preguntas abiertas. Los hallazgos se presentaron en la 79.ª Asamblea General de la ONU.
-                <a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Ver&nbsp;el&nbsp;reporte</a>
+                <a class="accion" href="https://rpubs.com/Gonzalo_Almendariz/1362876">Ver&nbsp;el&nbsp;reporte</a>
               </p>
             </li>
           </ul>
@@ -181,7 +187,7 @@
               <div>
                 <h3>Mejor aporte anual</h3>
                 <p>
-                  Lo otorgó el área de Consultorías y Servicios Especializados de Pulso PUCP, en la primera edición del reconocimiento. <a href="https://pulso.pucp.edu.pe/noticias/talento-pulso-pucp-conoce-a-gonzalo-almendariz-ganador-al-mejor-aporte-anual-en-el-area-de-consultorias">Leer la&nbsp;entrevista</a>
+                  Lo otorgó el área de Consultorías y Servicios Especializados de Pulso PUCP, en la primera edición del reconocimiento. <a class="accion" href="https://pulso.pucp.edu.pe/noticias/talento-pulso-pucp-conoce-a-gonzalo-almendariz-ganador-al-mejor-aporte-anual-en-el-area-de-consultorias">Leer la&nbsp;entrevista</a>
                 </p>
               </div>
             </li>
@@ -205,12 +211,12 @@
       <section class="b" id="docencia">
         <h2 class="sec">Docencia</h2>
         <div class="pf-fotos" role="group" aria-label="Fotos de clases" tabindex="0">
-          <figure class="foto">
+          <figure class="foto todo">
             <div>
               <img
                 src="img/sesion-cerca.webp"
-                width="1470"
-                height="880"
+                width="2205"
+                height="1320"
                 alt="Gonzalo explica un gráfico de cajas proyectado en una pantalla"
                 loading="lazy"
               />
@@ -232,22 +238,22 @@
           <figure class="foto">
             <div>
               <img
-                src="img/clase-pizarra.webp"
-                width="1600"
-                height="1024"
-                alt="Gonzalo escribe en una pizarra los tipos de variables cuantitativas"
-                loading="lazy"
-              />
-            </div>
-            <figcaption>Clase sobre tipos de variables, 2024</figcaption>
-          </figure>
-          <figure class="foto">
-            <div>
-              <img
                 src="img/clase-laboratorio.webp"
                 width="1279"
                 height="1206"
                 alt="Gonzalo escribe en la pizarra de un laboratorio de computadoras"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>Clase de estadística, 2024</figcaption>
+          </figure>
+          <figure class="foto">
+            <div>
+              <img
+                src="img/clase-salon.webp"
+                width="2400"
+                height="1351"
+                alt="Salón de clases visto desde el fondo, con los estudiantes de espaldas y Gonzalo junto a la pizarra"
                 loading="lazy"
               />
             </div>
@@ -309,14 +315,23 @@
       </section>
       <section class="b obras" id="proyectos">
         <h2 class="sec">Proyectos</h2>
-        <nav class="indice" aria-label="Proyectos">
-          <a class="pro" href="proyectos.html#prosecnur"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</b><span>Estudios por encuesta</span><img width="880" height="1100" src="img/ind-pro.webp" alt="" loading="lazy" /></a>
-          <a class="art" href="proyectos.html#arttracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</b><span>Gestión de proyectos</span><img width="880" height="1100" src="img/ind-art.webp" alt="" loading="lazy" /></a>
-          <a class="flow" href="proyectos.html#flowtracker"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</b><span>Finanzas personales</span><img width="880" height="1100" src="img/ind-flow.webp" alt="" loading="lazy" /></a>
-          <a class="lib" href="libro.html"><b class="con-logo"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" />R para el análisis de datos</b><span>Libro de acceso libre</span><img width="880" height="1100" src="img/ind-libro.webp" alt="" loading="lazy" /></a>
-          <a class="dat" href="proyectos.html#datafora"><b class="con-logo"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" />La Datáfora Interactiva</b><span>Gráficos interactivos de estadística</span><img width="880" height="1100" src="img/ind-dat.webp" alt="" loading="lazy" /></a>
-          <a class="inc" href="proyectos.html#incorer"><b class="con-logo"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" />IncoreR</b><span>Competitividad regional</span><img width="880" height="1100" src="img/ind-inc.webp" alt="" loading="lazy" /></a>
-        </nav>
+        <nav class="lista-p en-perfil" aria-label="Proyectos por categoría">
+        <div class="g g3">
+          <h3>Aplicaciones</h3>
+          <a class="pro" href="proyectos.html#prosecnur"><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" /><b>Prosecnur</b><span>Estudios por encuesta</span></a>
+          <a class="art" href="proyectos.html#arttracker"><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" /><b>ArtTracker</b><span>Gestión de proyectos</span></a>
+          <a class="flow" href="proyectos.html#flowtracker"><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" /><b>FlowTracker</b><span>Finanzas personales</span></a>
+        </div>
+        <div class="g g2">
+          <h3>Recursos para aprender a analizar datos</h3>
+          <a class="lib" href="libro.html"><img class="logo tapa" width="114" height="162" src="img/portada-mini.webp" alt="" /><b>R para el análisis de datos</b><span>Libro de acceso libre</span></a>
+          <a class="dat" href="proyectos.html#datafora"><img class="logo arco" width="64" height="64" src="img/logo/datafora.png" alt="" /><b>La Datáfora Interactiva</b><span>Gráficos interactivos de estadística</span></a>
+        </div>
+        <div class="g g1">
+          <h3>Paquete de R</h3>
+          <a class="inc" href="proyectos.html#incorer"><img class="logo" width="64" height="64" src="img/logo/incorer.svg" alt="" /><b>IncoreR</b><span>Competitividad regional</span></a>
+        </div>
+      </nav>
       </section>
       <section class="pf-metodos" id="metodos">
         <h2 class="sec">Métodos y programas</h2>
@@ -326,14 +341,14 @@
             <dd>Diseño de la muestra</dd>
             <dd>Cálculo del tamaño</dd>
             <dd>Selección y reemplazos</dd>
-            <dd class="enlace-ej"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Gráfico interactivo de muestreo</a></dd>
+            <dd class="enlace-ej"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Gráfico interactivo de muestreo</a></dd>
           </div>
           <div>
             <dt>Campo</dt>
             <dd>KoboToolbox</dd>
             <dd>XLSForm</dd>
             <dd>SurveyMonkey</dd>
-            <dd class="enlace-ej"><a href="proyectos.html#prosecnur">Campo en Prosecnur</a></dd>
+            <dd class="enlace-ej"><a class="accion" href="proyectos.html#prosecnur">Campo en Prosecnur</a></dd>
           </div>
           <div>
             <dt>Análisis</dt>
@@ -342,7 +357,7 @@
             <dd>SQL</dd>
             <dd>Python</dd>
             <dd>SPSS</dd>
-            <dd class="enlace-ej"><a href="https://rpubs.com/Gonzalo_Almendariz/1362876">Reporte con análisis de texto</a></dd>
+            <dd class="enlace-ej"><a class="accion" href="https://rpubs.com/Gonzalo_Almendariz/1362876">Reporte con análisis de texto</a></dd>
           </div>
           <div>
             <dt>Desarrollo</dt>
@@ -351,7 +366,7 @@
             <dd>Electron</dd>
             <dd>Plumber</dd>
             <dd>Cloudflare Workers</dd>
-            <dd class="enlace-ej"><a href="proyectos.html">Aplicaciones desarrolladas</a></dd>
+            <dd class="enlace-ej"><a class="accion" href="proyectos.html">Aplicaciones desarrolladas</a></dd>
           </div>
           <div>
             <dt>Reportes</dt>
@@ -359,7 +374,7 @@
             <dd>Tableau</dd>
             <dd>Excel</dd>
             <dd>Power Query</dd>
-            <dd class="enlace-ej"><a href="libro.html">Libro elaborado en Quarto</a></dd>
+            <dd class="enlace-ej"><a class="accion" href="libro.html">Libro elaborado en Quarto</a></dd>
           </div>
         </dl>
       </section>
@@ -398,7 +413,7 @@
               <div>
                 <h3>Presentación del libro R para el análisis de datos</h3>
                 <p class="org">Facultad de Derecho y Ciencia Política, UNMSM</p>
-                <p><a href="libro.html#presentacion">Ver las fotos</a></p>
+                <p><a class="accion" href="libro.html#presentacion">Ver las fotos</a></p>
               </div>
             </li>
             <li>
@@ -418,7 +433,7 @@
                 <p class="org">Reporte</p>
                 <p>
                   Comparé los primeros dígitos de los resultados electorales con la distribución de Benford y evalué sus supuestos.
-                  <a href="https://rpubs.com/Gonzalo_Almendariz/1154285">Ver el&nbsp;reporte</a>
+                  <a class="accion" href="https://rpubs.com/Gonzalo_Almendariz/1154285">Ver el&nbsp;reporte</a>
                 </p>
               </div>
             </li>
@@ -433,12 +448,13 @@
           <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
         </div>
         <nav aria-label="Enlaces">
-          <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/" data-corto="linkedin.com/in/gonzalo-almendariz-villanueva-051587324">LinkedIn</a
-          ><a href="https://github.com/GonzaloAlmendariz" data-corto="github.com/GonzaloAlmendariz">GitHub</a>
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/" data-corto="linkedin.com/in/gonzalo-almendariz-villanueva-051587324">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz" data-corto="github.com/GonzaloAlmendariz">GitHub</a>
         </nav>
         <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="menu.js"></script>
   </body>
 </html>

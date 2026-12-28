@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Monitoreo, Prosecnur, Gonzalo Almendariz</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Compara las respuestas recibidas con las metas y señala las entrevistas que conviene revisar." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Monitoreo, Prosecnur, Gonzalo Almendariz" />
+    <meta property="og:description" content="Compara las respuestas recibidas con las metas y señala las entrevistas que conviene revisar." />
+    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo.html" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo.html" />
+    <link rel="icon" href="icono.png" />
+    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="web.css" />
+    <link rel="stylesheet" href="ampliar.css" />
+    <link rel="stylesheet" href="prosecnur-guia.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="prosecnur-casa.css" />
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body class="pg casa" style="--mod: #a0464e">
+    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav></header>
+    <main>
+<nav class="pg-barra" aria-label="Módulos de Prosecnur"><a class="pg-inicio" href="guia-prosecnur.html"><img src="img/logo/prosecnur.webp" width="24" height="24" alt="" />Prosecnur</a><a href="prosecnur-muestra.html" style="--punto: #7260ae">Cálculo de muestra</a><a href="prosecnur-formularios.html" style="--punto: #6466bd">Formularios</a><a href="prosecnur-hojas-de-ruta.html" style="--punto: #ac563b">Hojas de ruta</a><a href="prosecnur-material-de-campo.html" style="--punto: #4f752c">Material de campo</a><a href="prosecnur-monitoreo.html" style="--punto: #a0464e" aria-current=page>Monitoreo</a><a href="prosecnur-procesamiento.html" style="--punto: #0f766e">Procesamiento</a><a href="prosecnur-presentaciones.html" style="--punto: #4467ae">Presentaciones</a></nav>
+<section class="pg-hero">
+<div class="pg-tit"><p>Módulo 5 de 7</p><h1>Monitoreo</h1></div>
+<div class="pg-que"><p class="grande">Compara las respuestas recibidas con las metas y señala las entrevistas que conviene revisar.</p><dl><div><dt>Recibe</dt><dd>Respuestas de Kobo o SurveyMonkey, y la muestra</dd></div><div><dt>Entrega</dt><dd>Reporte de avance y base para procesar</dd></div></dl></div>
+<div class="pg-cine"><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-monitoreo.webp" aria-label="Módulo Monitoreo de Prosecnur, con datos ficticios"><source src="video/pro-monitoreo-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-monitoreo.mp4" type="video/mp4" /></video></div></div>
+</section>
+<nav class="pg-indice" aria-label="Secciones de Monitoreo"><h2>Secciones</h2><ol><li><a href="#conexiones">Conexiones y reglas</a></li><li><a href="#avance">Avance</a></li><li><a href="#casos-por-revisar">Casos por revisar</a></li><li><a href="#gps">GPS de la jornada</a></li><li><a href="#ocurrencias">Ocurrencias</a></li><li><a href="#faltante">Cuotas pendientes y reportes</a></li></ol></nav>
+<div class="pg-intro"><div class="pg-fila"><div class="pg-txt"><p>Durante el trabajo de campo, Monitoreo lee las respuestas de Kobo o SurveyMonkey, las compara con las metas y señala las que conviene revisar. Los datos se actualizan cuando el usuario lo pide, y cada lectura se registra como un corte con su fecha y hora.</p></div><div class="pg-med"><div class="pg-tabla"><table><thead><tr><th scope="col">Sección</th><th scope="col">Contenido</th></tr></thead><tbody><tr><td data-col="Sección">Insumos</td><td data-col="Contenido">Conexiones con las plataformas y reglas para leer las respuestas</td></tr><tr><td data-col="Sección">Modelo</td><td data-col="Contenido">Metas y cuotas del estudio</td></tr><tr><td data-col="Sección">Control</td><td data-col="Contenido">Casos por revisar, calidad, equipo y correcciones</td></tr><tr><td data-col="Sección">Avance</td><td data-col="Contenido">Cumplimiento de la meta, celdas que faltan y reportes</td></tr></tbody></table></div></div></div>
+</div>
+<section class="pg-sec" id="conexiones" data-seccion="Conexiones y reglas">
+<h2>Conexiones y reglas</h2>
+<div class="pg-fila"><div class="pg-txt"><p>En Insumos se conecta el formulario del estudio y se indica qué columna contiene cada dato: distrito, manzana, encuestador, ubicación o duración. También se define qué respuestas son efectivas, es decir, cuáles cuentan para la meta.</p><p>Los umbrales de calidad establecen cuándo una entrevista se revisa. En el ejemplo, se revisan las que duran menos de cinco minutos y las registradas a más de 300 metros de su manzana.</p></div><div class="pg-med"><figure><img src="img/guia/reglas.webp" width="1920" height="1200" alt="Tabla de roles del formulario con su columna y panel con los umbrales de duración y distancia" loading="lazy" decoding="async" /><figcaption>Reglas de lectura y umbrales de calidad</figcaption></figure></div></div>
+<div class="it it-umbrales" data-it="umbrales"><header><h3>Umbrales de duración y distancia</h3><p>Cada punto es una entrevista. Al endurecer un umbral aumentan los casos por revisar y los falsos positivos que el equipo debe descartar.</p></header><div class="it-caja" hidden><div class="it-panel"><p class="it-c">Duración mínima <output for="u-t"></output><input id="u-t" type="range" min="0" max="15" step="1" value="5" hidden /></p><p class="it-c">Distancia máxima <output for="u-d"></output><input id="u-d" type="range" min="100" max="1000" step="50" value="300" hidden /></p><dl class="it-cifras"><div><dt>Entrevistas por revisar</dt><dd data-d="r"></dd></div><div><dt>Del total</dt><dd data-d="p"></dd></div></dl><div class="it-barras"></div></div><canvas class="it-lienzo" role="img" aria-label="Entrevistas según su duración y su distancia de la manzana asignada"></canvas><p class="it-nota">Datos ficticios de 498 entrevistas. La distancia está en escala logarítmica.</p></div></div>
+</section>
+<section class="pg-sec" id="avance" data-seccion="Avance">
+<h2>Avance</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Resumen muestra cuántas respuestas cuentan para la meta, el ritmo diario y el avance de cada distrito.</p><p>En el ejemplo se recibieron 517 respuestas, 19 no cumplen las condiciones y 498 cuentan. A un ritmo de 62 por día, faltan cinco días para llegar a 800. El promedio oculta diferencias: Miraflores y Santiago de Surco están cerca del 30 %, mientras el conjunto está en 62 %.</p></div><div class="pg-med"><figure><img src="img/guia/avance.webp" width="1920" height="1200" alt="Resumen del avance con el total, el ritmo diario y la tabla por distrito" loading="lazy" decoding="async" /><figcaption>Avance al 16 de noviembre: 498 de 800 entrevistas</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="casos-por-revisar" data-seccion="Casos por revisar">
+<h2>Casos por revisar</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Bandeja reúne las entrevistas que superan algún umbral, con su motivo. Cada caso se abre para decidir si se mantiene o se anula. La decisión queda registrada.</p></div><div class="pg-med"><figure><img src="img/guia/bandeja.webp" width="1920" height="1200" alt="Lista de casos con fecha, manzana, encuestador, motivo, distancia y duración" loading="lazy" decoding="async" /><figcaption>Cincuenta casos en observación, por distancia o por duración</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Un aviso no prueba que la entrevista sea falsa. La señal de GPS puede fallar, y una entrevista corta puede tener una explicación. El patrón ayuda a decidir: en Calidad se observa que las 29 entrevistas de menos de cinco minutos son de una misma persona, y que las 21 alejadas de su manzana corresponden a otras dos.</p></div><div class="pg-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-dudosas.webp" aria-label="Entrevistas por revisar por encuestador y por distrito, con datos ficticios"><source src="video/pro-dudosas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-dudosas.mp4" type="video/mp4" /></video></div><figcaption>Entrevistas por revisar, según su duración y su distancia</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="gps" data-seccion="GPS de la jornada">
+<h2>GPS de la jornada</h2>
+<div class="pg-fila"><div class="pg-txt"><p>El mapa muestra las entrevistas de un encuestador en un día, en orden de hora, sobre la manzana que le correspondía.</p></div><div class="pg-med"><figure><img src="img/guia/gps.webp" width="1920" height="1200" alt="Mapa de calles con siete puntos numerados dentro de una manzana y detalle de cada formulario" loading="lazy" decoding="async" /><figcaption>Siete entrevistas de una jornada dentro de la UMP 45</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="ocurrencias" data-seccion="Ocurrencias">
+<h2>Ocurrencias</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Las ocurrencias registran las visitas que no terminaron en una entrevista y su motivo. Un distrito con muchos hogares ausentes puede requerir visitas en otro horario.</p></div><div class="pg-med"><figure><div data-pelicula><video muted loop playsinline preload="none" width="2560" height="1600" poster="video/pro-ausencias.webp" aria-label="Motivos por los que no se lograron las entrevistas, con datos ficticios"><source src="video/pro-ausencias-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-ausencias.mp4" type="video/mp4" /></video></div><figcaption>Intentos de entrevista por distrito y por día</figcaption></figure></div></div>
+
+</section>
+<section class="pg-sec" id="faltante" data-seccion="Cuotas pendientes y reportes">
+<h2>Cuotas pendientes y reportes</h2>
+<div class="pg-fila"><div class="pg-txt"><p>Faltante indica qué grupos de edad y sexo faltan en cada manzana, para dirigir las visitas siguientes. En Salidas se generan el PDF de avance para el cliente, las tablas del equipo y la base que pasa a Procesamiento.</p></div><div class="pg-med"><figure><img src="img/guia/faltante.webp" width="1920" height="1200" alt="Tabla de cuotas logradas por sexo y edad, y lista de manzanas con entrevistas pendientes" loading="lazy" decoding="async" /><figcaption>Entrevistas logradas frente a la cuota de cada manzana, por sexo y edad</figcaption></figure></div></div>
+
+</section>
+
+<nav class="pg-sigue" aria-label="Otros módulos"><a href="prosecnur-material-de-campo.html" style="--mod: #4f752c"><span>Módulo anterior</span><b>Material de campo</b></a><a class="pg-todos" href="guia-prosecnur.html#modulos"><span>Prosecnur</span><b>Todos los módulos</b></a><a href="prosecnur-procesamiento.html" style="--mod: #0f766e"><span>Módulo siguiente</span><b>Procesamiento</b></a></nav>
+    </main>
+    <footer>
+      <div class="b">
+        <div>
+          <h2>Contacto</h2>
+          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
+        </div>
+        <nav aria-label="Enlaces">
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
+        </nav>
+        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
+      </div>
+    </footer>
+    <script type="module" src="web.js"></script>
+    <script type="module" src="prosecnur-guia.js"></script>
+    <script type="module" src="prosecnur-figuras.js"></script>
+    <script type="module" src="menu.js"></script>
+  </body>
+</html>

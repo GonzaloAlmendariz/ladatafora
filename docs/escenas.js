@@ -510,7 +510,7 @@ ESCENAS.material = [
       s += `<rect x="${x + 10}" y="${y + 100}" width="60" height="6" rx="1"${A("traza", 0.5, { c: "s-navy" })}/>`;
       for (let i = 0; i < 3; i++) s += `<rect x="${x + 10}" y="${y + 112 + i * 9}" width="${40 + i % 2 * 30}" height="2.4" rx="1"${A("traza", 0.56 + i * 0.03, { c: "s-hair-d" })}/>`;
       for (let i = 0; i < 3; i++) s += `<rect x="${x + 10}" y="${y + 144 + i * 8}" width="104" height="0.8"${A("traza", 0.68 + i * 0.03, { c: "s-hair-d" })}/>`;
-      s += `<g${A("pop", 0.8)}><circle cx="${x + 18}" cy="${y + 168}" r="5" class="s-navy"/>${T(x + 26, y + 170, "PULSO PUCP", "s-micro s-navy-t s-b")}</g>`;
+      s += `<g${A("pop", 0.8)}><circle cx="${x + 18}" cy="${y + 168}" r="5" class="s-navy"/>${T(x + 26, y + 170, "ESTUDIO", "s-micro s-navy-t s-b")}</g>`;
       return s;
     }
   },

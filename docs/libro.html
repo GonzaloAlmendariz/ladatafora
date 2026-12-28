@@ -26,6 +26,9 @@
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="web.css" />
     <link rel="stylesheet" href="libro.css" />
+    <link rel="stylesheet" href="comun.css" />
+    <link rel="stylesheet" href="caracter.css" />
+    <link rel="stylesheet" href="menu.css" />
     <meta name="citation_title" content="R para el análisis de datos" />
     <meta name="citation_author" content="Almendariz Villanueva, Gonzalo" />
     <meta name="citation_publication_date" content="2025" />
@@ -55,7 +58,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="casa">
     <header class="cab">
       <a class="nom" href="index.html">Gonzalo Almendariz</a>
       <nav aria-label="Principal">
@@ -123,15 +126,15 @@
         <dl class="inicio-lectura" aria-label="Capítulo inicial según la experiencia">
           <div>
             <dt>Sin estudios previos de estadística</dt>
-            <dd><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">Capítulo 1</a> Datos, variables y muestreo, sin código.</dd>
+            <dd><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html">Capítulo 1</a> Datos, variables y muestreo, sin código.</dd>
           </div>
           <div>
             <dt>Con estadística básica y sin experiencia en&nbsp;R</dt>
-            <dd><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#instalación-de-r-y-de-rstudio-o-positron">Capítulo 2</a> Instalación de R y primeras líneas de código.</dd>
+            <dd><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#instalación-de-r-y-de-rstudio-o-positron">Capítulo 2</a> Instalación de R y primeras líneas de código.</dd>
           </div>
           <div>
             <dt>Con experiencia en&nbsp;R</dt>
-            <dd><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">Capítulo 4</a> Análisis de una variable y de la relación entre dos.</dd>
+            <dd><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html">Capítulo 4</a> Análisis de una variable y de la relación entre dos.</dd>
           </div>
         </dl>
         <div class="capitulos">
@@ -220,49 +223,49 @@
             <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="24" width="112" height="20" rx="3" fill="#c9c2c6"/><rect x="4" y="24" width="64" height="20" rx="3" fill="#5b6fe0"/><path d="M56 54L80 54" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M56 50L56 58" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M80 50L80 58" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="68.0" cy="54.0" r="3.2" fill="#a0134f"/></svg>
             <h3>¿Qué porcentaje de la población comparte una opinión?</h3>
             <p>Intervalo de confianza para una proporción</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#intervalo-de-confianza-para-una-proporción">Capítulo 6<span class="solo-lector">: Intervalo de confianza para una proporción</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Gráfico interactivo<span class="solo-lector">: Intervalo de confianza para una proporción</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#intervalo-de-confianza-para-una-proporción">Capítulo 6<span class="solo-lector">: Intervalo de confianza para una proporción</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Gráfico interactivo<span class="solo-lector">: Intervalo de confianza para una proporción</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><polyline points="4.0,61.6 6.8,61.2 9.6,60.6 12.4,59.6 15.2,58.0 18.0,55.8 20.8,52.6 23.6,48.6 26.4,43.6 29.2,37.9 32.0,32.0 34.8,26.2 37.6,21.2 40.4,17.7 43.2,16.1 46.0,16.5 48.8,19.0 51.6,23.2 54.4,28.6 57.2,34.5 60.0,40.4 62.8,45.8 65.6,50.4 68.4,54.1 71.2,56.8 74.0,58.8 76.8,60.1 79.6,60.9 82.4,61.4 85.2,61.7 88.0,61.9 90.8,61.9 93.6,62.0 96.4,62.0 99.2,62.0 102.0,62.0 104.8,62.0 107.6,62.0 110.4,62.0 113.2,62.0 116.0,62.0" fill="#5b6fe0" fill-opacity=".22" stroke="#5b6fe0" stroke-width="2"/><polyline points="4.0,62.0 6.8,62.0 9.6,62.0 12.4,62.0 15.2,62.0 18.0,62.0 20.8,62.0 23.6,62.0 26.4,61.9 29.2,61.9 32.0,61.8 34.8,61.5 37.6,61.1 40.4,60.4 43.2,59.2 46.0,57.5 48.8,55.0 51.6,51.6 54.4,47.2 57.2,42.0 60.0,36.2 62.8,30.3 65.6,24.7 68.4,20.1 71.2,17.1 74.0,16.0 76.8,17.1 79.6,20.1 82.4,24.7 85.2,30.3 88.0,36.2 90.8,42.0 93.6,47.2 96.4,51.6 99.2,55.0 102.0,57.5 104.8,59.2 107.6,60.4 110.4,61.1 113.2,61.5 116.0,61.8" fill="#a0134f" fill-opacity=".22" stroke="#a0134f" stroke-width="2"/><path d="M44 16L44 62" stroke="#5b6fe0" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M74 16L74 62" stroke="#a0134f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M4 62H116" stroke="#2b1420" stroke-width="1"/></svg>
             <h3>¿Dos grupos tienen promedios distintos?</h3>
             <p>Prueba t para muestras independientes</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-entre-dos-medias">Capítulo 7<span class="solo-lector">: Prueba t para muestras independientes</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Gráfico interactivo<span class="solo-lector">: Prueba t para muestras independientes</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-entre-dos-medias">Capítulo 7<span class="solo-lector">: Prueba t para muestras independientes</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Gráfico interactivo<span class="solo-lector">: Prueba t para muestras independientes</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M30 52L90 40" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 45L90 30" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 58L90 49" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 36L90 24" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 49L90 28" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><path d="M30 41L90 33" stroke="#c9c2c6" stroke-width="2" stroke-linecap="round"/><circle cx="30.0" cy="52.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="45.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="58.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="36.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="49.0" r="3.4" fill="#5b6fe0"/><circle cx="30.0" cy="41.0" r="3.4" fill="#5b6fe0"/><circle cx="90.0" cy="40.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="30.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="49.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="24.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="28.0" r="3.4" fill="#a0134f"/><circle cx="90.0" cy="33.0" r="3.4" fill="#a0134f"/></svg>
             <h3>¿Cambió el promedio de un mismo grupo entre dos momentos?</h3>
             <p>Prueba t para muestras pareadas</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparaciones-de-dos-grupos-relacionados">Capítulo 7<span class="solo-lector">: Prueba t para muestras pareadas</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparaciones-de-dos-grupos-relacionados">Capítulo 7<span class="solo-lector">: Prueba t para muestras pareadas</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestras-relacionadas">Gráfico interactivo<span class="solo-lector">: Prueba t para muestras pareadas</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="20.5" cy="49.1" r="2.6" fill="#5b6fe0"/><circle cx="15.4" cy="51.1" r="2.6" fill="#5b6fe0"/><circle cx="24.7" cy="42.6" r="2.6" fill="#5b6fe0"/><circle cx="24.1" cy="45.5" r="2.6" fill="#5b6fe0"/><circle cx="14.7" cy="41.9" r="2.6" fill="#5b6fe0"/><circle cx="15.8" cy="44.9" r="2.6" fill="#5b6fe0"/><circle cx="22.5" cy="45.4" r="2.6" fill="#5b6fe0"/><circle cx="18.5" cy="41.3" r="2.6" fill="#5b6fe0"/><circle cx="26.5" cy="51.5" r="2.6" fill="#5b6fe0"/><circle cx="21.9" cy="41.5" r="2.6" fill="#5b6fe0"/><circle cx="33.5" cy="55.4" r="2.6" fill="#5b6fe0"/><circle cx="19.8" cy="47.4" r="2.6" fill="#5b6fe0"/><path d="M10 44L38 44" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="52.9" cy="37.8" r="2.6" fill="#5b6fe0"/><circle cx="66.3" cy="37.5" r="2.6" fill="#5b6fe0"/><circle cx="53.6" cy="26.5" r="2.6" fill="#5b6fe0"/><circle cx="57.4" cy="29.8" r="2.6" fill="#5b6fe0"/><circle cx="61.0" cy="35.9" r="2.6" fill="#5b6fe0"/><circle cx="54.1" cy="34.8" r="2.6" fill="#5b6fe0"/><circle cx="63.6" cy="29.3" r="2.6" fill="#5b6fe0"/><circle cx="61.7" cy="36.3" r="2.6" fill="#5b6fe0"/><circle cx="59.1" cy="30.7" r="2.6" fill="#5b6fe0"/><circle cx="64.0" cy="44.2" r="2.6" fill="#5b6fe0"/><circle cx="54.9" cy="27.5" r="2.6" fill="#5b6fe0"/><circle cx="67.5" cy="30.7" r="2.6" fill="#5b6fe0"/><path d="M46 34L74 34" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><circle cx="100.6" cy="16.0" r="2.6" fill="#5b6fe0"/><circle cx="88.4" cy="36.3" r="2.6" fill="#5b6fe0"/><circle cx="94.4" cy="20.2" r="2.6" fill="#5b6fe0"/><circle cx="95.8" cy="16.6" r="2.6" fill="#5b6fe0"/><circle cx="86.8" cy="15.0" r="2.6" fill="#5b6fe0"/><circle cx="97.5" cy="11.1" r="2.6" fill="#5b6fe0"/><circle cx="103.5" cy="16.4" r="2.6" fill="#5b6fe0"/><circle cx="97.9" cy="28.5" r="2.6" fill="#5b6fe0"/><circle cx="97.6" cy="8.9" r="2.6" fill="#5b6fe0"/><circle cx="104.9" cy="23.1" r="2.6" fill="#5b6fe0"/><circle cx="95.5" cy="18.9" r="2.6" fill="#5b6fe0"/><circle cx="100.0" cy="18.2" r="2.6" fill="#5b6fe0"/><path d="M82 20L110 20" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/></svg>
             <h3>¿Tres o más grupos tienen promedios distintos?</h3>
             <p>ANOVA</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-de-múltiples-grupos">Capítulo 7<span class="solo-lector">: ANOVA</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">Gráfico interactivo<span class="solo-lector">: ANOVA</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#comparación-de-múltiples-grupos">Capítulo 7<span class="solo-lector">: ANOVA</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">Gráfico interactivo<span class="solo-lector">: ANOVA</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="12" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="12" y="46.2" width="24" height="16.8" rx="2" fill="#5b6fe0"/><rect x="48" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="48" y="35.0" width="24" height="28.0" rx="2" fill="#5b6fe0"/><rect x="84" y="7" width="24" height="56" rx="2" fill="#c9c2c6"/><rect x="84" y="22.7" width="24" height="40.3" rx="2" fill="#5b6fe0"/></svg>
             <h3>¿Dos variables categóricas están asociadas?</h3>
             <p>Prueba chi-cuadrado</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#chi-cuadrado">Capítulo 7<span class="solo-lector">: Prueba chi-cuadrado</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Gráfico interactivo<span class="solo-lector">: Prueba chi-cuadrado</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#chi-cuadrado">Capítulo 7<span class="solo-lector">: Prueba chi-cuadrado</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Gráfico interactivo<span class="solo-lector">: Prueba chi-cuadrado</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="11.9" cy="59.3" r="2.6" fill="#5b6fe0"/><circle cx="15.9" cy="51.5" r="2.6" fill="#5b6fe0"/><circle cx="18.3" cy="45.0" r="2.6" fill="#5b6fe0"/><circle cx="19.7" cy="55.4" r="2.6" fill="#5b6fe0"/><circle cx="22.9" cy="57.2" r="2.6" fill="#5b6fe0"/><circle cx="26.7" cy="44.1" r="2.6" fill="#5b6fe0"/><circle cx="27.7" cy="38.1" r="2.6" fill="#5b6fe0"/><circle cx="31.9" cy="43.8" r="2.6" fill="#5b6fe0"/><circle cx="34.0" cy="42.8" r="2.6" fill="#5b6fe0"/><circle cx="36.8" cy="40.7" r="2.6" fill="#5b6fe0"/><circle cx="39.6" cy="49.8" r="2.6" fill="#5b6fe0"/><circle cx="44.6" cy="33.1" r="2.6" fill="#5b6fe0"/><circle cx="45.7" cy="46.4" r="2.6" fill="#5b6fe0"/><circle cx="49.0" cy="29.8" r="2.6" fill="#5b6fe0"/><circle cx="52.3" cy="31.3" r="2.6" fill="#5b6fe0"/><circle cx="56.7" cy="38.0" r="2.6" fill="#5b6fe0"/><circle cx="57.3" cy="40.7" r="2.6" fill="#5b6fe0"/><circle cx="61.3" cy="37.4" r="2.6" fill="#5b6fe0"/><circle cx="64.6" cy="33.0" r="2.6" fill="#5b6fe0"/><circle cx="68.5" cy="30.1" r="2.6" fill="#5b6fe0"/><circle cx="71.2" cy="29.0" r="2.6" fill="#5b6fe0"/><circle cx="74.3" cy="30.2" r="2.6" fill="#5b6fe0"/><circle cx="75.5" cy="25.2" r="2.6" fill="#5b6fe0"/><circle cx="78.9" cy="26.5" r="2.6" fill="#5b6fe0"/><circle cx="81.6" cy="27.1" r="2.6" fill="#5b6fe0"/><circle cx="86.1" cy="21.8" r="2.6" fill="#5b6fe0"/><circle cx="89.3" cy="25.1" r="2.6" fill="#5b6fe0"/><circle cx="89.9" cy="23.7" r="2.6" fill="#5b6fe0"/><circle cx="92.9" cy="31.1" r="2.6" fill="#5b6fe0"/><circle cx="96.0" cy="19.6" r="2.6" fill="#5b6fe0"/><circle cx="98.9" cy="13.9" r="2.6" fill="#5b6fe0"/><circle cx="102.6" cy="12.7" r="2.6" fill="#5b6fe0"/><circle cx="105.9" cy="13.5" r="2.6" fill="#5b6fe0"/><circle cx="107.8" cy="18.3" r="2.6" fill="#5b6fe0"/></svg>
             <h3>¿Dos variables numéricas están relacionadas?</h3>
             <p>Correlación</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Capítulo 4<span class="solo-lector">: Correlación</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Gráfico interactivo<span class="solo-lector">: Correlación</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#análisis-bivariado">Capítulo 4<span class="solo-lector">: Correlación</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Gráfico interactivo<span class="solo-lector">: Correlación</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="11.7" cy="54.5" r="2.6" fill="#5b6fe0"/><circle cx="15.1" cy="57.5" r="2.6" fill="#5b6fe0"/><circle cx="22.9" cy="53.5" r="2.6" fill="#5b6fe0"/><circle cx="28.2" cy="54.0" r="2.6" fill="#5b6fe0"/><circle cx="30.3" cy="38.7" r="2.6" fill="#5b6fe0"/><circle cx="34.9" cy="42.7" r="2.6" fill="#5b6fe0"/><circle cx="37.7" cy="41.5" r="2.6" fill="#5b6fe0"/><circle cx="42.3" cy="43.8" r="2.6" fill="#5b6fe0"/><circle cx="47.9" cy="43.3" r="2.6" fill="#5b6fe0"/><circle cx="52.1" cy="24.5" r="2.6" fill="#5b6fe0"/><circle cx="59.2" cy="38.2" r="2.6" fill="#5b6fe0"/><circle cx="60.7" cy="26.2" r="2.6" fill="#5b6fe0"/><circle cx="64.7" cy="34.0" r="2.6" fill="#5b6fe0"/><circle cx="73.4" cy="20.2" r="2.6" fill="#5b6fe0"/><circle cx="76.0" cy="26.6" r="2.6" fill="#5b6fe0"/><circle cx="78.8" cy="29.9" r="2.6" fill="#5b6fe0"/><circle cx="85.2" cy="21.0" r="2.6" fill="#5b6fe0"/><circle cx="87.4" cy="21.5" r="2.6" fill="#5b6fe0"/><circle cx="94.2" cy="21.2" r="2.6" fill="#5b6fe0"/><circle cx="100.8" cy="15.3" r="2.6" fill="#5b6fe0"/><circle cx="104.8" cy="12.4" r="2.6" fill="#5b6fe0"/><circle cx="108.6" cy="18.0" r="2.6" fill="#5b6fe0"/><path d="M8 56.4L112 9.6" stroke="#a0134f" stroke-width="2.5" stroke-linecap="round"/><path d="M52 36.6H80V24" fill="none" stroke="#2b1420" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
             <h3>¿Cuánto cambia una variable por cada unidad adicional de otra?</h3>
             <p>Regresión lineal simple</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-lineal-simple">Capítulo 8<span class="solo-lector">: Regresión lineal simple</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Gráfico interactivo<span class="solo-lector">: Regresión lineal simple</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-lineal-simple">Capítulo 8<span class="solo-lector">: Regresión lineal simple</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Gráfico interactivo<span class="solo-lector">: Regresión lineal simple</span></a></p>
           </li>
           <li>
             <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="20.6" cy="62.3" r="2.2" fill="#5b6fe0"/><circle cx="26.1" cy="63.2" r="2.2" fill="#5b6fe0"/><circle cx="42.6" cy="60.0" r="2.2" fill="#5b6fe0"/><circle cx="54.3" cy="51.6" r="2.2" fill="#5b6fe0"/><circle cx="65.1" cy="48.5" r="2.2" fill="#5b6fe0"/><circle cx="69.6" cy="51.1" r="2.2" fill="#5b6fe0"/><circle cx="79.1" cy="48.9" r="2.2" fill="#5b6fe0"/><circle cx="90.3" cy="45.3" r="2.2" fill="#5b6fe0"/><circle cx="101.1" cy="41.2" r="2.2" fill="#5b6fe0"/><path d="M8 64.2L112 41.4" stroke="#5b6fe0" stroke-width="2" stroke-linecap="round"/><circle cx="18.7" cy="41.8" r="2.2" fill="#a0134f"/><circle cx="29.4" cy="39.2" r="2.2" fill="#a0134f"/><circle cx="37.5" cy="44.8" r="2.2" fill="#a0134f"/><circle cx="45.3" cy="39.8" r="2.2" fill="#a0134f"/><circle cx="63.2" cy="34.8" r="2.2" fill="#a0134f"/><circle cx="69.3" cy="35.6" r="2.2" fill="#a0134f"/><circle cx="85.6" cy="32.1" r="2.2" fill="#a0134f"/><circle cx="98.6" cy="31.6" r="2.2" fill="#a0134f"/><circle cx="103.3" cy="25.0" r="2.2" fill="#a0134f"/><path d="M8 48.2L112 25.4" stroke="#a0134f" stroke-width="2" stroke-linecap="round"/><circle cx="11.6" cy="31.9" r="2.2" fill="#1f7a55"/><circle cx="30.3" cy="27.2" r="2.2" fill="#1f7a55"/><circle cx="43.1" cy="28.7" r="2.2" fill="#1f7a55"/><circle cx="50.6" cy="23.9" r="2.2" fill="#1f7a55"/><circle cx="58.3" cy="26.0" r="2.2" fill="#1f7a55"/><circle cx="71.7" cy="17.3" r="2.2" fill="#1f7a55"/><circle cx="78.1" cy="19.2" r="2.2" fill="#1f7a55"/><circle cx="87.9" cy="18.3" r="2.2" fill="#1f7a55"/><circle cx="109.7" cy="11.4" r="2.2" fill="#1f7a55"/><path d="M8 34.2L112 11.399999999999999" stroke="#1f7a55" stroke-width="2" stroke-linecap="round"/></svg>
             <h3>¿Se mantiene la relación al controlar por otras variables?</h3>
             <p>Regresión múltiple</p>
-            <p class="ir"><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-múltiple">Capítulo 8<span class="solo-lector">: Regresión múltiple</span></a><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Gráfico interactivo<span class="solo-lector">: Regresión múltiple</span></a></p>
+            <p class="ir"><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#regresión-múltiple">Capítulo 8<span class="solo-lector">: Regresión múltiple</span></a><a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Gráfico interactivo<span class="solo-lector">: Regresión múltiple</span></a></p>
           </li>
         </ul>
       </section>
@@ -459,111 +462,111 @@
             <details open>
               <summary><h4>Fundamentos de la estadística</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-variables">Tipos de variables</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#medicion">Medición confiable y válida</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Métodos de muestreo</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#no-respuesta">No respuesta y ponderadores</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#asignacion-azar">Asignación al azar y causalidad</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-variables">Tipos de variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#medicion">Medición confiable y válida</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestreo">Métodos de muestreo</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#no-respuesta">No respuesta y ponderadores</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#asignacion-azar">Asignación al azar y causalidad</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Fundamentos de R</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#operaciones-vectores">Operaciones con vectores</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#seleccion-vectores">Selección en vectores</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#operaciones-vectores">Operaciones con vectores</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#seleccion-vectores">Selección en vectores</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Integración</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#datos-faltantes">Datos faltantes</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#union-tablas">Unión de tablas</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#verbos-dplyr">Funciones de dplyr</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#capas-ggplot">Componentes de un gráfico en ggplot2</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#eleccion-grafico">Elección del gráfico</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#datos-faltantes">Datos faltantes</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#union-tablas">Unión de tablas</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#verbos-dplyr">Funciones de dplyr</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#capas-ggplot">Componentes de un gráfico en ggplot2</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#eleccion-grafico">Elección del gráfico</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Estadística descriptiva</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#division-n-1">División entre n − 1</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#centro-dispersion">Media, mediana y desviación estándar</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#percentiles">Percentiles y diagrama de caja</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#desigualdad">Curva de Lorenz y coeficiente de Gini</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#forma-distribucion">Asimetría y curtosis</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#histograma">Histograma y diagrama de caja</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#barras-dos-variables">Barras con dos variables</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#graficos-escalas">Gráficos y escalas</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Correlación</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tablas-contingencia">Tablas de contingencia</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#cambio-porcentual">Puntos porcentuales y cambio relativo</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grupos-personas">Relaciones entre grupos y entre personas</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#division-n-1">División entre n − 1</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#centro-dispersion">Media, mediana y desviación estándar</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#percentiles">Percentiles y diagrama de caja</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#desigualdad">Curva de Lorenz y coeficiente de Gini</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#forma-distribucion">Asimetría y curtosis</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#histograma">Histograma y diagrama de caja</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#barras-dos-variables">Barras con dos variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#graficos-escalas">Gráficos y escalas</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion">Correlación</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tablas-contingencia">Tablas de contingencia</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#cambio-porcentual">Puntos porcentuales y cambio relativo</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grupos-personas">Relaciones entre grupos y entre personas</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Probabilidad</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Ley de los grandes números</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#probabilidad-condicional">Probabilidad condicional</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribuciones">Distribuciones de probabilidad</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normal">Distribución normal</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#funciones-probabilidad">Funciones de probabilidad en R</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-z">Comparación con valores z</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#limite-central">Teorema del límite central</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grandes-numeros">Ley de los grandes números</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#probabilidad-condicional">Probabilidad condicional</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribuciones">Distribuciones de probabilidad</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normal">Distribución normal</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#funciones-probabilidad">Funciones de probabilidad en R</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-z">Comparación con valores z</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#limite-central">Teorema del límite central</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Estadística inferencial</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Intervalos de confianza</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribucion-t">Distribución t y grados de libertad</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-proporcion">Intervalo de confianza de una proporción</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-p">Valor p</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-prueba">Intervalo de confianza y prueba t</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#revision-repetida">Revisión repetida de los resultados</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-error">Tipos de error</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tamano-muestra">Tamaño de la muestra</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normalidad">Supuesto de normalidad</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalos-confianza">Intervalos de confianza</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#distribucion-t">Distribución t y grados de libertad</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-proporcion">Intervalo de confianza de una proporción</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valor-p">Valor p</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#intervalo-prueba">Intervalo de confianza y prueba t</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#revision-repetida">Revisión repetida de los resultados</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tipos-error">Tipos de error</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#tamano-muestra">Tamaño de la muestra</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#normalidad">Supuesto de normalidad</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Comparación de grupos</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Comparación de dos medias</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-proporciones">Comparación de dos proporciones</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-media">Regresión a la media</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestras-relacionadas">Muestras relacionadas</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">ANOVA</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparaciones-multiples">Comparaciones múltiples</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Chi-cuadrado</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#efecto-estudios">Tamaño del efecto en estudios pequeños</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#varianzas">Prueba t clásica y de Welch</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#rangos">Valores y rangos</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prueba-fisher">Prueba exacta de Fisher</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#bootstrap">Bootstrap</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#permutacion">Prueba de permutación</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-medias">Comparación de dos medias</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparar-proporciones">Comparación de dos proporciones</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-media">Regresión a la media</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#muestras-relacionadas">Muestras relacionadas</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#anova">ANOVA</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#comparaciones-multiples">Comparaciones múltiples</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#chi-cuadrado">Chi-cuadrado</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#efecto-estudios">Tamaño del efecto en estudios pequeños</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#varianzas">Prueba t clásica y de Welch</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#rangos">Valores y rangos</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prueba-fisher">Prueba exacta de Fisher</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#bootstrap">Bootstrap</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#permutacion">Prueba de permutación</a></li>
               </ul>
             </details>
             <details open>
               <summary><h4>Regresión</h4></summary>
               <ul>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Recta de regresión</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion-pendiente">Correlación y pendiente</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#determinacion">Coeficiente de determinación</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#pendiente-muestras">Inferencia sobre la pendiente</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valores-influyentes">Valores influyentes</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#residuos">Residuos y supuestos</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Plano de regresión</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#multicolinealidad">Multicolinealidad</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#variables-control">Variables de control</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#variables-categoricas">Variables categóricas en la regresión</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prediccion">Predicción de casos nuevos</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#interaccion">Interacción entre variables</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#observaciones-agrupadas">Observaciones agrupadas</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grafico-coeficientes">Gráfico de coeficientes</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-logistica">Regresión logística</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-polinomica">Regresión polinómica y sobreajuste</a></li>
-                <li><a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-poisson">Regresión de Poisson</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#recta-regresion">Recta de regresión</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#correlacion-pendiente">Correlación y pendiente</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#determinacion">Coeficiente de determinación</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#pendiente-muestras">Inferencia sobre la pendiente</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#valores-influyentes">Valores influyentes</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#residuos">Residuos y supuestos</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#plano-regresion">Plano de regresión</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#multicolinealidad">Multicolinealidad</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#variables-control">Variables de control</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#variables-categoricas">Variables categóricas en la regresión</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#prediccion">Predicción de casos nuevos</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#interaccion">Interacción entre variables</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#observaciones-agrupadas">Observaciones agrupadas</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#grafico-coeficientes">Gráfico de coeficientes</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-logistica">Regresión logística</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-polinomica">Regresión polinómica y sobreajuste</a></li>
+                <li><a class="accion suave" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/datafora.html#regresion-poisson">Regresión de Poisson</a></li>
               </ul>
             </details>
         </div>
@@ -585,7 +588,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> La población se divide en estratos y se seleccionan personas al azar dentro de todos ellos. En el muestreo por conglomerados, en cambio, solo se seleccionan algunos grupos.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#ejercicios">Ejercicios del capítulo 1</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html#ejercicios">Ejercicios del capítulo 1</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 2</p>
@@ -600,7 +603,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> Las opciones b y d mezclan los tipos de elementos de R con los tipos de variables del capítulo 1. Ordinal, continuo y nominal describen variables, mientras que <code>class()</code> devuelve <code>logical</code>, <code>numeric</code> y <code>character</code>.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#ejercicios">Ejercicios del capítulo 2</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html#ejercicios">Ejercicios del capítulo 2</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 3</p>
@@ -615,7 +618,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> <code>clean_names()</code> convierte los nombres a minúsculas y reemplaza los espacios por guiones bajos. Así, <code>Ingreso Mensual</code> pasa a ser <code>ingreso_mensual</code>.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#ejercicios">Ejercicios del capítulo 3</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html#ejercicios">Ejercicios del capítulo 3</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 4</p>
@@ -630,7 +633,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción c.</strong> El signo negativo indica que, a mayor edad, el uso tiende a ser menor. Una correlación no es un porcentaje y tampoco demuestra una relación causal, por lo que la opción d tiene dos errores.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#ejercicios">Ejercicios del capítulo 4</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html#ejercicios">Ejercicios del capítulo 4</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 5</p>
@@ -645,7 +648,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> El puntaje de Ana equivale a z = (650 − 500) / 100 = 1.5 y el de Juan, a z = (85 − 75) / 10 = 1. Ana está más desviaciones estándar por encima de la media de su grupo.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#ejercicios">Ejercicios del capítulo 5</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html#ejercicios">Ejercicios del capítulo 5</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 6</p>
@@ -660,7 +663,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> Un nivel de confianza mayor utiliza un valor crítico mayor, lo que aumenta el margen de error. Para ganar confianza sin perder precisión se necesita una muestra más grande.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#ejercicios">Ejercicios del capítulo 6</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html#ejercicios">Ejercicios del capítulo 6</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 7</p>
@@ -675,7 +678,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción a.</strong> El intervalo incluye el cero, así que los datos son compatibles con que no haya diferencia. También son compatibles con una diferencia de hasta 10 puntos, por lo que no se puede afirmar que las proporciones sean iguales (opción b).</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#ejercicios">Ejercicios del capítulo 7</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html#ejercicios">Ejercicios del capítulo 7</a>
           </li>
           <li data-ejercicio>
             <p class="cap-n">Capítulo 8</p>
@@ -690,7 +693,7 @@
               <summary>Respuesta</summary>
               <p role="status"><strong data-resultado></strong> <strong>Opción b.</strong> El R² es la proporción de la variabilidad de y que explica el modelo. No indica el porcentaje de aciertos ni es la correlación. En una regresión simple, la correlación es la raíz cuadrada de R², con el signo de la pendiente: aquí, 0.82 o −0.82.</p>
             </details>
-            <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#ejercicios">Ejercicios del capítulo 8</a>
+            <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html#ejercicios">Ejercicios del capítulo 8</a>
           </li>
         </ul>
       </section>
@@ -754,7 +757,7 @@
               <p>"En ese sentido, este libro fue concebido como un recurso libre y lo seguirá siendo."</p>
             </blockquote>
             <p class="fuente">
-              <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/intro.html">Introducción del libro</a>
+              <a class="accion" href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/intro.html">Introducción del libro</a>
             </p>
           </div>
           <div class="cita">
@@ -771,8 +774,7 @@
           <div class="cita">
             <h3>Correcciones</h3>
             <p>
-              Si encuentras un error o tienes una sugerencia sobre el libro, puedes escribirme a
-              <a href="mailto:gonzaloalmendariz@gmail.com?subject=Correcci%C3%B3n%20del%20libro">gonzaloalmendariz@gmail.com</a>.
+              Si encuentras un error o tienes una sugerencia sobre el libro, puedes escribirme. <a class="accion" href="mailto:gonzaloalmendariz@gmail.com?subject=Correcci%C3%B3n%20del%20libro">Enviar una corrección</a>
             </p>
           </div>
         </div>
@@ -785,13 +787,14 @@
           <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
         </div>
         <nav aria-label="Enlaces">
-          <a href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
-          ><a href="https://github.com/GonzaloAlmendariz">GitHub</a>
+          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
+          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
         </nav>
         <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
       </div>
     </footer>
     <script type="module" src="web.js"></script>
+    <script type="module" src="menu.js"></script>
     <script type="module" src="libro.js"></script>
   </body>
 </html>
