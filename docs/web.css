@@ -1683,6 +1683,21 @@ pre .ot {
     scroll-snap-align: start;
   }
 }
+/* Teléfono plegable o echado: el libro va al lado del texto */
+@media screen and (min-width: 37.5em) and (max-width: 47.5em) {
+  .tomo {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.5rem;
+  }
+  .tomo .volumen {
+    --ancho: min(31vw, 60svh);
+  }
+  .muestrario {
+    margin-left: 0;
+    padding-left: 0;
+    scroll-padding-left: 0;
+  }
+}
 
 /* IncoreR: funciones e informe que se recorre solo */
 .uso {
@@ -1992,5 +2007,23 @@ pre .ot {
 @media (max-height: 30em) and (min-width: 30em) {
   .cab {
     position: static;
+  }
+}
+
+/* Modo de contraste alto del sistema: la página abierta y la etapa en curso se distinguen, y los dibujos conservan su fondo */
+@media (forced-colors: active) {
+  .cab nav a[aria-current]::after,
+  .etapas [aria-current]::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .encuesta canvas {
+    background: var(--arena);
+  }
+  .conceptos canvas {
+    background: #fff;
+  }
+  canvas {
+    forced-color-adjust: none;
   }
 }
