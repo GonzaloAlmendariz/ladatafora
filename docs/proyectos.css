@@ -97,8 +97,10 @@ body > .cab {
   text-decoration: none;
 }
 @media (hover: hover) {
-  .barra-p a:hover {
-    color: var(--magenta);
+  @media (hover: hover) {
+    .barra-p a:hover {
+      color: var(--magenta);
+    }
   }
 }
 .barra-p a:focus-visible {
@@ -226,8 +228,10 @@ body > .cab {
   text-decoration: none;
   transition: transform var(--d-3) var(--sale);
 }
-.comun-f a:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .comun-f a:hover {
+    transform: translateY(-4px);
+  }
 }
 .comun-f img {
   width: 100%;
@@ -346,8 +350,10 @@ html {
   font-size: var(--t-nota);
   color: var(--magenta);
 }
-.sims li a:hover h3 {
-  color: var(--magenta);
+@media (hover: hover) {
+  .sims li a:hover h3 {
+    color: var(--magenta);
+  }
 }
 .sims li a:focus-visible {
   outline-offset: -3px;
@@ -405,8 +411,10 @@ html {
   font-size: var(--t-apoyo);
   line-height: 1.45;
 }
-.caps-p a:hover h3 {
-  color: var(--magenta);
+@media (hover: hover) {
+  .caps-p a:hover h3 {
+    color: var(--magenta);
+  }
 }
 .caps-p a:focus-visible {
   outline-offset: -3px;
@@ -538,4 +546,9 @@ html {
     height: auto;
     border-radius: var(--r);
   }
+}
+
+/* Respuesta al tocar */
+:is(.sims li, .caps-p, .barra-p, .comun-f) a:active {
+  transform: scale(0.98);
 }
