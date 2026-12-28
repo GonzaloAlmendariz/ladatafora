@@ -1175,6 +1175,20 @@ main {
   }
 }
 
+/* Plegables y ventanas angostas: el libro queda al lado del título */
+@media (min-width: 37.5em) and (max-width: 47.5em) {
+  .portada {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 2rem;
+  }
+  .volumen {
+    --ancho: min(30vw, 46svh);
+  }
+  .portada h1 {
+    font-size: 2.5rem;
+  }
+}
+
 /* Origen del libro, con las palabras de su introducción */
 .origen blockquote {
   margin: 0.75rem 0 0;
