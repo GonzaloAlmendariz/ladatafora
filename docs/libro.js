@@ -37,7 +37,7 @@ function elegir(i) {
   panel.setAttribute("aria-labelledby", b.id);
   video.poster = `${archivo}.webp`;
   video.src = `${archivo}.mp4`;
-  video.setAttribute("aria-label", `Uso de la simulación ${b.querySelector("b").textContent}`);
+  video.setAttribute("aria-label", `Uso del gráfico interactivo ${b.querySelector("b").textContent}`);
   reproducir();
 }
 // Pestañas: clic y flechas del teclado
