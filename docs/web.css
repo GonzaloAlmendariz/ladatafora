@@ -1924,11 +1924,9 @@ pre .ot {
   height: 1.08em;
   border-radius: 23%;
 }
+/* La R de la portada tiene el mismo azul que su sección: el borde claro la separa del fondo */
 .logo.arco {
-  box-sizing: border-box;
-  object-fit: contain;
-  padding: 0.12em;
-  background: var(--papel);
+  box-shadow: 0 0 0 max(1.5px, 0.045em) var(--papel);
 }
 .indice b .logo {
   width: 2.25rem;
@@ -1941,10 +1939,6 @@ pre .ot {
   .indice a:hover .logo {
     transform: none;
   }
-}
-.indice b .logo.arco {
-  padding: 0.25rem;
-  object-fit: contain;
 }
 .simul .logo {
   width: 1.08em;
