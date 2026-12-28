@@ -72,6 +72,18 @@ new IntersectionObserver(
 addEventListener("pointerdown", reproducir, { once: true });
 elegir(0);
 
+// Simulaciones por capítulo: listas a la vista y, en el teléfono, una abierta y las demás por abrir
+const listas = [...document.querySelectorAll(".simulaciones details")];
+const plegar = () =>
+  listas.forEach((d, i) => {
+    d.open = !telefono.matches || !i;
+    d.firstElementChild.tabIndex = telefono.matches ? 0 : -1;
+  });
+listas.forEach((d) => d.firstElementChild.addEventListener("click", (e) => telefono.matches || e.preventDefault()));
+telefono.addEventListener("change", plegar);
+addEventListener("beforeprint", () => listas.forEach((d) => (d.open = true)));
+plegar();
+
 // Gráficos del estudio de Flor: qué marcas se mueven en cada capítulo y de qué manera
 const casos = document.querySelector(".casos"),
   marcas = [
