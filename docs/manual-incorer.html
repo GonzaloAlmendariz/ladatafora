@@ -8,7 +8,7 @@
 <p>El Índice de Competitividad Regional (INCORE) es elaborado por el Instituto Peruano de Economía (IPE). Reúne 42 indicadores en seis pilares y asigna a cada una de las 25 regiones del Perú un puntaje de 0 a 10. El paquete incorer lee la base abierta del índice y genera tablas y gráficos a partir de ella. Es un proyecto independiente del IPE.</p>
 <div class="fuente-datos">
 <p><strong>Fuente de los datos.</strong> Instituto Peruano de Economía. (2025). Índice de Competitividad Regional (INCORE) 2025 [Base de datos]. <a href="https://incoreperu.pe" class="uri">https://incoreperu.pe</a></p>
-<p>En todo trabajo que use estos datos corresponde citar esta fuente. <code>citar_incore()</code> devuelve la cita de cada edición.</p>
+<p>En todo trabajo que use estos datos corresponde citar esta fuente. <code>citar_incore()</code> devuelve la cita.</p>
 </div>
 <p>Este manual muestra un uso básico de cada función y las opciones que más se emplean. La lista completa de argumentos está en la ayuda de R, por ejemplo con <code>?general_barras</code>.</p>
 <div class="aviso-ampliar">
@@ -375,6 +375,11 @@
 </div>
 </div>
 </section>
+<section id="ediciones-anteriores" class="level3">
+<h4 class="anchored" data-anchor-id="ediciones-anteriores">Ediciones anteriores</h4>
+<p>El IPE revisa la metodología del índice y actualiza con ella los resultados de las ediciones anteriores (INCORE 2021, p. 15). La base contiene esa serie actualizada. El informe que se publicó en cada año usó la metodología de ese momento, de modo que sus puestos pueden diferir. Por ejemplo, Puno ocupa el puesto 23 en el informe INCORE 2021 y el 21 de la edición 2021 en la base.</p>
+<p>Para comparar ediciones se usan los datos de una misma base. La cita corresponde a la edición de esa base, que <code>citar_incore()</code> toma por defecto.</p>
+</section>
 <section id="año-de-la-edición-y-año-del-dato" class="level3">
 <h4 class="anchored" data-anchor-id="año-de-la-edición-y-año-del-dato">Año de la edición y año del dato</h4>
 <p>La columna <code>edicion</code> es el año de publicación del índice y <code>anio</code> es el año del dato, que suele ser el anterior.</p>
@@ -385,6 +390,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;datos/INCORE_2026.xlsx&quot;</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_base</span>(<span class="st">&quot;inicial&quot;</span>)   <span class="co"># vuelve a la base inicial</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">incore_actualizar</span>()      <span class="co"># borra la copia guardada</span></span></code></pre></div></div>
+<p>Para usar siempre el mismo archivo se escribe su ruta en el archivo <code>.Rprofile</code>, con <code>options(incorer.base = &quot;C:/datos/INCORE_2026.xlsx&quot;)</code>.</p>
 </section>
 </section>
 <section id="selección-de-indicadores-y-regiones" class="level2" data-number="2.2">
@@ -822,7 +828,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre tabindex="0" class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ind_tabla</span>(<span class="dv">2025</span>, <span class="at">regiones =</span> <span class="st">&quot;gr_sur&quot;</span>, <span class="at">modo =</span> <span class="st">&quot;pilares&quot;</span>, <span class="at">gt =</span> <span class="cn">TRUE</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="ivihxuybjq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="jvtztnbfhq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 
 
 <div class="tabla" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
@@ -1599,7 +1605,7 @@
 <li>“Dato repetido”: todas las regiones tienen el mismo valor en las dos ediciones, porque no hubo una medición nueva. En 2025 ocurre con el acceso a agua clorada, el precio de la electricidad y las comisarías en buen estado.</li>
 <li>“Límite de la escala”: el valor cambió, pero el puntaje ya estaba en 0 o en 10.</li>
 </ul>
-<p>Cuando el índice incorpora indicadores, el promedio de un pilar cambia aunque la región siga igual. Ese efecto va en una fila aparte, “Cambio en la lista de indicadores”.</p>
+<p>Algunos indicadores no tienen dato en las primeras ediciones de la base. Cuando se suman, el promedio de su pilar cambia aunque la región siga igual. Ese efecto va en una fila aparte, “Cambio en la lista de indicadores”.</p>
 </section>
 <section id="simulación" class="level2" data-number="4.6">
 <h3 data-number="4.6" class="anchored" data-anchor-id="simulación"><span class="header-section-number">4.6</span> Simulación</h3>
@@ -1686,7 +1692,7 @@
 </div>
 <p>Hay dos condiciones para interpretar estos resultados:</p>
 <ul>
-<li>El índice agregó indicadores en 2017, 2018 y 2021. Para que la brecha no cambie por ese motivo, el cálculo usa solo los que tienen dato en todas las ediciones elegidas, y sus puntajes pueden diferir de los publicados. Si el periodo empieza en 2021, se usan los 42.</li>
+<li>En la base, seis indicadores empiezan en 2017, 2018 o 2021. Para que la brecha no cambie por ese motivo, el cálculo usa solo los que tienen dato en todas las ediciones elegidas, y sus puntajes pueden diferir de los publicados. Si el periodo empieza en 2021, se usan los 42.</li>
 <li>Un puntaje no pasa de 10. Cuando las regiones más altas se acercan a ese límite, la brecha se reduce aunque el valor del indicador siga aumentando en ellas.</li>
 </ul>
 </section>
