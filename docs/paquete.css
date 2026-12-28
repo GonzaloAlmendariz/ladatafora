@@ -1,9 +1,10 @@
 /* Página de IncoreR: el mapa acompaña la lectura del puntaje y las funciones se leen como un índice.
-   Los cuatro primeros colores siguen a IncoreR Web */
+   Los cinco primeros colores siguen a IncoreR Web. El tono más oscuro deja ver los límites entre regiones */
 .pag-inc {
-  --dato-0: #dfeae7;
+  --dato-0: #cfe0dc;
   --dato-m: #5d9c97;
-  --dato-1: #0a3437;
+  --dato-1: #1f6564;
+  --limite: #0a2b2e;
   --elegida: #c22f12;
   --papel: #edebf0;
   --cab-f: var(--papel);
@@ -56,8 +57,9 @@
     color-mix(in oklab, var(--dato-1) clamp(0%, 2 * var(--p) - 100%, 100%), var(--dato-m)) clamp(0%, 2 * var(--p), 100%),
     var(--dato-0)
   );
-  stroke: var(--papel);
-  stroke-width: 1.4;
+  stroke: var(--limite);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
   cursor: pointer;
 }
@@ -66,8 +68,7 @@
 }
 @media (hover: hover) {
   .inc-mapa path:not(.elegida):hover {
-    stroke: var(--tinta);
-    stroke-width: 2.5;
+    stroke-width: 2.5px;
   }
 }
 /* Al abrir la página las regiones aparecen por puesto */
