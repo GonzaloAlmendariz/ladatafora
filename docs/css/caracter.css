@@ -123,7 +123,7 @@ body.casa:has(> main > .cabeza:first-child) {
   content: "";
   grid-area: 1 / 1 / 3 / 2;
   align-self: stretch;
-  background: url("img/arte-curvas.webp") 30% 40% / cover;
+  background: url("../img/fondos/arte-curvas.webp") 30% 40% / cover;
 }
 .casa .portada .volumen {
   grid-area: 1 / 1 / 3 / 2;
@@ -340,7 +340,7 @@ body.casa:has(> main > .cabeza:first-child) {
 
 /* Libro en Proyectos, con el mismo dibujo que en Inicio */
 .casa .obra {
-  background: linear-gradient(#7d0f3d99, #7d0f3dcc 60%), #7d0f3d url("img/arte-curvas.webp") 50% 78% / cover;
+  background: linear-gradient(#7d0f3d99, #7d0f3dcc 60%), #7d0f3d url("../img/fondos/arte-curvas.webp") 50% 78% / cover;
 }
 .casa .obra :is(img) {
   border-radius: 0;
@@ -465,10 +465,10 @@ body.casa:has(> main > .perdida:first-child) {
 /* En el teléfono, el dibujo de la contracubierta en su tamaño menor */
 @media (max-width: 47.5em) {
   .casa .portada::before {
-    background-image: url("img/arte-curvas-s.webp");
+    background-image: url("../img/fondos/arte-curvas-s.webp");
   }
   .casa .obra {
-    background-image: linear-gradient(#7d0f3da6, #7d0f3d 14rem), url("img/arte-curvas-s.webp");
+    background-image: linear-gradient(#7d0f3da6, #7d0f3d 14rem), url("../img/fondos/arte-curvas-s.webp");
   }
 }
 

@@ -10,29 +10,29 @@
     <meta property="og:title" content="Formularios, Prosecnur, Gonzalo Almendariz" />
     <meta property="og:description" content="Permite redactar el cuestionario, definir las reglas que ordenan sus preguntas y probarlo antes del trabajo de campo." />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios.html" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/img/compartir/og-guia-prosecnur.jpg" />
     <meta property="og:image:alt" content="Prosecnur con el mapa de una muestra de Lima y Callao" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios.html" />
-    <link rel="icon" href="icono.png" />
-    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="icon" href="img/logo/icono.png" />
+    <link rel="apple-touch-icon" href="img/logo/icono-telefono.png" />
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="web.css" />
-    <link rel="stylesheet" href="ampliar.css" />
-    <link rel="stylesheet" href="prosecnur-guia.css" />
-    <link rel="stylesheet" href="comun.css" />
-    <link rel="stylesheet" href="prosecnur-casa.css" />
-    <link rel="stylesheet" href="menu.css" />
+    <link rel="stylesheet" href="css/web.css" />
+    <link rel="stylesheet" href="css/ampliar.css" />
+    <link rel="stylesheet" href="css/prosecnur-guia.css" />
+    <link rel="stylesheet" href="css/comun.css" />
+    <link rel="stylesheet" href="css/prosecnur-casa.css" />
+    <link rel="stylesheet" href="css/menu.css" />
     <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios.html" />
     <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios-en.html" />
     <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-formularios.html" />
-    <link rel="stylesheet" href="idioma.css" />
+    <link rel="stylesheet" href="css/idioma.css" />
     <script>
       try {
         if (localStorage.getItem("idioma") === "en") location.replace("prosecnur-formularios-en.html" + location.hash);
       } catch {}
     </script>
-    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+    <script type="module" src="js/idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="pg casa" style="--mod: #6466bd">
     <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav>
@@ -42,7 +42,7 @@
 <section class="pg-hero">
 <div class="pg-tit"><p>Módulo 2 de 7</p><h1>Formularios</h1></div>
 <div class="pg-que"><p class="grande">Permite redactar el cuestionario, definir las reglas que ordenan sus preguntas y probarlo antes del trabajo de campo.</p><dl><div><dt>Recibe</dt><dd>Preguntas nuevas, un XLSForm o una encuesta de SurveyMonkey</dd></div><div><dt>Entrega</dt><dd>Formulario digital, versión impresa y libro de códigos</dd></div></dl></div>
-<div class="pg-cine"><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-formularios-movil.webp" /><img src="video/pro-formularios.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Se escribe una pregunta, se cambia de lugar y se une con otra en el mapa de lógica. En la prueba del formulario aparece al elegir una bicicleta eléctrica. Datos ficticios."><source src="video/pro-formularios-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-formularios.mp4" type="video/mp4" /></video></div></div>
+<div class="pg-cine"><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/prosecnur/pro-formularios-movil.webp" /><img src="video/prosecnur/pro-formularios.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Se escribe una pregunta, se cambia de lugar y se une con otra en el mapa de lógica. En la prueba del formulario aparece al elegir una bicicleta eléctrica. Datos ficticios."><source src="video/prosecnur/pro-formularios-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/prosecnur/pro-formularios.mp4" type="video/mp4" /></video></div></div>
 </section>
 <nav class="pg-indice" aria-label="Secciones de Formularios"><h2>Secciones</h2><ol><li><a href="#constructor">Preguntas y secciones</a></li><li><a href="#editor-xlsform">Edición en tabla</a></li><li><a href="#logica">Saltos y condiciones</a></li><li><a href="#restricciones">Restricciones y cálculos</a></li><li><a href="#experimentos">Experimentos</a></li><li><a href="#probar-y-exportar">Revisión y exportación</a></li></ol></nav>
 <div class="pg-intro"><div class="pg-fila sola"><div class="pg-txt"><p>Trabaja con XLSForm, el formato que usan KoboToolbox y ODK. Un cuestionario puede empezar de cero, venir de un XLSForm existente o traducirse de una encuesta publicada en SurveyMonkey. En ese último caso, antes de crear el borrador se muestra qué preguntas y saltos no tienen traducción.</p></div></div>
@@ -64,7 +64,7 @@
 </section>
 <section class="pg-sec" id="restricciones" data-seccion="Restricciones y cálculos">
 <h2>Restricciones y cálculos</h2>
-<div class="pg-fila"><div class="pg-txt"><p>Una restricción define qué valores acepta una pregunta, y el formulario pide corregir los demás durante la entrevista. La regla se prueba con valores cercanos a los límites, junto al mensaje que verá el encuestador.</p><p>También se pueden limitar las fechas, el número de opciones marcadas y el formato de un correo o un teléfono. Las opciones "Ninguno" y "No sabe" se definen como excluyentes.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-reglas-movil.webp" /><img src="video/pro-reglas.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Se arma con bloques una regla que exige al menos una bicicleta en el hogar cuando la bicicleta es propia. En la prueba, el valor 0 se rechaza si es propia y se acepta si es pública. Datos ficticios."><source src="video/pro-reglas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-reglas.mp4" type="video/mp4" /></video></div><figcaption>Restricción del número de bicicletas según el tipo de bicicleta</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Una restricción define qué valores acepta una pregunta, y el formulario pide corregir los demás durante la entrevista. La regla se prueba con valores cercanos a los límites, junto al mensaje que verá el encuestador.</p><p>También se pueden limitar las fechas, el número de opciones marcadas y el formato de un correo o un teléfono. Las opciones "Ninguno" y "No sabe" se definen como excluyentes.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/prosecnur/pro-reglas-movil.webp" /><img src="video/prosecnur/pro-reglas.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Se arma con bloques una regla que exige al menos una bicicleta en el hogar cuando la bicicleta es propia. En la prueba, el valor 0 se rechaza si es propia y se acepta si es pública. Datos ficticios."><source src="video/prosecnur/pro-reglas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/prosecnur/pro-reglas.mp4" type="video/mp4" /></video></div><figcaption>Restricción del número de bicicletas según el tipo de bicicleta</figcaption></figure></div></div>
 <div class="pg-fila"><div class="pg-txt"><p>Un cálculo obtiene una variable a partir de otras respuestas, sin preguntarla. Los más frecuentes vienen como ejemplos que se pueden insertar y ajustar.</p></div><div class="pg-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/guia/z-calculos-m.webp" width="1356" height="832" /><img src="img/guia/z-calculos.webp" width="1728" height="874" alt="Seis cálculos, entre ellos tramo de edad, índice promedio, número de opciones marcadas y duración" data-ampliada="img/guia/calculos.webp" loading="lazy" decoding="async" /></picture><figcaption>Cálculos frecuentes, con su expresión</figcaption></figure></div></div>
 
 </section>
@@ -96,9 +96,9 @@
         <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
       </div>
     </footer>
-    <script type="module" src="web.js"></script>
-    <script type="module" src="prosecnur-guia.js"></script>
-    <script type="module" src="prosecnur-figuras.js"></script>
-    <script type="module" src="menu.js"></script>
+    <script type="module" src="js/web.js"></script>
+    <script type="module" src="js/prosecnur-guia.js"></script>
+    <script type="module" src="js/prosecnur-figuras.js"></script>
+    <script type="module" src="js/menu.js"></script>
   </body>
 </html>

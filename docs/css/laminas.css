@@ -151,7 +151,7 @@
   gap: 2rem var(--calle);
   background:
     linear-gradient(90deg, #7d0f3d00 30%, #7d0f3de6 62%),
-    #7d0f3d url("img/arte-curvas.webp") 0 55% / cover;
+    #7d0f3d url("../img/fondos/arte-curvas.webp") 0 55% / cover;
 }
 .l-libro .volumen {
   --ancho: min(26vw, (100svh - 16rem) * 0.66, 30rem);
@@ -246,7 +246,7 @@
     align-content: space-between;
     background:
       linear-gradient(#7d0f3d00 40vw, #7d0f3d 80vw),
-      #7d0f3d url("img/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
+      #7d0f3d url("../img/fondos/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
   }
   .l-libro .volumen {
     --ancho: min(38vw, (var(--alto) - 26rem) * 0.7);

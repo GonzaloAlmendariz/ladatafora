@@ -8,3 +8,6 @@
 **/*.quarto_ipynb
 
 .DS_Store
+
+# Fotos originales, guiones y otros insumos: no se publican
+/insumos/

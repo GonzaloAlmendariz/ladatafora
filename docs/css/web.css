@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Literata";
-  src: url("letras/literata-latin-opsz-normal.woff2") format("woff2");
+  src: url("../letras/literata-latin-opsz-normal.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url("letras/inter-latin-wght-normal.woff2") format("woff2");
+  src: url("../letras/inter-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -504,16 +504,16 @@ body:has(> main > .perdida:first-child) {
   }
 }
 .v-prosecnur {
-  background-image: url("video/prosecnur.webp");
+  background-image: url("../video/prosecnur/prosecnur.webp");
 }
 .v-arttracker {
-  background-image: url("video/arttracker.webp");
+  background-image: url("../video/arttracker/arttracker.webp");
 }
 .v-flowtracker {
-  background-image: url("video/flowtracker.webp");
+  background-image: url("../video/flowtracker/flowtracker.webp");
 }
 .v-incorer {
-  background-image: url("video/incorer.webp");
+  background-image: url("../video/incorer/incorer.webp");
 }
 .tomo {
   display: grid;
@@ -1299,7 +1299,7 @@ footer nav {
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("letras/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  src: url("../letras/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
@@ -1441,16 +1441,16 @@ pre .ot {
 
   /* Cada aplicación en su pantalla de teléfono */
   .v-prosecnur {
-    background-image: url("video/prosecnur-movil.webp");
+    background-image: url("../video/prosecnur/prosecnur-movil.webp");
   }
   .v-arttracker {
-    background-image: url("video/arttracker-movil.webp");
+    background-image: url("../video/arttracker/arttracker-movil.webp");
   }
   .v-flowtracker {
-    background-image: url("video/flowtracker-movil.webp");
+    background-image: url("../video/flowtracker/flowtracker-movil.webp");
   }
   .v-incorer {
-    background-image: url("video/incorer-movil.webp");
+    background-image: url("../video/incorer/incorer-movil.webp");
   }
   .pelicula {
     /* La pantalla mide 1 a 2 sin contar el marco: así el video cubre por completo su imagen fija */
@@ -1765,7 +1765,7 @@ pre .ot {
   margin-block: clamp(2.5rem, 5vw, 5rem);
 }
 .v-datafora {
-  background-image: url("video/df-limite-central.webp");
+  background-image: url("../video/libro/df-limite-central.webp");
 }
 .simul video {
   object-fit: cover;
@@ -1786,7 +1786,7 @@ pre .ot {
     aspect-ratio: 1 / 2;
   }
   .v-datafora {
-    background-image: url("video/df-limite-central-movil.webp");
+    background-image: url("../video/libro/df-limite-central-movil.webp");
   }
 }
 
