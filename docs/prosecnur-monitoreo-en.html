@@ -10,24 +10,24 @@
     <meta property="og:title" content="Monitoring, Prosecnur, Gonzalo Almendariz" />
     <meta property="og:description" content="Compares the responses received with the targets and flags the interviews worth reviewing." />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo-en.html" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-guia-prosecnur.jpg" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/img/compartir/og-guia-prosecnur.jpg" />
     <meta property="og:image:alt" content="Prosecnur showing the map of a sample of Lima and Callao" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo-en.html" />
-    <link rel="icon" href="icono.png" />
-    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="icon" href="img/logo/icono.png" />
+    <link rel="apple-touch-icon" href="img/logo/icono-telefono.png" />
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="web.css" />
-    <link rel="stylesheet" href="ampliar.css" />
-    <link rel="stylesheet" href="prosecnur-guia.css" />
-    <link rel="stylesheet" href="comun.css" />
-    <link rel="stylesheet" href="prosecnur-casa.css" />
-    <link rel="stylesheet" href="menu.css" />
+    <link rel="stylesheet" href="css/web.css" />
+    <link rel="stylesheet" href="css/ampliar.css" />
+    <link rel="stylesheet" href="css/prosecnur-guia.css" />
+    <link rel="stylesheet" href="css/comun.css" />
+    <link rel="stylesheet" href="css/prosecnur-casa.css" />
+    <link rel="stylesheet" href="css/menu.css" />
     <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo.html" />
     <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo-en.html" />
     <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/prosecnur-monitoreo.html" />
-    <link rel="stylesheet" href="idioma.css" />
-    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+    <link rel="stylesheet" href="css/idioma.css" />
+    <script type="module" src="js/idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="pg casa" style="--mod: #a0464e">
     <header class="cab"><a class="nom" href="index-en.html">Gonzalo Almendariz</a><nav aria-label="Main"><a href="index-en.html">Home</a><a href="proyectos-en.html" aria-current="page">Projects</a><a href="libro-en.html">Book</a><a href="cv-en.html">Profile</a></nav>
@@ -37,7 +37,7 @@
 <section class="pg-hero">
 <div class="pg-tit"><p>Module 5 of 7</p><h1>Monitoring</h1></div>
 <div class="pg-que"><p class="grande">Compares the responses received with the targets and flags the interviews worth reviewing.</p><dl><div><dt>Input</dt><dd>Responses from Kobo or SurveyMonkey, and the sample</dd></div><div><dt>Output</dt><dd>Progress report and dataset for processing</dd></div></dl></div>
-<div class="pg-cine"><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-monitoreo-movil.webp" /><img src="video/pro-monitoreo.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Overall progress is reviewed, the district that is behind opens on the map, and the interviews on one block are replayed in order. Fictional data."><source src="video/pro-monitoreo-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-monitoreo.mp4" type="video/mp4" /></video></div></div>
+<div class="pg-cine"><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/prosecnur/pro-monitoreo-movil.webp" /><img src="video/prosecnur/pro-monitoreo.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Overall progress is reviewed, the district that is behind opens on the map, and the interviews on one block are replayed in order. Fictional data."><source src="video/prosecnur/pro-monitoreo-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/prosecnur/pro-monitoreo.mp4" type="video/mp4" /></video></div></div>
 </section>
 <nav class="pg-indice" aria-label="Sections of Monitoring"><h2>Sections</h2><ol><li><a href="#conexiones">Connections and rules</a></li><li><a href="#avance">Progress</a></li><li><a href="#casos-por-revisar">Cases to review</a></li><li><a href="#equipo">Team</a></li><li><a href="#gps">Daily GPS map</a></li><li><a href="#ocurrencias">Unsuccessful visits</a></li><li><a href="#faltante">Pending quotas and reports</a></li></ol></nav>
 <div class="pg-intro"><div class="pg-fila sola"><div class="pg-txt"><p>During fieldwork, Monitoring reads the responses from KoboToolbox or SurveyMonkey. Data is updated when the user requests it, and each reading is recorded as a snapshot, with its date and time.</p></div></div>
@@ -54,7 +54,7 @@
 </section>
 <section class="pg-sec" id="casos-por-revisar" data-seccion="Cases to review">
 <h2>Cases to review</h2>
-<div class="pg-fila"><div class="pg-txt"><p>Interviews that exceed a threshold are gathered in a review list, with the reason. Each case is opened to decide whether to keep it or void it, and the decision is recorded.</p><p>A warning does not prove that an interview is false. The GPS signal can fail, and a short interview can have an explanation. The pattern helps in deciding: the 29 interviews of less than five minutes belong to one person, and the 21 far from their block belong to two others.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-dudosas-movil.webp" /><img src="video/pro-dudosas.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Interviews to review are filtered, the location of one is checked on the map, and it is voided with a reason. The list has one case fewer. Fictional data."><source src="video/pro-dudosas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-dudosas.mp4" type="video/mp4" /></video></div><figcaption>Reviewing and voiding an interview far from its block</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>Interviews that exceed a threshold are gathered in a review list, with the reason. Each case is opened to decide whether to keep it or void it, and the decision is recorded.</p><p>A warning does not prove that an interview is false. The GPS signal can fail, and a short interview can have an explanation. The pattern helps in deciding: the 29 interviews of less than five minutes belong to one person, and the 21 far from their block belong to two others.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/prosecnur/pro-dudosas-movil.webp" /><img src="video/prosecnur/pro-dudosas.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Interviews to review are filtered, the location of one is checked on the map, and it is voided with a reason. The list has one case fewer. Fictional data."><source src="video/prosecnur/pro-dudosas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/prosecnur/pro-dudosas.mp4" type="video/mp4" /></video></div><figcaption>Reviewing and voiding an interview far from its block</figcaption></figure></div></div>
 
 </section>
 <section class="pg-sec" id="equipo" data-seccion="Team">
@@ -64,12 +64,12 @@
 </section>
 <section class="pg-sec" id="gps" data-seccion="Daily GPS map">
 <h2>Daily GPS map</h2>
-<div class="pg-fila"><div class="pg-txt"><p>The map shows one interviewer's interviews in a day, in order of time, over the block assigned to them.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-jornada-movil.webp" /><img src="video/pro-jornada.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="The map replays an interviewer's workday, and an interview recorded far from its block is opened. Fictional data."><source src="video/pro-jornada-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-jornada.mp4" type="video/mp4" /></video></div><figcaption>An interviewer's route over one workday</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>The map shows one interviewer's interviews in a day, in order of time, over the block assigned to them.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/prosecnur/pro-jornada-movil.webp" /><img src="video/prosecnur/pro-jornada.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="The map replays an interviewer's workday, and an interview recorded far from its block is opened. Fictional data."><source src="video/prosecnur/pro-jornada-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/prosecnur/pro-jornada.mp4" type="video/mp4" /></video></div><figcaption>An interviewer's route over one workday</figcaption></figure></div></div>
 
 </section>
 <section class="pg-sec" id="ocurrencias" data-seccion="Unsuccessful visits">
 <h2>Unsuccessful visits</h2>
-<div class="pg-fila"><div class="pg-txt"><p>This section records the visits that did not end in an interview, and the reason. A district where many people are not at home may require visits at another time of day.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/pro-ausencias-movil.webp" /><img src="video/pro-ausencias.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Reasons why interviews were not completed, with fictional data"><source src="video/pro-ausencias-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/pro-ausencias.mp4" type="video/mp4" /></video></div><figcaption>Interview attempts by district and by day</figcaption></figure></div></div>
+<div class="pg-fila"><div class="pg-txt"><p>This section records the visits that did not end in an interview, and the reason. A district where many people are not at home may require visits at another time of day.</p></div><div class="pg-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/prosecnur/pro-ausencias-movil.webp" /><img src="video/prosecnur/pro-ausencias.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Reasons why interviews were not completed, with fictional data"><source src="video/prosecnur/pro-ausencias-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/prosecnur/pro-ausencias.mp4" type="video/mp4" /></video></div><figcaption>Interview attempts by district and by day</figcaption></figure></div></div>
 
 </section>
 <section class="pg-sec" id="faltante" data-seccion="Pending quotas and reports">
@@ -94,9 +94,9 @@
         <p>Gonzalo Almendariz Villanueva, Lima, Peru. Book illustrations by Rafaela Prado.</p>
       </div>
     </footer>
-    <script type="module" src="web-en.js"></script>
-    <script type="module" src="prosecnur-guia-en.js"></script>
-    <script type="module" src="prosecnur-figuras-en.js"></script>
-    <script type="module" src="menu-en.js"></script>
+    <script type="module" src="js/web-en.js"></script>
+    <script type="module" src="js/prosecnur-guia-en.js"></script>
+    <script type="module" src="js/prosecnur-figuras-en.js"></script>
+    <script type="module" src="js/menu-en.js"></script>
   </body>
 </html>

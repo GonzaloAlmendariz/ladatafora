@@ -16,19 +16,19 @@
       content="Trabajo con encuestas, enseño estadística y desarrollo aplicaciones. Aquí están mis proyectos y un libro de acceso libre."
     />
     <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/og-inicio.jpg" />
+    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/img/compartir/og-inicio.jpg" />
     <meta property="og:image:alt" content="Gonzalo Almendariz explica un histograma en clase" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/" />
-    <link rel="icon" href="icono.png" />
-    <link rel="apple-touch-icon" href="icono-telefono.png" />
+    <link rel="icon" href="img/logo/icono.png" />
+    <link rel="apple-touch-icon" href="img/logo/icono-telefono.png" />
     <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="web.css" />
-    <link rel="stylesheet" href="portada.css" />
-    <link rel="stylesheet" href="comun.css" />
-    <link rel="stylesheet" href="casa.css" />
-    <link rel="stylesheet" href="laminas.css" />
-    <link rel="stylesheet" href="menu.css" />
+    <link rel="stylesheet" href="css/web.css" />
+    <link rel="stylesheet" href="css/portada.css" />
+    <link rel="stylesheet" href="css/comun.css" />
+    <link rel="stylesheet" href="css/casa.css" />
+    <link rel="stylesheet" href="css/laminas.css" />
+    <link rel="stylesheet" href="css/menu.css" />
     <script>
       try {
         if (!sessionStorage.getItem("visto")) document.documentElement.classList.add("primera");
@@ -41,7 +41,7 @@
         "@type": "Person",
         "name": "Gonzalo Almendariz Villanueva",
         "url": "https://gonzaloalmendariz.github.io/ladatafora/",
-        "image": "https://gonzaloalmendariz.github.io/ladatafora/img/retrato-campus.webp",
+        "image": "https://gonzaloalmendariz.github.io/ladatafora/img/fotos/retrato-campus.webp",
         "jobTitle": "Analista cuantitativo",
         "worksFor": {
           "@type": "Organization",
@@ -60,13 +60,13 @@
     <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/" />
     <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/index-en.html" />
     <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/" />
-    <link rel="stylesheet" href="idioma.css" />
+    <link rel="stylesheet" href="css/idioma.css" />
     <script>
       try {
         if (localStorage.getItem("idioma") === "en") location.replace("index-en.html" + location.hash);
       } catch {}
     </script>
-    <script type="module" src="idioma.js" blocking="render"></script><!-- /idioma -->
+    <script type="module" src="js/idioma.js" blocking="render"></script><!-- /idioma -->
   </head>
   <body class="casa">
     <header class="cab">
@@ -91,8 +91,8 @@
         <figure class="foto">
           <div>
             <img
-              src="img/sesion-histogramas.webp"
-              srcset="img/sesion-histogramas-s.webp 1280w, img/sesion-histogramas.webp 2048w"
+              src="img/fotos/sesion-histogramas.webp"
+              srcset="img/fotos/sesion-histogramas-s.webp 1280w, img/fotos/sesion-histogramas.webp 2048w"
               sizes="(max-width: 47.5em) 130vw, (max-width: 62.5em) max(100vw, 66svh), 60vw"
               width="2048"
               height="1366"
@@ -166,8 +166,8 @@
             <h3><img class="logo" width="64" height="64" src="img/logo/prosecnur.webp" alt="" />Prosecnur</h3>
             <div class="pelicula v-prosecnur" data-pelicula>
               <video muted loop playsinline preload="none" aria-label="Uso de Prosecnur: avance de una encuesta en el mapa, recorrido de las entrevistas de una manzana y creación de una lámina con un gráfico, con datos ficticios">
-                <source src="video/prosecnur-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
-                <source src="video/prosecnur.mp4" type="video/mp4" />
+                <source src="video/prosecnur/prosecnur-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/prosecnur/prosecnur.mp4" type="video/mp4" />
               </video>
             </div>
             <p>Para investigar con encuestas, desde el cuestionario y la muestra hasta el informe.</p>
@@ -177,8 +177,8 @@
             <h3><img class="logo" width="64" height="64" src="img/logo/arttracker.svg" alt="" />ArtTracker</h3>
             <div class="pelicula v-arttracker" data-pelicula>
               <video muted loop playsinline preload="none" aria-label="Uso de ArtTracker: una nota sobre el muestreo de un río cambia las fechas del plan y termina una actividad, con datos ficticios">
-                <source src="video/arttracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
-                <source src="video/arttracker.mp4" type="video/mp4" />
+                <source src="video/arttracker/arttracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/arttracker/arttracker.mp4" type="video/mp4" />
               </video>
             </div>
             <p>Para gestionar proyectos en equipo, con el plan y las notas en un mismo lugar.</p>
@@ -188,8 +188,8 @@
             <h3><img class="logo" width="64" height="64" src="img/logo/flowtracker.svg" alt="" />FlowTracker</h3>
             <div class="pelicula v-flowtracker" data-pelicula>
               <video muted loop playsinline preload="none" aria-label="Uso de FlowTracker: simulación de una compra con tarjeta en seis cuotas, su registro y el calendario de pagos, con datos ficticios">
-                <source src="video/flowtracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
-                <source src="video/flowtracker.mp4" type="video/mp4" />
+                <source src="video/flowtracker/flowtracker-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/flowtracker/flowtracker.mp4" type="video/mp4" />
               </video>
             </div>
             <p>Para controlar los ingresos y los gastos personales, y simular los fondos disponibles.</p>
@@ -205,8 +205,8 @@
             <img
               width="760"
               height="1081"
-              src="img/portada.webp"
-              srcset="img/portada.webp 760w, img/portada-grande.webp 1200w"
+              src="img/libro/portada.webp"
+              srcset="img/libro/portada.webp 760w, img/libro/portada-grande.webp 1200w"
               sizes="(max-width: 1000px) 60vw, 28vw"
               alt="Portada del libro R para el análisis de datos"
               loading="lazy"
@@ -224,28 +224,28 @@
             <h2>Capítulos del libro</h2>
             <nav class="capitulos" aria-label="Capítulos del libro">
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentos.html"
-              ><img width="900" height="900" src="img/cap-1.webp" alt="" loading="lazy" /><span>Fundamentos de la estadística</span></a
+              ><img width="900" height="900" src="img/libro/cap-1.webp" alt="" loading="lazy" /><span>Fundamentos de la estadística</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/fundamentosR.html"
-              ><img width="900" height="900" src="img/cap-2.webp" alt="" loading="lazy" /><span>Fundamentos de&nbsp;R</span></a
+              ><img width="900" height="900" src="img/libro/cap-2.webp" alt="" loading="lazy" /><span>Fundamentos de&nbsp;R</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/integraci%C3%B3n.html"
-              ><img width="900" height="900" src="img/cap-3.webp" alt="" loading="lazy" /><span>Integración con tidyverse</span></a
+              ><img width="900" height="900" src="img/libro/cap-3.webp" alt="" loading="lazy" /><span>Integración con tidyverse</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/statdesc.html"
-              ><img width="900" height="900" src="img/cap-4.webp" alt="" loading="lazy" /><span>Estadística descriptiva</span></a
+              ><img width="900" height="900" src="img/libro/cap-4.webp" alt="" loading="lazy" /><span>Estadística descriptiva</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/prob.html"
-              ><img width="900" height="900" src="img/cap-5.webp" alt="" loading="lazy" /><span>Probabilidad</span></a
+              ><img width="900" height="900" src="img/libro/cap-5.webp" alt="" loading="lazy" /><span>Probabilidad</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/inf.html"
-              ><img width="900" height="900" src="img/cap-6.webp" alt="" loading="lazy" /><span>Estadística inferencial</span></a
+              ><img width="900" height="900" src="img/libro/cap-6.webp" alt="" loading="lazy" /><span>Estadística inferencial</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/comp.html"
-              ><img width="900" height="900" src="img/cap-7.webp" alt="" loading="lazy" /><span>Comparación de grupos</span></a
+              ><img width="900" height="900" src="img/libro/cap-7.webp" alt="" loading="lazy" /><span>Comparación de grupos</span></a
             >
             <a href="https://gonzaloalmendariz.github.io/rparaelanalisisdedatos/regr.html"
-              ><img width="900" height="900" src="img/cap-8.webp" alt="" loading="lazy" /><span>Regresión</span></a
+              ><img width="900" height="900" src="img/libro/cap-8.webp" alt="" loading="lazy" /><span>Regresión</span></a
             >
           </nav>
           </div></article>
@@ -278,16 +278,16 @@
                 preload="none"
                 aria-label="Uso de IncoreR Web: mapa y puesto de las regiones, datos de Puno y simulación de su puntaje con más acceso a agua clorada"
               >
-                <source src="video/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
-                <source src="video/incorer.mp4" type="video/mp4" />
+                <source src="video/incorer/incorer-movil.mp4" media="(max-width: 47.5em)" type="video/mp4" />
+                <source src="video/incorer/incorer.mp4" type="video/mp4" />
               </video>
             </div>
       </section>
       <section class="salon" id="docencia" data-seccion="Clases de R y estadística">
         <div class="mosaico">
           <img
-            src="img/sesion-cerca.webp"
-            srcset="img/sesion-cerca-s.webp 1100w, img/sesion-cerca.webp 2205w"
+            src="img/fotos/sesion-cerca.webp"
+            srcset="img/fotos/sesion-cerca-s.webp 1100w, img/fotos/sesion-cerca.webp 2205w"
             sizes="(max-width: 47.5em) 125vw, 58vw"
             width="2205"
             height="1320"
@@ -295,8 +295,8 @@
             loading="lazy"
           />
           <img
-            src="img/clase-r.webp"
-            srcset="img/clase-r-s.webp 900w, img/clase-r.webp 1800w"
+            src="img/fotos/clase-r.webp"
+            srcset="img/fotos/clase-r-s.webp 900w, img/fotos/clase-r.webp 1800w"
             sizes="(max-width: 47.5em) 50vw, 42vw"
             width="1800"
             height="1800"
@@ -304,8 +304,8 @@
             loading="lazy"
           />
           <img
-            src="img/clase-laboratorio.webp"
-            srcset="img/clase-laboratorio-s.webp 700w, img/clase-laboratorio.webp 1279w"
+            src="img/fotos/clase-laboratorio.webp"
+            srcset="img/fotos/clase-laboratorio-s.webp 700w, img/fotos/clase-laboratorio.webp 1279w"
             sizes="(max-width: 47.5em) 50vw, 21vw"
             width="1279"
             height="1206"
@@ -313,8 +313,8 @@
             loading="lazy"
           />
           <img
-            src="img/clase-salon.webp"
-            srcset="img/clase-salon-s.webp 1200w, img/clase-salon.webp 2400w"
+            src="img/fotos/clase-salon.webp"
+            srcset="img/fotos/clase-salon-s.webp 1200w, img/fotos/clase-salon.webp 2400w"
             sizes="(max-width: 47.5em) 50vw, 21vw"
             width="2400"
             height="1351"
@@ -342,9 +342,9 @@
         <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
       </div>
     </footer>
-    <script type="module" src="web.js"></script>
-    <script type="module" src="menu.js"></script>
-    <script type="module" src="encuesta.js"></script>
-    <script type="module" src="laminas.js"></script>
+    <script type="module" src="js/web.js"></script>
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="js/encuesta.js"></script>
+    <script type="module" src="js/laminas.js"></script>
   </body>
 </html>

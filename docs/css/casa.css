@@ -157,7 +157,7 @@
   padding: clamp(3rem, 5vw, 6rem) var(--m) clamp(3rem, 5vw, 6rem);
   background:
     linear-gradient(transparent 60%, #7d0f3dcc 82%),
-    #7d0f3d url("img/arte-curvas.webp") 50% 100% / cover;
+    #7d0f3d url("../img/fondos/arte-curvas.webp") 50% 100% / cover;
   color: #fff;
   --f: #fff;
   --c: #7d0f3d;
@@ -313,7 +313,7 @@
     padding-top: 74vw;
     background:
       linear-gradient(#7d0f3d00 85vw, #7d0f3d 128vw),
-      #7d0f3d url("img/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
+      #7d0f3d url("../img/fondos/arte-curvas-s.webp") 40% 0 / 150vw auto no-repeat;
   }
   .obra .volumen {
     --ancho: 54vw;

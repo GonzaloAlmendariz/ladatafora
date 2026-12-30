@@ -33,11 +33,11 @@ function elegir(i) {
     b.style.setProperty("--va", 0);
   });
   const b = botones[i],
-    archivo = `video/df-${b.dataset.sim}${telefono.matches ? "-movil" : ""}`;
+    archivo = `video/libro/df-${b.dataset.sim}${telefono.matches ? "-movil" : ""}`;
   panel.setAttribute("aria-labelledby", b.id);
   video.poster = `${archivo}.webp`;
   video.src = `${archivo}.mp4`;
-  video.setAttribute("aria-label", `Uso del gráfico interactivo ${b.querySelector("b").textContent}`);
+  video.setAttribute("aria-label", `Using the interactive chart ${b.querySelector("b").textContent}`);
   reproducir();
 }
 // Pestañas: clic y flechas del teclado

@@ -24,19 +24,33 @@ La web se abre en http://localhost:8765/
 
 ## Archivos
 
-GitHub Pages publica la carpeta `docs/` de la rama `main`.
+GitHub Pages publica la carpeta `docs/` de la rama `main`. Las páginas están en la raíz de `docs/` porque su nombre es su dirección en la web. Los demás archivos se agrupan por tipo.
 
-| Archivos | Contenido |
+| Páginas | Contenido |
 | --- | --- |
 | `index.html`, `cv.html`, `libro.html`, `proyectos.html` | Inicio, Perfil, Libro y Proyectos |
 | `guia-prosecnur.html` y `prosecnur-*.html` | Guía de Prosecnur y una página por módulo |
+| `arttracker.html`, `flowtracker.html` | Presentación de cada aplicación |
 | `incorer.html`, `manual-incorer.html` | Presentación y manual de IncoreR |
 | `incorer-web.html` | IncoreR Web, generada con `incorer::explorar_incore()` |
-| `web.css`, `comun.css`, `menu.css` | Estilos compartidos. Los colores están al inicio de `web.css` |
-| `web.js`, `menu.js` | Comportamiento compartido y menú |
-| `img`, `video`, `letras` | Imágenes, videos y tipografías con sus licencias |
+| `*-en.html` | Versión en inglés de cada página |
 
-Las demás hojas de estilo y los demás scripts corresponden a una sola página o a un grupo de páginas. El menú y el pie se repiten en cada archivo HTML, por lo que un cambio en ellos se hace en todos.
+| Carpeta | Contenido |
+| --- | --- |
+| `css` | Hojas de estilo. `web.css`, `comun.css` y `menu.css` son compartidas, y los colores están al inicio de `web.css` |
+| `js` | Programas de las páginas. `web.js` y `menu.js` son compartidos, y los terminados en `-en.js` corresponden al inglés |
+| `img/fotos` | Fotografías |
+| `img/libro` | Portada, páginas, capítulos y gráficos del libro |
+| `img/apps`, `img/guia`, `img/manual-incorer`, `img/diagramas` | Capturas de las aplicaciones, de la guía de Prosecnur y del manual de IncoreR |
+| `img/logo`, `img/fondos` | Logos, iconos y fondos |
+| `img/compartir` | Imágenes que aparecen al compartir un enlace |
+| `video` | Videos, con una carpeta por proyecto. Los terminados en `-movil` son para el teléfono |
+| `letras` | Tipografías con sus licencias |
+| `ejemplos` | Tablero y recorrido de ejemplo de la guía de Prosecnur |
+
+El menú y el pie se repiten en cada archivo HTML, por lo que un cambio en ellos se hace en todos.
+
+Las fotos originales, los guiones de los videos y los demás insumos se guardan en la carpeta `insumos/` de la computadora, que no se sube al repositorio.
 
 ## Datos y créditos
 
