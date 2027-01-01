@@ -2,92 +2,9 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>FlowTracker, Gonzalo Almendariz</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="FlowTracker, aplicación de finanzas personales: ingresos y gastos, fondos disponibles, cuentas compartidas y gastos del hogar." />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content="FlowTracker, Gonzalo Almendariz" />
-    <meta property="og:description" content="FlowTracker, aplicación de finanzas personales: ingresos y gastos, fondos disponibles, cuentas compartidas y gastos del hogar." />
-    <meta property="og:url" content="https://gonzaloalmendariz.github.io/ladatafora/flowtracker.html" />
-    <meta property="og:image" content="https://gonzaloalmendariz.github.io/ladatafora/img/compartir/og-flowtracker.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker.html" />
-    <link rel="icon" href="img/logo/icono.png" />
-    <link rel="apple-touch-icon" href="img/logo/icono-telefono.png" />
-    <link rel="preload" href="letras/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/web.css" />
-    <link rel="stylesheet" href="css/ampliar.css" /><link rel="stylesheet" href="css/comun.css" /><link rel="stylesheet" href="css/menu.css" />
-    <link rel="stylesheet" href="css/apps.css" />
-    <!-- idioma --><link rel="alternate" hreflang="es" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker.html" />
-    <link rel="alternate" hreflang="en" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker-en.html" />
-    <link rel="alternate" hreflang="x-default" href="https://gonzaloalmendariz.github.io/ladatafora/flowtracker.html" />
-    <link rel="stylesheet" href="css/idioma.css" />
-    <script>
-      try {
-        if (localStorage.getItem("idioma") === "en") location.replace("flowtracker-en.html" + location.hash);
-      } catch {}
-    </script>
-    <script type="module" src="js/idioma.js" blocking="render"></script><!-- /idioma -->
+    <title>Proyectos, Gonzalo Almendariz</title>
+    <meta http-equiv="refresh" content="0; url=proyectos.html" />
+    <link rel="canonical" href="https://gonzaloalmendariz.github.io/ladatafora/proyectos.html" />
   </head>
-  <body class="ap ap-flow casa">
-    <header class="cab"><a class="nom" href="index.html">Gonzalo Almendariz</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="libro.html">Libro</a><a href="cv.html">Perfil</a></nav>
-      <!-- idioma --><a class="idioma" href="flowtracker-en.html" hreflang="en" lang="en" aria-label="ES EN, view in English"><span class="si">ES</span> <span>EN</span></a><!-- /idioma --></header>
-    <main>
-<section class="ap-hero"><h1><img src="img/logo/flowtracker.svg" width="96" height="96" alt="" />FlowTracker</h1>
-<div><p class="grande">Aplicación de finanzas personales. Permite llevar un mejor control de los ingresos y los gastos, simular los fondos disponibles, crear cuentas compartidas con otras personas y repartir los gastos del hogar.</p><dl><div><dt>Tipo</dt><dd>Aplicación web, para computadora y teléfono, y de escritorio para Mac</dd></div><div><dt>Ejemplo</dt><dd>Caso ficticio de una fisioterapeuta</dd></div></dl></div>
-</section>
-<section class="ap-flujo" id="disponible" data-seccion="Fondos disponibles"><h2>Fondos disponibles</h2>
-<p>El saldo de las cuentas incluye dinero ya comprometido, como el alquiler o las cuotas de la tarjeta. Al restar los pagos que vencen antes del siguiente sueldo queda lo que se puede gastar.</p>
-<svg viewBox="0 0 1200 290" preserveAspectRatio="none" aria-hidden="true"><g><path class="fl-saldo" d="M0 72.0C420 72.0 520 24.0 900 24.0H1200V154.7H900C520 154.7 420 203.3 0 203.3Z" /><path class="fl-p0" d="M0 202.7C420 202.7 520 208.0 900 208.0H1200V226.7H900C520 226.7 420 222.0 0 222.0Z" /><path class="fl-p1" d="M0 221.4C420 221.4 520 250.0 900 250.0H1200V253.0H900C520 253.0 420 224.4 0 224.4Z" /><path class="fl-p2" d="M0 223.8C420 223.8 520 266.0 900 266.0H1200V269.0H900C520 269.0 420 226.8 0 226.8Z" /></g></svg>
-<dl><div><dt>En las cuentas</dt><dd>S/ 21,366.40</dd></div><div class="fl-0"><dt>Gastos fijos y préstamos</dt><dd>S/ 2,659.90</dd></div><div class="fl-1"><dt>Dos tarjetas de crédito</dt><dd>S/ 87.56</dd></div><div class="fl-2"><dt>Disponible hasta el 27 de enero</dt><dd>S/ 18,618.94</dd></div></dl></section>
-<section class="ap-sec" id="mes" data-seccion="Ingresos y gastos">
-<h2>Ingresos y gastos</h2>
-<div class="ap-fila "><div class="ap-txt"><p>Cada ingreso o gasto se registra con su monto, su categoría y la cuenta o tarjeta que se usó. Los gastos fijos, como el alquiler, se distinguen de los variables.</p></div><div class="ap-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/flowtracker/flow-movimientos-movil.webp" /><img src="video/flowtracker/flow-movimientos.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Registro de ingresos y gastos por categoría, con datos ficticios"><source src="video/flowtracker/flow-movimientos-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/flowtracker/flow-movimientos.mp4" type="video/mp4" /></video></div><figcaption>Registro de una cena</figcaption></figure></div></div>
-<div class="ap-fila inversa"><div class="ap-txt"><p>El análisis muestra a qué se destinaron los ingresos del mes y cuánto queda como ahorro. También compara el gasto con el promedio de los meses anteriores y estima cómo cerrará el mes.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/flow-analisis-m.webp" width="936" height="1192" /><img src="img/apps/flow-analisis.webp" width="2362" height="1564" alt="Proyección de gasto al cierre del mes y descuento de cada categoría desde los ingresos hasta el ahorro" loading="lazy" decoding="async" /></picture><figcaption>Proyección del gasto de diciembre</figcaption></figure></div></div>
-</section>
-<section class="ap-sec" id="meses" data-seccion="Próximos meses">
-<h2>Próximos meses</h2>
-<div class="ap-fila "><div class="ap-txt"><p>Con los ingresos previstos, los gastos fijos y las cuotas por pagar se calcula el saldo de los meses siguientes, para reconocer con anticipación el mes más ajustado.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/flow-plan_proximos-m.webp" width="936" height="1321" /><img src="img/apps/flow-plan_proximos.webp" width="2362" height="1226" alt="Seis meses con su saldo, los pagos de tarjeta y los gastos fijos" loading="lazy" decoding="async" /></picture><figcaption>Saldo previsto de los próximos meses</figcaption></figure></div></div>
-<div class="ap-fila inversa"><div class="ap-txt"><p>Antes de una compra se puede comparar el pago al contado con el pago en cuotas y ver cómo cambia el saldo de cada mes.</p></div><div class="ap-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/flowtracker/flow-compra-movil.webp" /><img src="video/flowtracker/flow-compra.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Se compara una compra de 1,800 soles al contado y en seis cuotas, se registra y se ven los meses en que se pagará, con datos ficticios"><source src="video/flowtracker/flow-compra-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/flowtracker/flow-compra.mp4" type="video/mp4" /></video></div><figcaption>Compra de S/ 1,800 en seis cuotas, desde la simulación hasta el registro</figcaption></figure></div></div>
-</section>
-<section class="ap-sec" id="deudas" data-seccion="Tarjetas y préstamos">
-<h2>Tarjetas y préstamos</h2>
-<div class="ap-fila "><div class="ap-txt"><p>Cada compra en cuotas aparece en los meses en que habrá que pagarla. De cada tarjeta se ven la fecha de cierre, la fecha de pago y el porcentaje de la línea de crédito que está en uso.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/flow-deudas_tarjetas-m.webp" width="936" height="838" /><img src="img/apps/flow-deudas_tarjetas.webp" width="2362" height="1770" alt="Tarjetas con su deuda, sus fechas de cierre y de pago, y los pagos por mes" loading="lazy" decoding="async" /></picture><figcaption>Dos tarjetas de crédito, con sus fechas y sus pagos</figcaption></figure></div></div>
-<div class="ap-fila inversa"><div class="ap-txt"><p>En un préstamo se puede calcular el efecto de un pago adicional: cuántos meses antes terminaría y cuánto interés se dejaría de pagar.</p></div><div class="ap-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/flowtracker/flow-prestamo-movil.webp" /><img src="video/flowtracker/flow-prestamo.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Un pago adicional de 300 soles al mes termina el préstamo 8 meses antes, con datos ficticios"><source src="video/flowtracker/flow-prestamo-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/flowtracker/flow-prestamo.mp4" type="video/mp4" /></video></div><figcaption>Un pago adicional de S/ 300 al mes</figcaption></figure></div></div>
-</section>
-<section class="ap-sec" id="hogar" data-seccion="Cuentas compartidas y gastos del hogar">
-<h2>Cuentas compartidas y gastos del hogar</h2>
-<div class="ap-fila "><div class="ap-txt"><p>Una cuenta común reúne los aportes y los gastos de quienes viven juntos o comparten un gasto. Cada persona mantiene aparte sus finanzas personales.</p></div><div class="ap-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/flowtracker/flow-compartidas-movil.webp" /><img src="video/flowtracker/flow-compartidas.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Cuenta común de un hogar con los aportes de cada persona, con datos ficticios"><source src="video/flowtracker/flow-compartidas-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/flowtracker/flow-compartidas.mp4" type="video/mp4" /></video></div><figcaption>Aporte a la cuenta de la casa</figcaption></figure></div></div>
-<div class="ap-fila inversa"><div class="ap-txt"><p>El presupuesto del hogar se reparte en partes iguales o según el porcentaje acordado. La aplicación indica cuánto aportó cada persona y cuánto falta.</p></div><div class="ap-med"><figure><div data-pelicula><picture><source media="(max-width: 47.5em)" srcset="video/flowtracker/flow-hogar-movil.webp" /><img src="video/flowtracker/flow-hogar.webp" width="2560" height="1600" alt="" loading="lazy" decoding="async" /></picture><video muted loop playsinline preload="none" width="2560" height="1600" aria-label="Reparto del presupuesto de un hogar entre sus integrantes, con datos ficticios"><source src="video/flowtracker/flow-hogar-movil.mp4" type="video/mp4" media="(max-width: 47.5em)" /><source src="video/flowtracker/flow-hogar.mp4" type="video/mp4" /></video></div><figcaption>Cambio de un reparto de 60 % y 40 % a partes iguales</figcaption></figure></div></div>
-</section>
-<section class="ap-sec" id="ahorro" data-seccion="Ahorro por metas">
-<h2>Ahorro por metas</h2>
-<div class="ap-fila "><div class="ap-txt"><p>El dinero de cada meta se separa dentro de las cuentas. La fecha en que se completará se estima según el aporte de cada mes.</p></div><div class="ap-med"><figure><picture><source media="(max-width: 47.5em)" srcset="img/apps/flow-plan_metas-m.webp" width="936" height="1189" /><img src="img/apps/flow-plan_metas.webp" width="2362" height="1310" alt="Tres metas de ahorro con su avance, su aporte del mes y su fecha estimada" loading="lazy" decoding="async" /></picture><figcaption>Fondo de emergencia, viaje y equipo de ultrasonido</figcaption></figure></div></div>
-</section>
-<section class="ap-sec" id="telefono" data-seccion="FlowTracker en el teléfono">
-<h2>FlowTracker en el teléfono</h2>
-<div class="ap-fila ancha"><div class="ap-txt"><p>Los gastos se registran en el momento, desde el teléfono, y aparecen después en la computadora.</p></div><div class="ap-med"><div class="ap-tel" role="group" aria-label="Pantallas del teléfono" tabindex="0"><figure><img src="img/apps/flow-movimientos-t.webp" width="975" height="1950" alt="Movimientos de diciembre en el teléfono" loading="lazy" decoding="async" /><figcaption>Movimientos</figcaption></figure><figure><img src="img/apps/flow-deudas_cuotas-t.webp" width="975" height="1950" alt="Cuotas por pagar de enero a mayo en el teléfono" loading="lazy" decoding="async" /><figcaption>Cuotas</figcaption></figure><figure><img src="img/apps/flow-plan_ciclo-t.webp" width="975" height="1950" alt="Presupuesto de diciembre por categoría en el teléfono" loading="lazy" decoding="async" /><figcaption>Presupuesto del mes</figcaption></figure></div></div></div>
-</section>
-<section class="ap-sec" id="datos" data-seccion="Datos personales">
-<h2>Datos personales</h2>
-<div class="ap-fila sola"><div class="ap-txt"><p>FlowTracker no se conecta a los bancos. El usuario registra o confirma cada ingreso, gasto o pago, y la aplicación no da consejos de inversión.</p><p>Los datos pueden quedar solo en el dispositivo o sincronizarse con otros dispositivos vinculados, y en ese caso se envían cifrados, para que terceros no puedan leerlos. También se pueden guardar en una cuenta con correo, que permite recuperarlos desde otro dispositivo.</p></div></div></section>
-<nav class="ap-fin" aria-label="Otras páginas"><a class="boton" href="proyectos.html#flowtracker">Volver a Proyectos</a></nav>
-    </main>
-    <footer>
-      <div class="b">
-        <div>
-          <h2>Contacto</h2>
-          <a class="correo" href="mailto:gonzaloalmendariz@gmail.com">gonzaloalmendariz@gmail.com</a>
-        </div>
-        <nav aria-label="Enlaces">
-          <a class="accion" href="https://www.linkedin.com/in/gonzalo-almendariz-villanueva-051587324/">LinkedIn</a
-          ><a class="accion" href="https://github.com/GonzaloAlmendariz">GitHub</a>
-        </nav>
-        <p>Gonzalo Almendariz Villanueva, Lima, Perú. Ilustraciones del libro de Rafaela Prado.</p>
-      </div>
-    </footer>
-    <script type="module" src="js/web.js"></script>
-    <script type="module" src="js/apps.js"></script><script type="module" src="js/menu.js"></script>
-  </body>
+  <body><p><a href="proyectos.html">Proyectos</a></p></body>
 </html>

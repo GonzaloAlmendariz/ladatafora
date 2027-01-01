@@ -476,11 +476,11 @@ body:has(> main > .perdida:first-child) {
   --f: #fff;
   --c: var(--bosque);
 }
-.flow {
-  background: var(--piedra);
-  color: #2c2a27;
-  --f: #2c2a27;
-  --c: #fff;
+.ink {
+  background: #4a0f2d;
+  color: #fff;
+  --f: #fff;
+  --c: #4a0f2d;
 }
 
 .pelicula {
@@ -509,8 +509,8 @@ body:has(> main > .perdida:first-child) {
 .v-arttracker {
   background-image: url("../video/arttracker/arttracker.webp");
 }
-.v-flowtracker {
-  background-image: url("../video/flowtracker/flowtracker.webp");
+.v-inkquery {
+  background-image: url("../video/inkquery/ink-resaltado.webp");
 }
 .v-incorer {
   background-image: url("../video/incorer/incorer.webp");
@@ -1446,8 +1446,8 @@ pre .ot {
   .v-arttracker {
     background-image: url("../video/arttracker/arttracker-movil.webp");
   }
-  .v-flowtracker {
-    background-image: url("../video/flowtracker/flowtracker-movil.webp");
+  .v-inkquery {
+    background-image: url("../video/inkquery/ink-resaltado-movil.webp");
   }
   .v-incorer {
     background-image: url("../video/incorer/incorer-movil.webp");
@@ -1461,7 +1461,7 @@ pre .ot {
     border: 0.4375rem solid #17151a;
     border-radius: 1.75rem !important;
   }
-  .pelicula:is(.v-prosecnur, .v-flowtracker) {
+  .pelicula:is(.v-prosecnur, .v-inkquery) {
     aspect-ratio: 4 / 5;
     box-sizing: border-box;
     width: 100%;

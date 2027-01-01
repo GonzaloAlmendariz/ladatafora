@@ -4,7 +4,7 @@ Este repositorio contiene la [web de Gonzalo Almendariz](https://gonzaloalmendar
 
 - **Prosecnur**, una aplicación para trabajar con encuestas, con una guía de sus módulos.
 - **ArtTracker**, una aplicación para gestionar proyectos de investigación.
-- **FlowTracker**, una aplicación de finanzas personales.
+- **InkQuery**, una aplicación en desarrollo para investigar y redactar textos académicos.
 - **R para el análisis de datos**, un libro gratuito con gráficos interactivos. Su texto está en el repositorio [rparaelanalisisdedatos](https://github.com/GonzaloAlmendariz/rparaelanalisisdedatos).
 - **IncoreR**, un paquete de R y una página para consultar el Índice de Competitividad Regional del Instituto Peruano de Economía. Su código está en el repositorio [incorer](https://github.com/GonzaloAlmendariz/incorer).
 
@@ -30,7 +30,8 @@ GitHub Pages publica la carpeta `docs/` de la rama `main`. Las páginas están e
 | --- | --- |
 | `index.html`, `cv.html`, `libro.html`, `proyectos.html` | Inicio, Perfil, Libro y Proyectos |
 | `guia-prosecnur.html` y `prosecnur-*.html` | Guía de Prosecnur y una página por módulo |
-| `arttracker.html`, `flowtracker.html` | Presentación de cada aplicación |
+| `arttracker.html` | Presentación de ArtTracker |
+| `flowtracker.html` | Dirección anterior, lleva a Proyectos |
 | `incorer.html`, `manual-incorer.html` | Presentación y manual de IncoreR |
 | `incorer-web.html` | IncoreR Web, generada con `incorer::explorar_incore()` |
 | `*-en.html` | Versión en inglés de cada página |
@@ -54,7 +55,7 @@ Las fotos originales, los guiones de los videos y los demás insumos se guardan 
 
 ## Datos y créditos
 
-Las capturas y los videos de Prosecnur, ArtTracker y FlowTracker usan datos ficticios. El repositorio es público y no debe incluir bases con datos personales.
+Las capturas y los videos de Prosecnur, ArtTracker e InkQuery usan datos ficticios. El repositorio es público y no debe incluir bases con datos personales.
 
 IncoreR Web contiene datos del INCORE, elaborado por el Instituto Peruano de Economía, que no admite usos comerciales sin autorización.
 
