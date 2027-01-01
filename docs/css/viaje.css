@@ -180,6 +180,9 @@
   .viva .vj-paso .t {
     margin-top: 0;
   }
+  .viva .vj-paso .t:last-child {
+    margin-bottom: 1.25rem;
+  }
   .viva .vj-paso .e {
     margin: 0.875rem 0 1.25rem;
     padding: 0;
@@ -216,6 +219,9 @@
   .viva .vj-paso .t {
     font-size: var(--t-base);
     line-height: 1.4;
+  }
+  .viva .vj-paso .t:last-child {
+    margin-bottom: 0.625rem;
   }
   .viva .vj-paso .e {
     margin: 0.5rem 0 0.625rem;
