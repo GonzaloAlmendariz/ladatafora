@@ -102,7 +102,7 @@ function presentar(vj) {
       vj.style.setProperty("--ancho-t", `${W - 2 * m - Wd - m * 0.75}px`);
     } else
       pasos.forEach((p) => {
-        const fin = p.querySelector(vertical.matches ? ".t" : ".c, .e").getBoundingClientRect().bottom;
+        const fin = (p.querySelector(vertical.matches ? ".t" : ".c, .e") ?? p.querySelector(".t")).getBoundingClientRect().bottom;
         p.style.setProperty("--texto", `${fin - p.querySelector("h3").getBoundingClientRect().top}px`);
         p.style.setProperty("--alto", `${p.offsetHeight}px`);
       });
