@@ -394,7 +394,7 @@
         <div class="vj-cab">
           <h2 class="con-logo" style="view-transition-name: titulo-inkquery"><img class="logo" width="64" height="64" src="img/logo/inkquery.svg" alt="" />InkQuery</h2>
           <div>
-            <p>Aplicación de escritorio, en desarrollo, para investigar y redactar textos académicos. Reúne la redacción, la lectura de fuentes, la bibliografía, las notas, los esquemas y el análisis de datos en R.</p>
+            <p>Aplicación de escritorio, en desarrollo, para investigar y redactar textos académicos, basada en Quarto y Markdown. Reúne la redacción, la lectura de fuentes, la bibliografía, las notas, los esquemas y el análisis de datos en R.</p>
           </div>
         </div>
         <p class="vj-idea">Una tesis o un informe se escribe en un programa, mientras las lecturas, las referencias y los resultados están en otros. En InkQuery, cada cita conserva el pasaje de donde se tomó, y cada cifra, la base con que se calculó.</p>
@@ -416,21 +416,21 @@
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-citas" aria-label="Se busca una fuente por su autor, se agrega su cita a una oración y se cambia el estilo de las citas, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-citas.webp" alt="Se busca una fuente por su autor, se agrega su cita a una oración y se cambia el estilo de las citas, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
-            <div class="vj-paso" style="--fondo: #5b3413">
-              <div class="txt">
-                <h3>Esquemas y conceptos</h3>
-                <p class="t">Permite dibujar conceptos, procesos y relaciones entre variables, y agregarlos al documento como figuras.</p>
-                <p class="e"><b>Ejemplo</b> La confianza entre comerciantes se divide en dos dimensiones y tres indicadores.</p>
-              </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-esquemas" aria-label="Se completa un esquema con un concepto, sus dimensiones y sus indicadores, y se inserta en el capítulo, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-esquemas.webp" alt="Se completa un esquema con un concepto, sus dimensiones y sus indicadores, y se inserta en el capítulo, con datos ficticios" loading="lazy" /></noscript></div>
-            </div>
             <div class="vj-paso" style="--fondo: #123f5c">
               <div class="txt">
                 <h3>Análisis de datos en R</h3>
-                <p class="t">Lee bases de Excel, CSV y SPSS, y lleva sus porcentajes, tablas y gráficos al texto. Los calcula en R, un lenguaje de programación para estadística.</p>
-                <p class="e"><b>Ejemplo</b> 90 de 320 comerciantes encuestados, el 28.1 %, confían a menudo en los demás.</p>
+                <p class="t">El código de R, un lenguaje de programación para estadística, se escribe y se ejecuta al lado del capítulo. Las tablas y los gráficos pasan al texto, con un aviso si después cambian la base o el código.</p>
+                <p class="e"><b>Ejemplo</b> Un gráfico con 320 comerciantes encuestados compara la confianza según la asistencia a las asambleas.</p>
               </div>
-              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-datos" aria-label="Se consulta una pregunta de una encuesta, se inserta un porcentaje en una oración y se agrega el gráfico al capítulo, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-datos.webp" alt="Se consulta una pregunta de una encuesta, se inserta un porcentaje en una oración y se agrega el gráfico al capítulo, con datos ficticios" loading="lazy" /></noscript></div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-script" aria-label="Se escribe un gráfico en R al lado del capítulo, se ejecuta, se inserta en el texto y se redacta el resultado, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-script.webp" alt="Se escribe un gráfico en R al lado del capítulo, se ejecuta, se inserta en el texto y se redacta el resultado, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
+            <div class="vj-paso" style="--fondo: #2b2f5e">
+              <div class="txt">
+                <h3>Documentos en Quarto y Markdown</h3>
+                <p class="t">Cada capítulo es un archivo de Quarto, un sistema que reúne texto, citas y código de R en un mismo documento. Se escribe con el formato a la vista o en Markdown, que indica los títulos, las negritas y las listas con signos como # y *. El libro completo se exporta a PDF, Word, EPUB o página web.</p>
+                <p class="e"><b>Ejemplo</b> Una sección con una cita y una lista, escrita en Markdown, aparece al lado con su formato.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-quarto" aria-label="Se escribe una sección en Markdown, se ve al lado con su formato y se abren las opciones para exportar el libro, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-quarto.webp" alt="Se escribe una sección en Markdown, se ve al lado con su formato y se abren las opciones para exportar el libro, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
             <div class="vj-paso" style="--fondo: #3a3f1c">
               <div class="txt">
@@ -440,6 +440,14 @@
               </div>
               <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-redaccion" aria-label="Se agrega una oración a un capítulo y se prueban tres modelos de página, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-redaccion.webp" alt="Se agrega una oración a un capítulo y se prueban tres modelos de página, con datos ficticios" loading="lazy" /></noscript></div>
             </div>
+            <div class="vj-paso" style="--fondo: #5b3413">
+              <div class="txt">
+                <h3>Esquemas y conceptos</h3>
+                <p class="t">Permite dibujar conceptos, procesos y relaciones entre variables, y agregarlos al documento como figuras.</p>
+                <p class="e"><b>Ejemplo</b> La confianza entre comerciantes se divide en dos dimensiones y tres indicadores.</p>
+              </div>
+              <div class="med"><video width="2560" height="1600" muted loop playsinline preload="none" data-nombre="inkquery/ink-esquemas" aria-label="Se completa un esquema con un concepto, sus dimensiones y sus indicadores, y se inserta en el capítulo, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-esquemas.webp" alt="Se completa un esquema con un concepto, sus dimensiones y sus indicadores, y se inserta en el capítulo, con datos ficticios" loading="lazy" /></noscript></div>
+            </div>
           </div>
         </div>
         <div class="vj-mas">
@@ -448,6 +456,11 @@
             <div class="vj-flechas"><button type="button" aria-label="Función anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" aria-label="Función siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div>
           </header>
           <ul class="vj-fila" tabindex="0" aria-label="Más funciones de InkQuery">
+            <li>
+              <video width="2560" height="1600" muted playsinline preload="none" data-nombre="inkquery/ink-datos" aria-label="Se consulta una pregunta de una encuesta, se inserta un porcentaje en una oración y se agrega el gráfico al capítulo, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-datos.webp" alt="Se consulta una pregunta de una encuesta, se inserta un porcentaje en una oración y se agrega el gráfico al capítulo, con datos ficticios" loading="lazy" /></noscript>
+              <h4>Consulta de bases</h4>
+              <p>Lee bases de Excel, CSV y SPSS, y lleva sus porcentajes, tablas y gráficos al texto sin escribir código.</p>
+            </li>
             <li>
               <video width="2560" height="1600" muted playsinline preload="none" data-nombre="inkquery/ink-notas" aria-label="Se escribe una nota y se une a un párrafo del capítulo, con datos ficticios"></video><noscript><img width="2560" height="1600" src="video/inkquery/ink-notas.webp" alt="Se escribe una nota y se une a un párrafo del capítulo, con datos ficticios" loading="lazy" /></noscript>
               <h4>Notas</h4>
@@ -471,8 +484,8 @@
               <dd>Tesis, libros e informes de investigación</dd>
             </div>
             <div>
-              <dt>Datos</dt>
-              <dd>Una carpeta por proyecto, en la computadora</dd>
+              <dt>Formato</dt>
+              <dd>Archivos de Quarto, en una carpeta por proyecto</dd>
             </div>
             <div>
               <dt>Lenguajes de programación</dt>
